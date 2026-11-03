@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Mail,
-  Phone,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowUpRight, Check, Mail, Phone, MessageCircle } from "lucide-react";
 
-import {
-  contactDetails,
-  contactProjectTypes,
-} from "@/data/contact";
+import { contactDetails, contactProjectTypes } from "@/data/contact";
+
+function trackLead(formName: string) {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", {
+      form_name: formName,
+      page_location: window.location.href,
+    });
+  }
+}
 
 function generateVerificationCode() {
   return Math.floor(1000 + Math.random() * 9000).toString();
@@ -40,9 +40,7 @@ export default function ContactForm() {
     setFormKey((current) => current + 1);
   };
 
-  const handleSubmit = async (
-    event: React.FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError("");
@@ -67,9 +65,7 @@ export default function ContactForm() {
      * Verification code validation
      */
     if (userCode.trim() !== verificationCode) {
-      setError(
-        "The verification code is incorrect. Please try again."
-      );
+      setError("The verification code is incorrect. Please try again.");
 
       refreshCode();
       return;
@@ -123,11 +119,10 @@ export default function ContactForm() {
 
       if (!response.ok) {
         throw new Error(
-          data?.message ||
-            "Unable to send your enquiry right now."
+          data?.message || "Unable to send your enquiry right now.",
         );
       }
-
+      trackLead("contact_page_form");
       setSuccess(true);
       setError("");
 
@@ -150,7 +145,7 @@ export default function ContactForm() {
       setError(
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please try again."
+          : "Something went wrong. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -158,13 +153,9 @@ export default function ContactForm() {
   };
 
   return (
-    <section
-      id="project-form"
-      className="bg-white text-black"
-    >
+    <section id="project-form" className="bg-white text-black">
       <div className="mx-auto max-w-[1600px] px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-
           {/* LEFT */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="flex items-center gap-3">
@@ -180,9 +171,8 @@ export default function ContactForm() {
             </h2>
 
             <p className="mt-5 max-w-md text-sm leading-6 text-black/50 sm:text-base sm:leading-7">
-              Give us a little context about your project. You don&apos;t
-              need everything figured out yet — we can shape the direction
-              together.
+              Give us a little context about your project. You don&apos;t need
+              everything figured out yet — we can shape the direction together.
             </p>
 
             {/* Contact Details */}
@@ -192,17 +182,13 @@ export default function ContactForm() {
               </p>
 
               <div className="mt-5 space-y-4">
-
                 {/* Email */}
                 <a
                   href={`mailto:${contactDetails.email}`}
                   className="group flex items-center gap-3"
                 >
                   <span className="flex h-9 w-9 items-center justify-center border border-black/10 transition-colors duration-300 group-hover:border-[#737A1A]">
-                    <Mail
-                      size={15}
-                      strokeWidth={1.5}
-                    />
+                    <Mail size={15} strokeWidth={1.5} />
                   </span>
 
                   <span className="text-sm text-black/55 transition-colors duration-300 group-hover:text-black">
@@ -216,10 +202,7 @@ export default function ContactForm() {
                   className="group flex items-center gap-3"
                 >
                   <span className="flex h-9 w-9 items-center justify-center border border-black/10 transition-colors duration-300 group-hover:border-[#737A1A]">
-                    <Phone
-                      size={15}
-                      strokeWidth={1.5}
-                    />
+                    <Phone size={15} strokeWidth={1.5} />
                   </span>
 
                   <span className="text-sm text-black/55 transition-colors duration-300 group-hover:text-black">
@@ -235,29 +218,20 @@ export default function ContactForm() {
                   className="group flex items-center gap-3"
                 >
                   <span className="flex h-9 w-9 items-center justify-center border border-black/10 transition-colors duration-300 group-hover:border-[#737A1A]">
-                    <MessageCircle
-                      size={15}
-                      strokeWidth={1.5}
-                    />
+                    <MessageCircle size={15} strokeWidth={1.5} />
                   </span>
 
                   <span className="text-sm text-black/55 transition-colors duration-300 group-hover:text-black">
                     {contactDetails.whatsapp}
                   </span>
                 </a>
-
               </div>
             </div>
 
             {/* Trust Points */}
             <div className="mt-8 space-y-3 border-t border-black/10 pt-6">
-
               <div className="flex items-center gap-3">
-                <Check
-                  size={15}
-                  strokeWidth={2}
-                  className="text-[#737A1A]"
-                />
+                <Check size={15} strokeWidth={2} className="text-[#737A1A]" />
 
                 <span className="text-xs text-black/45">
                   No fixed package required
@@ -265,11 +239,7 @@ export default function ContactForm() {
               </div>
 
               <div className="flex items-center gap-3">
-                <Check
-                  size={15}
-                  strokeWidth={2}
-                  className="text-[#737A1A]"
-                />
+                <Check size={15} strokeWidth={2} className="text-[#737A1A]" />
 
                 <span className="text-xs text-black/45">
                   Built around your requirements
@@ -277,17 +247,12 @@ export default function ContactForm() {
               </div>
 
               <div className="flex items-center gap-3">
-                <Check
-                  size={15}
-                  strokeWidth={2}
-                  className="text-[#737A1A]"
-                />
+                <Check size={15} strokeWidth={2} className="text-[#737A1A]" />
 
                 <span className="text-xs text-black/45">
                   Clear next steps after enquiry
                 </span>
               </div>
-
             </div>
           </div>
 
@@ -297,15 +262,12 @@ export default function ContactForm() {
             noValidate
             className="border-t border-black/10 pt-8"
           >
-
             {/* Honeypot */}
             <div
               aria-hidden="true"
               className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
             >
-              <label htmlFor="website">
-                Website
-              </label>
+              <label htmlFor="website">Website</label>
 
               <input
                 id="website"
@@ -314,15 +276,12 @@ export default function ContactForm() {
                 tabIndex={-1}
                 autoComplete="off"
                 value={honeypot}
-                onChange={(event) =>
-                  setHoneypot(event.target.value)
-                }
+                onChange={(event) => setHoneypot(event.target.value)}
               />
             </div>
 
             {/* Name + Email */}
             <div className="grid gap-8 sm:grid-cols-2">
-
               <label className="block">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
                   Your name
@@ -352,12 +311,10 @@ export default function ContactForm() {
                   className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
                 />
               </label>
-
             </div>
 
             {/* Company + Phone */}
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
-
               <label className="block">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
                   Company
@@ -386,12 +343,10 @@ export default function ContactForm() {
                   className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
                 />
               </label>
-
             </div>
 
             {/* Project Type */}
             <div className="mt-10">
-
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
                 What do you need?
               </span>
@@ -404,9 +359,7 @@ export default function ContactForm() {
                     <button
                       key={type.id}
                       type="button"
-                      onClick={() =>
-                        setProjectType(type.id)
-                      }
+                      onClick={() => setProjectType(type.id)}
                       className={`border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
                         active
                           ? "border-black bg-black text-white"
@@ -418,12 +371,10 @@ export default function ContactForm() {
                   );
                 })}
               </div>
-
             </div>
 
             {/* Message */}
             <label className="mt-10 block">
-
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
                 Tell us about the project
               </span>
@@ -435,14 +386,11 @@ export default function ContactForm() {
                 placeholder="What are you looking to build?"
                 className="mt-3 w-full resize-none border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
               />
-
             </label>
 
             {/* Verification */}
             <div className="mt-10 border-t border-black/10 pt-7">
-
               <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
-
                 <div className="shrink-0">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
                     Enter code
@@ -456,7 +404,6 @@ export default function ContactForm() {
                 </div>
 
                 <label className="block flex-1">
-
                   <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
                     Verification code
                   </span>
@@ -469,19 +416,12 @@ export default function ContactForm() {
                     autoComplete="off"
                     value={userCode}
                     onChange={(event) =>
-                      setUserCode(
-                        event.target.value.replace(
-                          /\D/g,
-                          ""
-                        )
-                      )
+                      setUserCode(event.target.value.replace(/\D/g, ""))
                     }
                     placeholder="Enter the 4-digit code"
                     className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base tracking-[0.15em] outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
                   />
-
                 </label>
-
               </div>
 
               <button
@@ -491,39 +431,31 @@ export default function ContactForm() {
               >
                 Generate another code
               </button>
-
             </div>
 
             {/* Error */}
             {error && (
               <div className="mt-6 border-l-2 border-[#737A1A] bg-black/[0.03] px-4 py-3">
-                <p className="text-xs text-black/60">
-                  {error}
-                </p>
+                <p className="text-xs text-black/60">{error}</p>
               </div>
             )}
 
             {/* Success */}
             {success && (
               <div className="mt-6 flex items-center gap-3 border-l-2 border-[#737A1A] bg-[#737A1A]/10 px-4 py-3">
-                <Check
-                  size={16}
-                  className="shrink-0 text-[#737A1A]"
-                />
+                <Check size={16} className="shrink-0 text-[#737A1A]" />
 
                 <p className="text-xs text-black/65">
-                  Your enquiry has been sent successfully.
-                  We&apos;ll get back to you soon.
+                  Your enquiry has been sent successfully. We&apos;ll get back
+                  to you soon.
                 </p>
               </div>
             )}
 
             {/* Submit */}
             <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-
               <p className="max-w-sm text-[11px] leading-5 text-black/35">
-                We&apos;ll use your details only to respond
-                to your enquiry.
+                We&apos;ll use your details only to respond to your enquiry.
               </p>
 
               <button
@@ -531,9 +463,7 @@ export default function ContactForm() {
                 disabled={submitting}
                 className="group inline-flex shrink-0 items-center justify-center gap-3 bg-[#737A1A] px-6 py-3.5 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-1 hover:bg-[#858c20] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
               >
-                {submitting
-                  ? "Sending..."
-                  : "Send enquiry"}
+                {submitting ? "Sending..." : "Send enquiry"}
 
                 {!submitting && (
                   <ArrowUpRight
@@ -543,9 +473,7 @@ export default function ContactForm() {
                   />
                 )}
               </button>
-
             </div>
-
           </form>
         </div>
       </div>

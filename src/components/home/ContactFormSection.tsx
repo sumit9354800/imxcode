@@ -8,6 +8,15 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+function trackLead(formName: string) {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", {
+      form_name: formName,
+      page_location: window.location.href,
+    });
+  }
+}
+
 function generateCode() {
   return String(Math.floor(1000 + Math.random() * 9000));
 }
@@ -83,7 +92,7 @@ export default function ContactFormSection() {
       if (!response.ok) {
         throw new Error(data.message || "Unable to submit the form.");
       }
-
+      trackLead("homepage_contact_form");
       setStatus("success");
 
       setFormData({
