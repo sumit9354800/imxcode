@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
@@ -52,7 +53,6 @@ export const metadata: Metadata = {
 
   creator: "IMX Digital Studio",
   publisher: "IMX Digital Studio",
-
   category: "technology",
 
   alternates: {
@@ -96,7 +96,6 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-
     title:
       "IMX Digital Studio | Web Development, UI/UX Design & Digital Experiences",
     description:
@@ -118,16 +117,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* <head> */}
-        {/* Google AdSense */}
-        {/* <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9923743184859960"
-          crossOrigin="anonymous"
-        /> */}
-      {/* </head> */}
-
       <body className={inter.variable}>
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-4NF8FW6631"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
+
+            gtag('js', new Date());
+            gtag('config', 'G-4NF8FW6631');
+          `}
+        </Script>
+
         {/* Google Tag Manager */}
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`
