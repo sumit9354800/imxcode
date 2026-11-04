@@ -33,7 +33,7 @@ export const teamMembers: TeamMember[] = [
     shortBio:
       "Builds scalable digital products across frontend, backend and modern web technologies.",
     bio: "Sumit works across the full digital product lifecycle, from interface architecture and frontend development to backend systems and deployment.",
-    image: "/team/sumit.jpeg",
+    image: "/team/sumit.png",
     location: "India",
     experience: "2+ Years",
     skills: [
@@ -257,7 +257,7 @@ export const teamMembers: TeamMember[] = [
     shortBio:
       "Designs interfaces, graphics and visual experiences with a strong focus on detail.",
     bio: "Amit works across UI/UX and graphic design, translating ideas into polished visual experiences for digital products and brands.",
-    image: "/team/amit.jpeg",
+    image: "/team/amit.png",
     location: "India",
     experience: "2+ Years",
     skills: [
