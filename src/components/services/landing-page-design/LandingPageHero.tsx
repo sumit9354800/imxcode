@@ -65,9 +65,9 @@ export default function LandingPageHero() {
         glowRadius
       );
 
-      glow.addColorStop(0, "rgba(115, 122, 26, 0.19)");
-      glow.addColorStop(0.48, "rgba(115, 122, 26, 0.065)");
-      glow.addColorStop(1, "rgba(115, 122, 26, 0)");
+      glow.addColorStop(0, "rgba(110,110,100, 0.19)");
+      glow.addColorStop(0.48, "rgba(110,110,100, 0.065)");
+      glow.addColorStop(1, "rgba(110,110,100, 0)");
 
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -83,8 +83,8 @@ export default function LandingPageHero() {
 
         ctx.strokeStyle =
           index === 1
-            ? "rgba(115, 122, 26, 0.2)"
-            : "rgba(255, 255, 255, 0.075)";
+            ? "rgba(110,110,100, 0.2)"
+            : "rgba(90,90,80, 0.075)";
 
         ctx.lineWidth = 1;
         ctx.setLineDash(index === 2 ? [3, 8] : []);
@@ -117,7 +117,7 @@ export default function LandingPageHero() {
 
         // Layer shadow
         ctx.shadowBlur = index === 3 ? 24 : 0;
-        ctx.shadowColor = "rgba(115, 122, 26, 0.28)";
+        ctx.shadowColor = "rgba(110,110,100, 0.28)";
 
         ctx.beginPath();
         ctx.roundRect(
@@ -131,11 +131,11 @@ export default function LandingPageHero() {
         const fill = ctx.createLinearGradient(x, y, x + layerWidth, y);
 
         if (index === 3) {
-          fill.addColorStop(0, "rgba(115, 122, 26, 0.96)");
-          fill.addColorStop(1, "rgba(145, 153, 40, 0.88)");
+          fill.addColorStop(0, "rgba(110,110,100, 0.96)");
+          fill.addColorStop(1, "rgba(110,110,100, 0.88)");
         } else {
-          fill.addColorStop(0, "rgba(255,255,255,0.075)");
-          fill.addColorStop(1, "rgba(255,255,255,0.025)");
+          fill.addColorStop(0, "rgba(90,90,80,0.075)");
+          fill.addColorStop(1, "rgba(90,90,80,0.025)");
         }
 
         ctx.fillStyle = fill;
@@ -144,8 +144,8 @@ export default function LandingPageHero() {
         ctx.shadowBlur = 0;
         ctx.strokeStyle =
           index === 3
-            ? "rgba(190, 198, 72, 0.75)"
-            : "rgba(255, 255, 255, 0.14)";
+            ? "rgba(110,110,100, 0.75)"
+            : "rgba(90,90,80, 0.14)";
 
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -162,8 +162,8 @@ export default function LandingPageHero() {
 
         ctx.fillStyle =
           index === 3
-            ? "rgba(255,255,255,0.95)"
-            : "rgba(151, 160, 50, 0.9)";
+            ? "rgba(90,90,80,0.95)"
+            : "rgba(110,110,100, 0.9)";
 
         ctx.fill();
 
@@ -173,8 +173,8 @@ export default function LandingPageHero() {
         ctx.textBaseline = "middle";
         ctx.fillStyle =
           index === 3
-            ? "rgba(255,255,255,0.96)"
-            : "rgba(255,255,255,0.68)";
+            ? "rgba(90,90,80,0.96)"
+            : "rgba(90,90,80,0.68)";
 
         ctx.fillText(
           layer.label,
@@ -193,13 +193,13 @@ export default function LandingPageHero() {
           ctx.moveTo(cx, lineStart);
           ctx.lineTo(cx, lineEnd);
 
-          ctx.strokeStyle = "rgba(115, 122, 26, 0.45)";
+          ctx.strokeStyle = "rgba(110,110,100, 0.45)";
           ctx.lineWidth = 1;
           ctx.stroke();
 
           ctx.beginPath();
           ctx.arc(cx, lineEnd, 2 * scale, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(151, 160, 50, 0.9)";
+          ctx.fillStyle = "rgba(110,110,100, 0.9)";
           ctx.fill();
         }
       });
@@ -218,7 +218,7 @@ export default function LandingPageHero() {
         ctx.beginPath();
         ctx.arc(x, y, (i % 3 === 0 ? 2.4 : 1.5) * scale, 0, Math.PI * 2);
 
-        ctx.fillStyle = `rgba(151, 160, 50, ${Math.max(0.1, alpha)})`;
+        ctx.fillStyle = `rgba(110,110,100, ${Math.max(0.1, alpha)})`;
         ctx.fill();
       }
 
@@ -227,7 +227,7 @@ export default function LandingPageHero() {
 
       ctx.beginPath();
       ctx.arc(cx, cy + 2 * scale, pulse * scale, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(190, 198, 72, 0.2)";
+      ctx.strokeStyle = "rgba(110,110,100, 0.2)";
       ctx.stroke();
 
       if (!reducedMotion && isVisible) {
@@ -262,14 +262,14 @@ export default function LandingPageHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Background grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.75) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.75) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
           maskImage:
             "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
@@ -277,45 +277,39 @@ export default function LandingPageHero() {
       />
 
       {/* Ambient lights */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 top-1/4 h-[420px] w-[420px] rounded-full bg-[#737A1A]/10 blur-[130px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-[#737A1A]/10 blur-[140px]"
-      />
+      
 
       {/* Main content */}
       <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1600px] items-center gap-14 px-6 py-20 sm:px-8 md:py-24 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:px-12 lg:py-24 xl:px-16">
         {/* Left content */}
         <div className="relative z-10 max-w-2xl">
           {/* Eyebrow */}
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#737A1A]/30 bg-[#737A1A]/[0.08] px-4 py-2">
+          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-line bg-bg px-4 py-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#9CA33B]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bg opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-muted" />
             </span>
 
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 sm:text-xs">
+            <span className="text-caption font-semibold text-ink sm:text-xs">
               Landing Page Design
             </span>
 
-            <Sparkles size={13} className="text-[#9CA33B]" />
+            <Sparkles size={13} className="text-ink" />
           </div>
 
           {/* Heading */}
-          <h1 className="max-w-3xl text-[clamp(2.7rem,5.5vw,5.5rem)] font-semibold leading-[0.99] tracking-[-0.065em]">
+          <h1 className="type-large-title max-w-3xl">
             Make every
             <span className="block">click count.</span>
-            <span className="mt-2 block text-[#91982F]">
+            <span className="mt-2 block text-muted">
               Turn visits into action.
             </span>
           </h1>
 
           {/* Description */}
-          <p className="mt-7 max-w-xl text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
+          <p className="mt-7 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
             We create strategic landing pages that make your offer clear,
             earn customer trust, and turn more of your traffic into meaningful
             action.
@@ -325,7 +319,7 @@ export default function LandingPageHero() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="#landing-page-types"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#737A1A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9CA33B] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-300 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
               Explore our work
               <ArrowDown
@@ -336,7 +330,7 @@ export default function LandingPageHero() {
 
             <Link
               href="/contact"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/15 bg-white/[0.025] px-6 py-3.5 text-sm font-medium text-white transition duration-300 hover:border-[#737A1A]/70 hover:bg-[#737A1A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9CA33B]"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               Let's build your page
               <ArrowUpRight
@@ -347,29 +341,29 @@ export default function LandingPageHero() {
           </div>
 
           {/* Trust indicators */}
-          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/50">
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted">
             <span className="inline-flex items-center gap-2">
-              <Check size={14} className="text-[#9CA33B]" />
+              <Check size={14} className="text-ink" />
               Strategy-led design
             </span>
 
-            <span className="hidden h-4 w-px bg-white/15 sm:block" />
+            <span className="hidden h-4 w-px bg-line sm:block" />
 
             <span className="inline-flex items-center gap-2">
-              <Check size={14} className="text-[#9CA33B]" />
+              <Check size={14} className="text-ink" />
               Responsive experiences
             </span>
 
-            <span className="hidden h-4 w-px bg-white/15 sm:block" />
+            <span className="hidden h-4 w-px bg-line sm:block" />
 
             <span className="inline-flex items-center gap-2">
-              <Check size={14} className="text-[#9CA33B]" />
+              <Check size={14} className="text-ink" />
               Conversion-focused
             </span>
           </div>
 
           {/* Process strip */}
-          <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5">
+          <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-line pt-5">
             {[
               { number: "01", title: "Clarify", text: "The message" },
               { number: "02", title: "Engage", text: "The visitor" },
@@ -378,16 +372,16 @@ export default function LandingPageHero() {
               <div
                 key={step.number}
                 className={`${
-                  index !== 0 ? "border-l border-white/10 pl-4 sm:pl-6" : ""
+                  index !== 0 ? "border-l border-line pl-4 sm:pl-6" : ""
                 }`}
               >
-                <p className="text-[10px] font-medium tracking-[0.18em] text-[#9CA33B]">
+                <p className="text-caption font-medium text-muted">
                   {step.number}
                 </p>
-                <p className="mt-2 text-sm font-semibold text-white/90">
+                <p className="mt-2 text-sm font-semibold text-ink">
                   {step.title}
                 </p>
-                <p className="mt-1 text-xs text-white/40">{step.text}</p>
+                <p className="mt-1 text-xs text-muted">{step.text}</p>
               </div>
             ))}
           </div>
@@ -398,23 +392,20 @@ export default function LandingPageHero() {
           {/* Outer decoration */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-5 rounded-[2.5rem] border border-white/[0.045]"
+            className="pointer-events-none absolute -inset-5 rounded-card border border-line"
           />
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-10 rounded-full bg-[#737A1A]/[0.07] blur-[75px]"
-          />
+          
 
           {/* Main visual panel */}
-          <div className="relative aspect-square overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#080808] shadow-[0_30px_100px_rgba(0,0,0,0.45)] sm:rounded-[2rem]">
+          <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-bg shadow-soft sm:rounded-card">
             {/* Panel grid */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-[0.08]"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+                  "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
                 backgroundSize: "36px 36px",
               }}
             />
@@ -428,56 +419,56 @@ export default function LandingPageHero() {
 
             {/* Panel header */}
             <div className="absolute left-4 right-4 top-4 flex items-center justify-between sm:left-6 sm:right-6 sm:top-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/50 px-3 py-2 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#9CA33B]" />
-                <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/65 sm:text-[10px]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                <span className="text-caption font-medium text-ink">
                   Conversion system
                 </span>
               </div>
 
-              <span className="font-mono text-[10px] tracking-widest text-white/30">
+              <span className="text-caption text-muted">
                 LP / 001
               </span>
             </div>
 
             {/* Floating top card */}
-            <div className="absolute right-3 top-[19%] w-[125px] rounded-xl border border-white/10 bg-[#111]/90 p-3 shadow-xl backdrop-blur-md sm:right-6 sm:w-[150px] sm:p-4 motion-safe:animate-[floatCard_5s_ease-in-out_infinite]">
+            <div className="absolute right-3 top-[19%] w-[125px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-md sm:right-6 sm:w-[150px] sm:p-4 motion-safe:animate-[floatCard_5s_ease-in-out_infinite]">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-wider text-white/45 sm:text-[10px]">
+                <span className="text-caption text-muted">
                   Engagement
                 </span>
-                <TrendingUp size={13} className="text-[#9CA33B]" />
+                <TrendingUp size={13} className="text-ink" />
               </div>
 
               <div className="mt-3 flex items-end gap-1">
                 {[25, 40, 33, 58, 46, 72, 88].map((bar, index) => (
                   <span
                     key={index}
-                    className={`flex-1 rounded-t-sm ${
-                      index === 6 ? "bg-[#91982F]" : "bg-white/20"
+                    className={`flex-1 rounded-t-field ${
+                      index === 6 ? "bg-bg" : "bg-bg"
                     }`}
                     style={{ height: `${bar * 0.32}px` }}
                   />
                 ))}
               </div>
 
-              <p className="mt-2 text-[9px] text-white/40">
+              <p className="mt-2 text-caption text-muted">
                 Designed to engage
               </p>
             </div>
 
             {/* Floating conversion card */}
-            <div className="absolute bottom-[19%] left-3 w-[145px] rounded-xl border border-[#737A1A]/35 bg-[#101108]/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-md sm:bottom-[18%] sm:left-6 sm:w-[170px] sm:p-4 motion-safe:animate-[floatCard_6s_ease-in-out_infinite_reverse]">
+            <div className="absolute bottom-[19%] left-3 w-[145px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-md sm:bottom-[18%] sm:left-6 sm:w-[170px] sm:p-4 motion-safe:animate-[floatCard_6s_ease-in-out_infinite_reverse]">
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#737A1A]/20">
-                  <Check size={14} className="text-[#B4BD4C]" />
+                <div className="flex h-7 w-7 items-center justify-center rounded-field bg-bg">
+                  <Check size={14} className="text-ink" />
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-semibold text-white/90 sm:text-xs">
+                  <p className="text-caption font-semibold text-ink sm:text-xs">
                     Clear next step
                   </p>
-                  <p className="mt-0.5 text-[9px] text-white/40">
+                  <p className="mt-0.5 text-caption text-muted">
                     Friction-free journey
                   </p>
                 </div>
@@ -485,31 +476,31 @@ export default function LandingPageHero() {
             </div>
 
             {/* Cursor detail */}
-            <div className="absolute bottom-[31%] right-[12%] hidden items-center gap-2 rounded-full border border-white/10 bg-black/75 px-3 py-2 shadow-xl backdrop-blur-md sm:flex">
+            <div className="absolute bottom-[31%] right-[12%] hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 shadow-soft backdrop-blur-md sm:flex">
               <MousePointer2
                 size={14}
-                className="text-[#B4BD4C]"
+                className="text-ink"
               />
-              <span className="text-[10px] text-white/65">
+              <span className="text-caption text-ink">
                 One clear action
               </span>
             </div>
 
             {/* Bottom panel footer */}
-            <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between border-t border-white/10 bg-black/55 px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
+            <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between border-t border-line bg-surface px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.22em] text-white/35 sm:text-[10px]">
+                <p className="text-caption text-muted">
                   The journey
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-white sm:text-base">
-                  Attention <span className="text-[#91982F]">→</span> Action
+                <p className="mt-1.5 text-sm font-semibold text-ink sm:text-base">
+                  Attention <span className="text-muted">→</span> Action
                 </p>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
-                <span className="h-1.5 w-5 rounded-full bg-[#91982F]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                <span className="h-1.5 w-5 rounded-full bg-ink" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
               </div>
             </div>
           </div>
@@ -517,7 +508,7 @@ export default function LandingPageHero() {
           {/* Corner detail */}
           <div
             aria-hidden="true"
-            className="absolute -bottom-3 -right-3 -z-10 h-24 w-24 rounded-br-[2rem] border-b border-r border-[#737A1A]/35"
+            className="absolute -bottom-3 -right-3 -z-10 h-24 w-24 rounded-br-card border-b border-r border-line"
           />
         </div>
       </div>
@@ -525,7 +516,7 @@ export default function LandingPageHero() {
       {/* Bottom edge */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/40 to-transparent"
+        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
       />
 
       <style jsx>{`

@@ -1,142 +1,101 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { getDb } from "@/lib/db/client";
+import { enquiries } from "@/lib/db/schema";
+import { clientIp, tooMany } from "@/lib/rate-limit";
+
+const optional = (max: number, message: string) => z.string().trim().max(max, message).optional().default("");
+
+const enquirySchema = z.object({
+  name: z.string("Please fill all required fields.").trim().min(1, "Please fill all required fields.").max(100, "Name is too long."),
+  email: z.email("Please enter a valid email address.").max(150, "Email is too long."),
+  company: optional(150, "Company name is too long."),
+  phone: optional(30, "Phone number is too long."),
+  service: optional(150, "Invalid service selection."),
+  projectType: optional(150, "Invalid service selection."),
+  message: z.string("Please fill all required fields.").trim().min(1, "Please fill all required fields.").max(5000, "Message is too long."),
+  verificationCode: z.string("Please fill all required fields.").min(1, "Please fill all required fields."),
+  website: z.string().optional(),
+});
+
+type Enquiry = { name: string; email: string; company: string; phone: string; service: string; message: string };
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    
+    const parsed = enquirySchema.safeParse(await request.json().catch(() => null));
 
-    const {
-      name,
-      email,
-      company,
-      phone,
-      service,
-      projectType,
-      message,
-      verificationCode,
-      website,
-    } = body;
+    if (!parsed.success) {
+      return NextResponse.json(
+        { message: parsed.error.issues[0]?.message ?? "Invalid form data." },
+        { status: 400 }
+      );
+    }
 
     // Honeypot protection
-    if (website) {
+    if (parsed.data.website) {
+      return NextResponse.json({ message: "Invalid submission." }, { status: 400 });
+    }
+
+    if (await tooMany(`contact:${clientIp(request.headers)}`, 5, 10 * 60)) {
       return NextResponse.json(
-        { message: "Invalid submission." },
-        { status: 400 }
+        { message: "Too many enquiries from this connection. Please try again in a few minutes." },
+        { status: 429 }
       );
     }
 
+    const { name, email, company, phone, message } = parsed.data;
     // Support both existing Home form and Contact page
-    const selectedService = service || projectType;
+    const enquiry: Enquiry = { name, email, company, phone, message, service: parsed.data.service || parsed.data.projectType };
 
-    // Required fields
-    if (!name || !email || !message || !verificationCode) {
+    // Save first, so a mail problem never loses an enquiry. Either one is enough.
+    const [saved, emailed] = await Promise.all([saveEnquiry(enquiry), emailEnquiry(enquiry)]);
+
+    if (!saved && !emailed) {
       return NextResponse.json(
-        { message: "Please fill all required fields." },
-        { status: 400 }
-      );
-    }
-
-    // Basic validation
-    if (
-      typeof name !== "string" ||
-      typeof email !== "string" ||
-      typeof message !== "string"
-    ) {
-      return NextResponse.json(
-        { message: "Invalid form data." },
-        { status: 400 }
-      );
-    }
-
-    if (company && typeof company !== "string") {
-      return NextResponse.json(
-        { message: "Invalid company data." },
-        { status: 400 }
-      );
-    }
-
-    if (phone && typeof phone !== "string") {
-      return NextResponse.json(
-        { message: "Invalid phone number." },
-        { status: 400 }
-      );
-    }
-
-    if (selectedService && typeof selectedService !== "string") {
-      return NextResponse.json(
-        { message: "Invalid service selection." },
-        { status: 400 }
-      );
-    }
-
-    if (name.length > 100) {
-      return NextResponse.json(
-        { message: "Name is too long." },
-        { status: 400 }
-      );
-    }
-
-    if (email.length > 150) {
-      return NextResponse.json(
-        { message: "Email is too long." },
-        { status: 400 }
-      );
-    }
-
-    if (company && company.length > 150) {
-      return NextResponse.json(
-        { message: "Company name is too long." },
-        { status: 400 }
-      );
-    }
-
-    if (phone && phone.length > 30) {
-      return NextResponse.json(
-        { message: "Phone number is too long." },
-        { status: 400 }
-      );
-    }
-
-    if (message.length > 5000) {
-      return NextResponse.json(
-        { message: "Message is too long." },
-        { status: 400 }
-      );
-    }
-
-    if (!process.env.RESEND_API_KEY) {
-      console.error("RESEND_API_KEY is missing.");
-
-      return NextResponse.json(
-        { message: "Email service is not configured." },
+        { message: "Unable to send your enquiry right now." },
         { status: 500 }
       );
     }
 
-    if (!process.env.RESEND_FROM_EMAIL) {
-      console.error("RESEND_FROM_EMAIL is missing.");
+    return NextResponse.json({ success: true, message: "Enquiry submitted successfully." });
+  } catch (error) {
+    console.error("Contact API error:", error);
 
-      return NextResponse.json(
-        { message: "Sender email is not configured." },
-        { status: 500 }
-      );
-    }
+    return NextResponse.json(
+      { message: "Something went wrong. Please try again." },
+      { status: 500 }
+    );
+  }
+}
 
-    if (!process.env.CONTACT_TO_EMAIL) {
-      console.error("CONTACT_TO_EMAIL is missing.");
+async function saveEnquiry(enquiry: Enquiry) {
+  try {
+    const db = await getDb();
+    if (!db) return false;
+    await db.insert(enquiries).values(enquiry);
+    return true;
+  } catch (error) {
+    console.error("Enquiry could not be saved:", error);
+    return false;
+  }
+}
 
-      return NextResponse.json(
-        { message: "Recipient email is not configured." },
-        { status: 500 }
-      );
-    }
+async function emailEnquiry({ name, email, company, phone, service: selectedService, message }: Enquiry) {
+  const { RESEND_API_KEY, RESEND_FROM_EMAIL, CONTACT_TO_EMAIL } = process.env;
 
-    const { data, error } = await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
-      to: [process.env.CONTACT_TO_EMAIL],
+  if (!RESEND_API_KEY || !RESEND_FROM_EMAIL || !CONTACT_TO_EMAIL) {
+    console.warn("Enquiry email skipped: set RESEND_API_KEY, RESEND_FROM_EMAIL and CONTACT_TO_EMAIL.");
+    return false;
+  }
+
+  try {
+    const resend = new Resend(RESEND_API_KEY);
+
+    const { error } = await resend.emails.send({
+      from: RESEND_FROM_EMAIL,
+      to: [CONTACT_TO_EMAIL],
 
       replyTo: email,
 
@@ -367,31 +326,12 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Resend error:", error);
-
-      return NextResponse.json(
-        {
-          message: "Unable to send your enquiry right now.",
-        },
-        { status: 500 }
-      );
+      return false;
     }
-
-    console.log("Resend email sent:", data?.id);
-
-    return NextResponse.json({
-      success: true,
-      message: "Enquiry submitted successfully.",
-      id: data?.id,
-    });
+    return true;
   } catch (error) {
-    console.error("Contact API error:", error);
-
-    return NextResponse.json(
-      {
-        message: "Something went wrong. Please try again.",
-      },
-      { status: 500 }
-    );
+    console.error("Resend error:", error);
+    return false;
   }
 }
 

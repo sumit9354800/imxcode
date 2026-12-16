@@ -19,67 +19,22 @@ export default function AboutWhyImx() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-black text-white">
+    <section className="relative overflow-hidden bg-surface text-ink">
       {/* =====================================================
           BACKGROUND SYSTEM
       ====================================================== */}
 
       {/* Technical grid */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0
-          opacity-50
-          [background-image:linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)]
-          [background-size:72px_72px]
-          [mask-image:linear-gradient(to_bottom,black,transparent_92%)]
-        "
-      />
+      
 
       {/* Main olive atmosphere */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -left-60 top-[18%]
-          h-[600px] w-[600px]
-          rounded-full
-          bg-[#737A1A]/10
-          blur-[160px]
-        "
-      />
+      
 
       {/* Secondary atmosphere */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -right-60 bottom-[-10%]
-          h-[600px] w-[600px]
-          rounded-full
-          bg-[#737A1A]/[0.07]
-          blur-[170px]
-        "
-      />
+      
 
       {/* Giant background number */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          -right-16 top-[-20px]
-          select-none
-          font-black
-          text-[18rem]
-          leading-none
-          tracking-[-0.16em]
-          text-white/[0.025]
-          sm:text-[25rem]
-          lg:text-[34rem]
-        "
-      >
-        06
-      </div>
+      
 
       {/* =====================================================
           CONTENT
@@ -93,24 +48,17 @@ export default function AboutWhyImx() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span
-              className="
-                flex h-8 w-8
-                items-center justify-center
-                rounded-full
-                border border-[#737A1A]/30
-                bg-[#737A1A]/10
-                text-[#737A1A]
-              "
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-bg text-ink"
             >
               <Sparkles size={13} strokeWidth={1.7} />
             </span>
 
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.3em] text-[#737A1A] sm:text-[10px]">
+            <p className="text-caption font-semibold text-muted">
               {aboutWhyImx.eyebrow}
             </p>
           </div>
 
-          <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25 sm:text-[9px]">
+          <span className="text-caption text-muted">
             IMX / 06
           </span>
         </div>
@@ -123,19 +71,19 @@ export default function AboutWhyImx() {
           {/* Left */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-10 bg-[#737A1A]" />
+              <span className="h-px w-10 bg-line" />
 
-              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-white/25">
+              <span className="text-caption text-muted">
                 The IMX difference
               </span>
             </div>
 
-            <h2 className="mt-8 text-[clamp(3.2rem,7vw,7rem)] font-semibold leading-[0.82] tracking-[-0.09em]">
+            <h2 className="type-title mt-8">
               Why
-              <span className="block text-[#737A1A]">IMX?</span>
+              <span className="block text-muted">IMX?</span>
             </h2>
 
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/45 sm:text-base sm:leading-8">
+            <p className="mt-7 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
               {aboutWhyImx.description}
             </p>
           </div>
@@ -143,14 +91,14 @@ export default function AboutWhyImx() {
           {/* Right intro statement */}
           <div className="lg:pb-2">
             <div className="max-w-3xl">
-              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-white/20">
+              <span className="text-caption text-muted">
                 Built differently
               </span>
 
-              <p className="mt-5 text-[clamp(1.8rem,3.8vw,4rem)] font-medium leading-[1.02] tracking-[-0.06em]">
+              <p className="mt-5 text-4xl font-medium">
                 Different disciplines.
                 <br />
-                <span className="text-[#737A1A]">
+                <span className="text-muted">
                   One connected direction.
                 </span>
               </p>
@@ -169,27 +117,21 @@ export default function AboutWhyImx() {
 
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div
-              className="
-                overflow-hidden
-                rounded-[1.5rem]
-                border border-white/[0.08]
-                bg-white/[0.025]
-                backdrop-blur-xl
-              "
+              className="overflow-hidden rounded-card border border-line bg-bg backdrop-blur-xl"
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+              <div className="flex items-center justify-between border-b border-line px-5 py-4">
                 <div>
-                  <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-white/25">
+                  <p className="text-caption text-muted">
                     IMX Principles
                   </p>
 
-                  <p className="mt-1 text-xs text-white/40">
+                  <p className="mt-1 text-xs text-muted">
                     Select a principle
                   </p>
                 </div>
 
-                <span className="font-mono text-[8px] text-[#737A1A]">
+                <span className="text-caption text-muted">
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(aboutWhyImx.items.length).padStart(2, "0")}
                 </span>
@@ -206,34 +148,16 @@ export default function AboutWhyImx() {
                       type="button"
                       onClick={() => handleSelect(index)}
                       aria-pressed={isActive}
-                      className={`
-                        group relative
-                        flex w-full
-                        items-center
-                        gap-4
-                        rounded-xl
-                        px-4 py-4
-                        text-left
-                        transition-all
-                        duration-300
-                        ${
+                      className={` group relative flex w-full items-center gap-4 rounded-field px-4 py-4 text-left transition-all duration-300 ${
                           isActive
-                            ? "bg-[#737A1A]/10"
-                            : "hover:bg-white/[0.035]"
+                            ? "bg-surface"
+                            : "hover:bg-surface"
                         }
                       `}
                     >
                       {/* Active line */}
                       <span
-                        className={`
-                          absolute
-                          bottom-2 left-0 top-2
-                          w-[2px]
-                          rounded-full
-                          bg-[#737A1A]
-                          transition-all
-                          duration-300
-                          ${
+                        className={` absolute bottom-2 left-0 top-2 w-[2px] rounded-full bg-brand transition-all duration-300 ${
                             isActive
                               ? "opacity-100"
                               : "opacity-0"
@@ -243,21 +167,10 @@ export default function AboutWhyImx() {
 
                       {/* Number */}
                       <span
-                        className={`
-                          flex h-9 w-9
-                          shrink-0
-                          items-center justify-center
-                          rounded-full
-                          border
-                          font-mono
-                          text-[8px]
-                          font-semibold
-                          transition-all
-                          duration-300
-                          ${
+                        className={` flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-caption font-semibold transition-all duration-300 ${
                             isActive
-                              ? "border-[#737A1A]/40 bg-[#737A1A] text-white shadow-[0_0_25px_rgba(115,122,26,0.25)]"
-                              : "border-white/10 bg-white/[0.025] text-white/30 group-hover:border-white/20 group-hover:text-white/60"
+                              ? "border-on-brand/30 bg-brand text-on-brand shadow-soft"
+                              : "border-line bg-surface text-muted group-hover:border-muted group-hover:text-ink"
                           }
                         `}
                       >
@@ -266,17 +179,10 @@ export default function AboutWhyImx() {
 
                       {/* Title */}
                       <span
-                        className={`
-                          flex-1
-                          text-sm
-                          font-medium
-                          tracking-[-0.02em]
-                          transition-colors
-                          duration-300
-                          ${
+                        className={` flex-1 text-sm font-medium transition-colors duration-300 ${
                             isActive
-                              ? "text-white"
-                              : "text-white/45 group-hover:text-white/75"
+                              ? "text-ink"
+                              : "text-muted group-hover:text-ink"
                           }
                         `}
                       >
@@ -286,14 +192,10 @@ export default function AboutWhyImx() {
                       {/* Arrow */}
                       <ArrowRight
                         size={15}
-                        className={`
-                          shrink-0
-                          transition-all
-                          duration-300
-                          ${
+                        className={` shrink-0 transition-all duration-300 ${
                             isActive
-                              ? "translate-x-0 text-[#737A1A]"
-                              : "-translate-x-1 text-white/15 group-hover:translate-x-0 group-hover:text-white/40"
+                              ? "translate-x-0 text-brand"
+                              : "-translate-x-1 text-muted group-hover:translate-x-0 group-hover:text-ink"
                           }
                         `}
                       />
@@ -303,13 +205,13 @@ export default function AboutWhyImx() {
               </div>
 
               {/* Bottom progress */}
-              <div className="border-t border-white/[0.08] px-5 py-4">
+              <div className="border-t border-line px-5 py-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-white/20">
+                  <span className="text-caption text-muted">
                     Progress
                   </span>
 
-                  <span className="font-mono text-[7px] text-white/25">
+                  <span className="text-caption text-muted">
                     {Math.round(
                       ((activeIndex + 1) /
                         aboutWhyImx.items.length) *
@@ -319,9 +221,9 @@ export default function AboutWhyImx() {
                   </span>
                 </div>
 
-                <div className="mt-3 h-px w-full bg-white/[0.08]">
+                <div className="mt-3 h-px w-full bg-line">
                   <div
-                    className="h-px bg-[#737A1A] transition-all duration-500"
+                    className="h-px bg-line transition-all duration-500"
                     style={{
                       width: `${
                         ((activeIndex + 1) /
@@ -340,67 +242,23 @@ export default function AboutWhyImx() {
           ================================================== */}
 
           <div
-            className="
-              relative
-              min-h-[430px]
-              overflow-hidden
-              rounded-[1.5rem]
-              border border-white/[0.08]
-              bg-[#090909]
-              shadow-[0_30px_100px_rgba(0,0,0,0.35)]
-            "
+            className="relative min-h-[430px] overflow-hidden rounded-card border border-line bg-bg shadow-soft"
           >
             {/* Internal grid */}
-            <div
-              aria-hidden="true"
-              className="
-                pointer-events-none absolute inset-0
-                opacity-50
-                [background-image:linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)]
-                [background-size:48px_48px]
-              "
-            />
+            
 
             {/* Olive glow */}
-            <div
-              aria-hidden="true"
-              className="
-                pointer-events-none absolute
-                -right-20 -top-20
-                h-[320px] w-[320px]
-                rounded-full
-                bg-[#737A1A]/10
-                blur-[100px]
-              "
-            />
+            
 
             {/* Decorative rings */}
             <div
               aria-hidden="true"
-              className="
-                pointer-events-none absolute
-                right-[-100px]
-                top-1/2
-                h-[380px]
-                w-[380px]
-                -translate-y-1/2
-                rounded-full
-                border border-[#737A1A]/10
-              "
+              className="pointer-events-none absolute right-[-100px] top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full border border-line"
             />
 
             <div
               aria-hidden="true"
-              className="
-                pointer-events-none absolute
-                right-[-35px]
-                top-1/2
-                h-[250px]
-                w-[250px]
-                -translate-y-1/2
-                rounded-full
-                border border-dashed border-white/[0.08]
-              "
+              className="pointer-events-none absolute right-[-35px] top-1/2 h-[250px] w-[250px] -translate-y-1/2 rounded-full border border-dashed border-line"
             />
 
             {/* Content */}
@@ -408,14 +266,14 @@ export default function AboutWhyImx() {
               {/* Top */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A] shadow-[0_0_12px_rgba(115,122,26,0.7)]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-                  <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">
+                  <span className="text-caption text-muted">
                     Active principle
                   </span>
                 </div>
 
-                <span className="font-mono text-[9px] text-white/20">
+                <span className="text-caption text-muted">
                   {activeItem.number}
                 </span>
               </div>
@@ -423,70 +281,29 @@ export default function AboutWhyImx() {
               {/* Main */}
               <div className="relative max-w-3xl py-12">
                 {/* Giant active number */}
-                <span
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none
-                    absolute
-                    -left-4
-                    -top-12
-                    select-none
-                    font-black
-                    text-[11rem]
-                    leading-none
-                    tracking-[-0.12em]
-                    text-white/[0.025]
-                    sm:text-[15rem]
-                  "
-                >
-                  {activeItem.number}
-                </span>
+                
 
                 <div className="relative">
                   <div
-                    className="
-                      mb-6
-                      inline-flex
-                      h-10 w-10
-                      items-center justify-center
-                      rounded-xl
-                      border border-[#737A1A]/25
-                      bg-[#737A1A]/10
-                    "
+                    className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-field border border-line bg-surface"
                   >
                     <Check
                       size={17}
                       strokeWidth={1.8}
-                      className="text-[#737A1A]"
+                      className="text-ink"
                     />
                   </div>
 
                   <h3
                     key={`title-${activeIndex}`}
-                    className="
-                      max-w-2xl
-                      text-[clamp(2.2rem,5vw,5rem)]
-                      font-semibold
-                      leading-[0.9]
-                      tracking-[-0.07em]
-                      animate-[fadeUp_400ms_ease-out]
-                    "
+                    className="type-headline max-w-2xl animate-[fadeUp_400ms_ease-out]"
                   >
                     {activeItem.title}
                   </h3>
 
                   <p
                     key={`description-${activeIndex}`}
-                    className="
-                      mt-7
-                      max-w-2xl
-                      text-sm
-                      leading-7
-                      text-white/45
-                      sm:text-base
-                      sm:leading-8
-                      animate-[fadeUp_450ms_ease-out]
-                    "
+                    className="mt-7 max-w-2xl text-sm leading-7 text-muted sm:text-base sm:leading-8 animate-[fadeUp_450ms_ease-out]"
                   >
                     {activeItem.description}
                   </p>
@@ -494,11 +311,11 @@ export default function AboutWhyImx() {
               </div>
 
               {/* Bottom */}
-              <div className="relative flex flex-col gap-5 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative flex flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2">
-                  <Check size={12} className="text-[#737A1A]" />
+                  <Check size={12} className="text-ink" />
 
-                  <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">
+                  <span className="text-caption text-muted">
                     IMX principle
                   </span>
                 </div>
@@ -511,15 +328,10 @@ export default function AboutWhyImx() {
                       type="button"
                       onClick={() => handleSelect(index)}
                       aria-label={`View ${item.title}`}
-                      className={`
-                        h-1.5
-                        rounded-full
-                        transition-all
-                        duration-300
-                        ${
+                      className={` h-1.5 rounded-full transition-all duration-300 ${
                           activeIndex === index
-                            ? "w-8 bg-[#737A1A]"
-                            : "w-1.5 bg-white/15 hover:bg-white/30"
+                            ? "w-8 bg-muted"
+                            : "w-1.5 bg-muted hover:bg-surface"
                         }
                       `}
                     />
@@ -534,16 +346,16 @@ export default function AboutWhyImx() {
             BOTTOM STATEMENT
         ================================================== */}
 
-        <div className="mt-16 border-t border-white/[0.08] pt-8 sm:mt-24">
+        <div className="mt-16 border-t border-line pt-8 sm:mt-24">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-white/20">
+              <span className="text-caption text-muted">
                 Our direction
               </span>
 
-              <p className="mt-4 max-w-4xl text-[clamp(1.5rem,3vw,3rem)] font-medium leading-[1.05] tracking-[-0.05em]">
+              <p className="mt-4 max-w-4xl text-4xl font-medium">
                 Different disciplines.
-                <span className="text-[#737A1A]">
+                <span className="text-muted">
                   {" "}
                   One direction.
                 </span>
@@ -551,9 +363,9 @@ export default function AboutWhyImx() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A] shadow-[0_0_12px_rgba(115,122,26,0.7)]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-              <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.2em] text-white/25">
+              <span className="text-caption font-semibold text-muted">
                 IMX / 06
               </span>
             </div>

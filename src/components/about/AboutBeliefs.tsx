@@ -3,77 +3,22 @@ import { aboutBeliefs } from "@/data/about-beliefs";
 
 export default function AboutBeliefs() {
   return (
-    <section className="relative overflow-hidden bg-white text-black">
+    <section className="relative overflow-hidden bg-bg text-ink">
       {/* =====================================================
           AMBIENT BACKGROUND
       ====================================================== */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -left-40
-          top-20
-          h-[420px]
-          w-[420px]
-          rounded-full
-          bg-[#737A1A]/[0.07]
-          blur-[150px]
-        "
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-40
-          bottom-0
-          h-[500px]
-          w-[500px]
-          rounded-full
-          bg-[#737A1A]/[0.045]
-          blur-[160px]
-        "
-      />
+      
 
       {/* Technical grid */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          opacity-[0.5]
-          [background-image:linear-gradient(to_right,rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.035)_1px,transparent_1px)]
-          [background-size:72px_72px]
-          [mask-image:linear-gradient(to_bottom,black,transparent_90%)]
-        "
-      />
+      
 
       {/* Large background number */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-10
-          top-[-30px]
-          select-none
-          font-black
-          text-[15rem]
-          leading-none
-          tracking-[-0.16em]
-          text-black/[0.025]
-          sm:text-[22rem]
-          lg:text-[30rem]
-        "
-      >
-        04
-      </div>
+      
 
       <div className="relative mx-auto max-w-[1600px] px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
         {/* =====================================================
@@ -83,32 +28,22 @@ export default function AboutBeliefs() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span
-              className="
-                flex
-                h-8
-                w-8
-                items-center
-                justify-center
-                rounded-full
-                bg-[#737A1A]
-                text-white
-                shadow-[0_0_30px_rgba(115,122,26,0.18)]
-              "
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-on-brand shadow-soft"
             >
               <Quote size={12} strokeWidth={1.6} />
             </span>
 
-            <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.3em] text-[#737A1A] sm:text-[9px]">
+            <span className="text-caption font-semibold text-muted">
               {aboutBeliefs.eyebrow}
             </span>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden font-mono text-[8px] uppercase tracking-[0.2em] text-black/25 sm:block">
+            <span className="hidden text-caption text-muted sm:block">
               Philosophy / System
             </span>
 
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-black/30">
+            <span className="text-caption text-muted">
               IMX / 04
             </span>
           </div>
@@ -123,27 +58,27 @@ export default function AboutBeliefs() {
 
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-10 bg-[#737A1A]" />
+              <span className="h-px w-10 bg-line" />
 
-              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-black/30">
+              <span className="text-caption text-muted">
                 How we think
               </span>
             </div>
 
             <div className="mt-7 flex items-end gap-5">
               <div>
-                <span className="font-mono text-[3rem] font-semibold leading-none tracking-[-0.08em] text-black/85 sm:text-[4rem]">
+                <span className="text-4xl font-semibold text-ink sm:text-4xl">
                   05
                 </span>
 
-                <p className="mt-2 font-mono text-[7px] uppercase tracking-[0.2em] text-black/30">
+                <p className="mt-2 text-caption text-muted">
                   Core beliefs
                 </p>
               </div>
 
-              <div className="mb-1 h-10 w-px bg-black/10" />
+              <div className="mb-1 h-10 w-px bg-line" />
 
-              <p className="max-w-[190px] text-[10px] leading-5 text-black/45">
+              <p className="max-w-[190px] text-caption leading-5 text-muted">
                 Principles that shape the way we approach every digital
                 experience.
               </p>
@@ -153,18 +88,18 @@ export default function AboutBeliefs() {
           {/* Heading */}
 
           <div>
-            <h2 className="max-w-4xl text-[clamp(2.8rem,6vw,6.5rem)] font-semibold leading-[0.88] tracking-[-0.08em]">
+            <h2 className="type-title max-w-4xl">
               How we think
               <span className="block">
                 shapes what{" "}
-                <span className="relative text-[#737A1A]">
+                <span className="relative text-muted">
                   we build.
-                  <span className="absolute -bottom-1 left-0 h-px w-1/2 bg-[#737A1A]" />
+                  <span className="absolute -bottom-1 left-0 h-px w-1/2 bg-line" />
                 </span>
               </span>
             </h2>
 
-            <p className="mt-6 max-w-xl text-sm leading-6 text-black/45 sm:text-[15px] sm:leading-7">
+            <p className="mt-6 max-w-xl text-sm leading-6 text-muted sm:text-sm sm:leading-7">
               {aboutBeliefs.description}
             </p>
           </div>
@@ -174,23 +109,23 @@ export default function AboutBeliefs() {
             PHILOSOPHY STRIP
         ====================================================== */}
 
-        <div className="mt-12 border-y border-black/[0.08] py-7 sm:mt-14 sm:py-8">
+        <div className="mt-12 border-y border-line py-7 sm:mt-14 sm:py-8">
           <div className="grid gap-6 lg:grid-cols-[0.28fr_1fr] lg:items-center lg:gap-12">
             <div className="flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-              <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.22em] text-black/30">
+              <span className="text-caption font-semibold text-muted">
                 Our philosophy
               </span>
             </div>
 
-            <p className="max-w-5xl text-[clamp(1.35rem,2.5vw,2.4rem)] font-medium leading-[1.08] tracking-[-0.045em] text-black/80">
+            <p className="max-w-5xl text-4xl font-medium text-ink">
               We believe technology should{" "}
-              <span className="text-[#737A1A]">simplify</span> complexity,
+              <span className="text-muted">simplify</span> complexity,
               design should{" "}
-              <span className="text-[#737A1A]">create clarity</span>, and
+              <span className="text-muted">create clarity</span>, and
               every detail should have a{" "}
-              <span className="text-[#737A1A]">reason to exist.</span>
+              <span className="text-muted">reason to exist.</span>
             </p>
           </div>
         </div>
@@ -204,14 +139,14 @@ export default function AboutBeliefs() {
 
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-black/30">
+              <span className="text-caption text-muted">
                 What guides us
               </span>
 
-              <span className="h-px w-10 bg-black/10" />
+              <span className="h-px w-10 bg-line" />
             </div>
 
-            <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-black/25">
+            <span className="text-caption text-muted">
               05 Principles
             </span>
           </div>
@@ -222,87 +157,54 @@ export default function AboutBeliefs() {
             {aboutBeliefs.items.map((item) => (
               <article
                 key={item.number}
-                className="
-                  group
-                  relative
-                  min-h-[230px]
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-black/[0.08]
-                  bg-white
-                  p-5
-                  shadow-[0_14px_40px_rgba(0,0,0,0.035)]
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:border-[#737A1A]/30
-                  hover:shadow-[0_20px_50px_rgba(0,0,0,0.07)]
-                  sm:p-6
-                "
+                className="group relative min-h-[230px] overflow-hidden rounded-card border border-line bg-surface p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-muted hover:shadow-soft sm:p-6"
               >
                 {/* Top accent */}
 
-                <div className="absolute left-0 right-0 top-0 h-[2px] bg-[#737A1A] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="absolute left-0 right-0 top-0 h-[2px] bg-line opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                 {/* Background number */}
 
-                <span
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none
-                    absolute
-                    -right-2
-                    -top-5
-                    font-mono
-                    text-[7rem]
-                    font-bold
-                    leading-none
-                    tracking-[-0.14em]
-                    text-black/[0.035]
-                  "
-                >
-                  {item.number}
-                </span>
+                
 
                 {/* Header */}
 
                 <div className="relative flex items-center justify-between">
-                  <span className="font-mono text-[9px] font-semibold tracking-[0.18em] text-[#737A1A]">
+                  <span className="text-caption font-semibold text-muted">
                     {item.number}
                   </span>
 
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-black/10 text-black/25 transition-all duration-300 group-hover:border-[#737A1A]/30 group-hover:bg-[#737A1A] group-hover:text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 group-hover:border-muted group-hover:bg-ink group-hover:text-bg">
                     <ArrowUpRight size={12} />
                   </span>
                 </div>
 
                 {/* Divider */}
 
-                <div className="relative mt-8 h-px w-full bg-black/[0.08]">
-                  <span className="absolute left-0 top-0 h-px w-8 bg-[#737A1A]" />
+                <div className="relative mt-8 h-px w-full bg-line">
+                  <span className="absolute left-0 top-0 h-px w-8 bg-line" />
                 </div>
 
                 {/* Content */}
 
                 <div className="relative mt-7">
-                  <h3 className="text-xl font-semibold leading-tight tracking-[-0.045em] text-black sm:text-[22px]">
+                  <h3 className="type-headline text-ink">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 text-[12px] leading-5 text-black/45">
+                  <p className="mt-4 text-caption leading-5 text-muted">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Bottom */}
 
-                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between sm:left-6 sm:right-6">
-                  <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-black/20">
+                <div className="relative mt-auto pt-6 flex items-center justify-between ">
+                  <span className="text-caption text-muted">
                     Principle
                   </span>
 
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]/70" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 </div>
               </article>
             ))}
@@ -313,15 +215,15 @@ export default function AboutBeliefs() {
             BOTTOM META
         ====================================================== */}
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-black/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.22em] text-black/25">
+        <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-caption font-semibold text-muted">
             Think deeply · Build intentionally · Keep improving
           </p>
 
           <div className="flex items-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-            <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.2em] text-black/25">
+            <span className="text-caption font-semibold text-muted">
               IMX / 04
             </span>
           </div>

@@ -7,21 +7,15 @@ export default function ServicesDirectory() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-white text-black"
+      className="relative overflow-hidden bg-bg text-ink"
     >
       {/* =====================================================
           AMBIENT BACKGROUND
       ====================================================== */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-[-180px] h-[520px] w-[520px] rounded-full bg-[#737A1A]/[0.045] blur-[140px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-[-220px] h-[460px] w-[460px] rounded-full bg-[#737A1A]/[0.03] blur-[130px]"
-      />
+      
 
       {/* Technical grid */}
       <div
@@ -29,8 +23,8 @@ export default function ServicesDirectory() {
         className="pointer-events-none absolute inset-0 opacity-[0.022]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(0,0,0,0.9) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,0,0,0.9) 1px, transparent 1px)
+            linear-gradient(var(--border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border) 1px, transparent 1px)
           `,
           backgroundSize: "72px 72px",
         }}
@@ -41,25 +35,25 @@ export default function ServicesDirectory() {
             SECTION HEADER
         ==================================================== */}
 
-        <div className="grid gap-8 border-b border-black/10 pb-9 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-14">
+        <div className="grid gap-8 border-b border-line pb-9 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-14">
           {/* Left metadata */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#737A1A]" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-black/40 sm:text-[10px]">
+              <span className="text-caption font-semibold text-muted">
                 Our Services
               </span>
             </div>
 
             <div className="mt-6 flex items-center gap-3">
-              <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-black/25">
+              <span className="text-caption font-semibold text-muted">
                 IMX / Capabilities
               </span>
 
-              <span className="h-px w-8 bg-black/10" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-[#737A1A]">
+              <span className="text-caption font-semibold text-muted">
                 {String(serviceGroups.length).padStart(2, "0")} Categories
               </span>
             </div>
@@ -67,14 +61,14 @@ export default function ServicesDirectory() {
 
           {/* Main heading */}
           <div>
-            <h2 className="max-w-5xl text-[clamp(2.7rem,5.2vw,5.7rem)] font-semibold leading-[0.87] tracking-[-0.075em]">
+            <h2 className="type-title max-w-5xl">
               Everything you need to
-              <span className="block text-[#737A1A]">
+              <span className="block text-muted">
                 build, launch and grow.
               </span>
             </h2>
 
-            <p className="mt-5 max-w-2xl text-xs leading-6 text-black/45 sm:text-sm sm:leading-6">
+            <p className="mt-5 max-w-2xl text-xs leading-6 text-muted sm:text-sm sm:leading-6">
               Explore our core capabilities across technology, design,
               branding, creative production and digital growth — brought
               together under one studio.
@@ -90,10 +84,10 @@ export default function ServicesDirectory() {
           {serviceGroups.map((group, groupIndex) => (
             <div
               key={group.title}
-              className="group/category relative border-b border-black/10 py-7 sm:py-8 lg:py-9"
+              className="group/category relative border-b border-line py-7 sm:py-8 lg:py-9"
             >
               {/* Olive top signal */}
-              <span className="absolute left-0 top-0 h-[2px] w-0 bg-[#737A1A] transition-all duration-500 group-hover/category:w-full" />
+              <span className="absolute left-0 top-0 h-[2px] w-0 bg-line transition-all duration-500 group-hover/category:w-full" />
 
               <div className="grid gap-6 lg:grid-cols-[0.34fr_0.66fr] lg:gap-10">
                 {/* =================================================
@@ -103,25 +97,25 @@ export default function ServicesDirectory() {
                 <div className="flex items-start justify-between lg:block">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="text-[9px] font-semibold tracking-[0.2em] text-[#737A1A]">
+                      <span className="text-caption font-semibold text-muted">
                         {String(groupIndex + 1).padStart(2, "0")}
                       </span>
 
-                      <span className="h-px w-7 bg-black/10" />
+                      <span className="h-px w-7 bg-line" />
 
-                      <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-black/25">
+                      <span className="text-caption font-medium text-muted">
                         Capability
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-2xl font-semibold leading-none tracking-[-0.055em] sm:text-3xl lg:text-[2.15rem]">
+                    <h3 className="type-headline mt-3">
                       {group.title}
                     </h3>
                   </div>
 
                   {/* Service count */}
                   <div className="mt-1 text-right lg:mt-7 lg:text-left">
-                    <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-black/25">
+                    <span className="text-caption font-medium text-muted">
                       {String(group.items.length).padStart(2, "0")} Services
                     </span>
                   </div>
@@ -131,14 +125,14 @@ export default function ServicesDirectory() {
                     SERVICE LINKS
                 ================================================== */}
 
-                <div className="grid border-t border-black/10 sm:grid-cols-2 sm:border-t-0">
+                <div className="grid border-t border-line sm:grid-cols-2 sm:border-t-0">
                   {group.items.map((service, serviceIndex) => (
                     <Link
                       key={service.href}
                       href={service.href}
-                      className={`group/service relative flex min-w-0 items-center justify-between gap-5 border-b border-black/10 py-4 transition-all duration-300 sm:px-5 sm:py-5 ${
+                      className={`group/service relative flex min-w-0 items-center justify-between gap-5 border-b border-line py-4 transition-all duration-300 sm:px-5 sm:py-5 ${
                         serviceIndex % 2 === 0
-                          ? "sm:border-r sm:border-black/10"
+                          ? "sm:border-r sm:border-line"
                           : ""
                       } ${
                         serviceIndex >= group.items.length - 2
@@ -149,22 +143,22 @@ export default function ServicesDirectory() {
                       {/* Hover background */}
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 -z-0 bg-[#737A1A]/[0.035] opacity-0 transition-opacity duration-300 group-hover/service:opacity-100"
+                        className="absolute inset-0 -z-0 bg-surface opacity-0 transition-opacity duration-300 group-hover/service:opacity-100"
                       />
 
                       {/* Left side */}
                       <div className="relative z-10 flex min-w-0 items-center gap-3.5">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-black/10 text-[8px] font-semibold tracking-[0.12em] text-black/25 transition-all duration-300 group-hover/service:border-[#737A1A]/35 group-hover/service:bg-[#737A1A] group-hover/service:text-white">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-line text-caption font-semibold text-muted transition-all duration-300 group-hover/service:border-muted group-hover/service:bg-ink group-hover/service:text-bg rounded-field">
                           {String(serviceIndex + 1).padStart(2, "0")}
                         </span>
 
-                        <span className="truncate text-sm font-medium tracking-[-0.025em] text-black/75 transition-colors duration-300 group-hover/service:text-black sm:text-[15px]">
+                        <span className="truncate text-sm font-medium text-ink transition-colors duration-300 group-hover/service:text-ink sm:text-sm">
                           {service.label}
                         </span>
                       </div>
 
                       {/* Arrow */}
-                      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center border border-black/10 text-black/25 transition-all duration-300 group-hover/service:border-[#737A1A] group-hover/service:bg-[#737A1A] group-hover/service:text-white">
+                      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center border border-line text-muted transition-all duration-300 group-hover/service:border-muted group-hover/service:bg-ink group-hover/service:text-bg rounded-field">
                         <ArrowUpRight
                           size={14}
                           strokeWidth={1.5}
@@ -175,7 +169,7 @@ export default function ServicesDirectory() {
                       {/* Bottom progress line */}
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 h-px w-0 bg-[#737A1A] transition-all duration-500 group-hover/service:w-full"
+                        className="absolute bottom-0 left-0 h-px w-0 bg-brand transition-all duration-500 group-hover/service:w-full"
                       />
                     </Link>
                   ))}
@@ -189,24 +183,24 @@ export default function ServicesDirectory() {
             BOTTOM STATEMENT
         ==================================================== */}
 
-        <div className="mt-7 flex flex-col gap-4 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-            <p className="max-w-xl text-[10px] leading-5 text-black/35 sm:text-xs">
+            <p className="max-w-xl text-caption leading-5 text-muted sm:text-xs">
               One studio, multiple disciplines — connected around the same
               business goal.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-black/20">
+            <span className="text-caption font-semibold text-muted">
               IMX Digital Studio
             </span>
 
-            <span className="h-px w-7 bg-black/10" />
+            <span className="h-px w-7 bg-line" />
 
-            <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+            <span className="text-caption font-semibold text-muted">
               {String(
                 serviceGroups.reduce(
                   (total, group) => total + group.items.length,

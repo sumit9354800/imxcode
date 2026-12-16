@@ -13,7 +13,7 @@ export default function WebsiteDevelopmentTypes() {
   return (
     <section
       id="website-types"
-      className="relative overflow-hidden bg-white text-black"
+      className="relative overflow-hidden bg-bg text-ink"
     >
       {/* =====================================================
           BACKGROUND
@@ -24,8 +24,8 @@ export default function WebsiteDevelopmentTypes() {
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(0,0,0,0.8) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,0,0,0.8) 1px, transparent 1px)
+            linear-gradient(var(--border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border) 1px, transparent 1px)
           `,
           backgroundSize: "72px 72px",
         }}
@@ -33,21 +33,15 @@ export default function WebsiteDevelopmentTypes() {
 
       {/* Olive atmosphere */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-[5%] h-[460px] w-[460px] rounded-full bg-[#737A1A]/[0.07] blur-[130px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 bottom-[-180px] h-[420px] w-[420px] rounded-full bg-[#737A1A]/[0.045] blur-[130px]"
-      />
+      
 
       {/* Technical vertical guides */}
 
-      <div className="pointer-events-none absolute inset-y-0 left-[8%] w-px bg-black/[0.035]" />
+      <div className="pointer-events-none absolute inset-y-0 left-[8%] w-px bg-line" />
 
-      <div className="pointer-events-none absolute inset-y-0 right-[8%] w-px bg-black/[0.035]" />
+      <div className="pointer-events-none absolute inset-y-0 right-[8%] w-px bg-line" />
 
       {/* =====================================================
           MAIN
@@ -64,24 +58,24 @@ export default function WebsiteDevelopmentTypes() {
           <div>
             <div className="flex items-center gap-3">
               <span className="relative flex h-2 w-2 items-center justify-center">
-                <span className="absolute h-full w-full animate-ping rounded-full bg-[#737A1A]/25" />
+                <span className="absolute h-full w-full animate-ping rounded-full bg-surface" />
 
-                <span className="relative h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-muted" />
               </span>
 
-              <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-black/40">
+              <span className="text-caption font-semibold text-muted">
                 What We Build
               </span>
             </div>
 
             <div className="mt-5 hidden items-center gap-3 lg:flex">
-              <span className="text-[8px] uppercase tracking-[0.22em] text-black/25">
+              <span className="text-caption text-muted">
                 Website Systems
               </span>
 
-              <span className="h-px w-8 bg-black/10" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[8px] uppercase tracking-[0.22em] text-[#737A1A]">
+              <span className="text-caption text-muted">
                 {String(websiteTypes.length).padStart(2, "0")} Types
               </span>
             </div>
@@ -90,15 +84,15 @@ export default function WebsiteDevelopmentTypes() {
           {/* Heading */}
 
           <div>
-            <h2 className="max-w-[920px] text-[clamp(2.35rem,4.6vw,5rem)] font-semibold leading-[0.9] tracking-[-0.065em]">
+            <h2 className="type-title max-w-[920px]">
               A website built
               <br />
               around your
               <br />
-              <span className="text-[#737A1A]">business.</span>
+              <span className="text-muted">business.</span>
             </h2>
 
-           <p className="mt-5 max-w-[680px] text-[14px] leading-6 text-black/55 sm:text-base sm:leading-7">
+           <p className="mt-5 max-w-[680px] text-sm leading-6 text-muted sm:text-base sm:leading-7">
   From business websites to custom digital experiences, we build
   around your audience, goals and content.
 </p>
@@ -109,21 +103,21 @@ export default function WebsiteDevelopmentTypes() {
             WEBSITE TYPE SYSTEM
         ================================================== */}
 
-        <div className="mt-10 border-t border-black/10 lg:mt-12">
+        <div className="mt-10 border-t border-line lg:mt-12">
           {websiteTypes.map((item, index) => {
             const isActive = activeIndex === index;
 
             return (
               <div
                 key={item.number}
-                className={`group relative border-b border-black/10 transition-all duration-500 ${
-                  isActive ? "bg-[#f7f7f3]" : "bg-transparent"
+                className={`group relative border-b border-line transition-all duration-500 ${
+                  isActive ? "bg-surface" : "bg-transparent"
                 }`}
               >
                 {/* Active olive line */}
 
                 <span
-                  className={`absolute left-0 top-0 h-full w-[2px] bg-[#737A1A] transition-transform duration-500 ${
+                  className={`absolute left-0 top-0 h-full w-[2px] bg-line transition-transform duration-500 ${
                     isActive ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
@@ -142,8 +136,8 @@ export default function WebsiteDevelopmentTypes() {
 
                   <div className="flex shrink-0 items-center gap-3">
                     <span
-                      className={`text-[9px] font-semibold tracking-[0.2em] transition-colors duration-300 ${
-                        isActive ? "text-[#737A1A]" : "text-black/25"
+                      className={`text-caption font-semibold transition-colors duration-300 ${
+                        isActive ? "text-brand" : "text-muted"
                       }`}
                     >
                       {item.number}
@@ -152,7 +146,7 @@ export default function WebsiteDevelopmentTypes() {
                     <span
                       className={`hidden h-px transition-all duration-500 sm:block lg:hidden ${
                         isActive
-                          ? "w-7 bg-[#737A1A]"
+                          ? "w-7 bg-brand"
                           : "w-0 bg-transparent"
                       }`}
                     />
@@ -162,10 +156,10 @@ export default function WebsiteDevelopmentTypes() {
 
                   <div className="min-w-0">
                     <h3
-                      className={`text-[18px] font-medium tracking-[-0.035em] transition-colors duration-300 sm:text-[21px] ${
+                      className={`type-headline transition-colors duration-300 ${
                         isActive
-                          ? "text-black"
-                          : "text-black/65 group-hover:text-black"
+                          ? "text-ink"
+                          : "text-ink group-hover:text-ink"
                       }`}
                     >
                       {item.title}
@@ -174,7 +168,7 @@ export default function WebsiteDevelopmentTypes() {
                     {/* Mobile description */}
 
                     <p
-                      className={`mt-1.5 overflow-hidden text-[11px] leading-5 text-black/40 transition-all duration-500 lg:hidden ${
+                      className={`mt-1.5 overflow-hidden text-caption leading-5 text-muted transition-all duration-500 lg:hidden ${
                         isActive
                           ? "max-h-12 opacity-100"
                           : "max-h-0 opacity-0"
@@ -187,8 +181,8 @@ export default function WebsiteDevelopmentTypes() {
                   {/* Desktop description */}
 
                   <p
-                    className={`hidden max-w-[500px] text-[12px] leading-5 transition-colors duration-300 lg:block ${
-                      isActive ? "text-black/50" : "text-black/30"
+                    className={`hidden max-w-[500px] text-caption leading-5 transition-colors duration-300 lg:block ${
+                      isActive ? "text-muted" : "text-muted"
                     }`}
                   >
                     {item.description}
@@ -197,10 +191,10 @@ export default function WebsiteDevelopmentTypes() {
                   {/* Arrow */}
 
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-all duration-300 ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-all duration-300 rounded-field ${
                       isActive
-                        ? "border-[#737A1A] bg-[#737A1A] text-black"
-                        : "border-black/10 text-black/25 group-hover:border-black/20 group-hover:text-black"
+                        ? "border-on-brand/30 bg-brand text-on-brand"
+                        : "border-line text-muted group-hover:border-muted group-hover:text-ink"
                     }`}
                   >
                     <ArrowUpRight
@@ -228,7 +222,7 @@ export default function WebsiteDevelopmentTypes() {
                 >
                   <div className="min-h-0 lg:col-span-4">
                     <div className="px-4 pb-6 sm:px-6 lg:px-7 lg:pb-7">
-                      <div className="border-t border-black/[0.08] pt-5 lg:ml-[70px]">
+                      <div className="border-t border-line pt-5 lg:ml-[70px]">
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                           {/* Service attributes */}
 
@@ -240,9 +234,9 @@ export default function WebsiteDevelopmentTypes() {
                             ].map((feature) => (
                               <span
                                 key={feature}
-                                className="flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.14em] text-black/35"
+                                className="flex items-center gap-2 text-caption font-medium text-muted"
                               >
-                                <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
+                                <span className="h-1 w-1 rounded-full bg-muted" />
                                 {feature}
                               </span>
                             ))}
@@ -253,7 +247,7 @@ export default function WebsiteDevelopmentTypes() {
                           <Link
                             href="/contact"
                             onClick={(event) => event.stopPropagation()}
-                            className="group inline-flex w-fit items-center gap-2 border-b border-black/15 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-black transition-colors duration-300 hover:border-[#737A1A] hover:text-[#737A1A]"
+                            className="group inline-flex w-fit items-center gap-2 border-b border-line pb-1 text-caption font-semibold text-ink transition-colors duration-300 hover:border-muted hover:text-brand"
                           >
                             Discuss this type
 
@@ -282,10 +276,10 @@ export default function WebsiteDevelopmentTypes() {
             <Check
               size={14}
               strokeWidth={2}
-              className="text-[#737A1A]"
+              className="text-ink"
             />
 
-            <span className="text-[9px] uppercase tracking-[0.16em] text-black/35">
+            <span className="text-caption text-muted">
               {activeService.title} selected
             </span>
           </div>
@@ -304,14 +298,14 @@ export default function WebsiteDevelopmentTypes() {
                 <span
                   className={`h-[2px] transition-all duration-300 ${
                     index === activeIndex
-                      ? "w-8 bg-[#737A1A]"
-                      : "w-3 bg-black/10 group-hover:bg-black/25"
+                      ? "w-8 bg-brand"
+                      : "w-3 bg-line group-hover:bg-muted"
                   }`}
                 />
               </button>
             ))}
 
-            <span className="ml-2 text-[8px] font-semibold tracking-[0.15em] text-black/20">
+            <span className="ml-2 text-caption font-semibold text-muted">
               {String(activeIndex + 1).padStart(2, "0")} /
               {String(websiteTypes.length).padStart(2, "0")}
             </span>

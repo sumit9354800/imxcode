@@ -1,5 +1,6 @@
-import Image from "next/image";
+import { Mark } from "@/components/app/Logo";
 import Link from "next/link";
+import PhotoSection from "@/components/images/PhotoSection";
 
 const capabilities = [
   "Web Development",
@@ -9,149 +10,31 @@ const capabilities = [
   "Video & Motion",
 ];
 
-const verticalLines = Array.from({ length: 21 }, (_, i) => i * 80);
-const horizontalLines = Array.from({ length: 12 }, (_, i) => i * 80);
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[calc(100svh-76px)] overflow-hidden bg-white text-black">
-      {/* =====================================================
-          BACKGROUND GRID
-      ====================================================== */}
-
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="none"
-      >
-        {verticalLines.map((x) => (
-          <line
-            key={`v-${x}`}
-            x1={x}
-            y1="0"
-            x2={x}
-            y2="900"
-            stroke="rgba(0,0,0,0.045)"
-            strokeWidth="1"
-          />
-        ))}
-
-        {horizontalLines.map((y) => (
-          <line
-            key={`h-${y}`}
-            x1="0"
-            y1={y}
-            x2="1600"
-            y2={y}
-            stroke="rgba(0,0,0,0.045)"
-            strokeWidth="1"
-          />
-        ))}
-
-        {/* Moving vertical lights */}
-        {verticalLines.slice(2, 18).map((x, index) => (
-          <line
-            key={`gv-${x}`}
-            x1={x}
-            y1="-160"
-            x2={x}
-            y2="100"
-            stroke="#737A1A"
-            strokeWidth="2"
-            opacity="0"
-          >
-            <animate
-              attributeName="y1"
-              from="-160"
-              to="900"
-              dur="5s"
-              begin={`${index * 0.35}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="y2"
-              from="100"
-              to="1160"
-              dur="5s"
-              begin={`${index * 0.35}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="opacity"
-              values="0;0.5;0"
-              dur="5s"
-              begin={`${index * 0.35}s`}
-              repeatCount="indefinite"
-            />
-          </line>
-        ))}
-
-        {/* Moving horizontal lights */}
-        {horizontalLines.slice(1, 11).map((y, index) => (
-          <line
-            key={`gh-${y}`}
-            x1="-200"
-            y1={y}
-            x2="100"
-            y2={y}
-            stroke="#737A1A"
-            strokeWidth="2"
-            opacity="0"
-          >
-            <animate
-              attributeName="x1"
-              from="-200"
-              to="1600"
-              dur="6s"
-              begin={`${index * 0.55}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="x2"
-              from="100"
-              to="1900"
-              dur="6s"
-              begin={`${index * 0.55}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="opacity"
-              values="0;0.45;0"
-              dur="6s"
-              begin={`${index * 0.55}s`}
-              repeatCount="indefinite"
-            />
-          </line>
-        ))}
-      </svg>
+    <PhotoSection slot="heroHome" priority className="bg-bg text-ink">
 
       {/* Ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[5%] top-[15%] h-[600px] w-[600px] rounded-full bg-[#737A1A]/[0.055] blur-[150px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[30%] top-[55%] h-[400px] w-[400px] rounded-full bg-[#737A1A]/[0.025] blur-[120px]"
-      />
+      
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-76px)] max-w-[1600px] flex-col px-6 pb-7 pt-10 sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--topbar-h)-190px)] lg:min-h-[calc(100svh-72px)] max-w-[1600px] flex-col px-6 pb-7 pt-10 sm:px-8 lg:px-12 xl:px-16">
         {/* =====================================================
             TOP BAR
         ====================================================== */}
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <span className="h-px w-10 bg-[#737A1A]" />
+            <span className="h-px w-10 bg-line" />
 
-            <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-black/45 sm:text-xs">
+            <p className="text-caption font-medium text-muted sm:text-xs">
               Digital Studio · Technology · Creative
             </p>
           </div>
 
-          <span className="hidden text-[9px] uppercase tracking-[0.35em] text-black/25 sm:block">
+          <span className="hidden text-caption text-muted sm:block">
             IMX / 001
           </span>
         </div>
@@ -164,28 +47,24 @@ export default function HeroSection() {
           {/* LEFT */}
           <div className="relative z-20">
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-              <span className="text-[9px] uppercase tracking-[0.3em] text-black/35">
+              <span className="text-caption text-muted">
                 Built for ambitious brands
               </span>
             </div>
 
-            <h1 className="max-w-[850px] text-[clamp(4rem,9vw,9.5rem)] font-semibold leading-[0.81] tracking-[-0.085em]">
+            <h1 className="type-large-title max-w-[850px]">
               <span className="block">We build</span>
 
-              <span className="relative block text-[#737A1A]">
+              <span className="relative block text-muted">
                 digital
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-[-7px] left-0 h-[3px] w-[34%] bg-[#737A1A]"
-                />
               </span>
 
               <span className="block">experiences.</span>
             </h1>
 
-            <p className="mt-9 max-w-xl text-base leading-7 text-black/55 sm:text-lg sm:leading-8">
+            <p className="mt-9 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               IMX is a digital studio combining technology, design and creative
               expertise to build premium digital experiences for ambitious
               businesses and organizations worldwide.
@@ -194,18 +73,18 @@ export default function HeroSection() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex h-13 items-center gap-4 rounded-full bg-black px-6 text-sm font-medium !text-white transition-all duration-300 hover:bg-[#737A1A]"
+                className="group inline-flex h-13 items-center gap-4 rounded-full bg-brand px-6 text-sm font-medium !text-on-brand transition-all duration-300 hover:bg-ink hover:!text-bg"
               >
-                <span className="!text-white">Start a project</span>
+                <span className="">Start a project</span>
 
-                <span className="!text-white transition-transform duration-300 group-hover:translate-x-1">
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>
 
               <Link
                 href="/work"
-                className="inline-flex h-13 items-center rounded-full border border-black/15 bg-white px-6 text-sm font-medium !text-black transition-all duration-300 hover:border-[#737A1A] hover:bg-[#737A1A] hover:!text-white"
+                className="inline-flex h-13 items-center rounded-full border border-line bg-surface px-6 text-sm font-medium !text-ink transition-all duration-300 hover:border-muted hover:bg-brand hover:!text-on-brand"
               >
                 Explore our work
               </Link>
@@ -216,7 +95,7 @@ export default function HeroSection() {
               3D VISUAL
           ====================================================== */}
 
-          <div className="relative hidden h-[590px] items-center justify-center lg:flex">
+          <div className="photo-hide relative hidden h-[590px] items-center justify-center lg:flex">
             {/* Main 3D stage */}
             <div
               className="relative h-[470px] w-[470px]"
@@ -224,7 +103,7 @@ export default function HeroSection() {
             >
               {/* Outer orbit */}
               <div
-                className="absolute inset-[-35px] rounded-full border border-black/[0.07]"
+                className="absolute inset-[-35px] rounded-full border border-line"
                 style={{
                   transform: "rotateX(68deg) rotateZ(-18deg)",
                 }}
@@ -232,7 +111,7 @@ export default function HeroSection() {
 
               {/* Olive orbit */}
               <div
-                className="absolute inset-[-5px] rounded-full border border-[#737A1A]/30"
+                className="absolute inset-[-5px] rounded-full border border-line"
                 style={{
                   transform: "rotateX(68deg) rotateZ(25deg)",
                 }}
@@ -240,17 +119,17 @@ export default function HeroSection() {
 
               {/* Dashed orbit */}
               <div
-                className="absolute inset-[25px] animate-[spin_18s_linear_infinite] rounded-full border border-dashed border-[#737A1A]/20"
+                className="absolute inset-[25px] animate-[spin_18s_linear_infinite] rounded-full border border-dashed border-line"
                 style={{
                   transform: "rotateX(68deg)",
                 }}
               />
 
               {/* Vertical axis */}
-              <div className="absolute left-1/2 top-[-20px] h-[510px] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-black/10 to-transparent" />
+              <div className="absolute left-1/2 top-[-20px] h-[510px] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-line to-transparent" />
 
               {/* Horizontal axis */}
-              <div className="absolute left-[-20px] top-1/2 h-px w-[510px] -translate-y-1/2 bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+              <div className="absolute left-[-20px] top-1/2 h-px w-[510px] -translate-y-1/2 bg-gradient-to-r from-transparent via-line to-transparent" />
 
               {/* =================================================
                   3D IMX CORE
@@ -265,11 +144,11 @@ export default function HeroSection() {
                 }}
               >
                 {/* Back glow */}
-                <div className="absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#737A1A]/20 blur-[65px]" />
+                
 
                 {/* Glass back plate */}
                 <div
-                  className="absolute inset-[18px] rounded-[2rem] border border-black/10 bg-white/50 backdrop-blur-xl"
+                  className="absolute inset-[18px] rounded-card border border-line bg-surface backdrop-blur-xl"
                   style={{
                     transform: "translateZ(-35px)",
                   }}
@@ -277,45 +156,38 @@ export default function HeroSection() {
 
                 {/* Main black block */}
                 <div
-                  className="absolute inset-[38px] rounded-[1.6rem] bg-black shadow-[35px_45px_90px_rgba(0,0,0,0.22)]"
+                  className="absolute inset-[38px] rounded-card bg-surface shadow-soft"
                   style={{
                     transform: "translateZ(35px)",
                   }}
                 >
                   {/* Inner border */}
-                  <div className="absolute inset-3 rounded-[1.25rem] border border-white/10" />
+                  <div className="absolute inset-3 rounded-card border border-line" />
 
                   {/* Olive inner core */}
-                  <div className="absolute inset-[28px] rounded-[1rem] border border-[#737A1A]/30" />
+                  <div className="absolute inset-[28px] rounded-card border border-line" />
 
                   {/* Core glow */}
-                  <div className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#737A1A]/25 blur-[25px]" />
+                  
 
                   {/* IMX symbol */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <Image
-                      src="/icons/favicon-light.png"
-                      alt="IMX Digital Studio"
-                      width={110}
-                      height={110}
-                      className="h-[76px] w-auto object-contain"
-                      priority
-                    />
+                    <Mark className="h-[76px] w-auto object-contain" />
                   </div>
 
                   {/* Technical data */}
                   <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between">
                     <div>
-                      <p className="text-[7px] uppercase tracking-[0.3em] text-[#737A1A]">
+                      <p className="text-caption text-muted">
                         Digital Studio
                       </p>
 
-                      <p className="mt-1 text-[7px] uppercase tracking-[0.2em] text-white/30">
+                      <p className="mt-1 text-caption text-muted">
                         Technology / Design
                       </p>
                     </div>
 
-                    <span className="text-[9px] tracking-[0.25em] text-white/30">
+                    <span className="text-caption text-muted">
                       01
                     </span>
                   </div>
@@ -323,7 +195,7 @@ export default function HeroSection() {
 
                 {/* Top 3D plane */}
                 <div
-                  className="absolute left-[38px] top-[2px] h-[36px] w-[184px] rounded-t-[1rem] bg-[#737A1A]"
+                  className="absolute left-[38px] top-[2px] h-[36px] w-[184px] rounded-t-card bg-surface"
                   style={{
                     transformOrigin: "bottom center",
                     transform: "rotateX(90deg)",
@@ -332,7 +204,7 @@ export default function HeroSection() {
 
                 {/* Right 3D plane */}
                 <div
-                  className="absolute right-[2px] top-[38px] h-[184px] w-[36px] rounded-r-[1rem] bg-[#373E01]"
+                  className="absolute right-[2px] top-[38px] h-[184px] w-[36px] rounded-r-card bg-surface"
                   style={{
                     transformOrigin: "left center",
                     transform: "rotateY(90deg)",
@@ -345,82 +217,66 @@ export default function HeroSection() {
               ================================================== */}
 
               <div
-                className="
-    absolute
-    left-[56%]
-    top-[48%]
-    z-30
-    w-[150px]
-    -translate-y-1/2
-    rounded-2xl
-    border border-black/10
-    bg-white/90
-    p-5
-    shadow-[0_20px_60px_rgba(0,0,0,0.12)]
-    backdrop-blur-xl
-    transition-transform
-    duration-500
-    hover:-translate-y-[55%]
-  "
+                className="absolute left-[56%] top-[48%] z-30 w-[150px] -translate-y-1/2 rounded-card border border-line bg-surface p-5 shadow-soft backdrop-blur-xl transition-transform duration-500 hover:-translate-y-[55%]"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="h-2 w-2 rounded-full bg-[#737A1A]" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
 
-                  <span className="text-[8px] font-medium tracking-[0.2em] text-black/30">
+                  <span className="text-caption font-medium text-muted">
                     01
                   </span>
                 </div>
 
-                <p className="text-[9px] font-medium uppercase tracking-[0.22em] text-black/70">
+                <p className="text-caption font-medium text-ink">
                   Strategy
                 </p>
 
-                <div className="mt-4 h-px w-full bg-black/10" />
+                <div className="mt-4 h-px w-full bg-line" />
 
-                <p className="mt-3 text-[10px] leading-5 text-black/45">
+                <p className="mt-3 text-caption leading-5 text-muted">
                   Ideas into digital systems.
                 </p>
               </div>
 
-              <div className="absolute bottom-[62px] right-[-18px] w-[135px] rounded-2xl border border-black/10 bg-black p-4 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
+              <div className="absolute bottom-[62px] right-[-18px] w-[135px] rounded-card border border-line bg-surface p-4 shadow-soft">
                 <div className="flex items-center justify-between">
-                  <span className="text-[8px] uppercase tracking-[0.22em] text-white/40">
+                  <span className="text-caption text-muted">
                     Build
                   </span>
 
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 </div>
 
-                <p className="mt-5 text-lg font-medium tracking-[-0.04em] !text-white">
+                <p className="mt-5 text-lg font-medium !text-ink">
                   Digital
                   <br />
                   systems.
                 </p>
 
-                <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full w-[78%] bg-[#737A1A]" />
+                <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-line">
+                  <div className="h-full w-[78%] bg-ink" />
                 </div>
               </div>
 
               {/* Floating labels */}
-              <div className="absolute right-[55px] top-[35px] rounded-full border border-[#737A1A]/20 bg-[#737A1A]/[0.06] px-4 py-2 backdrop-blur-md">
-                <span className="text-[8px] uppercase tracking-[0.25em] text-[#737A1A]">
+              <div className="absolute right-[55px] top-[35px] rounded-full border border-line bg-surface px-4 py-2 backdrop-blur-md">
+                <span className="text-caption text-muted">
                   Creative
                 </span>
               </div>
 
-              <div className="absolute bottom-[55px] left-[65px] rounded-full border border-black/10 bg-white/80 px-4 py-2 backdrop-blur-md">
-                <span className="text-[8px] uppercase tracking-[0.25em] text-black/45">
+              <div className="absolute bottom-[55px] left-[65px] rounded-full border border-line bg-surface px-4 py-2 backdrop-blur-md">
+                <span className="text-caption text-muted">
                   Technology
                 </span>
               </div>
 
               {/* Orbit points */}
-              <span className="absolute left-[22px] top-[45%] h-2 w-2 rounded-full bg-[#737A1A] shadow-[0_0_20px_rgba(115,122,26,0.7)]" />
+              <span className="absolute left-[22px] top-[45%] h-2 w-2 rounded-full bg-muted" />
 
-              <span className="absolute right-[38px] top-[28%] h-1.5 w-1.5 rounded-full bg-black/50" />
+              <span className="absolute right-[38px] top-[28%] h-1.5 w-1.5 rounded-full bg-muted" />
 
-              <span className="absolute bottom-[38px] right-[36%] h-1.5 w-1.5 rounded-full bg-[#737A1A]/70" />
+              <span className="absolute bottom-[38px] right-[36%] h-1.5 w-1.5 rounded-full bg-muted" />
             </div>
           </div>
         </div>
@@ -429,14 +285,14 @@ export default function HeroSection() {
             CAPABILITIES
         ====================================================== */}
 
-        <div className="border-t border-black/10 pt-5">
+        <div className="border-t border-line pt-5">
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
             {capabilities.map((item, index) => (
               <div
                 key={item}
-                className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.2em] text-black/45 sm:text-xs"
+                className="flex items-center gap-3 text-caption font-medium text-muted sm:text-xs"
               >
-                <span className="text-[#737A1A]">
+                <span className="text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
@@ -446,6 +302,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-    </section>
+    </PhotoSection>
   );
 }

@@ -65,9 +65,9 @@ export default function MotionGraphicsHero() {
         Math.min(width, height) * 0.53
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.19)");
-      glow.addColorStop(0.48, "rgba(115,122,26,0.055)");
-      glow.addColorStop(1, "rgba(115,122,26,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.19)");
+      glow.addColorStop(0.48, "rgba(110,110,100,0.055)");
+      glow.addColorStop(1, "rgba(110,110,100,0)");
 
       context.fillStyle = glow;
       context.fillRect(0, 0, width, height);
@@ -76,7 +76,7 @@ export default function MotionGraphicsHero() {
       const gridSize = 42;
 
       context.lineWidth = 1;
-      context.strokeStyle = "rgba(255,255,255,0.045)";
+      context.strokeStyle = "rgba(90,90,80,0.045)";
 
       for (let x = 0; x < width; x += gridSize) {
         context.beginPath();
@@ -116,8 +116,8 @@ export default function MotionGraphicsHero() {
 
         context.strokeStyle =
           ring === 1
-            ? "rgba(145,153,40,0.5)"
-            : "rgba(255,255,255,0.1)";
+            ? "rgba(110,110,100,0.5)"
+            : "rgba(90,90,80,0.1)";
 
         context.lineWidth = ring === 1 ? 1.4 : 1;
         context.setLineDash(ring === 3 ? [3, 8] : []);
@@ -158,14 +158,14 @@ export default function MotionGraphicsHero() {
         size
       );
 
-      outerGradient.addColorStop(0, "rgba(145,153,40,0.9)");
-      outerGradient.addColorStop(0.5, "rgba(115,122,26,0.28)");
-      outerGradient.addColorStop(1, "rgba(115,122,26,0.08)");
+      outerGradient.addColorStop(0, "rgba(110,110,100,0.9)");
+      outerGradient.addColorStop(0.5, "rgba(110,110,100,0.28)");
+      outerGradient.addColorStop(1, "rgba(110,110,100,0.08)");
 
       context.fillStyle = outerGradient;
       context.fill();
 
-      context.strokeStyle = "rgba(196,204,90,0.8)";
+      context.strokeStyle = "rgba(110,110,100,0.8)";
       context.lineWidth = 1.2;
       context.stroke();
 
@@ -177,16 +177,16 @@ export default function MotionGraphicsHero() {
       context.lineTo(-size * 0.43, size * 0.28);
       context.closePath();
 
-      context.fillStyle = "rgba(255,255,255,0.13)";
+      context.fillStyle = "rgba(90,90,80,0.13)";
       context.fill();
 
-      context.strokeStyle = "rgba(255,255,255,0.38)";
+      context.strokeStyle = "rgba(90,90,80,0.38)";
       context.stroke();
 
       // Central point
       context.beginPath();
       context.arc(0, 0, 4 * scale, 0, Math.PI * 2);
-      context.fillStyle = "#B5BE45";
+      context.fillStyle = "#6e6e64";
       context.fill();
 
       context.restore();
@@ -206,8 +206,8 @@ export default function MotionGraphicsHero() {
 
         context.fillStyle =
           i % 4 === 0
-            ? "rgba(178,187,63,0.95)"
-            : "rgba(255,255,255,0.5)";
+            ? "rgba(110,110,100,0.95)"
+            : "rgba(90,90,80,0.5)";
 
         context.fill();
       }
@@ -226,9 +226,9 @@ export default function MotionGraphicsHero() {
           y
         );
 
-        trailGradient.addColorStop(0, "rgba(115,122,26,0)");
-        trailGradient.addColorStop(0.5, "rgba(145,153,40,0.65)");
-        trailGradient.addColorStop(1, "rgba(115,122,26,0)");
+        trailGradient.addColorStop(0, "rgba(110,110,100,0)");
+        trailGradient.addColorStop(0.5, "rgba(110,110,100,0.65)");
+        trailGradient.addColorStop(1, "rgba(110,110,100,0)");
 
         context.beginPath();
         context.moveTo(x - trailWidth, y);
@@ -271,14 +271,14 @@ export default function MotionGraphicsHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-black text-white">
+    <section className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
       {/* Background grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
           maskImage:
             "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
@@ -286,37 +286,31 @@ export default function MotionGraphicsHero() {
       />
 
       {/* Ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/4 h-[420px] w-[420px] rounded-full bg-[#737A1A]/10 blur-[130px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] rounded-full bg-[#737A1A]/10 blur-[140px]"
-      />
+      
 
       {/* Main layout */}
       <div className="relative mx-auto flex min-h-[calc(100svh-80px)] max-w-[1600px] flex-col justify-between px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
         {/* Header strip */}
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#91982F]" />
+            <span className="h-px w-8 bg-line" />
 
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#A0A73C] sm:text-xs">
+            <span className="text-caption font-semibold text-muted sm:text-xs">
               Motion Graphics
             </span>
           </div>
 
-          <div className="hidden items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-white/35 sm:flex">
+          <div className="hidden items-center gap-2 text-caption text-muted sm:flex">
             <span>Movement</span>
-            <span className="text-[#737A1A]">/</span>
+            <span className="text-muted">/</span>
             <span>Rhythm</span>
-            <span className="text-[#737A1A]">/</span>
+            <span className="text-muted">/</span>
             <span>Impact</span>
           </div>
 
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/45 sm:hidden">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted sm:hidden">
             <Sparkles size={15} />
           </div>
         </div>
@@ -325,33 +319,33 @@ export default function MotionGraphicsHero() {
         <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8 lg:py-10">
           {/* Copy */}
           <div className="relative z-10 max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#9CA33B]" />
-              <span className="text-[9px] uppercase tracking-[0.2em] text-white/55 sm:text-[10px]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+              <span className="text-caption text-muted">
                 Ideas in motion
               </span>
             </div>
 
-            <h1 className="text-[clamp(3.25rem,7vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.075em]">
+            <h1 className="type-large-title">
               Make your
               <span className="block">ideas</span>
-              <span className="relative mt-2 inline-block text-[#91982F]">
+              <span className="relative mt-2 inline-block text-muted">
                 move
                 <span
                   aria-hidden="true"
-                  className="absolute -right-5 top-0 text-2xl font-normal tracking-normal text-white/40 sm:-right-7 sm:text-4xl"
+                  className="absolute -right-5 top-0 text-2xl font-normal text-muted sm:-right-7 sm:text-4xl"
                 >
                   ↗
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-2 left-0 h-[2px] w-[78%] origin-left bg-[#737A1A]"
+                  className="absolute -bottom-2 left-0 h-[2px] w-[78%] origin-left bg-line"
                 />
               </span>
-              <span className="text-white/35">.</span>
+              <span className="text-muted">.</span>
             </h1>
 
-            <p className="mt-7 max-w-lg text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-lg text-base leading-7 text-muted sm:text-lg sm:leading-8">
               We transform static visuals into dynamic stories with motion
               graphics that explain ideas, build emotion and make your brand
               impossible to ignore.
@@ -361,7 +355,7 @@ export default function MotionGraphicsHero() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#motion-graphics-types"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#737A1A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-300 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
                 Explore motion services
                 <ArrowDown
@@ -372,7 +366,7 @@ export default function MotionGraphicsHero() {
 
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/15 bg-white/[0.025] px-6 py-3.5 text-sm font-medium text-white transition duration-300 hover:border-[#737A1A]/70 hover:bg-[#737A1A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C]"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 Start a project
                 <ArrowUpRight
@@ -383,19 +377,19 @@ export default function MotionGraphicsHero() {
             </div>
 
             {/* Service qualities */}
-            <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/45">
+            <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
               <span className="inline-flex items-center gap-2">
-                <span className="h-1 w-1 rounded-full bg-[#9CA33B]" />
+                <span className="h-1 w-1 rounded-full bg-muted" />
                 Story-driven
               </span>
 
               <span className="inline-flex items-center gap-2">
-                <span className="h-1 w-1 rounded-full bg-[#9CA33B]" />
+                <span className="h-1 w-1 rounded-full bg-muted" />
                 Visually striking
               </span>
 
               <span className="inline-flex items-center gap-2">
-                <span className="h-1 w-1 rounded-full bg-[#9CA33B]" />
+                <span className="h-1 w-1 rounded-full bg-muted" />
                 Brand-focused
               </span>
             </div>
@@ -405,15 +399,12 @@ export default function MotionGraphicsHero() {
           <div className="relative mx-auto w-full max-w-[620px]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-5 rounded-[2.5rem] border border-white/[0.045] sm:-inset-7"
+              className="pointer-events-none absolute -inset-5 rounded-card border border-line sm:-inset-7"
             />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-10 rounded-full bg-[#737A1A]/10 blur-[75px]"
-            />
+            
 
-            <div className="relative aspect-square overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#080808] shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:rounded-[2rem]">
+            <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-bg shadow-soft sm:rounded-card">
               <canvas
                 ref={canvasRef}
                 className="absolute inset-0 h-full w-full"
@@ -422,86 +413,86 @@ export default function MotionGraphicsHero() {
 
               {/* Artwork top label */}
               <div className="absolute left-4 right-4 top-4 flex items-center justify-between sm:left-6 sm:right-6 sm:top-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3 py-2 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                  <span className="text-[9px] uppercase tracking-[0.19em] text-white/65 sm:text-[10px]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                  <span className="text-caption text-ink">
                     Visual playground
                   </span>
                 </div>
 
-                <span className="font-mono text-[9px] tracking-widest text-white/30 sm:text-[10px]">
+                <span className="text-caption text-muted">
                   FRAME_001
                 </span>
               </div>
 
               {/* Floating card: timeline */}
-              <div className="absolute left-3 top-[22%] w-[132px] rounded-xl border border-white/10 bg-[#101010]/90 p-3 shadow-2xl backdrop-blur-xl sm:left-6 sm:w-[158px] sm:p-4 motion-safe:animate-[motionFloat_6s_ease-in-out_infinite]">
+              <div className="absolute left-3 top-[22%] w-[132px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:left-6 sm:w-[158px] sm:p-4 motion-safe:animate-[motionFloat_6s_ease-in-out_infinite]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] uppercase tracking-wider text-white/45 sm:text-[10px]">
+                  <span className="text-caption text-muted">
                     Timeline
                   </span>
-                  <Layers3 size={13} className="text-[#A0A73C]" />
+                  <Layers3 size={13} className="text-ink" />
                 </div>
 
                 <div className="mt-3 space-y-1.5">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full w-[72%] rounded-full bg-[#737A1A]" />
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-line">
+                    <div className="h-full w-[72%] rounded-full bg-ink" />
                   </div>
-                  <div className="h-1.5 w-[78%] rounded-full bg-white/10" />
-                  <div className="h-1.5 w-[54%] rounded-full bg-white/10" />
+                  <div className="h-1.5 w-[78%] rounded-full bg-line" />
+                  <div className="h-1.5 w-[54%] rounded-full bg-line" />
                 </div>
 
-                <div className="mt-3 flex justify-between font-mono text-[8px] text-white/35">
+                <div className="mt-3 flex justify-between text-caption text-muted">
                   <span>00:04</span>
                   <span>00:12</span>
                 </div>
               </div>
 
               {/* Floating card: playback */}
-              <div className="absolute right-3 top-[43%] flex items-center gap-3 rounded-xl border border-[#737A1A]/35 bg-[#101108]/95 p-3 shadow-xl backdrop-blur-xl sm:right-6 sm:p-4 motion-safe:animate-[motionFloat_5s_ease-in-out_infinite_reverse]">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#737A1A] text-white shadow-[0_0_25px_rgba(115,122,26,0.28)]">
+              <div className="absolute right-3 top-[43%] flex items-center gap-3 rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:right-6 sm:p-4 motion-safe:animate-[motionFloat_5s_ease-in-out_infinite_reverse]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-on-brand shadow-soft">
                   <Play size={13} fill="currentColor" />
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-semibold text-white/90 sm:text-xs">
+                  <p className="text-caption font-semibold text-ink sm:text-xs">
                     Frame in motion
                   </p>
-                  <p className="mt-1 text-[9px] text-white/40">
+                  <p className="mt-1 text-caption text-muted">
                     Design to animation
                   </p>
                 </div>
               </div>
 
               {/* Floating motion label */}
-              <div className="absolute bottom-[24%] left-3 rounded-lg border border-white/10 bg-black/65 px-3 py-2 backdrop-blur-md sm:bottom-[22%] sm:left-6">
+              <div className="absolute bottom-[24%] left-3 rounded-field border border-line bg-surface px-3 py-2 backdrop-blur-md sm:bottom-[22%] sm:left-6">
                 <div className="flex items-center gap-2">
-                  <CirclePlay size={13} className="text-[#A0A73C]" />
-                  <span className="text-[9px] uppercase tracking-[0.14em] text-white/65">
+                  <CirclePlay size={13} className="text-ink" />
+                  <span className="text-caption text-ink">
                     Frame by frame
                   </span>
                 </div>
               </div>
 
               {/* Corner index */}
-              <div className="absolute bottom-[23%] right-4 font-mono text-[9px] tracking-widest text-white/25 sm:right-6 sm:text-[10px]">
+              <div className="absolute bottom-[23%] right-4 text-caption text-muted sm:right-6">
                 01 — 24 FPS
               </div>
 
               {/* Bottom footer */}
-              <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/10 bg-black/60 px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
+              <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line bg-surface px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">
+                  <p className="text-caption text-muted">
                     The creative process
                   </p>
 
-                  <p className="mt-1.5 text-sm font-medium text-white/90 sm:text-base">
-                    Design <span className="text-[#91982F]">→</span> Animate{" "}
-                    <span className="text-[#91982F]">→</span> Deliver
+                  <p className="mt-1.5 text-sm font-medium text-ink sm:text-base">
+                    Design <span className="text-muted">→</span> Animate{" "}
+                    <span className="text-muted">→</span> Deliver
                   </p>
                 </div>
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/50">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted">
                   <MoveUpRight size={15} />
                 </div>
               </div>
@@ -510,20 +501,20 @@ export default function MotionGraphicsHero() {
             {/* Decorative corner */}
             <div
               aria-hidden="true"
-              className="absolute -bottom-3 -right-3 -z-10 h-20 w-20 rounded-br-[2rem] border-b border-r border-[#737A1A]/40"
+              className="absolute -bottom-3 -right-3 -z-10 h-20 w-20 rounded-br-card border-b border-r border-line"
             />
           </div>
         </div>
 
         {/* Bottom strip */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-white/30 sm:text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+          <span className="text-caption text-muted sm:text-xs">
             IMX Digital Studio
           </span>
 
           <a
             href="#motion-graphics-types"
-            className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/45 transition-colors hover:text-[#A0A73C] sm:text-xs"
+            className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand sm:text-xs"
           >
             Discover what’s possible
             <ArrowDown
@@ -537,7 +528,7 @@ export default function MotionGraphicsHero() {
       {/* Bottom accent line */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/50 to-transparent"
+        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
       />
 
       <style jsx>{`

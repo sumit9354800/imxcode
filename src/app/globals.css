@@ -1,8 +1,89 @@
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN TOKENS — 60 / 30 / 10
+   60% --bg, 30% --surface / --text / --muted / --border,
+   10% --brand (sampled from the IMX logo).
+   Use these tokens only; never hard-code a colour.
+   ============================================ */
+
 :root {
-  --background: #f5f5f3;
-  --foreground: #111111;
+  /* Light theme only: "only" also stops browsers darkening the page themselves */
+  color-scheme: only light;
+  --bg: #ffffff;
+  --surface: #f6f5f1;
+  --text: #16160f;
+  --muted: #66665e;
+  --border: #e5e4dc;
+  --brand: #646900;
+  --brand-soft: #eff0de;
+  --on-brand: #ffffff;
+  --bar: #17170f;
+  --on-bar: #f7f6f1;
+  --brand-on-bar: #737a00;
+  --danger: #a3301f;
+  --shadow: 0 1px 2px rgb(22 22 15 / 0.04), 0 10px 30px rgb(22 22 15 / 0.06);
+  --shadow-bar: 0 12px 36px rgb(0 0 0 / 0.22);
+
+  --tabbar-space: 0px;
+  --topbar-h: 0px;
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --topbar-h: calc(52px + env(safe-area-inset-top));
+    --tabbar-space: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-bar: var(--bar);
+  --color-on-bar: var(--on-bar);
+  --color-brand-on-bar: var(--brand-on-bar);
+  --color-danger: var(--danger);
+  --color-scrim: #000000;
+
+  --shadow-soft: var(--shadow);
+  --shadow-bar: var(--shadow-bar);
+
+  --radius-card: 22px;
+  --radius-field: 14px;
+  --radius-image: 18px;
+
+  --font-sans: ui-rounded, "SF Pro Rounded", var(--font-nunito), "Nunito",
+    "Quicksand", system-ui, sans-serif;
+
+  /* iOS type scale */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-xs: 13px;
+  --text-xs--line-height: 1.45;
+  --text-sm: 15px;
+  --text-sm--line-height: 1.5;
+  --text-base: 17px;
+  --text-base--line-height: 1.5;
+  --text-lg: 17px;
+  --text-lg--line-height: 1.5;
+  --text-xl: 20px;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 34px;
+  --text-4xl--line-height: 1.15;
+  --text-5xl: 40px;
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 48px;
+  --text-6xl--line-height: 1.08;
 }
 
 * {
@@ -11,15 +92,107 @@
 
 html {
   scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--topbar-h) + 16px);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-rounded, "SF Pro Rounded", var(--font-nunito), "Nunito", "Quicksand",
+    system-ui, sans-serif;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  font-size: 17px !important; /* also stops iOS zooming into fields */
+}
+
+/* Headings */
+@layer components {
+  .type-large-title {
+    font-size: clamp(2.125rem, 4.6vw, 4rem);
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  .type-title {
+    font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+    line-height: 1.12;
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  .type-headline {
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  /* UI chrome is not selectable, like a native app */
+  .chrome {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Room for the mobile top bar and the floating tab bar */
+.app-content {
+  padding-top: var(--topbar-h);
+}
+
+.app-footer {
+  padding-bottom: var(--tabbar-space);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--page-dx, 0), 0, 0);
+  }
+}
+
+.page-enter {
+  animation: page-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1023.98px) {
+  .page-enter {
+    --page-dx: 28px;
+  }
+}
+
+@keyframes skeleton {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.skeleton {
+  background: var(--border);
+  border-radius: 12px;
+  animation: skeleton 1.4s ease-in-out infinite;
 }
 
 /* ============================================
@@ -117,12 +290,12 @@ body {
   0%,
   100% {
     opacity: 0.35;
-    box-shadow: 0 0 5px #737a1a;
+    box-shadow: 0 0 5px var(--muted);
   }
 
   50% {
     opacity: 1;
-    box-shadow: 0 0 18px #737a1a;
+    box-shadow: 0 0 18px var(--muted);
   }
 }
 
@@ -135,8 +308,8 @@ body {
 
 .industries-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 55px 55px;
   mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
 }
@@ -144,8 +317,8 @@ body {
 .industry-card {
   transform-style: preserve-3d;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 25px 80px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 var(--border),
+    var(--shadow);
   transition:
     transform 500ms ease,
     border-color 500ms ease,
@@ -154,8 +327,8 @@ body {
 
 .industry-card:hover {
   transform: translateY(-8px) translateZ(25px);
-  border-color: rgba(115, 122, 26, 0.35);
-  background: rgba(115, 122, 26, 0.07);
+  border-color: var(--border);
+  background: var(--surface);
 }
 
 /* Education */
@@ -425,17 +598,17 @@ body {
           justify-content: center;
           width: 12px;
           height: 12px;
-          border: 1px solid rgba(115, 122, 26, 0.35);
+          border: 1px solid var(--border);
           border-radius: 999px;
-          background: rgba(115, 122, 26, 0.05);
+          background: var(--border);
         }
 
         .contact-node span {
           width: 3px;
           height: 3px;
           border-radius: 999px;
-          background: #737a1a;
-          box-shadow: 0 0 12px rgba(115, 122, 26, 0.8);
+          background: var(--muted);
+          box-shadow: 0 0 12px var(--border);
         }
 
         .node-one {
@@ -509,3 +682,90 @@ body {
             animation: none;
           }
         }
+
+/* ============================================
+   IMAGE SLOTS
+   ============================================ */
+
+.image-placeholder {
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes parallax {
+  from {
+    transform: scale(1.08) translateY(-2.5%);
+  }
+  to {
+    transform: scale(1.08) translateY(2.5%);
+  }
+}
+
+/* Splash screen: shown once per session on phones and installed apps */
+.splash {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .splash {
+    display: flex;
+    animation: splash-out 360ms ease 900ms forwards;
+  }
+}
+
+.splash-seen .splash {
+  display: none;
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Text sitting on a photo: the same tokens, switched to light */
+.on-photo {
+  --bg: rgb(0 0 0 / 0.35);
+  --surface: rgb(0 0 0 / 0.28);
+  --text: #ffffff;
+  --muted: rgb(255 255 255 / 0.84);
+  --border: rgb(255 255 255 / 0.28);
+}
+
+.on-photo .photo-hide {
+  display: none;
+}
+
+.image-placeholder {
+  container-type: size;
+}
+
+@container (max-width: 150px) or (max-height: 90px) {
+  .image-placeholder-label {
+    display: none;
+  }
+}

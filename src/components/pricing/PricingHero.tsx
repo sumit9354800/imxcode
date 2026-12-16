@@ -36,7 +36,7 @@ export default function PricingHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-black text-white">
+    <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
       {/* =========================================================
           BACKGROUND
       ========================================================= */}
@@ -46,41 +46,35 @@ export default function PricingHero() {
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
         }}
       />
 
       {/* Large technical glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-12%] top-1/2 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-[#737A1A]/10 blur-[150px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[-15%] top-[10%] h-[300px] w-[300px] rounded-full bg-white/[0.025] blur-[120px]"
-      />
+      
 
       {/* Technical corner marks */}
       <div
         aria-hidden="true"
-        className="absolute left-6 top-6 hidden h-12 w-12 border-l border-t border-white/10 sm:block"
+        className="absolute left-6 top-6 hidden h-12 w-12 border-l border-t border-line sm:block"
       />
 
       <div
         aria-hidden="true"
-        className="absolute right-6 top-6 hidden h-12 w-12 border-r border-t border-white/10 sm:block"
+        className="absolute right-6 top-6 hidden h-12 w-12 border-r border-t border-line sm:block"
       />
 
       <div
         aria-hidden="true"
-        className="absolute bottom-6 left-6 hidden h-12 w-12 border-b border-l border-white/10 sm:block"
+        className="absolute bottom-6 left-6 hidden h-12 w-12 border-b border-l border-line sm:block"
       />
 
       <div
         aria-hidden="true"
-        className="absolute bottom-6 right-6 hidden h-12 w-12 border-b border-r border-white/10 sm:block"
+        className="absolute bottom-6 right-6 hidden h-12 w-12 border-b border-r border-line sm:block"
       />
 
       {/* =========================================================
@@ -91,14 +85,14 @@ export default function PricingHero() {
         {/* TOP */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#737A1A]" />
+            <span className="h-px w-8 bg-line" />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#737A1A]">
+            <span className="text-xs font-semibold text-muted">
               {pricingHero.eyebrow}
             </span>
           </div>
 
-          <span className="hidden text-xs uppercase tracking-[0.2em] text-white/20 sm:block">
+          <span className="hidden text-xs text-muted sm:block">
             IMX / Pricing System
           </span>
         </div>
@@ -114,30 +108,30 @@ export default function PricingHero() {
 
           <div className="relative z-10">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-7 w-7 items-center justify-center border border-[#737A1A]/30 bg-[#737A1A]/5">
+              <div className="flex h-7 w-7 items-center justify-center border border-line bg-bg rounded-field">
                 <Layers3
-                  className="h-3.5 w-3.5 text-[#737A1A]"
+                  className="h-3.5 w-3.5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
 
-              <span className="text-[10px] uppercase tracking-[0.2em] text-white/30">
+              <span className="text-caption text-muted">
                 Flexible architecture
               </span>
             </div>
 
-            <h1 className="max-w-4xl text-[3.4rem] font-semibold leading-[0.9] tracking-[-0.065em] sm:text-6xl md:text-7xl lg:text-[5.7rem] xl:text-[6.1rem]">
+            <h1 className="type-large-title max-w-4xl">
               {pricingHero.title}
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/50 sm:text-base">
+            <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base">
               {pricingHero.description}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
               <Link
                 href={pricingHero.primaryAction.href}
-                className="group inline-flex items-center gap-3 bg-[#737A1A] px-5 py-3.5 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-1 hover:bg-[#858c20]"
+                className="group inline-flex items-center gap-3 bg-brand px-5 py-3.5 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand rounded-full"
               >
                 {pricingHero.primaryAction.label}
 
@@ -149,7 +143,7 @@ export default function PricingHero() {
 
               <Link
                 href={pricingHero.secondaryAction.href}
-                className="group inline-flex items-center gap-3 border border-white/15 px-5 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#737A1A] hover:text-[#737A1A]"
+                className="group inline-flex items-center gap-3 border border-line px-5 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-1 hover:border-muted hover:text-brand rounded-full"
               >
                 {pricingHero.secondaryAction.label}
 
@@ -169,22 +163,22 @@ export default function PricingHero() {
             {/* Orbit */}
             <div
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#737A1A]/15 sm:h-[470px] sm:w-[470px]"
+              className="absolute left-1/2 top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line sm:h-[470px] sm:w-[470px]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.07] sm:h-[350px] sm:w-[350px]"
+              className="absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line sm:h-[350px] sm:w-[350px]"
             />
 
             {/* Orbiting points */}
-            <span className="absolute left-[8%] top-[30%] h-1.5 w-1.5 rounded-full bg-[#737A1A] shadow-[0_0_20px_#737A1A]" />
+            <span className="absolute left-[8%] top-[30%] h-1.5 w-1.5 rounded-full bg-muted" />
 
-            <span className="absolute right-[10%] top-[23%] h-1 w-1 rounded-full bg-white/40" />
+            <span className="absolute right-[10%] top-[23%] h-1 w-1 rounded-full bg-muted" />
 
-            <span className="absolute bottom-[22%] right-[14%] h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+            <span className="absolute bottom-[22%] right-[14%] h-1.5 w-1.5 rounded-full bg-muted" />
 
-            <span className="absolute bottom-[16%] left-[20%] h-1 w-1 rounded-full bg-white/30" />
+            <span className="absolute bottom-[16%] left-[20%] h-1 w-1 rounded-full bg-muted" />
 
             {/* =================================================
                 3D SCENE
@@ -212,7 +206,7 @@ export default function PricingHero() {
                 ============================================= */}
 
                 <div
-                  className="absolute inset-[8%] border border-[#737A1A]/20 bg-[#737A1A]/[0.025]"
+                  className="absolute inset-[8%] border border-line bg-bg"
                   style={{
                     transform:
                       "translateZ(-80px) translateX(32px) translateY(25px) rotateZ(3deg)",
@@ -224,7 +218,7 @@ export default function PricingHero() {
                 ============================================= */}
 
                 <div
-                  className="absolute inset-[4%] border border-white/[0.08] bg-white/[0.015]"
+                  className="absolute inset-[4%] border border-line bg-bg"
                   style={{
                     transform:
                       "translateZ(-40px) translateX(17px) translateY(13px)",
@@ -236,34 +230,34 @@ export default function PricingHero() {
                 ============================================= */}
 
                 <div
-                  className="absolute inset-0 border border-white/15 bg-[#090909]/95 shadow-[0_35px_100px_rgba(0,0,0,0.6)]"
+                  className="absolute inset-0 rounded-card border border-line bg-bg shadow-soft"
                   style={{
                     transform: "translateZ(30px)",
                     transformStyle: "preserve-3d",
                   }}
                 >
                   {/* top accent */}
-                  <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#737A1A] to-transparent" />
+                  <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
 
                   {/* inner frame */}
-                  <div className="absolute inset-4 border border-white/[0.055]" />
+                  <div className="absolute inset-4 border border-line" />
 
                   {/* Header */}
-                  <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] px-7 py-5 sm:px-9">
+                  <div className="relative z-10 flex items-center justify-between border-b border-line px-7 py-5 sm:px-9">
                     <div>
-                      <span className="text-[9px] uppercase tracking-[0.2em] text-white/25">
+                      <span className="text-caption text-muted">
                         IMX / SYSTEM
                       </span>
 
-                      <p className="mt-1 text-xs font-medium text-white/70">
+                      <p className="mt-1 text-xs font-medium text-ink">
                         Project Scope
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A] shadow-[0_0_12px_#737A1A]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-                      <span className="text-[9px] uppercase tracking-[0.15em] text-white/25">
+                      <span className="text-caption text-muted">
                         Active
                       </span>
                     </div>
@@ -273,54 +267,54 @@ export default function PricingHero() {
                   <div className="relative z-10 px-7 py-6 sm:px-9">
                     <div className="mb-5 flex items-end justify-between">
                       <div>
-                        <span className="text-[9px] uppercase tracking-[0.2em] text-white/25">
+                        <span className="text-caption text-muted">
                           Architecture
                         </span>
 
-                        <h3 className="mt-1 text-xl font-medium tracking-[-0.03em] sm:text-2xl">
+                        <h3 className="type-headline mt-1">
                           Scope-based
                         </h3>
                       </div>
 
-                      <span className="text-4xl font-semibold leading-none tracking-[-0.08em] text-[#737A1A]">
+                      <span className="text-4xl font-semibold text-muted">
                         ∞
                       </span>
                     </div>
 
                     {/* Progress */}
-                    <div className="relative h-1 bg-white/[0.06]">
-                      <div className="absolute left-0 top-0 h-full w-[72%] bg-[#737A1A]" />
+                    <div className="relative h-1 bg-line">
+                      <div className="absolute left-0 top-0 h-full w-[72%] bg-ink" />
 
-                      <div className="absolute left-[72%] top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black bg-[#737A1A]" />
+                      <div className="absolute left-[72%] top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line bg-muted" />
                     </div>
 
-                    <div className="mt-2 flex justify-between text-[8px] uppercase tracking-[0.16em] text-white/20">
+                    <div className="mt-2 flex justify-between text-caption text-muted">
                       <span>Requirements</span>
                       <span>Solution</span>
                     </div>
                   </div>
 
                   {/* Highlights */}
-                  <div className="relative z-10 border-t border-white/[0.08] px-7 py-3 sm:px-9">
+                  <div className="relative z-10 border-t border-line px-7 py-3 sm:px-9">
                     {pricingHero.highlights
                       .slice(0, 3)
                       .map((highlight, index) => (
                         <div
                           key={highlight}
-                          className="flex items-center gap-3 border-b border-white/[0.06] py-3 last:border-b-0"
+                          className="flex items-center gap-3 border-b border-line py-3 last:border-b-0"
                         >
-                          <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-[#737A1A]/25 bg-[#737A1A]/[0.04]">
+                          <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-line bg-bg rounded-field">
                             <Check
-                              className="h-3 w-3 text-[#737A1A]"
+                              className="h-3 w-3 text-ink"
                               strokeWidth={1.8}
                             />
                           </div>
 
-                          <span className="flex-1 text-[11px] text-white/55">
+                          <span className="flex-1 text-caption text-muted">
                             {highlight}
                           </span>
 
-                          <span className="text-[8px] tracking-[0.15em] text-white/15">
+                          <span className="text-caption text-muted">
                             0{index + 1}
                           </span>
                         </div>
@@ -328,16 +322,16 @@ export default function PricingHero() {
                   </div>
 
                   {/* Bottom */}
-                  <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/[0.08] px-7 py-4 sm:px-9">
-                    <span className="text-[8px] uppercase tracking-[0.18em] text-white/20">
+                  <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line px-7 py-4 sm:px-9">
+                    <span className="text-caption text-muted">
                       Transparent
                     </span>
 
-                    <span className="text-[8px] uppercase tracking-[0.18em] text-[#737A1A]">
+                    <span className="text-caption text-muted">
                       Flexible
                     </span>
 
-                    <span className="text-[8px] uppercase tracking-[0.18em] text-white/20">
+                    <span className="text-caption text-muted">
                       Purposeful
                     </span>
                   </div>
@@ -348,19 +342,19 @@ export default function PricingHero() {
                 ============================================= */}
 
                 <div
-                  className="absolute right-[-45px] top-[28px] h-[calc(100%-56px)] w-[45px] origin-left border border-white/10 bg-[#111]/95"
+                  className="absolute right-[-45px] top-[28px] h-[calc(100%-56px)] w-[45px] origin-left border border-line bg-bg rounded-card"
                   style={{
                     transform: "rotateY(90deg)",
                   }}
                 >
                   <div className="flex h-full flex-col items-center justify-between py-5">
-                    <span className="text-[7px] uppercase tracking-[0.2em] text-white/20 [writing-mode:vertical-rl]">
+                    <span className="text-caption text-muted [writing-mode:vertical-rl]">
                       PRICING
                     </span>
 
-                    <span className="h-12 w-px bg-[#737A1A]/50" />
+                    <span className="h-12 w-px bg-line" />
 
-                    <span className="text-[7px] uppercase tracking-[0.2em] text-white/20 [writing-mode:vertical-rl]">
+                    <span className="text-caption text-muted [writing-mode:vertical-rl]">
                       IMX
                     </span>
                   </div>
@@ -371,15 +365,15 @@ export default function PricingHero() {
                 ============================================= */}
 
                 <div
-                  className="absolute left-[45px] right-[45px] top-[-27px] h-[27px] origin-bottom border border-white/10 bg-[#161616]"
+                  className="absolute left-[45px] right-[45px] top-[-27px] h-[27px] origin-bottom border border-line bg-bg rounded-card"
                   style={{
                     transform: "rotateX(90deg)",
                   }}
                 >
                   <div className="flex h-full items-center justify-center gap-3">
-                    <Sparkles className="h-3 w-3 text-[#737A1A]" />
+                    <Sparkles className="h-3 w-3 text-ink" />
 
-                    <span className="text-[7px] uppercase tracking-[0.2em] text-white/25">
+                    <span className="text-caption text-muted">
                       Built around requirements
                     </span>
                   </div>
@@ -391,41 +385,41 @@ export default function PricingHero() {
                 FLOATING TAGS
             ================================================= */}
 
-            <div className="absolute left-[3%] top-[17%] hidden border border-white/10 bg-black/70 px-3 py-2 backdrop-blur-md sm:block">
-              <span className="text-[8px] uppercase tracking-[0.18em] text-white/30">
+            <div className="absolute left-[3%] top-[17%] hidden border border-line bg-bg px-3 py-2 backdrop-blur-md sm:block rounded-full">
+              <span className="text-caption text-muted">
                 Requirement
               </span>
 
               <div className="mt-1 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-                <span className="text-[10px] text-white/65">
+                <span className="text-caption text-ink">
                   Defined
                 </span>
               </div>
             </div>
 
-            <div className="absolute bottom-[15%] right-[1%] hidden border border-white/10 bg-black/70 px-3 py-2 backdrop-blur-md sm:block">
-              <span className="text-[8px] uppercase tracking-[0.18em] text-white/30">
+            <div className="absolute bottom-[15%] right-[1%] hidden border border-line bg-bg px-3 py-2 backdrop-blur-md sm:block rounded-full">
+              <span className="text-caption text-muted">
                 Solution
               </span>
 
               <div className="mt-1 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-                <span className="text-[10px] text-white/65">
+                <span className="text-caption text-ink">
                   Tailored
                 </span>
               </div>
             </div>
 
             {/* Floating infinity */}
-            <div className="absolute right-[7%] top-[8%] text-4xl font-light text-white/[0.06]">
+            <div className="absolute right-[7%] top-[8%] text-4xl font-light text-line">
               ∞
             </div>
 
             {/* Technical coordinates */}
-            <div className="absolute bottom-[7%] left-[5%] text-[8px] uppercase tracking-[0.18em] text-white/15">
+            <div className="absolute bottom-[7%] left-[5%] text-caption text-muted">
               26.9124° N / 75.7873° E
             </div>
           </div>
@@ -435,15 +429,15 @@ export default function PricingHero() {
             BOTTOM
         ======================================================= */}
 
-        <div className="flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-white/25">
+        <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-caption text-muted">
             Technology · Design · Creative
           </span>
 
           <div className="flex items-center gap-4">
-            <span className="h-px w-8 bg-white/10" />
+            <span className="h-px w-8 bg-line" />
 
-            <span className="text-[10px] uppercase tracking-[0.18em] text-white/25">
+            <span className="text-caption text-muted">
               Transparent · Flexible · Purposeful
             </span>
           </div>

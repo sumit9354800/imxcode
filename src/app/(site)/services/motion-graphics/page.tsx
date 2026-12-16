@@ -1,0 +1,22 @@
+import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
+import MotionGraphicsHero from "@/components/services/motion-graphics/MotionGraphicsHero";
+import MotionGraphicsTypes from "@/components/services/motion-graphics/MotionGraphicsTypes";
+import MotionGraphicsCapabilities from "@/components/services/motion-graphics/MotionGraphicsCapabilities";
+import MotionGraphicsProcess from "@/components/services/motion-graphics/MotionGraphicsProcess";
+import MotionGraphicsWork from "@/components/services/motion-graphics/MotionGraphicsWork";
+import MotionGraphicsFinalCta from "@/components/services/motion-graphics/MotionGraphicsFinalCta";
+
+export default function MotionGraphicsPage() {
+  return (
+    <main>
+      <PageBanner slot="service-motion-graphics-banner" title="Motion Graphics" />
+      <MotionGraphicsHero />
+      <MotionGraphicsTypes />
+      <ServiceGallery service="motion-graphics" />
+      <MotionGraphicsCapabilities />
+      <MotionGraphicsProcess />
+      <MotionGraphicsWork />
+      <MotionGraphicsFinalCta />
+    </main>
+  );
+}

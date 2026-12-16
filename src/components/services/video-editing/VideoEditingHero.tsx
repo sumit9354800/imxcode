@@ -51,17 +51,17 @@ const COLOR_CONTROLS = [
 ];
 
 const COLOR_PRESETS = [
-  "linear-gradient(135deg,#202419,#737A1A)",
-  "linear-gradient(135deg,#101b20,#41616a)",
-  "linear-gradient(135deg,#21151a,#785044)",
+  "linear-gradient(135deg,#ecebe2,#6e6e64)",
+  "linear-gradient(135deg,#ecebe2,#41616a)",
+  "linear-gradient(135deg,#ecebe2,#785044)",
 ];
 
 const TIMELINE_CLIPS = [
-  "linear-gradient(135deg,#343c1b,#12140c)",
-  "linear-gradient(135deg,#555b2a,#202316)",
-  "linear-gradient(135deg,#273027,#111713)",
-  "linear-gradient(135deg,#484d24,#1a1c11)",
-  "linear-gradient(135deg,#363a27,#11130e)",
+  "linear-gradient(135deg,#ecebe2,#ecebe2)",
+  "linear-gradient(135deg,#6e6e64,#ecebe2)",
+  "linear-gradient(135deg,#ecebe2,#ecebe2)",
+  "linear-gradient(135deg,#6e6e64,#ecebe2)",
+  "linear-gradient(135deg,#ecebe2,#ecebe2)",
 ];
 
 const RULER_MARKS = ["00:00", "00:08", "00:16", "00:24", "00:32"];
@@ -121,7 +121,7 @@ export default function VideoEditingHero() {
       }
 
       // Background grid.
-      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      ctx.strokeStyle = "rgba(90,90,80,0.045)";
       ctx.lineWidth = 1;
 
       for (let x = 0; x < width; x += 42) {
@@ -148,9 +148,9 @@ export default function VideoEditingHero() {
         Math.max(width, height) * 0.57,
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.18)");
-      glow.addColorStop(0.55, "rgba(115,122,26,0.045)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.18)");
+      glow.addColorStop(0.55, "rgba(110,110,100,0.045)");
+      glow.addColorStop(1, "rgba(236,235,226,0)");
 
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -161,7 +161,7 @@ export default function VideoEditingHero() {
       const fx = cx - frameW / 2;
       const fy = cy - frameH / 2 - 24;
 
-      ctx.strokeStyle = "rgba(255,255,255,0.23)";
+      ctx.strokeStyle = "rgba(90,90,80,0.23)";
       ctx.lineWidth = 1;
       ctx.strokeRect(fx, fy, frameW, frameH);
 
@@ -173,9 +173,9 @@ export default function VideoEditingHero() {
         fy + frameH,
       );
 
-      scene.addColorStop(0, "#181b0b");
-      scene.addColorStop(0.48, "#30351b");
-      scene.addColorStop(1, "#080908");
+      scene.addColorStop(0, "#ecebe2");
+      scene.addColorStop(0.48, "#ecebe2");
+      scene.addColorStop(1, "#ecebe2");
 
       ctx.fillStyle = scene;
       ctx.fillRect(fx + 5, fy + 5, frameW - 10, frameH - 10);
@@ -190,9 +190,9 @@ export default function VideoEditingHero() {
         frameW * 0.48,
       );
 
-      horizon.addColorStop(0, "rgba(175,184,76,0.38)");
-      horizon.addColorStop(0.5, "rgba(115,122,26,0.13)");
-      horizon.addColorStop(1, "rgba(0,0,0,0)");
+      horizon.addColorStop(0, "rgba(110,110,100,0.38)");
+      horizon.addColorStop(0.5, "rgba(110,110,100,0.13)");
+      horizon.addColorStop(1, "rgba(236,235,226,0)");
 
       ctx.fillStyle = horizon;
       ctx.fillRect(fx + 5, fy + 5, frameW - 10, frameH - 10);
@@ -215,8 +215,8 @@ export default function VideoEditingHero() {
         fy + frameH,
       );
 
-      landscape.addColorStop(0, "#34391c");
-      landscape.addColorStop(1, "#080907");
+      landscape.addColorStop(0, "#ecebe2");
+      landscape.addColorStop(1, "#ecebe2");
 
       ctx.fillStyle = landscape;
       ctx.fill();
@@ -228,14 +228,14 @@ export default function VideoEditingHero() {
 
         ctx.fillStyle =
           i % 3 === 0
-            ? "rgba(255,255,255,0.13)"
-            : "rgba(255,255,255,0.045)";
+            ? "rgba(90,90,80,0.13)"
+            : "rgba(90,90,80,0.045)";
 
         ctx.fillRect(x, y, 1, 1);
       }
 
       // Cinematic letterbox bars.
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillStyle = "rgba(236,235,226,0.45)";
       ctx.fillRect(fx + 5, fy + 5, frameW - 10, frameH * 0.1);
       ctx.fillRect(
         fx + 5,
@@ -245,7 +245,7 @@ export default function VideoEditingHero() {
       );
 
       // Frame corner guides.
-      ctx.strokeStyle = "rgba(190,198,72,0.7)";
+      ctx.strokeStyle = "rgba(110,110,100,0.7)";
       ctx.lineWidth = 1.2;
 
       const corner = 11;
@@ -268,10 +268,10 @@ export default function VideoEditingHero() {
       // Central play indicator.
       ctx.beginPath();
       ctx.arc(cx, cy, 22, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0,0,0,0.46)";
+      ctx.fillStyle = "rgba(236,235,226,0.46)";
       ctx.fill();
 
-      ctx.strokeStyle = "rgba(255,255,255,0.7)";
+      ctx.strokeStyle = "rgba(90,90,80,0.7)";
       ctx.stroke();
 
       ctx.beginPath();
@@ -280,7 +280,7 @@ export default function VideoEditingHero() {
       ctx.lineTo(cx - 5, cy + 8);
       ctx.closePath();
 
-      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.fillStyle = "rgba(90,90,80,0.95)";
       ctx.fill();
 
       // Timeline.
@@ -291,10 +291,10 @@ export default function VideoEditingHero() {
         cy + frameH * 0.7 + 35,
       );
 
-      ctx.fillStyle = "rgba(8,8,8,0.86)";
+      ctx.fillStyle = "rgba(236,235,226,0.86)";
       ctx.fillRect(timelineX - 10, timelineY - 11, timelineW + 20, 69);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "rgba(90,90,80,0.12)";
       ctx.strokeRect(timelineX - 10, timelineY - 11, timelineW + 20, 69);
 
       const trackGap = 13;
@@ -310,11 +310,11 @@ export default function VideoEditingHero() {
           ctx.fillStyle =
             row === 0
               ? clip % 2 === 0
-                ? "rgba(115,122,26,0.88)"
-                : "rgba(115,122,26,0.42)"
+                ? "rgba(110,110,100,0.88)"
+                : "rgba(110,110,100,0.42)"
               : row === 1
-                ? "rgba(255,255,255,0.12)"
-                : "rgba(255,255,255,0.075)";
+                ? "rgba(90,90,80,0.12)"
+                : "rgba(90,90,80,0.075)";
 
           ctx.fillRect(clipX, y, clipW, clipH);
 
@@ -323,7 +323,7 @@ export default function VideoEditingHero() {
               const wx = clipX + 4 + wave * ((clipW - 8) / 8);
               const wh = 1 + Math.abs(Math.sin(wave * 1.8 + clip)) * 3;
 
-              ctx.fillStyle = "rgba(190,198,72,0.5)";
+              ctx.fillStyle = "rgba(110,110,100,0.5)";
               ctx.fillRect(wx, y + 3 - wh / 2, 1, wh);
             }
           }
@@ -337,7 +337,7 @@ export default function VideoEditingHero() {
 
       const playheadX = timelineX + timelineW * progress;
 
-      ctx.fillStyle = "#a0a73c";
+      ctx.fillStyle = "#6e6e64";
       ctx.fillRect(playheadX, timelineY - 16, 1.5, 53);
 
       ctx.beginPath();
@@ -360,8 +360,8 @@ export default function VideoEditingHero() {
 
         ctx.fillStyle =
           i % 4 === 0
-            ? "rgba(190,198,72,0.75)"
-            : "rgba(255,255,255,0.22)";
+            ? "rgba(110,110,100,0.75)"
+            : "rgba(90,90,80,0.22)";
 
         ctx.fill();
       }
@@ -423,14 +423,14 @@ export default function VideoEditingHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Background grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="opacity-40 pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "68px 68px",
           maskImage:
             "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
@@ -438,28 +438,22 @@ export default function VideoEditingHero() {
       />
 
       {/* Ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-[#737A1A]/15 blur-[150px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-40 h-[400px] w-[400px] rounded-full bg-[#737A1A]/10 blur-[130px]"
-      />
+      
 
       <div className="relative mx-auto max-w-[1600px] px-6 pb-8 pt-16 sm:px-8 sm:pb-10 sm:pt-20 lg:px-12 lg:pt-24 xl:px-16">
         {/* Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="h-px w-9 bg-[#A0A73C]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/60 sm:text-xs">
+            <span className="h-px w-9 bg-line" />
+            <span className="text-caption font-semibold text-muted sm:text-xs">
               Video Editing Studio
             </span>
           </div>
 
-          <div className="hidden items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/35 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
+          <div className="hidden items-center gap-2 text-caption text-muted sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-muted" />
             Story · Rhythm · Motion
           </div>
         </div>
@@ -468,22 +462,22 @@ export default function VideoEditingHero() {
         <div className="grid items-center gap-12 py-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:py-16 xl:gap-16">
           {/* Copy */}
           <div className="relative z-10">
-            <div className="mb-6 inline-flex items-center gap-2 border border-white/10 bg-white/[0.025] px-3 py-2">
-              <Clapperboard size={13} className="text-[#A0A73C]" />
-              <span className="text-[9px] uppercase tracking-[0.2em] text-white/55">
+            <div className="mb-6 inline-flex items-center gap-2 border border-line bg-bg px-3 py-2 rounded-full">
+              <Clapperboard size={13} className="text-ink" />
+              <span className="text-caption text-muted">
                 From raw footage to final cut
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-[clamp(3.2rem,6.6vw,7rem)] font-semibold leading-[0.91] tracking-[-0.075em]">
+            <h1 className="type-large-title max-w-3xl">
               Every frame
               <span className="block">has a story.</span>
-              <span className="mt-2 block text-[#91982F]">
+              <span className="mt-2 block text-muted">
                 Make it count.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+            <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
               We transform raw footage into compelling visual stories through
               thoughtful editing, cinematic pacing, precise sound and polished
               color. Every cut has a purpose. Every second moves your story
@@ -493,7 +487,7 @@ export default function VideoEditingHero() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#video-editing-types"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#737A1A] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
               >
                 Explore video services
                 <ArrowDown
@@ -504,7 +498,7 @@ export default function VideoEditingHero() {
 
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 border border-white/15 px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-[#737A1A]/70 hover:bg-[#737A1A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C]"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
               >
                 Start a project
                 <ArrowUpRight
@@ -515,33 +509,33 @@ export default function VideoEditingHero() {
             </div>
 
             {/* Capabilities */}
-            <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/50">
+            <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
               {CAPABILITIES.map((item) => (
                 <span key={item} className="inline-flex items-center gap-2">
-                  <Check size={13} className="text-[#A0A73C]" />
+                  <Check size={13} className="text-ink" />
                   {item}
                 </span>
               ))}
             </div>
 
             {/* Process */}
-            <div className="mt-12 grid grid-cols-3 border-t border-white/10 pt-5">
+            <div className="mt-12 grid grid-cols-3 border-t border-line pt-5">
               {PROCESS_STEPS.map((step, index) => (
                 <div
                   key={step.number}
                   className={
                     index === 0
                       ? "pr-3"
-                      : "border-l border-white/10 pl-4 sm:pl-6"
+                      : "border-l border-line pl-4 sm:pl-6"
                   }
                 >
-                  <span className="font-mono text-[10px] text-[#A0A73C]">
+                  <span className="text-caption text-muted">
                     / {step.number}
                   </span>
-                  <p className="mt-2 text-sm font-semibold text-white/90">
+                  <p className="mt-2 text-sm font-semibold text-ink">
                     {step.title}
                   </p>
-                  <p className="mt-1 text-[10px] leading-5 text-white/40 sm:text-xs">
+                  <p className="mt-1 text-caption leading-5 text-muted sm:text-xs">
                     {step.text}
                   </p>
                 </div>
@@ -553,30 +547,27 @@ export default function VideoEditingHero() {
           <div className="relative mx-auto w-full max-w-[720px] lg:ml-auto">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 border border-white/[0.06] sm:-inset-6"
+              className="pointer-events-none absolute -inset-4 border border-line sm:-inset-6"
             />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-10 rounded-full bg-[#737A1A]/10 blur-[90px]"
-            />
+            
 
-            <div className="relative overflow-hidden border border-white/10 bg-[#080908] shadow-[0_35px_100px_rgba(0,0,0,0.55)]">
+            <div className="relative overflow-hidden border border-line bg-bg shadow-soft rounded-card">
               {/* Editor top bar */}
-              <div className="flex h-12 items-center justify-between border-b border-white/10 px-4 sm:px-5">
+              <div className="flex h-12 items-center justify-between border-b border-line px-4 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
                 </div>
 
-                <span className="text-[8px] uppercase tracking-[0.22em] text-white/35 sm:text-[9px]">
+                <span className="text-caption text-muted">
                   IMX / Edit Suite 01
                 </span>
 
-                <div className="flex items-center gap-1.5 text-[#A0A73C]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                  <span className="text-[8px] uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                  <span className="text-caption">
                     Timeline
                   </span>
                 </div>
@@ -584,16 +575,16 @@ export default function VideoEditingHero() {
 
               {/* Preview window */}
               <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_125px]">
-                <div className="relative min-w-0 border-b border-white/10 sm:border-b-0 sm:border-r">
-                  <div className="flex items-center justify-between border-b border-white/10 px-3 py-2.5 sm:px-4">
+                <div className="relative min-w-0 border-b border-line sm:border-b-0 sm:border-r">
+                  <div className="flex items-center justify-between border-b border-line px-3 py-2.5 sm:px-4">
                     <div className="flex items-center gap-2">
-                      <Film size={12} className="text-[#A0A73C]" />
-                      <span className="text-[8px] uppercase tracking-[0.18em] text-white/45">
+                      <Film size={12} className="text-ink" />
+                      <span className="text-caption text-muted">
                         Preview monitor
                       </span>
                     </div>
 
-                    <span className="font-mono text-[8px] text-white/30">
+                    <span className="text-caption text-muted">
                       00:00:12:08
                     </span>
                   </div>
@@ -605,28 +596,28 @@ export default function VideoEditingHero() {
                       className="pointer-events-none absolute inset-0 h-full w-full"
                     />
 
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/60 via-transparent to-scrim/30" />
 
                     <div className="absolute left-3 top-3 flex items-center gap-2">
-                      <span className="bg-black/60 px-2 py-1 text-[7px] uppercase tracking-[0.15em] text-white/70 backdrop-blur">
+                      <span className="bg-surface px-2 py-1 text-caption text-ink backdrop-blur rounded-full">
                         Scene 01
                       </span>
-                      <span className="bg-[#737A1A]/80 px-2 py-1 text-[7px] uppercase tracking-[0.15em] text-white">
+                      <span className="bg-surface px-2 py-1 text-caption text-ink rounded-full">
                         Color graded
                       </span>
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                       <div>
-                        <p className="text-[7px] uppercase tracking-[0.22em] text-white/55">
+                        <p className="text-caption text-muted">
                           Visual storytelling
                         </p>
-                        <p className="mt-1 text-xs font-medium tracking-wide text-white sm:text-sm">
+                        <p className="mt-1 text-xs font-medium text-ink sm:text-sm">
                           Find the feeling.
                         </p>
                       </div>
 
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/35 bg-black/25 text-white backdrop-blur">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-ink backdrop-blur">
                         <Play size={12} fill="currentColor" />
                       </div>
                     </div>
@@ -634,13 +625,13 @@ export default function VideoEditingHero() {
                 </div>
 
                 {/* Inspector */}
-                <aside className="hidden bg-white/[0.015] p-3 sm:block">
+                <aside className="hidden bg-surface p-3 sm:block">
                   <div className="flex items-center gap-2">
                     <SlidersHorizontal
                       size={12}
-                      className="text-[#A0A73C]"
+                      className="text-ink"
                     />
-                    <span className="text-[8px] uppercase tracking-[0.15em] text-white/50">
+                    <span className="text-caption text-muted">
                       Color grade
                     </span>
                   </div>
@@ -649,17 +640,17 @@ export default function VideoEditingHero() {
                     {COLOR_CONTROLS.map((control) => (
                       <div key={control.label}>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[8px] text-white/45">
+                          <span className="text-caption text-muted">
                             {control.label}
                           </span>
-                          <span className="font-mono text-[7px] text-white/30">
+                          <span className="text-caption text-muted">
                             {control.value}
                           </span>
                         </div>
 
-                        <div className="mt-2 h-1 bg-white/10">
+                        <div className="mt-2 h-1 bg-line">
                           <div
-                            className="h-full bg-[#737A1A]"
+                            className="h-full bg-bg"
                             style={{ width: control.fill }}
                           />
                         </div>
@@ -667,10 +658,10 @@ export default function VideoEditingHero() {
                     ))}
                   </div>
 
-                  <div className="mt-6 border-t border-white/10 pt-4">
+                  <div className="mt-6 border-t border-line pt-4">
                     <div className="flex items-center gap-2">
-                      <Sparkles size={11} className="text-[#A0A73C]" />
-                      <span className="text-[8px] text-white/50">
+                      <Sparkles size={11} className="text-ink" />
+                      <span className="text-caption text-muted">
                         Look preset
                       </span>
                     </div>
@@ -681,8 +672,8 @@ export default function VideoEditingHero() {
                           key={background}
                           className={`aspect-square border ${
                             index === 0
-                              ? "border-[#A0A73C]"
-                              : "border-white/10"
+                              ? "border-ink"
+                              : "border-line"
                           }`}
                           style={{ background }}
                         />
@@ -693,22 +684,22 @@ export default function VideoEditingHero() {
               </div>
 
               {/* Timeline */}
-              <div className="border-t border-white/10 bg-[#0a0a09] p-3 sm:p-4">
+              <div className="border-t border-line bg-surface p-3 sm:p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Scissors size={12} className="text-[#A0A73C]" />
-                    <span className="text-[8px] uppercase tracking-[0.18em] text-white/55">
+                    <Scissors size={12} className="text-ink" />
+                    <span className="text-caption text-muted">
                       Editing timeline
                     </span>
                   </div>
 
-                  <span className="font-mono text-[8px] text-white/30">
+                  <span className="text-caption text-muted">
                     00:00 — 00:32
                   </span>
                 </div>
 
                 {/* Ruler */}
-                <div className="mb-2 flex justify-between pl-1 font-mono text-[7px] text-white/25">
+                <div className="mb-2 flex justify-between pl-1 text-caption text-muted">
                   {RULER_MARKS.map((time) => (
                     <span key={time}>{time}</span>
                   ))}
@@ -720,14 +711,14 @@ export default function VideoEditingHero() {
                     {TIMELINE_CLIPS.map((background, index) => (
                       <div
                         key={index}
-                        className="relative min-w-0 flex-1 overflow-hidden border border-white/10"
+                        className="relative min-w-0 flex-1 overflow-hidden border border-line"
                         style={{ background }}
                       >
                         <div className="absolute inset-0 flex items-center justify-center gap-1 opacity-50">
                           {Array.from({ length: 4 }, (_, i) => (
                             <span
                               key={i}
-                              className="h-3 w-1/5 border border-white/15 bg-black/15"
+                              className="h-3 w-1/5 border border-line bg-bg"
                             />
                           ))}
                         </div>
@@ -736,69 +727,69 @@ export default function VideoEditingHero() {
                   </div>
 
                   {/* Stable audio waveform */}
-                  <div className="flex h-7 items-center gap-[2px] overflow-hidden border border-white/[0.06] bg-[#737A1A]/[0.08] px-1">
+                  <div className="flex h-7 items-center gap-[2px] overflow-hidden border border-line bg-bg px-1 rounded-full">
                     {WAVEFORM.map((wave, index) => (
                       <span
                         key={index}
-                        className="min-w-[2px] flex-1 bg-[#91982F]/75"
+                        className="min-w-[2px] flex-1 bg-surface"
                         style={{ height: `${wave}px` }}
                       />
                     ))}
                   </div>
 
                   {/* Playhead */}
-                  <div className="pointer-events-none absolute bottom-0 left-[42%] top-[-18px] w-px bg-[#A0A73C]">
-                    <span className="absolute -top-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 bg-[#A0A73C]" />
+                  <div className="pointer-events-none absolute bottom-0 left-[42%] top-[-18px] w-px bg-line">
+                    <span className="absolute -top-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 bg-muted" />
                   </div>
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 text-white/35">
+                  <div className="flex items-center gap-3 text-muted">
                     <Pause size={12} />
                     <Volume2 size={12} />
                     <AudioLines size={12} />
-                    <span className="font-mono text-[8px]">24 FPS</span>
+                    <span className="text-caption">24 FPS</span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[8px] uppercase tracking-[0.12em] text-white/30">
+                    <span className="text-caption text-muted">
                       Sequence ready
                     </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   </div>
                 </div>
               </div>
 
               {/* Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                  <span className="flex h-6 w-6 items-center justify-center bg-surface text-ink rounded-field">
                     <Clapperboard size={12} />
                   </span>
 
-                  <span className="text-[8px] uppercase tracking-[0.15em] text-white/45">
+                  <span className="text-caption text-muted">
                     IMX Post Production
                   </span>
                 </div>
 
-                <span className="text-[8px] uppercase tracking-[0.15em] text-white/30">
+                <span className="text-caption text-muted">
                   Edit / Refine / Deliver
                 </span>
               </div>
             </div>
 
             {/* Floating label */}
-            <div className="absolute -left-3 top-[24%] hidden border border-white/10 bg-[#101010]/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:block lg:-left-8">
+            <div className="absolute -left-3 top-[24%] hidden border border-line bg-bg px-4 py-3 shadow-soft backdrop-blur-xl sm:block lg:-left-8 rounded-full">
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                <div className="flex h-8 w-8 items-center justify-center bg-surface text-ink rounded-field">
                   <Film size={15} />
                 </div>
 
                 <div>
-                  <p className="text-[9px] font-medium text-white/85">
+                  <p className="text-caption font-medium text-ink">
                     Frame by frame
                   </p>
-                  <p className="mt-1 text-[8px] text-white/40">
+                  <p className="mt-1 text-caption text-muted">
                     Precision in every cut
                   </p>
                 </div>
@@ -806,17 +797,17 @@ export default function VideoEditingHero() {
             </div>
 
             {/* Floating delivery badge */}
-            <div className="absolute -bottom-4 right-3 hidden border border-[#737A1A]/30 bg-[#111207]/95 px-4 py-3 shadow-xl sm:block lg:-right-5">
+            <div className="absolute -bottom-4 right-3 hidden border border-line bg-bg px-4 py-3 shadow-soft sm:block lg:-right-5 rounded-full">
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                <span className="flex h-6 w-6 items-center justify-center bg-surface text-ink rounded-field">
                   <Check size={13} />
                 </span>
 
                 <div>
-                  <p className="text-[9px] font-medium text-white/85">
+                  <p className="text-caption font-medium text-ink">
                     Final cut
                   </p>
-                  <p className="mt-1 text-[8px] text-white/40">
+                  <p className="mt-1 text-caption text-muted">
                     Ready to make an impact
                   </p>
                 </div>
@@ -826,14 +817,14 @@ export default function VideoEditingHero() {
         </div>
 
         {/* Bottom metadata */}
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">
+        <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-caption text-muted">
             Video Editing · Color Grading · Sound Design · Motion
           </span>
 
           <Link
             href="#video-editing-types"
-            className="group inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-white/45 transition-colors hover:text-[#A0A73C] sm:text-[10px]"
+            className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand"
           >
             Discover the possibilities
             <ArrowDown
@@ -847,7 +838,7 @@ export default function VideoEditingHero() {
       {/* Bottom accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/60 to-transparent"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
       />
     </section>
   );

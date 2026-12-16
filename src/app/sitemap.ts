@@ -1,8 +1,9 @@
 
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
+import { getProjects } from "@/lib/db/queries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.imxcode.in";
   const lastModified = new Date();
 
@@ -100,5 +101,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  return [...staticPages, ...servicePages, ...blogPages];
+  const projectPages: MetadataRoute.Sitemap = (await getProjects()).map((project) => ({
+    url: `${baseUrl}/work/${project.id}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticPages, ...servicePages, ...blogPages, ...projectPages];
 }

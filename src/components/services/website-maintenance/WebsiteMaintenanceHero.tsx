@@ -55,7 +55,7 @@ export default function WebsiteMaintenanceHero() {
       // Technical grid
       const gridSize = 44;
       ctx.beginPath();
-      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      ctx.strokeStyle = "rgba(90,90,80,0.045)";
       ctx.lineWidth = 1;
 
       for (let x = 0; x <= width; x += gridSize) {
@@ -80,7 +80,7 @@ export default function WebsiteMaintenanceHero() {
       ctx.save();
       ctx.translate(centerX, centerY);
       ctx.rotate(-0.12);
-      ctx.strokeStyle = "rgba(115,122,26,0.20)";
+      ctx.strokeStyle = "rgba(110,110,100,0.20)";
       ctx.strokeRect(
         -boxWidth * 0.64,
         -boxHeight * 0.58,
@@ -89,7 +89,7 @@ export default function WebsiteMaintenanceHero() {
       );
 
       ctx.rotate(0.24);
-      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "rgba(90,90,80,0.08)";
       ctx.strokeRect(
         -boxWidth * 0.72,
         -boxHeight * 0.66,
@@ -99,34 +99,34 @@ export default function WebsiteMaintenanceHero() {
       ctx.restore();
 
       // Dashboard shell
-      ctx.fillStyle = "rgba(7,7,7,0.96)";
+      ctx.fillStyle = "rgba(236,235,226,0.96)";
       ctx.fillRect(boxX, boxY, boxWidth, boxHeight);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.20)";
+      ctx.strokeStyle = "rgba(90,90,80,0.20)";
       ctx.lineWidth = 1;
       ctx.strokeRect(boxX, boxY, boxWidth, boxHeight);
 
       // Dashboard toolbar
-      ctx.fillStyle = "rgba(255,255,255,0.045)";
+      ctx.fillStyle = "rgba(90,90,80,0.045)";
       ctx.fillRect(boxX, boxY, boxWidth, 32);
 
       ctx.beginPath();
       ctx.arc(boxX + 15, boxY + 16, 3, 0, Math.PI * 2);
-      ctx.fillStyle = "#737A1A";
+      ctx.fillStyle = "#6e6e64";
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(boxX + 26, boxY + 16, 3, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,0.18)";
+      ctx.fillStyle = "rgba(90,90,80,0.18)";
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(boxX + 37, boxY + 16, 3, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,0.18)";
+      ctx.fillStyle = "rgba(90,90,80,0.18)";
       ctx.fill();
 
       // Toolbar title
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.fillStyle = "rgba(90,90,80,0.35)";
       ctx.font = "8px monospace";
       ctx.fillText(
         "SYSTEM MONITOR",
@@ -141,13 +141,13 @@ export default function WebsiteMaintenanceHero() {
       for (let i = 0; i < 3; i++) {
         const rowY = rowStart + i * 29;
 
-        ctx.fillStyle = "rgba(255,255,255,0.035)";
+        ctx.fillStyle = "rgba(90,90,80,0.035)";
         ctx.fillRect(boxX + 14, rowY - 7, boxWidth - 28, 22);
 
-        ctx.fillStyle = "rgba(255,255,255,0.10)";
+        ctx.fillStyle = "rgba(90,90,80,0.10)";
         ctx.fillRect(boxX + 22, rowY, 5, 5);
 
-        ctx.fillStyle = "rgba(255,255,255,0.36)";
+        ctx.fillStyle = "rgba(90,90,80,0.36)";
         ctx.font = "8px monospace";
         ctx.fillText(
           ["Security", "Performance", "Availability"][i],
@@ -155,7 +155,7 @@ export default function WebsiteMaintenanceHero() {
           rowY + 5
         );
 
-        ctx.fillStyle = "rgba(115,122,26,0.12)";
+        ctx.fillStyle = "rgba(110,110,100,0.12)";
         ctx.fillRect(
           boxX + boxWidth - 76,
           rowY - 2,
@@ -163,7 +163,7 @@ export default function WebsiteMaintenanceHero() {
           8
         );
 
-        ctx.fillStyle = "rgba(115,122,26,0.85)";
+        ctx.fillStyle = "rgba(110,110,100,0.85)";
         ctx.fillRect(
           boxX + boxWidth - 76,
           rowY - 2,
@@ -193,7 +193,7 @@ export default function WebsiteMaintenanceHero() {
         }
       }
 
-      ctx.strokeStyle = "rgba(145,155,43,0.9)";
+      ctx.strokeStyle = "rgba(110,110,100,0.9)";
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
@@ -212,7 +212,7 @@ export default function WebsiteMaintenanceHero() {
         0,
         Math.PI * 2
       );
-      ctx.strokeStyle = "rgba(255,255,255,0.11)";
+      ctx.strokeStyle = "rgba(90,90,80,0.11)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -223,12 +223,12 @@ export default function WebsiteMaintenanceHero() {
 
       ctx.beginPath();
       ctx.arc(dotX, dotY, 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#929B2D";
+      ctx.fillStyle = "#6e6e64";
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(dotX, dotY, 8, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(115,122,26,0.28)";
+      ctx.strokeStyle = "rgba(110,110,100,0.28)";
       ctx.stroke();
 
       // Connection nodes
@@ -250,15 +250,15 @@ export default function WebsiteMaintenanceHero() {
           centerX + (node.x - centerX) * 0.65,
           centerY + (node.y - centerY) * 0.65
         );
-        ctx.strokeStyle = "rgba(115,122,26,0.24)";
+        ctx.strokeStyle = "rgba(110,110,100,0.24)";
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, 3 * pulse, 0, Math.PI * 2);
         ctx.fillStyle =
           index === 0 || index === 3
-            ? "#858D25"
-            : "rgba(255,255,255,0.40)";
+            ? "#6e6e64"
+            : "rgba(90,90,80,0.40)";
         ctx.fill();
       });
 
@@ -281,8 +281,8 @@ export default function WebsiteMaintenanceHero() {
         ctx.lineTo(x, y + size * directionY);
         ctx.strokeStyle =
           index === 0 || index === 3
-            ? "rgba(115,122,26,0.6)"
-            : "rgba(255,255,255,0.2)";
+            ? "rgba(110,110,100,0.6)"
+            : "rgba(90,90,80,0.2)";
         ctx.stroke();
       });
     };
@@ -318,19 +318,19 @@ export default function WebsiteMaintenanceHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-black text-white">
+    <section className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
       {/* Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
       >
-        <div className="absolute inset-y-0 left-[9%] w-px bg-white/[0.045]" />
-        <div className="absolute inset-y-0 right-[9%] w-px bg-white/[0.045]" />
+        <div className="absolute inset-y-0 left-[9%] w-px bg-line" />
+        <div className="absolute inset-y-0 right-[9%] w-px bg-line" />
 
-        <div className="absolute -right-40 top-[5%] h-[540px] w-[540px] rounded-full bg-[#737A1A]/15 blur-[150px]" />
-        <div className="absolute -left-40 bottom-[-20%] h-[450px] w-[450px] rounded-full bg-[#737A1A]/10 blur-[140px]" />
+        
+        
 
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_50%,transparent_10%,rgba(0,0,0,0.25)_70%,#000_100%)]" />
+        <div className="absolute inset-0 bg-surface" />
       </div>
 
       {/* Main Container */}
@@ -338,13 +338,13 @@ export default function WebsiteMaintenanceHero() {
         {/* Top Bar */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#858D25]" />
-            <span className="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/55 sm:text-[10px] sm:tracking-[0.3em]">
+            <span className="h-px w-8 bg-line" />
+            <span className="text-caption font-semibold text-muted">
               Website Maintenance
             </span>
           </div>
 
-          <span className="hidden text-[9px] uppercase tracking-[0.24em] text-white/30 sm:block sm:text-[10px]">
+          <span className="hidden text-caption text-muted sm:block">
             IMX / Care Systems
           </span>
         </div>
@@ -353,26 +353,26 @@ export default function WebsiteMaintenanceHero() {
         <div className="grid items-center gap-5 py-10 sm:gap-8 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:py-8 xl:gap-12">
           {/* Left Content */}
           <div className="relative z-20 max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-3 border border-white/10 bg-white/[0.025] px-3 py-2">
+            <div className="mb-6 inline-flex items-center gap-3 border border-line bg-bg px-3 py-2 rounded-full">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-40" />
-                <span className="relative h-2 w-2 rounded-full bg-[#858D25]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-surface opacity-40" />
+                <span className="relative h-2 w-2 rounded-full bg-muted" />
               </span>
 
-              <span className="text-[9px] uppercase tracking-[0.2em] text-white/50 sm:text-[10px] sm:tracking-[0.24em]">
+              <span className="text-caption text-muted">
                 Proactive website care
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-[clamp(2.8rem,6.3vw,6.5rem)] font-semibold leading-[0.89] tracking-[-0.075em]">
+            <h1 className="type-large-title max-w-3xl">
               Your website.
               <br />
               Always
               <br />
-              <span className="text-[#858D25]">at its best.</span>
+              <span className="text-muted">at its best.</span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/50 sm:mt-8 sm:text-base sm:leading-8 lg:text-[17px]">
+            <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8 lg:text-base">
               Keep your digital presence secure, fast and dependable with
               ongoing updates, performance checks and technical support
               designed to keep your business moving.
@@ -382,7 +382,7 @@ export default function WebsiteMaintenanceHero() {
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 items-center gap-3 bg-[#737A1A] px-5 py-3 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-1 hover:bg-[#8b9424] hover:shadow-[0_14px_40px_rgba(115,122,26,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a0a83b] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:px-6"
+                className="group inline-flex min-h-12 items-center gap-3 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:px-6 rounded-full"
               >
                 Get website support
                 <ArrowUpRight
@@ -393,7 +393,7 @@ export default function WebsiteMaintenanceHero() {
 
               <Link
                 href="#website-maintenance-types"
-                className="group inline-flex min-h-12 items-center gap-2 px-3 py-3 text-sm text-white/55 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#737A1A]"
+                className="group inline-flex min-h-12 items-center gap-2 px-3 py-3 text-sm text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 Explore maintenance
                 <ArrowDown
@@ -404,45 +404,45 @@ export default function WebsiteMaintenanceHero() {
             </div>
 
             {/* Trust Signals */}
-            <div className="mt-10 grid max-w-lg grid-cols-3 border-t border-white/10 pt-5 sm:mt-12">
+            <div className="mt-10 grid max-w-lg grid-cols-3 border-t border-line pt-5 sm:mt-12">
               <div className="pr-3">
                 <ShieldCheck
                   size={17}
                   strokeWidth={1.5}
-                  className="text-[#858D25]"
+                  className="text-ink"
                 />
-                <p className="mt-3 text-xs font-medium text-white/80 sm:text-sm">
+                <p className="mt-3 text-xs font-medium text-ink sm:text-sm">
                   Security
                 </p>
-                <p className="mt-1 text-[10px] leading-4 text-white/35 sm:text-xs">
+                <p className="mt-1 text-caption leading-4 text-muted sm:text-xs">
                   Regular checks
                 </p>
               </div>
 
-              <div className="border-l border-white/10 px-3 sm:px-5">
+              <div className="border-l border-line px-3 sm:px-5">
                 <Activity
                   size={17}
                   strokeWidth={1.5}
-                  className="text-[#858D25]"
+                  className="text-ink"
                 />
-                <p className="mt-3 text-xs font-medium text-white/80 sm:text-sm">
+                <p className="mt-3 text-xs font-medium text-ink sm:text-sm">
                   Performance
                 </p>
-                <p className="mt-1 text-[10px] leading-4 text-white/35 sm:text-xs">
+                <p className="mt-1 text-caption leading-4 text-muted sm:text-xs">
                   Ongoing tuning
                 </p>
               </div>
 
-              <div className="border-l border-white/10 pl-3 sm:pl-5">
+              <div className="border-l border-line pl-3 sm:pl-5">
                 <Zap
                   size={17}
                   strokeWidth={1.5}
-                  className="text-[#858D25]"
+                  className="text-ink"
                 />
-                <p className="mt-3 text-xs font-medium text-white/80 sm:text-sm">
+                <p className="mt-3 text-xs font-medium text-ink sm:text-sm">
                   Reliability
                 </p>
-                <p className="mt-1 text-[10px] leading-4 text-white/35 sm:text-xs">
+                <p className="mt-1 text-caption leading-4 text-muted sm:text-xs">
                   Timely updates
                 </p>
               </div>
@@ -460,63 +460,63 @@ export default function WebsiteMaintenanceHero() {
               />
 
               {/* Dashboard Status Card */}
-              <div className="absolute left-[1%] top-[8%] z-20 w-[37%] border border-white/10 bg-[#080808]/90 p-3 shadow-[0_20px_55px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-4">
+              <div className="absolute left-[1%] top-[8%] z-20 w-[37%] border border-line bg-bg p-3 shadow-soft backdrop-blur-xl sm:p-4 rounded-card">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center border border-[#737A1A]/30 bg-[#737A1A]/10">
+                  <span className="flex h-7 w-7 items-center justify-center border border-line bg-surface rounded-field">
                     <ShieldCheck
                       size={14}
-                      className="text-[#a0a83b]"
+                      className="text-ink"
                     />
                   </span>
 
                   <div className="min-w-0">
-                    <p className="text-[8px] font-medium text-white/80 sm:text-[10px]">
+                    <p className="text-caption font-medium text-ink">
                       Security status
                     </p>
-                    <p className="mt-0.5 text-[7px] text-white/35 sm:text-[8px]">
+                    <p className="mt-0.5 text-caption text-muted">
                       Protection overview
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 border-t border-white/[0.07] pt-3">
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#737A1A]/15">
-                    <Check size={10} className="text-[#a0a83b]" />
+                <div className="mt-4 flex items-center gap-2 border-t border-line pt-3">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-surface">
+                    <Check size={10} className="text-ink" />
                   </span>
-                  <span className="text-[8px] text-white/55 sm:text-[9px]">
+                  <span className="text-caption text-muted">
                     Security checks
                   </span>
                 </div>
 
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#737A1A]/15">
-                    <Check size={10} className="text-[#a0a83b]" />
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-surface">
+                    <Check size={10} className="text-ink" />
                   </span>
-                  <span className="text-[8px] text-white/55 sm:text-[9px]">
+                  <span className="text-caption text-muted">
                     Updates tracking
                   </span>
                 </div>
               </div>
 
               {/* Main Status Card */}
-              <div className="absolute right-[1%] top-[18%] z-20 w-[38%] border border-[#737A1A]/25 bg-[#080808]/95 p-3 shadow-[0_25px_65px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-4">
+              <div className="absolute right-[1%] top-[18%] z-20 w-[38%] border border-line bg-bg p-3 shadow-soft backdrop-blur-xl sm:p-4 rounded-card">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-40" />
-                    <span className="relative h-2 w-2 rounded-full bg-[#858D25]" />
+                    <span className="absolute h-full w-full animate-ping rounded-full bg-surface opacity-40" />
+                    <span className="relative h-2 w-2 rounded-full bg-muted" />
                   </span>
 
-                  <span className="text-[7px] uppercase tracking-[0.17em] text-white/50 sm:text-[9px] sm:tracking-[0.2em]">
+                  <span className="text-caption text-muted">
                     System monitor
                   </span>
                 </div>
 
                 <div className="mt-4 flex items-end justify-between">
                   <div>
-                    <p className="text-[7px] text-white/35 sm:text-[9px]">
+                    <p className="text-caption text-muted">
                       Current status
                     </p>
-                    <p className="mt-1 text-sm font-medium tracking-tight text-white sm:text-lg">
+                    <p className="mt-1 text-sm font-medium text-ink sm:text-lg">
                       Operational
                     </p>
                   </div>
@@ -524,7 +524,7 @@ export default function WebsiteMaintenanceHero() {
                   <Activity
                     size={20}
                     strokeWidth={1.4}
-                    className="text-[#858D25]"
+                    className="text-ink"
                   />
                 </div>
 
@@ -533,18 +533,18 @@ export default function WebsiteMaintenanceHero() {
                     (bar, index) => (
                       <span
                         key={index}
-                        className="flex-1 bg-[#737A1A]/70"
+                        className="flex-1 bg-surface"
                         style={{ height: `${bar}%` }}
                       />
                     )
                   )}
                 </div>
 
-                <div className="mt-2 flex items-center justify-between border-t border-white/[0.08] pt-2">
-                  <span className="text-[7px] text-white/35 sm:text-[8px]">
+                <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
+                  <span className="text-caption text-muted">
                     Performance overview
                   </span>
-                  <span className="text-[7px] text-[#a0a83b] sm:text-[8px]">
+                  <span className="text-caption text-muted">
                     Monitoring
                   </span>
                 </div>
@@ -552,16 +552,16 @@ export default function WebsiteMaintenanceHero() {
 
               {/* Maintenance Layers */}
               <div className="absolute bottom-[14%] left-[3%] z-20 w-[42%] rotate-[-5deg]">
-                <div className="absolute bottom-3 left-3 h-full w-full border border-white/[0.07] bg-white/[0.015]" />
-                <div className="absolute bottom-1.5 left-1.5 h-full w-full border border-white/[0.09] bg-black/70" />
+                <div className="absolute bottom-3 left-3 h-full w-full border border-line bg-bg rounded-card" />
+                <div className="absolute bottom-1.5 left-1.5 h-full w-full border border-line bg-bg rounded-card" />
 
-                <div className="relative border border-white/10 bg-[#080808]/95 p-3 shadow-2xl backdrop-blur-xl sm:p-4">
+                <div className="relative border border-line bg-bg p-3 shadow-soft backdrop-blur-xl sm:p-4 rounded-card">
                   <div className="flex items-center gap-2">
                     <LockKeyhole
                       size={13}
-                      className="shrink-0 text-[#a0a83b]"
+                      className="shrink-0 text-ink"
                     />
-                    <span className="text-[7px] uppercase tracking-[0.17em] text-white/45 sm:text-[9px] sm:tracking-[0.2em]">
+                    <span className="text-caption text-muted">
                       Maintenance workflow
                     </span>
                   </div>
@@ -580,20 +580,20 @@ export default function WebsiteMaintenanceHero() {
                           <span
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                               index === 0
-                                ? "bg-[#858D25]"
-                                : "bg-white/25"
+                                ? "bg-muted"
+                                : "bg-muted"
                             }`}
                           />
-                          <span className="truncate text-[7px] text-white/50 sm:text-[9px]">
+                          <span className="truncate text-caption text-muted">
                             {label}
                           </span>
                         </div>
 
                         <span
-                          className={`shrink-0 text-[6px] sm:text-[8px] ${
+                          className={`shrink-0 text-caption ${
                             index === 0
-                              ? "text-[#a0a83b]"
-                              : "text-white/30"
+                              ? "text-muted"
+                              : "text-muted"
                           }`}
                         >
                           {status}
@@ -605,50 +605,50 @@ export default function WebsiteMaintenanceHero() {
               </div>
 
               {/* Website Device */}
-              <div className="absolute bottom-[9%] right-[8%] z-20 h-[29%] w-[18%] min-w-[54px] rotate-[8deg] rounded-[9px] border border-white/20 bg-[#080808] p-1.5 shadow-[0_20px_60px_rgba(0,0,0,0.8)] sm:rounded-xl sm:p-2">
-                <div className="h-full overflow-hidden border border-white/[0.07] bg-black p-1.5 sm:p-2">
-                  <div className="mx-auto mb-2 h-1 w-5 rounded-full bg-white/20 sm:w-7" />
+              <div className="absolute bottom-[9%] right-[8%] z-20 h-[29%] w-[18%] min-w-[54px] rotate-[8deg] rounded-card border border-line bg-bg p-1.5 shadow-soft sm:rounded-field sm:p-2">
+                <div className="h-full overflow-hidden border border-line bg-surface p-1.5 sm:p-2 rounded-card">
+                  <div className="mx-auto mb-2 h-1 w-5 rounded-full bg-line sm:w-7" />
 
                   <div className="flex items-center gap-1">
-                    <Globe2 size={9} className="text-[#858D25]" />
-                    <span className="text-[6px] text-white/45">
+                    <Globe2 size={9} className="text-ink" />
+                    <span className="text-caption text-muted">
                       Website
                     </span>
                   </div>
 
-                  <div className="mt-3 h-1.5 w-[75%] bg-white/45" />
-                  <div className="mt-1.5 h-1 w-full bg-white/15" />
-                  <div className="mt-1 h-1 w-[65%] bg-white/15" />
+                  <div className="mt-3 h-1.5 w-[75%] bg-line" />
+                  <div className="mt-1.5 h-1 w-full bg-line" />
+                  <div className="mt-1 h-1 w-[65%] bg-line" />
 
-                  <div className="mt-3 h-7 border border-[#737A1A]/25 bg-[#737A1A]/[0.06] sm:h-10" />
+                  <div className="mt-3 h-7 border border-line bg-bg sm:h-10 rounded-card" />
 
                   <div className="mt-2 grid grid-cols-2 gap-1">
-                    <div className="h-4 border border-white/10" />
-                    <div className="h-4 border border-white/10" />
+                    <div className="h-4 border border-line" />
+                    <div className="h-4 border border-line" />
                   </div>
                 </div>
               </div>
 
               {/* Floating Shield */}
-              <div className="absolute bottom-[8%] right-[32%] z-30 flex h-10 w-10 items-center justify-center border border-[#737A1A]/30 bg-[#080808]/95 shadow-xl backdrop-blur-xl sm:h-12 sm:w-12">
+              <div className="absolute bottom-[8%] right-[32%] z-30 flex h-10 w-10 items-center justify-center border border-bg/20 bg-ink shadow-soft backdrop-blur-xl sm:h-12 sm:w-12 rounded-field">
                 <ShieldCheck
                   size={19}
                   strokeWidth={1.5}
-                  className="text-[#a0a83b]"
+                  className="text-bg/70"
                 />
               </div>
 
               {/* Small Floating Labels */}
-              <div className="absolute left-[6%] top-[42%] z-20 flex items-center gap-2 border border-white/10 bg-black/85 px-2.5 py-2 backdrop-blur-md sm:px-3">
-                <Activity size={12} className="text-[#858D25]" />
-                <span className="text-[7px] uppercase tracking-[0.13em] text-white/50 sm:text-[8px] sm:tracking-[0.16em]">
+              <div className="absolute left-[6%] top-[42%] z-20 flex items-center gap-2 border border-line bg-bg px-2.5 py-2 backdrop-blur-md sm:px-3 rounded-full">
+                <Activity size={12} className="text-ink" />
+                <span className="text-caption text-muted">
                   Active checks
                 </span>
               </div>
 
-              <div className="absolute bottom-[32%] right-[1%] z-20 flex items-center gap-2 border border-white/10 bg-black/85 px-2.5 py-2 backdrop-blur-md sm:px-3">
-                <Zap size={12} className="text-[#858D25]" />
-                <span className="text-[7px] uppercase tracking-[0.13em] text-white/50 sm:text-[8px] sm:tracking-[0.16em]">
+              <div className="absolute bottom-[32%] right-[1%] z-20 flex items-center gap-2 border border-line bg-bg px-2.5 py-2 backdrop-blur-md sm:px-3 rounded-full">
+                <Zap size={12} className="text-ink" />
+                <span className="text-caption text-muted">
                   Performance
                 </span>
               </div>
@@ -656,7 +656,7 @@ export default function WebsiteMaintenanceHero() {
               {/* Faint Index */}
               <span
                 aria-hidden="true"
-                className="absolute bottom-[0%] right-[1%] select-none text-[clamp(5rem,10vw,8rem)] font-semibold leading-none tracking-[-0.12em] text-white/[0.035]"
+                className="absolute bottom-[0%] right-[1%] select-none text-4xl font-semibold text-line"
               >
                 02
               </span>
@@ -665,15 +665,15 @@ export default function WebsiteMaintenanceHero() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-[9px] uppercase tracking-[0.18em] text-white/35 sm:text-[10px] sm:tracking-[0.22em]">
-            Security <span className="px-1.5 text-[#737A1A]">·</span> Updates
-            <span className="px-1.5 text-[#737A1A]">·</span> Optimization
+        <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-caption text-muted">
+            Security <span className="px-1.5 text-muted">·</span> Updates
+            <span className="px-1.5 text-muted">·</span> Optimization
           </span>
 
           <Link
             href="#website-maintenance-types"
-            className="group inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/40 transition-colors hover:text-[#a0a83b] sm:text-[10px] sm:tracking-[0.22em]"
+            className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand"
           >
             Explore maintenance
             <ArrowDown

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   FaWhatsapp,
@@ -6,22 +5,33 @@ import {
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 import { footerGroups } from "@/data/footer";
-
-const whatsappUrl = "https://wa.me/917678289882";
-
-// Replace this with your actual Instagram profile URL.
-const instagramUrl = "https://www.instagram.com/imxcode0102/";
+import type { SiteSettings } from "@/data/settings";
+import { Logo } from "@/components/app/Logo";
+import { whatsappLink } from "@/lib/utils";
 
 // Replace this with the actual deployed India Travel Safari landing page URL.
 const landingPageUrl = "/resources";
 
 
-export default function SiteFooter() {
+export default function SiteFooter({ settings }: { settings: SiteSettings }) {
+  // Social links come from the admin settings; ones without a URL stay hidden
+  const social: Record<string, string> = {
+    Instagram: settings.instagram,
+    LinkedIn: settings.linkedin,
+    Behance: settings.behance,
+  };
+  const groups = footerGroups.map((group) => ({
+    ...group,
+    links: group.links
+      .map((link) => ({ ...link, href: link.href === "#" ? (social[link.label] ?? "") : link.href }))
+      .filter((link) => link.href),
+  }));
+
   return (
-    <footer className="relative overflow-hidden bg-[#050505] text-white">
+    <footer className="app-footer relative overflow-hidden bg-surface text-ink">
       <div className="mx-auto max-w-[1600px] px-6 sm:px-8 lg:px-12 xl:px-16">
         {/* Main footer */}
-        <div className="grid gap-16 border-b border-white/10 py-20 lg:grid-cols-[1.4fr_1fr] lg:py-24">
+        <div className="grid gap-10 border-b border-line py-12 lg:grid-cols-[1.4fr_1fr] lg:py-24">
           {/* Brand */}
           <div>
             <Link
@@ -29,23 +39,17 @@ export default function SiteFooter() {
               className="inline-flex items-center"
               aria-label="IMX Digital Studio home"
             >
-              <Image
-                src="/icons/footer-light-log.png"
-                alt="IMX Digital Studio"
-                width={110}
-                height={40}
-                className="h-10 w-auto object-contain"
-              />
+              <Logo className="-ml-3 h-14 w-auto" />
             </Link>
 
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/45 sm:text-base">
+            <p className="mt-7 max-w-md text-sm leading-7 text-muted sm:text-base">
               A digital studio combining technology, design and creative
               expertise to build meaningful digital experiences.
             </p>
 
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-3 text-sm font-medium text-white transition-colors hover:text-[#737A1A]"
+              className="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-brand transition-colors opacity-100"
             >
               Start a project
               <span
@@ -59,21 +63,21 @@ export default function SiteFooter() {
             {/* Social links */}
             <div className="mt-8 flex items-center gap-3">
               <a
-                href={whatsappUrl}
+                href={whatsappLink(settings.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with IMX Digital Studio on WhatsApp"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg text-ink transition hover:border-muted"
               >
                 <FaWhatsapp size={21} />
               </a>
 
               <a
-                href={instagramUrl}
+                href={settings.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow IMX Digital Studio on Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FCAF45] text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg text-ink transition hover:border-muted"
               >
                 <FaInstagram size={21} />
               </a>
@@ -82,21 +86,21 @@ export default function SiteFooter() {
 
           {/* Footer navigation */}
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-            {footerGroups.map((group) => (
+            {groups.map((group) => (
               <div key={group.title}>
-                <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/35">
+                <p className="mb-3 text-caption font-semibold text-muted">
                   {group.title}
                 </p>
 
                 <nav
                   aria-label={`${group.title} footer links`}
-                  className="flex flex-col items-start gap-3"
+                  className="flex flex-col items-start gap-0.5"
                 >
                   {group.links.map((link) => (
                     <Link
                       key={link.label}
                       href={link.href}
-                      className="text-xs text-white/55 transition-colors hover:text-white sm:text-sm"
+                      className="inline-flex min-h-9 items-center text-sm text-muted transition-colors hover:text-ink sm:text-sm"
                     >
                       {link.label}
                     </Link>
@@ -107,7 +111,7 @@ export default function SiteFooter() {
 
             {/* Featured landing page */}
             <div>
-              <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/35">
+              <p className="mb-3 text-caption font-semibold text-muted">
                 Featured Project
               </p>
 
@@ -115,7 +119,7 @@ export default function SiteFooter() {
                 href={landingPageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-xs text-white/55 transition-colors hover:text-white sm:text-sm"
+                className="group inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-ink sm:text-sm"
               >
                Resources
                 <FaArrowUpRightFromSquare
@@ -129,21 +133,21 @@ export default function SiteFooter() {
 
         {/* Bottom */}
         <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">
+          <p className="text-caption text-muted">
             © {new Date().getFullYear()} IMX Digital Studio
           </p>
 
           <div className="flex items-center gap-5">
             <Link
               href="/privacy-policy"
-              className="text-[10px] uppercase tracking-[0.16em] text-white/45 transition-colors hover:text-white"
+              className="text-caption text-muted transition-colors hover:text-ink"
             >
               Privacy
             </Link>
 
             <Link
               href="/terms"
-              className="text-[10px] uppercase tracking-[0.16em] text-white/45 transition-colors hover:text-white"
+              className="text-caption text-muted transition-colors hover:text-ink"
             >
               Terms
             </Link>

@@ -3,39 +3,13 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 
-import { pricingWebsiteDevelopment } from "@/data/pricing-website-development";
-import { pricingAppDevelopment } from "@/data/pricing-app-development";
-import { pricingEcommerce } from "@/data/pricing-ecommerce";
-import { pricingUiUxGraphic } from "@/data/pricing-ui-ux-graphic";
-import { pricingVideoEditing } from "@/data/pricing-video-editing";
+import type { PricingSet } from "@/lib/db/queries";
 
-type PricingPlansProps = {
-  category: string;
-};
-
-export default function PricingPlans({ category }: PricingPlansProps) {
-  /*
-   * Website Development is the first category.
-   * Other category data files will be connected here
-   * in the next steps.
-   */
-  const pricingData =
-    category === "website-development"
-      ? pricingWebsiteDevelopment
-      : category === "app-development"
-        ? pricingAppDevelopment
-        : category === "ecommerce"
-          ? pricingEcommerce
-          : category === "ui-ux-graphic"
-            ? pricingUiUxGraphic
-            : category === "video-editing"
-              ? pricingVideoEditing
-              : null;
-
-  if (!pricingData) {
+export default function PricingPlans({ pricingData }: { pricingData?: PricingSet }) {
+  if (!pricingData?.plans.length) {
     return (
-      <div className="border border-black/10 bg-white p-10 text-center md:p-16">
-        <p className="text-sm font-medium text-black/50">
+      <div className="border border-line bg-surface p-10 text-center md:p-16 rounded-card">
+        <p className="text-sm font-medium text-muted">
           Pricing for this category is coming next.
         </p>
       </div>
@@ -46,15 +20,15 @@ export default function PricingPlans({ category }: PricingPlansProps) {
     <div>
       {/* Category Heading */}
       <div className="mb-10 max-w-3xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+        <p className="mb-3 text-xs font-semibold text-muted">
           {pricingData.eyebrow}
         </p>
 
-        <h2 className="text-3xl font-semibold tracking-tight text-black md:text-4xl lg:text-5xl">
+        <h2 className="type-title text-ink">
           {pricingData.title}
         </h2>
 
-        <p className="mt-5 text-sm leading-7 text-black/55 md:text-base">
+        <p className="mt-5 text-sm leading-7 text-muted md:text-base">
           {pricingData.description}
         </p>
       </div>
@@ -64,16 +38,16 @@ export default function PricingPlans({ category }: PricingPlansProps) {
         {pricingData.plans.map((plan) => (
           <article
             key={plan.name}
-            className={`relative flex flex-col border ${
+            className={`relative flex flex-col border rounded-card ${
               plan.popular
-                ? "border-[#737A1A] bg-black text-white"
-                : "border-black/10 bg-white text-black"
+                ? "border-ink bg-surface text-ink"
+                : "border-line bg-bg text-ink"
             }`}
           >
             {/* Popular */}
             {plan.popular && (
               <div className="absolute right-5 top-5">
-                <span className="bg-[#737A1A] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white">
+                <span className="bg-bg px-3 py-1.5 text-caption font-bold text-ink rounded-full">
                   Most Popular
                 </span>
               </div>
@@ -83,21 +57,21 @@ export default function PricingPlans({ category }: PricingPlansProps) {
               {/* Plan Header */}
               <div>
                 <p
-                  className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-                    plan.popular ? "text-[#737A1A]" : "text-black/40"
+                  className={`text-xs font-semibold ${
+                    plan.popular ? "text-muted" : "text-muted"
                   }`}
                 >
                   {plan.name}
                 </p>
 
                 <div className="mt-5 flex items-end gap-2">
-                  <span className="text-4xl font-semibold tracking-tight md:text-5xl">
+                  <span className="text-4xl font-semibold md:text-5xl">
                     {plan.price}
                   </span>
 
                   <span
                     className={`mb-1 text-xs ${
-                      plan.popular ? "text-white/40" : "text-black/35"
+                      plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
                     onwards
@@ -106,10 +80,10 @@ export default function PricingPlans({ category }: PricingPlansProps) {
 
                 {/* Delivery */}
                 <div
-                  className={`mt-4 inline-flex border px-3 py-2 text-xs font-medium ${
+                  className={`mt-4 inline-flex border px-3 py-2 text-xs font-medium rounded-full ${
                     plan.popular
-                      ? "border-[#737A1A]/40 bg-[#737A1A]/10 text-[#737A1A]"
-                      : "border-black/10 bg-black/[0.03] text-black/55"
+                      ? "border-line bg-bg text-muted"
+                      : "border-line bg-bg text-muted"
                   }`}
                 >
                   Delivery: {plan.delivery}
@@ -117,7 +91,7 @@ export default function PricingPlans({ category }: PricingPlansProps) {
 
                 <p
                   className={`mt-5 min-h-[72px] text-sm leading-6 ${
-                    plan.popular ? "text-white/60" : "text-black/55"
+                    plan.popular ? "text-muted" : "text-muted"
                   }`}
                 >
                   {plan.description}
@@ -127,18 +101,18 @@ export default function PricingPlans({ category }: PricingPlansProps) {
               {/* Divider */}
               <div
                 className={`my-7 h-px ${
-                  plan.popular ? "bg-white/10" : "bg-black/10"
+                  plan.popular ? "bg-line" : "bg-line"
                 }`}
               />
 
               {/* Features */}
               <div className="flex-1">
                 <p
-                  className={`mb-5 text-xs font-semibold uppercase tracking-[0.15em] ${
-                    plan.popular ? "text-white/35" : "text-black/35"
+                  className={`mb-5 text-xs font-semibold ${
+                    plan.popular ? "text-muted" : "text-muted"
                   }`}
                 >
-                  What's included
+                  What&apos;s included
                 </p>
 
                 <ul className="space-y-3">
@@ -148,10 +122,10 @@ export default function PricingPlans({ category }: PricingPlansProps) {
                       className="flex items-start gap-3 text-sm"
                     >
                       <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center ${
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-field ${
                           plan.popular
-                            ? "bg-[#737A1A] text-white"
-                            : "bg-black text-white"
+                            ? "bg-brand text-on-brand"
+                            : "bg-ink text-bg"
                         }`}
                       >
                         <Check size={12} strokeWidth={2.5} />
@@ -159,7 +133,7 @@ export default function PricingPlans({ category }: PricingPlansProps) {
 
                       <span
                         className={
-                          plan.popular ? "text-white/70" : "text-black/60"
+                          plan.popular ? "text-ink" : "text-muted"
                         }
                       >
                         {feature}
@@ -172,12 +146,12 @@ export default function PricingPlans({ category }: PricingPlansProps) {
               {/* Suitable For */}
               <div
                 className={`mt-8 border-t pt-6 ${
-                  plan.popular ? "border-white/10" : "border-black/10"
+                  plan.popular ? "border-line" : "border-line"
                 }`}
               >
                 <p
-                  className={`mb-3 text-xs font-semibold uppercase tracking-[0.15em] ${
-                    plan.popular ? "text-white/35" : "text-black/35"
+                  className={`mb-3 text-xs font-semibold ${
+                    plan.popular ? "text-muted" : "text-muted"
                   }`}
                 >
                   Suitable for
@@ -187,10 +161,10 @@ export default function PricingPlans({ category }: PricingPlansProps) {
                   {plan.suitableFor.map((item) => (
                     <span
                       key={item}
-                      className={`border px-2.5 py-1.5 text-xs ${
+                      className={`border px-2.5 py-1.5 text-xs rounded-full ${
                         plan.popular
-                          ? "border-white/10 text-white/50"
-                          : "border-black/10 text-black/50"
+                          ? "border-line text-muted"
+                          : "border-line text-muted"
                       }`}
                     >
                       {item}
@@ -202,10 +176,10 @@ export default function PricingPlans({ category }: PricingPlansProps) {
               {/* CTA */}
               <Link
                 href={plan.cta.href}
-                className={`mt-8 flex items-center justify-between px-5 py-4 text-sm font-semibold transition ${
+                className={`mt-8 flex items-center justify-between px-5 py-4 text-sm font-semibold transition rounded-full ${
                   plan.popular
-                    ? "bg-[#737A1A] text-white hover:bg-[#626817]"
-                    : "bg-black text-white hover:bg-[#737A1A]"
+                    ? "bg-brand text-on-brand hover:bg-brand"
+                    : "bg-ink text-bg hover:bg-brand"
                 }`}
               >
                 {plan.cta.label}
@@ -218,8 +192,8 @@ export default function PricingPlans({ category }: PricingPlansProps) {
       </div>
 
       {/* Pricing Note */}
-      <div className="mt-8 border-l-2 border-[#737A1A] pl-5">
-        <p className="text-sm leading-6 text-black/50">
+      <div className="mt-8 border-l-2 border-line pl-5">
+        <p className="text-sm leading-6 text-muted">
           Prices are starting prices. Final pricing depends on project scope,
           functionality, integrations, content, custom requirements and overall
           complexity.

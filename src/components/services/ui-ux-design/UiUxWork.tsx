@@ -1,43 +1,43 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { uiUxWorkProjects } from "@/data/services/ui-ux-design";
+import SmartImage from "@/components/images/SmartImage";
+import { getProjects } from "@/lib/db/queries";
 
-export default function UiUxWork() {
-  const projects = uiUxWorkProjects.slice(0, 3);
+export default async function UiUxWork() {
+  const projects = (await getProjects()).filter((project) => project.service === "UI/UX Design").slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden bg-black text-white">
+    <section className="relative overflow-hidden bg-surface text-ink">
       <div className="mx-auto max-w-[1600px] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
         {/* Header */}
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#737A1A]" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/40">
+              <span className="text-caption font-semibold text-muted">
                 Selected Work
               </span>
             </div>
 
-            <p className="mt-7 max-w-sm text-sm leading-6 text-white/40">
+            <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
               A selection of digital experiences where structure, interface
               and visual direction come together.
             </p>
           </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="max-w-4xl text-[clamp(2.5rem,5vw,5.4rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
+            <h2 className="type-title max-w-4xl">
               Interfaces with
               <br />
-              <span className="text-[#737A1A]">
+              <span className="text-muted">
                 something to say.
               </span>
             </h2>
 
             <Link
               href="/work"
-              className="group hidden shrink-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white sm:flex"
+              className="group hidden shrink-0 items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink sm:flex"
             >
               View all work
               <ArrowUpRight
@@ -60,26 +60,20 @@ export default function UiUxWork() {
               >
                 <article>
                   {/* Project visual */}
-                  <div className="relative aspect-[1.15] overflow-hidden border border-white/10 bg-[#090909]">
+                  <div className="relative aspect-[1.15] overflow-hidden border border-bg/20 bg-ink rounded-card">
                     {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                      />
+                      <SmartImage src={project.image} alt={project.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 1023px) 100vw, 33vw" />
                     ) : (
-                      <div className="absolute inset-0 bg-[linear-gradient(135deg,#111,#050505)]" />
+                      <div className="absolute inset-0 bg-surface" />
                     )}
 
-                    <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/15" />
+                    <div className="absolute inset-0 bg-scrim/0 transition-colors duration-500 group-hover:bg-scrim/15" />
 
-                    <span className="absolute left-5 top-5 text-[9px] font-medium tracking-[0.2em] text-white/60">
+                    <span className="absolute left-5 top-5 text-caption font-medium text-bg">
                       0{index + 1}
                     </span>
 
-                    <span className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-white/15 bg-black/30 backdrop-blur-sm transition-all duration-300 group-hover:border-[#737A1A] group-hover:bg-[#737A1A] group-hover:text-black">
+                    <span className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-bg/20 bg-bg/15 backdrop-blur-sm transition-all duration-300 group-hover:border-muted group-hover:bg-ink group-hover:text-bg rounded-field">
                       <ArrowUpRight
                         size={16}
                         strokeWidth={1.5}
@@ -89,30 +83,30 @@ export default function UiUxWork() {
                   </div>
 
                   {/* Meta */}
-                  <div className="mt-5 border-t border-white/10 pt-4">
+                  <div className="mt-5 border-t border-line pt-4">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="text-[9px] uppercase tracking-[0.2em] text-[#737A1A]">
+                        <span className="text-caption text-brand">
                           {project.category}
                         </span>
 
-                        <span className="h-1 w-1 rounded-full bg-white/20" />
+                        <span className="h-1 w-1 rounded-full bg-muted" />
 
-                        <span className="text-[9px] uppercase tracking-[0.2em] text-white/30">
+                        <span className="text-caption text-muted">
                           {project.year}
                         </span>
                       </div>
 
-                      <span className="text-[9px] uppercase tracking-[0.16em] text-white/25">
+                      <span className="text-caption text-muted">
                         {project.role}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-[#737A1A] sm:text-2xl">
+                    <h3 className="type-headline mt-3 transition-colors duration-300">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2 max-w-sm text-sm leading-6 text-white/40">
+                    <p className="mt-2 max-w-sm text-sm leading-6 text-muted">
                       {project.description}
                     </p>
                   </div>
@@ -122,7 +116,7 @@ export default function UiUxWork() {
                     {project.technologies.slice(0, 4).map((technology) => (
                       <span
                         key={technology}
-                        className="border border-white/10 px-2.5 py-1 text-[8px] uppercase tracking-[0.14em] text-white/35"
+                        className="border border-line px-2.5 py-1 text-caption text-muted rounded-full"
                       >
                         {technology}
                       </span>
@@ -133,28 +127,28 @@ export default function UiUxWork() {
             ))}
           </div>
         ) : (
-          <div className="mt-14 overflow-hidden border border-white/10 bg-[#090909]">
+          <div className="mt-14 overflow-hidden border border-line bg-bg rounded-card">
             <div className="relative flex min-h-[360px] items-center justify-center px-6 py-16 text-center sm:min-h-[420px]">
               {/* Decorative elements */}
-              <div className="pointer-events-none absolute left-[10%] top-[18%] h-24 w-24 rounded-full border border-[#737A1A]/20" />
+              <div className="pointer-events-none absolute left-[10%] top-[18%] h-24 w-24 rounded-full border border-line" />
 
-              <div className="pointer-events-none absolute bottom-[14%] right-[10%] h-32 w-32 rounded-full border border-white/10" />
+              <div className="pointer-events-none absolute bottom-[14%] right-[10%] h-32 w-32 rounded-full border border-line" />
 
-              <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04]" />
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
 
               <div className="relative z-10 max-w-xl">
-                <span className="inline-flex border border-[#737A1A]/40 bg-[#737A1A]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+                <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
                   Coming Soon
                 </span>
 
-                <h3 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
+                <h3 className="type-headline mt-6 text-ink">
                   Our UI/UX work
-                  <span className="block text-[#737A1A]">
+                  <span className="block text-muted">
                     is on the way.
                   </span>
                 </h3>
 
-                <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-white/40 sm:text-base">
+                <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
                   We’re currently preparing a selection of UI/UX design
                   projects and digital experiences. Check back soon to explore
                   the work.
@@ -162,7 +156,7 @@ export default function UiUxWork() {
 
                 <Link
                   href="/work"
-                  className="group mt-8 inline-flex items-center gap-2 bg-[#737A1A] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#858C20]"
+                  className="group mt-8 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand rounded-full"
                 >
                   Explore our work
 
@@ -180,7 +174,7 @@ export default function UiUxWork() {
         <div className="mt-8 sm:hidden">
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
+            className="group inline-flex items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink"
           >
             View all work
 
@@ -193,8 +187,8 @@ export default function UiUxWork() {
         </div>
 
         {/* Closing statement */}
-        <div className="mt-14 border-t border-white/10 pt-6">
-          <p className="max-w-3xl text-xl font-medium leading-8 tracking-[-0.025em] text-white/70 sm:text-2xl">
+        <div className="mt-14 border-t border-line pt-6">
+          <p className="max-w-3xl text-xl font-medium leading-8 text-ink sm:text-2xl">
             The strongest interfaces do more than look good. They give people
             confidence about what to do next.
           </p>

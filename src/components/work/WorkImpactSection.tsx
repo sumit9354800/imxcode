@@ -5,7 +5,7 @@ export default function WorkImpactSection() {
   return (
     <section
       id="work-impact"
-      className="relative overflow-hidden bg-white text-black"
+      className="relative overflow-hidden bg-bg text-ink"
     >
       {/* =====================================================
           EDITORIAL BACKGROUND
@@ -17,17 +17,17 @@ export default function WorkImpactSection() {
       >
         {/* Huge background word */}
 
-        <div className="absolute -bottom-8 left-[-2%] select-none text-[18vw] font-semibold leading-none tracking-[-0.1em] text-black/[0.025]">
+        <div className="absolute -bottom-8 left-[-2%] select-none text-4xl font-semibold text-line">
           IMPACT
         </div>
 
         {/* Olive glow */}
 
-        <div className="absolute -right-40 top-1/3 h-[500px] w-[500px] rounded-full bg-[#737A1A]/[0.07] blur-[150px]" />
+        
 
         {/* Technical vertical line */}
 
-        <div className="absolute right-[12%] top-0 hidden h-full w-px bg-black/[0.035] lg:block" />
+        <div className="absolute right-[12%] top-0 hidden h-full w-px bg-line lg:block" />
       </div>
 
       <div className="relative mx-auto max-w-[1600px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28 xl:px-16">
@@ -40,17 +40,17 @@ export default function WorkImpactSection() {
 
           <div className="flex items-start gap-4">
             <div className="flex flex-col items-center gap-2">
-              <span className="h-8 w-px bg-[#737A1A]" />
+              <span className="h-8 w-px bg-line" />
 
-              <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-muted" />
             </div>
 
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#737A1A] sm:text-[10px]">
+              <p className="text-caption font-semibold text-muted">
                 Work in numbers
               </p>
 
-              <p className="mt-5 max-w-xs text-sm leading-6 text-black/45">
+              <p className="mt-5 max-w-xs text-sm leading-6 text-muted">
                 The work is visual.
                 <br />
                 The impact goes deeper.
@@ -61,9 +61,9 @@ export default function WorkImpactSection() {
           {/* Heading */}
 
           <div>
-            <h2 className="max-w-5xl text-[clamp(2.8rem,5.5vw,6.5rem)] font-semibold leading-[0.86] tracking-[-0.075em]">
+            <h2 className="type-title max-w-5xl">
               Built to perform.
-              <span className="block text-[#737A1A]">
+              <span className="block text-muted">
                 Designed to matter.
               </span>
             </h2>
@@ -74,7 +74,7 @@ export default function WorkImpactSection() {
             IMPACT METRICS
         ====================================================== */}
 
-        <div className="mt-16 border-y border-black/10 lg:mt-24">
+        <div className="mt-16 border-y border-line lg:mt-24">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4">
             {workImpactItems.map((item, index) => {
               const Icon = item.icon;
@@ -82,20 +82,9 @@ export default function WorkImpactSection() {
               return (
                 <article
                   key={item.label}
-                  className={`
-                    group
-                    relative
-                    min-w-0
-                    px-0
-                    py-8
-                    sm:px-7
-                    sm:py-10
-                    lg:px-8
-                    lg:py-12
-                    xl:px-10
-                    ${
+                  className={` group relative min-w-0 px-0 py-8 sm:px-7 sm:py-10 lg:px-8 lg:py-12 xl:px-10 ${
                       index !== 0
-                        ? "border-t border-black/10 sm:border-t-0 sm:border-l"
+                        ? "border-t border-line sm:border-t-0 sm:border-l"
                         : ""
                     }
                     ${
@@ -108,41 +97,41 @@ export default function WorkImpactSection() {
                   {/* Index */}
 
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[8px] tracking-[0.2em] text-black/30">
+                    <span className="text-caption text-muted">
                       0{index + 1}
                     </span>
 
                     <Icon
                       size={15}
                       strokeWidth={1.4}
-                      className="text-black/25 transition-all duration-500 group-hover:rotate-45 group-hover:text-[#737A1A]"
+                      className="text-muted transition-all duration-500 group-hover:rotate-45 group-hover:text-ink"
                     />
                   </div>
 
                   {/* Label */}
 
-                  <p className="mt-10 text-[8px] font-semibold uppercase tracking-[0.25em] text-[#737A1A]">
+                  <p className="mt-10 text-caption font-semibold text-muted">
                     {item.label}
                   </p>
 
                   {/* Big Number */}
 
-                  <p className="mt-3 whitespace-nowrap text-[clamp(3.2rem,5vw,5.8rem)] font-semibold leading-none tracking-[-0.09em] transition-all duration-500 group-hover:translate-x-1 group-hover:text-[#737A1A]">
+                  <p className="mt-3 whitespace-nowrap text-4xl font-semibold transition-all duration-500 group-hover:translate-x-1 group-hover:text-ink">
                     {item.value}
                   </p>
 
                   {/* Description */}
 
-                  <p className="mt-5 max-w-xs text-xs leading-6 text-black/45 sm:text-sm">
+                  <p className="mt-5 max-w-xs text-xs leading-6 text-muted sm:text-sm">
                     {item.description}
                   </p>
 
                   {/* Bottom indicator */}
 
                   <div className="mt-8 flex items-center gap-2">
-                    <span className="h-px w-5 bg-black/20 transition-all duration-500 group-hover:w-10 group-hover:bg-[#737A1A]" />
+                    <span className="h-px w-5 bg-line transition-all duration-500 group-hover:w-10 group-hover:bg-ink" />
 
-                    <span className="h-1 w-1 rounded-full bg-black/20 group-hover:bg-[#737A1A]" />
+                    <span className="h-1 w-1 rounded-full bg-muted group-hover:bg-ink" />
                   </div>
                 </article>
               );
@@ -156,13 +145,13 @@ export default function WorkImpactSection() {
 
         <div className="mt-12 flex flex-col gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[8px] font-semibold uppercase tracking-[0.3em] text-[#737A1A]">
+            <p className="text-caption font-semibold text-muted">
               Beyond the interface
             </p>
 
-            <p className="mt-4 max-w-3xl text-2xl font-medium leading-[1.05] tracking-[-0.05em] sm:text-3xl lg:text-4xl">
+            <p className="mt-4 max-w-3xl text-2xl font-medium sm:text-3xl lg:text-4xl">
               Every pixel has a purpose.
-              <span className="text-black/35">
+              <span className="text-muted">
                 {" "}
                 Every system has a reason.
               </span>
@@ -173,11 +162,11 @@ export default function WorkImpactSection() {
 
           <a
             href="/contact"
-            className="group flex w-fit items-center gap-4 border-b border-black/20 pb-2 text-xs font-medium transition-colors duration-300 hover:border-[#737A1A] hover:text-[#737A1A]"
+            className="group flex w-fit items-center gap-4 border-b border-line pb-2 text-xs font-medium transition-colors duration-300 hover:border-muted hover:text-brand"
           >
             Work with IMX
 
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-white transition-all duration-300 group-hover:bg-[#737A1A]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-bg transition-all duration-300 group-hover:bg-ink">
               <ArrowUpRight
                 size={13}
                 strokeWidth={1.6}
@@ -191,12 +180,12 @@ export default function WorkImpactSection() {
             TECHNICAL FOOTER
         ====================================================== */}
 
-        <div className="mt-10 flex items-center justify-between border-t border-black/10 pt-4">
-          <span className="font-mono text-[7px] uppercase tracking-[0.25em] text-black/25">
+        <div className="mt-10 flex items-center justify-between border-t border-line pt-4">
+          <span className="text-caption text-muted">
             IMX / Performance System
           </span>
 
-          <span className="font-mono text-[7px] uppercase tracking-[0.25em] text-black/25">
+          <span className="text-caption text-muted">
             Data · Design · Impact
           </span>
         </div>

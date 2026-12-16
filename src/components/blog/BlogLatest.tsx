@@ -1,12 +1,14 @@
 "use client";
 
+import SmartImage from "@/components/images/SmartImage";
+import { blogImageKey } from "@/lib/images";
 import Link from "next/link";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { blogPosts } from "@/data/blog";
+import { featuredBlogPost } from "@/data/blog-featured";
 import { blogCategories } from "@/data/blog-categories";
-import Image from "next/image";
 
 export default function BlogLatest() {
   const [activeCategory, setActiveCategory] =
@@ -14,29 +16,29 @@ export default function BlogLatest() {
 
   const filteredPosts = useMemo(() => {
     if (activeCategory === "All") {
-      return blogPosts.filter((post) => !post.featured);
+      return blogPosts.filter((post) => post.id !== featuredBlogPost.id);
     }
 
     return blogPosts.filter(
-      (post) => post.category === activeCategory && !post.featured,
+      (post) => post.category === activeCategory && post.id !== featuredBlogPost.id,
     );
   }, [activeCategory]);
 
   return (
-    <section className="bg-white px-6 py-20 md:px-10 lg:px-16 lg:py-28">
+    <section className="bg-bg px-6 py-20 md:px-10 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+          <p className="mb-4 text-xs font-semibold text-muted">
             Latest Articles
           </p>
 
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-black md:text-5xl">
+            <h2 className="type-title max-w-2xl text-ink">
               Ideas worth exploring.
             </h2>
 
-            <p className="max-w-md text-sm leading-6 text-black/45">
+            <p className="max-w-md text-sm leading-6 text-muted">
               Practical thoughts on technology, design, business and building
               better digital experiences.
             </p>
@@ -44,7 +46,7 @@ export default function BlogLatest() {
         </div>
 
         {/* Category Tabs */}
-        <div className="mb-12 overflow-x-auto border-b border-black/10">
+        <div className="mb-12 overflow-x-auto border-b border-line">
           <div className="flex min-w-max">
             {blogCategories.map((category) => {
               const isActive = activeCategory === category;
@@ -55,13 +57,13 @@ export default function BlogLatest() {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   className={`relative px-5 py-4 text-sm font-medium transition md:px-6 ${
-                    isActive ? "text-black" : "text-black/35 hover:text-black"
+                    isActive ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   {category}
 
                   {isActive && (
-                    <span className="absolute bottom-[-1px] left-0 h-0.5 w-full bg-[#737A1A]" />
+                    <span className="absolute bottom-[-1px] left-0 h-0.5 w-full bg-ink" />
                   )}
                 </button>
               );
@@ -75,39 +77,19 @@ export default function BlogLatest() {
             {filteredPosts.map((post) => (
               <article
                 key={post.id}
-                className="group flex flex-col border border-black/10 bg-[#f5f5f0] transition hover:border-black/20"
+                className="group flex flex-col overflow-hidden border border-line bg-bg transition hover:border-muted rounded-card"
               >
                 {/* Image / Visual */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 opacity-[0.12]"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)",
-                      backgroundSize: "45px 45px",
-                    }}
-                  />
-
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative h-20 w-20 md:h-28 md:w-28">
-                      <Image
-                        src="/icons/favicon-light.png"
-                        alt="IMX Digital Studio logo"
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  <span className="absolute left-5 top-5 bg-[#737A1A] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                <div className="relative aspect-[16/10] overflow-hidden bg-bg">
+                  <SmartImage slot={blogImageKey[post.id]} alt={post.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, 33vw" />
+                  <span className="absolute left-5 top-5 bg-surface px-3 py-1.5 text-caption font-semibold text-ink rounded-full">
                     {post.category}
                   </span>
                 </div>
 
                 {/* Content */}
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2 text-xs text-black/35">
+                  <div className="flex items-center gap-2 text-xs text-muted">
                     <span>{post.date}</span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
@@ -116,17 +98,17 @@ export default function BlogLatest() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-semibold leading-tight tracking-tight text-black transition group-hover:text-[#737A1A]">
+                  <h3 className="type-headline mt-4 text-ink transition">
                     {post.title}
                   </h3>
 
-                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-black/50">
+                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted">
                     {post.excerpt}
                   </p>
 
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="mt-7 flex items-center gap-2 text-sm font-semibold text-black transition hover:text-[#737A1A]"
+                    className="mt-7 flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-brand"
                   >
                     Read article
                     <ArrowUpRight size={16} />
@@ -136,8 +118,8 @@ export default function BlogLatest() {
             ))}
           </div>
         ) : (
-          <div className="border border-black/10 bg-[#f5f5f0] px-6 py-16 text-center">
-            <p className="text-sm text-black/45">
+          <div className="border border-line bg-surface px-6 py-16 text-center rounded-card">
+            <p className="text-sm text-muted">
               More articles in this category are coming soon.
             </p>
           </div>

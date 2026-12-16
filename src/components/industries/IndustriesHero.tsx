@@ -59,7 +59,7 @@ export default function IndustriesHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[760px] overflow-hidden bg-black text-white">
+    <section className="relative min-h-[760px] overflow-hidden bg-surface text-ink">
       {/* =========================================================
           BACKGROUND
       ========================================================== */}
@@ -69,12 +69,12 @@ export default function IndustriesHero() {
         <div className="absolute inset-0 industries-grid opacity-[0.16]" />
 
         {/* Radial atmosphere */}
-        <div className="absolute left-[65%] top-[45%] h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#737A1A]/[0.08] blur-[130px]" />
+        
 
-        <div className="absolute left-[75%] top-[15%] h-[260px] w-[260px] rounded-full bg-[#737A1A]/[0.05] blur-[100px]" />
+        
 
         {/* Vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,#000_82%)]" />
+        <div className="absolute inset-0 bg-surface" />
       </div>
 
       {/* =========================================================
@@ -90,20 +90,20 @@ export default function IndustriesHero() {
           <div className="relative z-20 max-w-2xl">
             {/* Eyebrow */}
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#737A1A]" />
+              <span className="h-px w-10 bg-line" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-white/50">
+              <span className="text-caption font-semibold text-muted">
                 Industries We Transform
               </span>
             </div>
 
             {/* Heading */}
-            <h1 className="text-5xl font-semibold leading-[0.95] tracking-[-0.045em] sm:text-6xl lg:text-[76px]">
+            <h1 className="type-large-title">
               {industriesHero.title}
             </h1>
 
             {/* Description */}
-            <p className="mt-8 max-w-xl text-base leading-7 text-white/55 sm:text-lg">
+            <p className="mt-8 max-w-xl text-base leading-7 text-muted sm:text-lg">
               {industriesHero.description}
             </p>
 
@@ -112,7 +112,7 @@ export default function IndustriesHero() {
   {/* Primary CTA */}
   <Link
     href={industriesHero.primaryAction.href}
-    className="group inline-flex items-center gap-3 rounded-full bg-[#737A1A] px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:bg-[#858D20]"
+    className="group inline-flex items-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-medium text-on-brand transition-all duration-300 hover:bg-brand"
   >
     {industriesHero.primaryAction.label}
 
@@ -126,7 +126,7 @@ export default function IndustriesHero() {
   {/* Secondary CTA */}
   <Link
     href={industriesHero.secondaryAction.href}
-    className="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-6 py-3.5 text-sm font-medium text-white/70 backdrop-blur-sm transition-all duration-300 hover:border-[#737A1A]/40 hover:bg-[#737A1A]/10 hover:text-white"
+    className="group inline-flex items-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink backdrop-blur-sm transition-all duration-300 hover:border-muted hover:bg-bg hover:text-on-brand"
   >
     {industriesHero.secondaryAction.label}
 
@@ -139,24 +139,24 @@ export default function IndustriesHero() {
 </div>
 
             {/* Bottom metadata */}
-            <div className="mt-16 flex gap-10 border-t border-white/10 pt-6">
+            <div className="mt-16 flex gap-10 border-t border-line pt-6">
               <div>
-                <p className="text-xl font-medium text-white">04</p>
-                <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-white/30">
+                <p className="text-xl font-medium text-ink">04</p>
+                <p className="mt-1 text-caption text-muted">
                   Core Industries
                 </p>
               </div>
 
               <div>
-                <p className="text-xl font-medium text-white">360°</p>
-                <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-white/30">
+                <p className="text-xl font-medium text-ink">360°</p>
+                <p className="mt-1 text-caption text-muted">
                   Digital Solutions
                 </p>
               </div>
 
               <div>
-                <p className="text-xl font-medium text-white">IMX</p>
-                <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-white/30">
+                <p className="text-xl font-medium text-ink">IMX</p>
+                <p className="mt-1 text-caption text-muted">
                   Digital Studio
                 </p>
               </div>
@@ -189,14 +189,14 @@ export default function IndustriesHero() {
               ================================================== */}
 
               <div
-                className="absolute left-1/2 top-1/2 h-[430px] w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-[38px] border border-white/[0.06]"
+                className="absolute left-1/2 top-1/2 h-[430px] w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-card border border-line"
                 style={{
                   transform: "translate(-50%, -50%) rotate(18deg)",
                 }}
               />
 
               <div
-                className="absolute left-1/2 top-1/2 h-[370px] w-[370px] -translate-x-1/2 -translate-y-1/2 rounded-[32px] border border-[#737A1A]/10"
+                className="absolute left-1/2 top-1/2 h-[370px] w-[370px] -translate-x-1/2 -translate-y-1/2 rounded-card border border-line"
                 style={{
                   transform: "translate(-50%, -50%) rotate(-18deg)",
                 }}
@@ -206,11 +206,11 @@ export default function IndustriesHero() {
                   CONNECTING LINES
               ================================================== */}
 
-              <div className="absolute left-[23%] top-[28%] h-px w-[55%] origin-left rotate-[24deg] bg-gradient-to-r from-transparent via-[#737A1A]/40 to-transparent" />
+              <div className="absolute left-[23%] top-[28%] h-px w-[55%] origin-left rotate-[24deg] bg-gradient-to-r from-transparent via-line to-transparent" />
 
-              <div className="absolute left-[26%] top-[69%] h-px w-[50%] origin-left rotate-[-23deg] bg-gradient-to-r from-transparent via-[#737A1A]/35 to-transparent" />
+              <div className="absolute left-[26%] top-[69%] h-px w-[50%] origin-left rotate-[-23deg] bg-gradient-to-r from-transparent via-line to-transparent" />
 
-              <div className="absolute left-[48%] top-[24%] h-[280px] w-px rotate-[18deg] bg-gradient-to-b from-transparent via-[#737A1A]/25 to-transparent" />
+              <div className="absolute left-[48%] top-[24%] h-[280px] w-px rotate-[18deg] bg-gradient-to-b from-transparent via-line to-transparent" />
 
               {/* =================================================
                   CENTRAL CORE
@@ -223,30 +223,30 @@ export default function IndustriesHero() {
                 }}
               >
                 {/* outer glow */}
-                <div className="absolute inset-[-60px] rounded-full bg-[#737A1A]/10 blur-[60px]" />
+                
 
                 {/* rotating ring */}
-                <div className="absolute inset-0 animate-industry-ring rounded-full border border-[#737A1A]/30" />
+                <div className="absolute inset-0 animate-industry-ring rounded-full border border-line" />
 
-                <div className="absolute inset-[18px] rounded-full border border-white/[0.07]" />
+                <div className="absolute inset-[18px] rounded-full border border-line" />
 
                 {/* dotted ring */}
-                <div className="absolute inset-[32px] rounded-full border border-dashed border-[#737A1A]/25" />
+                <div className="absolute inset-[32px] rounded-full border border-dashed border-line" />
 
                 {/* Core sphere */}
-                <div className="absolute left-1/2 top-1/2 h-[118px] w-[118px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#737A1A]/30 via-black to-black shadow-[0_0_80px_rgba(115,122,26,0.25)]">
-                  <div className="absolute inset-[8px] rounded-full border border-[#737A1A]/30" />
+                <div className="absolute left-1/2 top-1/2 h-[118px] w-[118px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-line via-surface to-surface shadow-soft">
+                  <div className="absolute inset-[8px] rounded-full border border-line" />
 
-                  <div className="absolute inset-[22px] rounded-full bg-[#737A1A]/10 blur-xl" />
+                  <div className="absolute inset-[22px] rounded-full bg-bg blur-xl" />
 
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="relative flex h-16 w-16 items-center justify-center">
-                      <div className="absolute inset-0 rotate-45 border border-[#737A1A]/60 bg-[#737A1A]/10" />
+                      <div className="absolute inset-0 rotate-45 border border-line bg-bg" />
 
                       <Sparkles
                         size={22}
                         strokeWidth={1.5}
-                        className="relative z-10 text-[#A5AC42]"
+                        className="relative z-10 text-ink"
                       />
                     </div>
                   </div>
@@ -254,11 +254,11 @@ export default function IndustriesHero() {
 
                 {/* Core label */}
                 <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-white/60">
+                  <p className="text-caption font-semibold text-muted">
                     IMX DIGITAL
                   </p>
 
-                  <p className="mt-1 text-[8px] uppercase tracking-[0.25em] text-[#737A1A]">
+                  <p className="mt-1 text-caption text-muted">
                     Connected Ecosystem
                   </p>
                 </div>
@@ -276,45 +276,45 @@ export default function IndustriesHero() {
                     key={industry.title}
                     className={`absolute ${industry.className}`}
                   >
-                    <div className="industry-card group relative w-[185px] rounded-2xl border border-white/[0.10] bg-white/[0.045] p-5 backdrop-blur-xl">
+                    <div className="industry-card group relative w-[185px] rounded-card border border-line bg-bg p-5 backdrop-blur-xl">
                       {/* top light */}
-                      <div className="absolute left-5 right-5 top-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/60 to-transparent" />
+                      <div className="absolute left-5 right-5 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
 
                       {/* icon */}
                       <div className="mb-5 flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#737A1A]/25 bg-[#737A1A]/10">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-field border border-line bg-surface">
                           <Icon
                             size={18}
                             strokeWidth={1.5}
-                            className="text-[#9DA53A]"
+                            className="text-ink"
                           />
                         </div>
 
-                        <span className="text-[8px] tracking-[0.25em] text-white/20">
+                        <span className="text-caption text-muted">
                           0{index + 1}
                         </span>
                       </div>
 
                       {/* text */}
-                      <p className="text-sm font-medium text-white/90">
+                      <p className="text-sm font-medium text-ink">
                         {industry.title}
                       </p>
 
-                      <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/30">
+                      <p className="mt-1 text-caption text-muted">
                         {industry.subtitle}
                       </p>
 
                       {/* mini signal */}
                       <div className="mt-5 flex items-center gap-1.5">
-                        <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
-                        <span className="h-px w-8 bg-white/10" />
-                        <span className="text-[7px] uppercase tracking-[0.2em] text-white/20">
+                        <span className="h-1 w-1 rounded-full bg-muted" />
+                        <span className="h-px w-8 bg-line" />
+                        <span className="text-caption text-muted">
                           Active
                         </span>
                       </div>
 
                       {/* hover glow */}
-                      <div className="absolute inset-0 -z-10 rounded-2xl bg-[#737A1A]/10 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
+                      <div className="absolute inset-0 -z-10 rounded-card bg-surface opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
                     </div>
                   </div>
                 );
@@ -324,32 +324,32 @@ export default function IndustriesHero() {
                   DATA NODES
               ================================================== */}
 
-              <span className="absolute left-[18%] top-[49%] h-1.5 w-1.5 animate-industry-pulse rounded-full bg-[#737A1A]" />
+              <span className="absolute left-[18%] top-[49%] h-1.5 w-1.5 animate-industry-pulse rounded-full bg-muted" />
 
-              <span className="absolute right-[19%] top-[47%] h-1 w-1 rounded-full bg-white/50" />
+              <span className="absolute right-[19%] top-[47%] h-1 w-1 rounded-full bg-muted" />
 
-              <span className="absolute left-[48%] top-[13%] h-1 w-1 rounded-full bg-[#737A1A]" />
+              <span className="absolute left-[48%] top-[13%] h-1 w-1 rounded-full bg-muted" />
 
-              <span className="absolute bottom-[18%] left-[48%] h-1.5 w-1.5 animate-industry-pulse rounded-full bg-[#737A1A]" />
+              <span className="absolute bottom-[18%] left-[48%] h-1.5 w-1.5 animate-industry-pulse rounded-full bg-muted" />
 
               {/* =================================================
                   TECH LABELS
               ================================================== */}
 
               <div className="absolute left-[8%] top-[13%] hidden sm:block">
-                <p className="text-[8px] uppercase tracking-[0.3em] text-white/20">
+                <p className="text-caption text-muted">
                   INDUSTRY / 001
                 </p>
               </div>
 
               <div className="absolute bottom-[10%] right-[7%] hidden sm:block text-right">
-                <p className="text-[8px] uppercase tracking-[0.3em] text-white/20">
+                <p className="text-caption text-muted">
                   SYSTEM / ONLINE
                 </p>
 
                 <div className="mt-2 flex items-center justify-end gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
-                  <span className="text-[7px] uppercase tracking-[0.25em] text-[#737A1A]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                  <span className="text-caption text-muted">
                     Connected
                   </span>
                 </div>

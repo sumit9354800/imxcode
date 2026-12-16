@@ -10,8 +10,8 @@ import {
 } from "@react-three/drei";
 import * as THREE from "three";
 
-const OLIVE = "#737A1A";
-const OLIVE_LIGHT = "#a9b05a";
+const OLIVE = "#8b8b80";
+const OLIVE_LIGHT = "#c9c9bf";
 
 type Block = { x: number; y: number; w: number; h: number };
 
@@ -29,7 +29,7 @@ function Panel({
     <group position={[0, 0, z]}>
       <RoundedBox args={[3.4, 2.3, 0.06]} radius={0.07} smoothness={4}>
         <meshStandardMaterial
-          color="#14150f"
+          color="#f2f1ea"
           metalness={0.55}
           roughness={0.35}
           transparent
@@ -51,7 +51,7 @@ function Panel({
         <mesh key={i} position={[b.x, b.y, 0.04]}>
           <boxGeometry args={[b.w, b.h, 0.02]} />
           <meshStandardMaterial
-            color={i % 3 === 0 ? OLIVE : "#2a2c20"}
+            color={i % 3 === 0 ? OLIVE : "#d8d7cd"}
             emissive={i % 3 === 0 ? OLIVE : "#000000"}
             emissiveIntensity={i % 3 === 0 ? 0.2 : 0}
             roughness={0.5}

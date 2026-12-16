@@ -32,37 +32,37 @@ export default function UiUxTypes() {
   return (
     <section
       id="ui-ux-types"
-      className="relative overflow-hidden bg-white text-black"
+      className="relative overflow-hidden bg-bg text-ink"
     >
       <div className="mx-auto max-w-[1600px] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
         {/* Header */}
         <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#737A1A]" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-black/45">
+              <span className="text-caption font-semibold text-muted">
                 What We Design
               </span>
             </div>
 
-            <p className="mt-7 max-w-sm text-sm leading-6 text-black/50">
+            <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
               From a focused interface to an entire product experience, we
               design around the people who will actually use it.
             </p>
           </div>
 
-          <h2 className="max-w-5xl text-[clamp(2.5rem,5vw,5.4rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          <h2 className="type-title max-w-5xl">
             Every interface has
             <br />
-            <span className="text-[#737A1A]">a job to do.</span>
+            <span className="text-muted">a job to do.</span>
           </h2>
         </div>
 
         {/* Main */}
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           {/* Selector */}
-          <div className="border-t border-black/10">
+          <div className="border-t border-line">
             {uiUxTypes.map((type, index) => {
               const active = index === activeIndex;
 
@@ -71,21 +71,21 @@ export default function UiUxTypes() {
                   key={type.number}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className="group flex w-full items-center gap-5 border-b border-black/10 py-6 text-left"
+                  className="group flex w-full items-center gap-5 border-b border-line py-6 text-left"
                 >
                   <span
-                    className={`text-[10px] font-medium tracking-[0.18em] transition-colors ${
-                      active ? "text-[#737A1A]" : "text-black/25"
+                    className={`text-caption font-medium transition-colors ${
+                      active ? "text-brand" : "text-muted"
                     }`}
                   >
                     {type.number}
                   </span>
 
                   <span
-                    className={`flex-1 text-lg font-medium tracking-[-0.025em] transition-all duration-300 sm:text-xl ${
+                    className={`flex-1 text-lg font-medium transition-all duration-300 sm:text-xl ${
                       active
-                        ? "translate-x-2 text-black"
-                        : "text-black/45 group-hover:translate-x-1 group-hover:text-black"
+                        ? "translate-x-2 text-ink"
+                        : "text-muted group-hover:translate-x-1 group-hover:text-ink"
                     }`}
                   >
                     {type.title}
@@ -94,8 +94,8 @@ export default function UiUxTypes() {
                   <span
                     className={`h-2 w-2 rounded-full transition-all duration-300 ${
                       active
-                        ? "scale-100 bg-[#737A1A]"
-                        : "scale-50 bg-black/15 group-hover:scale-75"
+                        ? "scale-100 bg-muted"
+                        : "scale-50 bg-muted group-hover:scale-75"
                     }`}
                   />
                 </button>
@@ -104,84 +104,78 @@ export default function UiUxTypes() {
           </div>
 
           {/* Design preview */}
-          <div className="relative min-h-[500px] overflow-hidden bg-black text-white">
+          <div className="relative min-h-[500px] overflow-hidden bg-surface text-ink">
             {/* Grid */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:52px_52px]"
-            />
+            
 
-            <div
-              aria-hidden="true"
-              className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#737A1A]/10 blur-[100px]"
-            />
+            
 
             <div className="relative flex min-h-[500px] flex-col justify-between p-7 sm:p-10 lg:p-12">
               {/* Top */}
               <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center border border-[#737A1A]/30 bg-[#737A1A]/10 text-[#737A1A]">
+                <div className="flex h-12 w-12 items-center justify-center border border-line bg-bg text-ink rounded-field">
                   <ActiveIcon size={21} strokeWidth={1.5} />
                 </div>
 
-                <span className="text-6xl font-semibold tracking-[-0.07em] text-white/[0.05] sm:text-8xl">
+                <span className="text-6xl font-semibold text-line sm:text-8xl">
                   {activeType.number}
                 </span>
               </div>
 
               {/* Content */}
               <div className="mt-12">
-                <span className="text-[9px] font-medium uppercase tracking-[0.25em] text-[#737A1A]">
+                <span className="text-caption font-medium text-muted">
                   Design / {activeType.number}
                 </span>
 
-                <h3 className="mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-4xl">
+                <h3 className="type-headline mt-5 max-w-xl">
                   {activeType.title}
                 </h3>
 
-                <p className="mt-5 max-w-xl text-sm leading-6 text-white/50 sm:text-base sm:leading-7">
+                <p className="mt-5 max-w-xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
                   {activeType.description}
                 </p>
               </div>
 
               {/* Interface anatomy */}
-              <div className="mt-12 border-t border-white/10 pt-6">
+              <div className="mt-12 border-t border-line pt-6">
                 <div className="grid grid-cols-[0.7fr_1.3fr] gap-2">
-                  <div className="border border-white/10 p-4">
-                    <div className="h-2 w-10 bg-[#737A1A]" />
+                  <div className="border border-line p-4">
+                    <div className="h-2 w-10 bg-bg" />
 
                     <div className="mt-5 space-y-2">
-                      <div className="h-1.5 w-full bg-white/10" />
-                      <div className="h-1.5 w-4/5 bg-white/10" />
-                      <div className="h-1.5 w-3/5 bg-white/10" />
+                      <div className="h-1.5 w-full bg-line" />
+                      <div className="h-1.5 w-4/5 bg-line" />
+                      <div className="h-1.5 w-3/5 bg-line" />
                     </div>
                   </div>
 
-                  <div className="border border-white/10 p-4">
+                  <div className="border border-line p-4">
                     <div className="flex justify-between">
-                      <div className="h-2 w-16 bg-white/15" />
+                      <div className="h-2 w-16 bg-bg" />
                       <MousePointer2
                         size={13}
                         strokeWidth={1.4}
-                        className="text-[#737A1A]"
+                        className="text-ink"
                       />
                     </div>
 
                     <div className="mt-5 grid grid-cols-3 gap-2">
-                      <div className="h-12 border border-white/10" />
-                      <div className="h-12 border border-[#737A1A]/30 bg-[#737A1A]/5" />
-                      <div className="h-12 border border-white/10" />
+                      <div className="h-12 border border-line" />
+                      <div className="h-12 border border-line bg-bg rounded-card" />
+                      <div className="h-12 border border-line" />
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Bottom */}
-              <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
-                <span className="text-[9px] uppercase tracking-[0.2em] text-white/25">
+              <div className="mt-7 flex items-center justify-between border-t border-line pt-5">
+                <span className="text-caption text-muted">
                   User · Interface · Interaction
                 </span>
 
-                <span className="text-[9px] uppercase tracking-[0.2em] text-[#737A1A]">
+                <span className="text-caption text-muted">
                   IMX Design
                 </span>
               </div>
@@ -191,7 +185,7 @@ export default function UiUxTypes() {
 
         {/* Statement */}
         <div className="mt-14 flex justify-end">
-          <p className="max-w-2xl border-l-2 border-[#737A1A] pl-5 text-lg font-medium leading-7 tracking-[-0.02em] sm:text-xl sm:leading-8">
+          <p className="max-w-2xl border-l-2 border-line pl-5 text-lg font-medium leading-7 sm:text-xl sm:leading-8">
             Good design is not decoration around functionality. It is the
             structure that makes functionality understandable.
           </p>

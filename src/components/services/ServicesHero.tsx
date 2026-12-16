@@ -66,10 +66,10 @@ export default function ServicesHero() {
         base * 1.8,
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.22)");
-      glow.addColorStop(0.28, "rgba(115,122,26,0.09)");
-      glow.addColorStop(0.7, "rgba(115,122,26,0.025)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.22)");
+      glow.addColorStop(0.28, "rgba(110,110,100,0.09)");
+      glow.addColorStop(0.7, "rgba(110,110,100,0.025)");
+      glow.addColorStop(1, "rgba(236,235,226,0)");
 
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -119,7 +119,7 @@ export default function ServicesHero() {
           Math.PI * 2,
         );
 
-        ctx.strokeStyle = `rgba(115,122,26,${ring.alpha})`;
+        ctx.strokeStyle = `rgba(110,110,100,${ring.alpha})`;
         ctx.lineWidth = ringIndex === 0 ? 1.1 : 0.8;
         ctx.stroke();
 
@@ -158,7 +158,7 @@ export default function ServicesHero() {
           Math.PI * 2,
         );
 
-        ctx.strokeStyle = `rgba(115,122,26,${
+        ctx.strokeStyle = `rgba(110,110,100,${
           0.08 + (1 - normalized) * 0.1
         })`;
 
@@ -191,7 +191,7 @@ export default function ServicesHero() {
           Math.PI * 2,
         );
 
-        ctx.strokeStyle = `rgba(255,255,255,${
+        ctx.strokeStyle = `rgba(90,90,80,${
           0.025 + Math.abs(Math.cos(angle)) * 0.045
         })`;
 
@@ -225,7 +225,7 @@ export default function ServicesHero() {
         ctx.moveTo(cx, cy);
         ctx.lineTo(x, y);
 
-        ctx.strokeStyle = "rgba(115,122,26,0.08)";
+        ctx.strokeStyle = "rgba(110,110,100,0.08)";
         ctx.lineWidth = 0.7;
         ctx.stroke();
 
@@ -239,15 +239,15 @@ export default function ServicesHero() {
           12,
         );
 
-        nodeGlow.addColorStop(0, "rgba(115,122,26,0.35)");
-        nodeGlow.addColorStop(1, "rgba(115,122,26,0)");
+        nodeGlow.addColorStop(0, "rgba(110,110,100,0.35)");
+        nodeGlow.addColorStop(1, "rgba(110,110,100,0)");
 
         ctx.fillStyle = nodeGlow;
         ctx.beginPath();
         ctx.arc(x, y, 12, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = "rgba(115,122,26,0.9)";
+        ctx.fillStyle = "rgba(110,110,100,0.9)";
         ctx.beginPath();
         ctx.arc(x, y, 1.8, 0, Math.PI * 2);
         ctx.fill();
@@ -268,10 +268,10 @@ export default function ServicesHero() {
         coreRadius * 2.4,
       );
 
-      coreGlow.addColorStop(0, "rgba(115,122,26,0.55)");
-      coreGlow.addColorStop(0.25, "rgba(115,122,26,0.22)");
-      coreGlow.addColorStop(0.65, "rgba(115,122,26,0.045)");
-      coreGlow.addColorStop(1, "rgba(115,122,26,0)");
+      coreGlow.addColorStop(0, "rgba(110,110,100,0.55)");
+      coreGlow.addColorStop(0.25, "rgba(110,110,100,0.22)");
+      coreGlow.addColorStop(0.65, "rgba(110,110,100,0.045)");
+      coreGlow.addColorStop(1, "rgba(110,110,100,0)");
 
       ctx.fillStyle = coreGlow;
       ctx.beginPath();
@@ -287,10 +287,10 @@ export default function ServicesHero() {
         coreRadius,
       );
 
-      core.addColorStop(0, "rgba(190,195,100,0.9)");
-      core.addColorStop(0.18, "rgba(115,122,26,0.8)");
-      core.addColorStop(0.55, "rgba(115,122,26,0.2)");
-      core.addColorStop(1, "rgba(115,122,26,0)");
+      core.addColorStop(0, "rgba(110,110,100,0.9)");
+      core.addColorStop(0.18, "rgba(110,110,100,0.8)");
+      core.addColorStop(0.55, "rgba(110,110,100,0.2)");
+      core.addColorStop(1, "rgba(110,110,100,0)");
 
       ctx.fillStyle = core;
       ctx.beginPath();
@@ -309,7 +309,7 @@ export default function ServicesHero() {
           Math.PI * 2,
         );
 
-        ctx.strokeStyle = `rgba(115,122,26,${0.3 - i * 0.07})`;
+        ctx.strokeStyle = `rgba(110,110,100,${0.3 - i * 0.07})`;
         ctx.lineWidth = 0.7;
         ctx.stroke();
       }
@@ -329,7 +329,7 @@ export default function ServicesHero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-black text-white">
+    <section className="relative overflow-hidden bg-surface text-ink">
       {/* =====================================================
           BACKGROUND
       ===================================================== */}
@@ -339,22 +339,16 @@ export default function ServicesHero() {
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)
+            linear-gradient(var(--border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border) 1px, transparent 1px)
           `,
           backgroundSize: "72px 72px",
         }}
       />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-60 top-1/2 h-[650px] w-[650px] -translate-y-1/2 rounded-full bg-[#737A1A]/10 blur-[160px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-60 bottom-[-220px] h-[500px] w-[500px] rounded-full bg-[#737A1A]/[0.04] blur-[150px]"
-      />
+      
 
       {/* =====================================================
           MAIN
@@ -368,23 +362,23 @@ export default function ServicesHero() {
         <div className="relative z-10 max-w-3xl">
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#737A1A]" />
+            <span className="h-px w-8 bg-line" />
 
-            <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#737A1A] sm:text-[10px]">
+            <p className="text-caption font-semibold text-muted">
               Digital capabilities
             </p>
           </div>
 
           {/* Heading */}
-          <h1 className="mt-6 max-w-4xl text-[clamp(3rem,6.2vw,6.7rem)] font-semibold leading-[0.83] tracking-[-0.08em]">
+          <h1 className="type-large-title mt-6 max-w-4xl">
             We build the
-            <span className="block text-[#737A1A]">
+            <span className="block text-muted">
               digital layer.
             </span>
           </h1>
 
           {/* Description */}
-          <p className="mt-7 max-w-xl text-sm leading-6 text-white/50 sm:text-base sm:leading-7">
+          <p className="mt-7 max-w-xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
             From websites and applications to design, creative production and
             digital growth, we bring the right capabilities together around
             what your business needs.
@@ -394,7 +388,7 @@ export default function ServicesHero() {
           <div className="mt-8 flex flex-wrap gap-2.5">
             <Link
               href="#services"
-              className="group inline-flex items-center gap-3 bg-[#737A1A] px-5 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#858c20]"
+              className="group inline-flex items-center gap-3 bg-brand px-5 py-3.5 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand rounded-full"
             >
               Explore services
 
@@ -407,7 +401,7 @@ export default function ServicesHero() {
 
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 border border-white/15 px-5 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-[#737A1A] hover:bg-white/[0.025]"
+              className="group inline-flex items-center gap-3 border border-line px-5 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg rounded-full"
             >
               Start a project
 
@@ -420,7 +414,7 @@ export default function ServicesHero() {
           </div>
 
           {/* Capability strip */}
-          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4">
+          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4">
             {[
               { label: "Technology", icon: Code2 },
               { label: "Design", icon: Palette },
@@ -433,15 +427,15 @@ export default function ServicesHero() {
                 <Icon
                   size={11}
                   strokeWidth={1.4}
-                  className="text-[#737A1A]"
+                  className="text-ink"
                 />
 
-                <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/30">
+                <span className="text-caption font-medium text-muted">
                   {label}
                 </span>
 
                 {index < 2 && (
-                  <span className="ml-1 hidden h-px w-3 bg-white/10 sm:block" />
+                  <span className="ml-1 hidden h-px w-3 bg-line sm:block" />
                 )}
               </div>
             ))}
@@ -456,13 +450,13 @@ export default function ServicesHero() {
           {/* Outer frame */}
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 border border-white/[0.07]"
+            className="absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 border border-line"
           />
 
           {/* Inner frame */}
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[58%] w-[58%] -translate-x-1/2 -translate-y-1/2 border border-[#737A1A]/10"
+            className="absolute left-1/2 top-1/2 h-[58%] w-[58%] -translate-x-1/2 -translate-y-1/2 border border-line"
           />
 
           {/* Canvas */}
@@ -478,30 +472,30 @@ export default function ServicesHero() {
 
           <div className="absolute left-[7%] top-[20%] hidden sm:block">
             <div className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
-              <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/30">
+              <span className="h-1 w-1 rounded-full bg-muted" />
+              <span className="text-caption font-medium text-muted">
                 Strategy
               </span>
             </div>
 
-            <span className="ml-3 mt-1 block h-5 w-px bg-white/10" />
+            <span className="ml-3 mt-1 block h-5 w-px bg-line" />
           </div>
 
           <div className="absolute right-[5%] top-[29%] hidden sm:block">
             <div className="flex items-center gap-2">
-              <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/30">
+              <span className="text-caption font-medium text-muted">
                 Technology
               </span>
 
-              <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
+              <span className="h-1 w-1 rounded-full bg-muted" />
             </div>
           </div>
 
           <div className="absolute bottom-[23%] left-[13%] hidden sm:block">
             <div className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
+              <span className="h-1 w-1 rounded-full bg-muted" />
 
-              <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/30">
+              <span className="text-caption font-medium text-muted">
                 Design
               </span>
             </div>
@@ -509,36 +503,36 @@ export default function ServicesHero() {
 
           <div className="absolute bottom-[17%] right-[10%] hidden sm:block">
             <div className="flex items-center gap-2">
-              <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/30">
+              <span className="text-caption font-medium text-muted">
                 Growth
               </span>
 
-              <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
+              <span className="h-1 w-1 rounded-full bg-muted" />
             </div>
           </div>
 
           {/* Core label */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-[105px] text-center sm:translate-y-[130px]">
-            <p className="text-[7px] font-semibold uppercase tracking-[0.28em] text-white/20">
+            <p className="text-caption font-semibold text-muted">
               IMX / Digital System
             </p>
 
-            <p className="mt-1 text-[8px] uppercase tracking-[0.18em] text-[#737A1A]">
+            <p className="mt-1 text-caption text-muted">
               Connected capabilities
             </p>
           </div>
 
           {/* Coordinate markers */}
-          <span className="absolute left-[15%] top-[12%] h-1.5 w-1.5 bg-[#737A1A]" />
-          <span className="absolute right-[16%] top-[15%] h-1 w-1 bg-white/20" />
-          <span className="absolute right-[11%] bottom-[18%] h-1.5 w-1.5 bg-[#737A1A]" />
-          <span className="absolute left-[23%] bottom-[13%] h-1 w-1 bg-white/20" />
+          <span className="absolute left-[15%] top-[12%] h-1.5 w-1.5 bg-muted" />
+          <span className="absolute right-[16%] top-[15%] h-1 w-1 bg-muted" />
+          <span className="absolute right-[11%] bottom-[18%] h-1.5 w-1.5 bg-muted" />
+          <span className="absolute left-[23%] bottom-[13%] h-1 w-1 bg-muted" />
 
           {/* Vertical coordinate */}
           <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 rotate-90 items-center gap-3 lg:flex">
-            <span className="h-px w-8 bg-white/10" />
+            <span className="h-px w-8 bg-line" />
 
-            <span className="text-[7px] uppercase tracking-[0.25em] text-white/20">
+            <span className="text-caption text-muted">
               26.04 / 01
             </span>
           </div>
@@ -549,13 +543,13 @@ export default function ServicesHero() {
           BOTTOM SYSTEM BAR
       ===================================================== */}
 
-      <div className="relative border-t border-white/10">
+      <div className="relative border-t border-line">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12 xl:px-16">
-          <span className="text-[7px] uppercase tracking-[0.25em] text-white/20">
+          <span className="text-caption text-muted">
             Digital systems / creative thinking / measurable growth
           </span>
 
-          <span className="hidden text-[7px] uppercase tracking-[0.22em] text-[#737A1A] sm:block">
+          <span className="hidden text-caption text-muted sm:block">
             IMX Digital Studio
           </span>
         </div>

@@ -5,56 +5,24 @@ import { homeServiceGroups } from "@/data/home-services";
 
 export default function ServicesSection() {
   return (
-    <section className="relative overflow-hidden bg-white text-black">
+    <section className="relative overflow-hidden bg-bg text-ink">
       {/* =========================================================
           AMBIENT BACKGROUND
       ========================================================== */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -left-48 top-20
-          h-[420px] w-[420px]
-          rounded-full
-          bg-[#737A1A]/[0.07]
-          blur-[140px]
-        "
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -right-48 bottom-[-120px]
-          h-[420px] w-[420px]
-          rounded-full
-          bg-[#737A1A]/[0.05]
-          blur-[140px]
-        "
-      />
+      
 
       {/* Technical grid */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0
-          opacity-35
-          [background-image:linear-gradient(to_right,rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.035)_1px,transparent_1px)]
-          [background-size:80px_80px]
-        "
-      />
+      
 
       {/* =========================================================
           CONTENT
       ========================================================== */}
 
       <div
-        className="
-          relative mx-auto max-w-[1500px]
-          px-5 py-16
-          sm:px-8 sm:py-20
-          lg:px-12 lg:py-24
-          xl:px-16
-        "
+        className="relative mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16"
       >
         {/* =======================================================
             HEADER
@@ -64,14 +32,14 @@ export default function ServicesSection() {
           {/* Left meta */}
           <div className="flex flex-col justify-between">
             <div className="flex items-start gap-3">
-              <span className="mt-[6px] h-px w-8 bg-[#737A1A]" />
+              <span className="mt-[6px] h-px w-8 bg-line" />
 
               <div>
-                <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-black/50 sm:text-[10px]">
+                <p className="text-caption font-medium text-muted">
                   What we do
                 </p>
 
-                <p className="mt-3 max-w-[210px] text-[11px] leading-5 text-black/35">
+                <p className="mt-3 max-w-[210px] text-caption leading-5 text-muted">
                   Strategy, technology and creative expertise working as one
                   digital system.
                 </p>
@@ -82,17 +50,17 @@ export default function ServicesSection() {
             <div className="mt-7 hidden lg:block">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2 w-2 items-center justify-center">
-                  <span className="absolute h-2 w-2 animate-ping rounded-full bg-[#737A1A]/25" />
-                  <span className="relative h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                  <span className="absolute h-2 w-2 animate-ping rounded-full bg-muted" />
+                  <span className="relative h-1.5 w-1.5 rounded-full bg-muted" />
                 </span>
 
-                <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-black/30">
+                <span className="text-caption text-muted">
                   SYSTEM / ACTIVE
                 </span>
               </div>
 
-              <div className="mt-3 h-px w-28 bg-black/10">
-                <div className="h-full w-[72%] bg-[#737A1A]" />
+              <div className="mt-3 h-px w-28 bg-line">
+                <div className="h-full w-[72%] bg-ink" />
               </div>
             </div>
           </div>
@@ -101,32 +69,26 @@ export default function ServicesSection() {
           <div>
             <div className="flex items-end justify-between gap-6">
               <h2
-                className="
-                  max-w-4xl
-                  text-[clamp(2.7rem,5.2vw,5.8rem)]
-                  font-semibold
-                  leading-[0.88]
-                  tracking-[-0.07em]
-                "
+                className="type-title max-w-4xl"
               >
                 Digital capabilities
-                <span className="block text-[#737A1A]">
+                <span className="block text-muted">
                   built to move brands.
                 </span>
               </h2>
 
-              <span className="hidden shrink-0 pb-1 font-mono text-[8px] uppercase tracking-[0.2em] text-black/25 lg:block">
+              <span className="hidden shrink-0 pb-1 text-caption text-muted lg:block">
                 04 / 04
               </span>
             </div>
 
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-xl text-sm leading-6 text-black/50 sm:text-[15px] sm:leading-6">
+              <p className="max-w-xl text-sm leading-6 text-muted sm:text-sm sm:leading-6">
                 Technology, design and creative expertise working together to
                 turn ideas into useful, polished digital experiences.
               </p>
 
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-black/25 lg:hidden">
+              <span className="text-caption text-muted lg:hidden">
                 IMX / SERVICES / 001
               </span>
             </div>
@@ -149,61 +111,18 @@ export default function ServicesSection() {
                   className="group block"
                 >
                   <article
-                    className="
-                      relative
-                      min-h-[255px]
-                      overflow-hidden
-                      rounded-[1.65rem]
-                      border border-black/[0.09]
-                      bg-white/80
-                      p-5
-                      shadow-[0_8px_35px_rgba(0,0,0,0.035)]
-                      backdrop-blur-xl
-                      transition-all
-                      duration-500
-                      ease-out
-                      hover:-translate-y-1.5
-                      hover:border-[#737A1A]/35
-                      hover:shadow-[0_25px_70px_rgba(0,0,0,0.09)]
-                      sm:min-h-[270px]
-                      sm:p-6
-                      lg:p-7
-                    "
+                    className="relative flex h-full min-h-[255px] flex-col overflow-hidden rounded-card border border-line bg-surface p-5 shadow-soft backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-muted hover:shadow-soft sm:min-h-[270px] sm:p-6 lg:p-7"
                   >
                     {/* =================================================
                         HOVER LIGHT
                     ================================================== */}
 
-                    <div
-                      aria-hidden="true"
-                      className="
-                        pointer-events-none
-                        absolute
-                        -right-24
-                        -top-24
-                        h-64
-                        w-64
-                        rounded-full
-                        bg-[#737A1A]/0
-                        blur-[80px]
-                        transition-all
-                        duration-700
-                        group-hover:bg-[#737A1A]/[0.12]
-                      "
-                    />
+                    
 
                     {/* Top technical line */}
                     <div
                       aria-hidden="true"
-                      className="
-                        absolute inset-x-0 top-0 h-px
-                        bg-gradient-to-r
-                        from-transparent
-                        via-black/10
-                        to-transparent
-                        transition-colors duration-500
-                        group-hover:via-[#737A1A]/50
-                      "
+                      className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent transition-colors duration-500 group-hover:via-line"
                     />
 
                     {/* =================================================
@@ -214,36 +133,17 @@ export default function ServicesSection() {
                       {/* Number */}
                       <div className="flex items-center gap-3">
                         <span
-                          className="
-                            font-mono
-                            text-[9px]
-                            tracking-[0.2em]
-                            text-[#737A1A]
-                          "
+                          className="text-caption text-brand"
                         >
                           {group.number}
                         </span>
 
-                        <span className="h-px w-7 bg-black/10 transition-all duration-500 group-hover:w-12 group-hover:bg-[#737A1A]/50" />
+                        <span className="h-px w-7 bg-line transition-all duration-500 group-hover:w-12 group-hover:bg-muted" />
                       </div>
 
                       {/* Icon */}
                       <div
-                        className="
-                          flex h-10 w-10
-                          items-center justify-center
-                          rounded-full
-                          border border-black/10
-                          bg-white
-                          text-black
-                          shadow-[0_5px_20px_rgba(0,0,0,0.035)]
-                          transition-all duration-500
-                          group-hover:-rotate-6
-                          group-hover:border-[#737A1A]
-                          group-hover:bg-[#737A1A]
-                          group-hover:text-white
-                          group-hover:shadow-[0_10px_30px_rgba(115,122,26,0.2)]
-                        "
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-soft transition-all duration-500 group-hover:-rotate-6 group-hover:border-muted group-hover:bg-ink group-hover:text-bg group-hover:shadow-soft"
                       >
                         <Icon
                           size={17}
@@ -260,19 +160,7 @@ export default function ServicesSection() {
                     <div className="relative mt-8">
                       <div className="flex items-start justify-between gap-5">
                         <h3
-                          className="
-                            max-w-[80%]
-                            text-[1.65rem]
-                            font-medium
-                            leading-[0.95]
-                            tracking-[-0.05em]
-                            text-black
-                            transition-transform
-                            duration-500
-                            group-hover:translate-x-1
-                            sm:text-[1.8rem]
-                            lg:text-[2rem]
-                          "
+                          className="type-headline max-w-[80%] text-ink transition-transform duration-500 group-hover:translate-x-1"
                         >
                           {group.title}
                         </h3>
@@ -280,20 +168,7 @@ export default function ServicesSection() {
                         {/* Arrow */}
                         <span
                           aria-hidden="true"
-                          className="
-                            flex h-8 w-8
-                            shrink-0
-                            items-center justify-center
-                            rounded-full
-                            border border-black/10
-                            text-xs
-                            text-black
-                            transition-all duration-500
-                            group-hover:rotate-45
-                            group-hover:border-[#737A1A]
-                            group-hover:bg-[#737A1A]
-                            group-hover:text-white
-                          "
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-xs text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-muted group-hover:bg-ink group-hover:text-bg"
                         >
                           ↗
                         </span>
@@ -304,21 +179,12 @@ export default function ServicesSection() {
                         {group.services.map((service, serviceIndex) => (
                           <span
                             key={service}
-                            className="
-                              text-[8px]
-                              uppercase
-                              tracking-[0.12em]
-                              text-black/40
-                              transition-colors
-                              duration-300
-                              group-hover:text-black/65
-                              sm:text-[9px]
-                            "
+                            className="text-caption text-muted transition-colors duration-300 group-hover:text-ink"
                           >
                             {service}
 
                             {serviceIndex < group.services.length - 1 && (
-                              <span className="ml-2 text-[#737A1A]">·</span>
+                              <span className="ml-2 text-brand">·</span>
                             )}
                           </span>
                         ))}
@@ -329,29 +195,21 @@ export default function ServicesSection() {
                         BOTTOM
                     ================================================== */}
 
-                    <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 lg:left-7 lg:right-7">
+                    <div className="relative mt-auto pt-6 ">
                       <div className="flex items-end justify-between gap-5">
-                        <p className="max-w-[82%] text-[11px] leading-5 text-black/40 transition-colors duration-300 group-hover:text-black/60 sm:text-xs">
+                        <p className="max-w-[82%] text-caption leading-5 text-muted transition-colors duration-300 group-hover:text-ink sm:text-xs">
                           {group.description}
                         </p>
 
-                        <span className="hidden shrink-0 font-mono text-[7px] tracking-[0.16em] text-black/15 sm:block">
+                        <span className="hidden shrink-0 text-caption text-muted sm:block">
                           0{index + 1}
                         </span>
                       </div>
 
                       {/* Progress */}
-                      <div className="mt-4 h-px w-full overflow-hidden bg-black/[0.07]">
+                      <div className="mt-4 h-px w-full overflow-hidden bg-line">
                         <div
-                          className="
-                            h-full
-                            w-[12%]
-                            bg-[#737A1A]/50
-                            transition-all
-                            duration-700
-                            group-hover:w-full
-                            group-hover:bg-[#737A1A]
-                          "
+                          className="h-full w-[12%] bg-muted transition-all duration-700 group-hover:w-full group-hover:bg-ink"
                         />
                       </div>
                     </div>
@@ -359,23 +217,10 @@ export default function ServicesSection() {
                     {/* Corner detail */}
                     <div
                       aria-hidden="true"
-                      className="
-                        absolute right-0 top-0
-                        h-9 w-9 overflow-hidden
-                      "
+                      className="absolute right-0 top-0 h-9 w-9 overflow-hidden"
                     >
                       <div
-                        className="
-                          absolute
-                          -right-5
-                          -top-5
-                          h-10
-                          w-10
-                          rounded-full
-                          border border-black/10
-                          transition-all duration-500
-                          group-hover:border-[#737A1A]/35
-                        "
+                        className="absolute -right-5 -top-5 h-10 w-10 rounded-full border border-line transition-all duration-500 group-hover:border-muted"
                       />
                     </div>
                   </article>
@@ -390,46 +235,19 @@ export default function ServicesSection() {
         ======================================================== */}
 
         <div
-          className="
-            mt-7
-            flex flex-col gap-4
-            border-t border-black/10
-            pt-5
-            sm:flex-row
-            sm:items-center
-            sm:justify-between
-          "
+          className="mt-7 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-            <p className="text-[8px] uppercase tracking-[0.23em] text-black/30 sm:text-[9px]">
+            <p className="text-caption text-muted">
               One studio. Multiple capabilities.
             </p>
           </div>
 
           <Link
             href="/services"
-            className="
-              group
-              inline-flex
-              w-fit
-              items-center
-              gap-3
-              rounded-full
-              border border-black
-              px-5
-              py-2.5
-              text-[11px]
-              font-medium
-              text-black
-              transition-all
-              duration-300
-              hover:border-[#737A1A]
-              hover:bg-[#737A1A]
-              hover:text-white
-              hover:shadow-[0_12px_35px_rgba(115,122,26,0.15)]
-            "
+            className="group inline-flex w-fit items-center gap-3 rounded-full border border-line px-5 py-2.5 text-caption font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-brand hover:text-on-brand hover:shadow-soft"
           >
             <span>Explore all services</span>
 

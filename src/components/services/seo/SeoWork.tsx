@@ -6,18 +6,18 @@ export default function SeoWork() {
   const projects = seoWorkProjects.slice(0, 3);
 
   return (
-    <section className="bg-black px-6 py-20 text-white sm:px-8 lg:px-10 lg:py-28">
+    <section className="bg-surface px-6 py-20 text-ink sm:px-8 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[#737A1A]">
+            <span className="text-xs font-medium text-muted">
               Selected work
             </span>
 
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+            <h2 className="type-title mt-4 max-w-2xl">
               Work built for
-              <span className="block text-[#737A1A]">
+              <span className="block text-muted">
                 real results.
               </span>
             </h2>
@@ -25,7 +25,7 @@ export default function SeoWork() {
 
           <Link
             href="/work"
-            className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-white transition-colors hover:text-[#737A1A]"
+            className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand"
           >
             View all work
             <ArrowUpRight
@@ -42,10 +42,10 @@ export default function SeoWork() {
               <Link
                 key={project.id}
                 href={`/work#${project.id}`}
-                className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.025] transition-colors hover:border-[#737A1A]/50"
+                className="group overflow-hidden rounded-card border border-line bg-bg transition-colors hover:border-muted"
               >
                 {/* Project visual */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.04]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                   {project.image ? (
                     <img
                       src={project.image}
@@ -54,33 +54,33 @@ export default function SeoWork() {
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center">
-                      <span className="text-5xl font-semibold tracking-[-0.08em] text-white/10">
+                      <span className="text-5xl font-semibold text-line">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
                   )}
 
-                  <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/0" />
+                  <div className="absolute inset-0 bg-scrim/10 transition-colors group-hover:bg-scrim/0" />
                 </div>
 
                 {/* Project info */}
                 <div className="p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs uppercase tracking-[0.18em] text-[#737A1A]">
+                    <span className="text-xs text-brand">
                       {project.category}
                     </span>
 
                     <ArrowUpRight
                       size={17}
-                      className="text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#737A1A]"
+                      className="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
                     />
                   </div>
 
-                  <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em]">
+                  <h3 className="type-headline mt-4">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-white/45">
+                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted">
                     {project.description}
                   </p>
 
@@ -89,7 +89,7 @@ export default function SeoWork() {
                       {project.technologies.slice(0, 3).map((technology) => (
                         <span
                           key={technology}
-                          className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-white/40"
+                          className="rounded-full border border-line px-3 py-1 text-caption text-muted"
                         >
                           {technology}
                         </span>
@@ -101,35 +101,35 @@ export default function SeoWork() {
             ))}
           </div>
         ) : (
-          <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.025]">
+          <div className="mt-12 overflow-hidden rounded-card border border-line bg-bg">
             <div className="relative flex min-h-[360px] items-center justify-center px-6 py-16 text-center sm:min-h-[420px]">
               {/* Decorative elements */}
-              <div className="pointer-events-none absolute left-[10%] top-[18%] h-24 w-24 rounded-full border border-[#737A1A]/20" />
+              <div className="pointer-events-none absolute left-[10%] top-[18%] h-24 w-24 rounded-full border border-line" />
 
-              <div className="pointer-events-none absolute bottom-[14%] right-[10%] h-32 w-32 rounded-full border border-white/10" />
+              <div className="pointer-events-none absolute bottom-[14%] right-[10%] h-32 w-32 rounded-full border border-line" />
 
-              <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04]" />
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
 
               <div className="relative z-10 max-w-xl">
-                <span className="inline-flex border border-[#737A1A]/40 bg-[#737A1A]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+                <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
                   Coming Soon
                 </span>
 
-                <h3 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
+                <h3 className="type-headline mt-6 text-ink">
                   Our SEO work
-                  <span className="block text-[#737A1A]">
+                  <span className="block text-muted">
                     is on the way.
                   </span>
                 </h3>
 
-                <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-white/40 sm:text-base">
+                <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
                   We’re currently preparing a selection of SEO and search
                   growth projects. Check back soon to explore the work.
                 </p>
 
                 <Link
                   href="/work"
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#737A1A] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#858C20]"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
                   Explore our work
 
@@ -144,8 +144,8 @@ export default function SeoWork() {
         )}
 
         {/* Bottom statement */}
-        <div className="mt-12 border-t border-white/10 pt-6">
-          <p className="max-w-2xl text-sm leading-6 text-white/40">
+        <div className="mt-12 border-t border-line pt-6">
+          <p className="max-w-2xl text-sm leading-6 text-muted">
             Every digital experience we build is designed with visibility,
             performance and the people using it in mind.
           </p>

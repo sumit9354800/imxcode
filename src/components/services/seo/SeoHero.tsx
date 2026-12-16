@@ -66,9 +66,9 @@ export default function SeoHero() {
         Math.min(width, height) * 0.52
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.2)");
-      glow.addColorStop(0.5, "rgba(115,122,26,0.06)");
-      glow.addColorStop(1, "rgba(115,122,26,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.2)");
+      glow.addColorStop(0.5, "rgba(110,110,100,0.06)");
+      glow.addColorStop(1, "rgba(110,110,100,0)");
 
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -76,7 +76,7 @@ export default function SeoHero() {
       // Background grid
       const gridSize = 36;
 
-      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      ctx.strokeStyle = "rgba(90,90,80,0.045)";
       ctx.lineWidth = 1;
 
       for (let x = 0; x <= width; x += gridSize) {
@@ -112,8 +112,8 @@ export default function SeoHero() {
 
         ctx.strokeStyle =
           index === 1
-            ? "rgba(145,153,40,0.32)"
-            : "rgba(255,255,255,0.09)";
+            ? "rgba(110,110,100,0.32)"
+            : "rgba(90,90,80,0.09)";
 
         ctx.lineWidth = 1;
         ctx.setLineDash(index === 2 ? [3, 7] : []);
@@ -147,15 +147,15 @@ export default function SeoHero() {
 
         ctx.fillStyle =
           index === 0
-            ? "rgba(115,122,26,0.15)"
-            : "rgba(255,255,255,0.045)";
+            ? "rgba(110,110,100,0.15)"
+            : "rgba(90,90,80,0.045)";
 
         ctx.fill();
 
         ctx.strokeStyle =
           index === 0
-            ? "rgba(145,153,40,0.55)"
-            : "rgba(255,255,255,0.09)";
+            ? "rgba(110,110,100,0.55)"
+            : "rgba(90,90,80,0.09)";
 
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -172,16 +172,16 @@ export default function SeoHero() {
 
         ctx.fillStyle =
           index === 0
-            ? "rgba(178,187,63,1)"
-            : "rgba(255,255,255,0.3)";
+            ? "rgba(110,110,100,1)"
+            : "rgba(90,90,80,0.3)";
 
         ctx.fill();
 
         // Result text bars
         ctx.fillStyle =
           index === 0
-            ? "rgba(255,255,255,0.48)"
-            : "rgba(255,255,255,0.18)";
+            ? "rgba(90,90,80,0.48)"
+            : "rgba(90,90,80,0.18)";
 
         ctx.fillRect(
           x + 24 * scale,
@@ -190,7 +190,7 @@ export default function SeoHero() {
           3 * scale
         );
 
-        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.fillStyle = "rgba(90,90,80,0.08)";
 
         ctx.fillRect(
           x + 24 * scale,
@@ -206,8 +206,8 @@ export default function SeoHero() {
 
         ctx.fillStyle =
           index === 0
-            ? "rgba(190,198,72,0.95)"
-            : "rgba(255,255,255,0.28)";
+            ? "rgba(110,110,100,0.95)"
+            : "rgba(90,90,80,0.28)";
 
         ctx.fillText(
           `0${index + 1}`,
@@ -237,15 +237,15 @@ export default function SeoHero() {
         else ctx.lineTo(x, y);
       }
 
-      ctx.strokeStyle = "rgba(145,153,40,0.95)";
+      ctx.strokeStyle = "rgba(110,110,100,0.95)";
       ctx.lineWidth = 1.8;
       ctx.stroke();
 
       // Graph glow
       ctx.save();
       ctx.shadowBlur = 12;
-      ctx.shadowColor = "rgba(145,153,40,0.5)";
-      ctx.strokeStyle = "rgba(145,153,40,0.5)";
+      ctx.shadowColor = "rgba(110,110,100,0.5)";
+      ctx.strokeStyle = "rgba(110,110,100,0.5)";
       ctx.lineWidth = 1;
 
       ctx.beginPath();
@@ -270,8 +270,8 @@ export default function SeoHero() {
 
         ctx.fillStyle =
           i % 3 === 0
-            ? "rgba(190,198,72,1)"
-            : "rgba(255,255,255,0.65)";
+            ? "rgba(110,110,100,1)"
+            : "rgba(90,90,80,0.65)";
 
         ctx.fill();
       }
@@ -283,7 +283,7 @@ export default function SeoHero() {
       ctx.save();
 
       ctx.shadowBlur = 28;
-      ctx.shadowColor = "rgba(115,122,26,0.32)";
+      ctx.shadowColor = "rgba(110,110,100,0.32)";
 
       ctx.beginPath();
       ctx.arc(cx, searchY, searchRadius, 0, Math.PI * 2);
@@ -295,14 +295,14 @@ export default function SeoHero() {
         searchY + searchRadius
       );
 
-      searchGradient.addColorStop(0, "rgba(145,153,40,0.98)");
-      searchGradient.addColorStop(1, "rgba(82,88,17,0.98)");
+      searchGradient.addColorStop(0, "rgba(110,110,100,0.98)");
+      searchGradient.addColorStop(1, "rgba(110,110,100,0.98)");
 
       ctx.fillStyle = searchGradient;
       ctx.fill();
 
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx.strokeStyle = "rgba(90,90,80,0.75)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -316,7 +316,7 @@ export default function SeoHero() {
         Math.PI * 2
       );
 
-      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.strokeStyle = "rgba(90,90,80,0.95)";
       ctx.lineWidth = 2.7 * scale;
       ctx.stroke();
 
@@ -331,7 +331,7 @@ export default function SeoHero() {
         searchY + 14 * scale
       );
 
-      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.strokeStyle = "rgba(90,90,80,0.95)";
       ctx.lineWidth = 3 * scale;
       ctx.lineCap = "round";
       ctx.stroke();
@@ -353,8 +353,8 @@ export default function SeoHero() {
 
         ctx.fillStyle =
           i % 4 === 0
-            ? "rgba(178,187,63,0.95)"
-            : "rgba(255,255,255,0.38)";
+            ? "rgba(110,110,100,0.95)"
+            : "rgba(90,90,80,0.38)";
 
         ctx.fill();
       }
@@ -391,14 +391,14 @@ export default function SeoHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Background grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
           maskImage:
             "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
@@ -406,45 +406,39 @@ export default function SeoHero() {
       />
 
       {/* Ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/4 h-[420px] w-[420px] rounded-full bg-[#737A1A]/10 blur-[130px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-[#737A1A]/10 blur-[140px]"
-      />
+      
 
       {/* Main layout */}
       <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1600px] items-center gap-12 px-6 py-20 sm:px-8 md:py-24 lg:grid-cols-[1fr_0.95fr] lg:gap-10 lg:px-12 lg:py-24 xl:px-16">
         {/* Left content */}
         <div className="relative z-10 max-w-2xl">
           {/* Eyebrow */}
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#737A1A]/30 bg-[#737A1A]/[0.08] px-4 py-2">
+          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-line bg-bg px-4 py-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#A0A73C]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bg opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-muted" />
             </span>
 
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 sm:text-xs">
+            <span className="text-caption font-semibold text-ink sm:text-xs">
               Search Engine Optimization
             </span>
 
-            <Sparkles size={13} className="text-[#A0A73C]" />
+            <Sparkles size={13} className="text-ink" />
           </div>
 
           {/* Heading */}
-          <h1 className="max-w-3xl text-[clamp(2.8rem,5.7vw,5.8rem)] font-semibold leading-[0.99] tracking-[-0.065em]">
+          <h1 className="type-large-title max-w-3xl">
             Be visible.
             <span className="block">Be relevant.</span>
-            <span className="mt-2 block text-[#91982F]">
+            <span className="mt-2 block text-muted">
               Be discovered.
             </span>
           </h1>
 
           {/* Description */}
-          <p className="mt-7 max-w-xl text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
+          <p className="mt-7 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
             We build smarter SEO foundations that help your business reach
             the right audience, improve search visibility and turn organic
             discovery into meaningful opportunities.
@@ -454,7 +448,7 @@ export default function SeoHero() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="#seo-types"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#737A1A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-300 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
               Explore SEO services
               <ArrowDown
@@ -465,7 +459,7 @@ export default function SeoHero() {
 
             <Link
               href="/contact"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/15 bg-white/[0.025] px-6 py-3.5 text-sm font-medium text-white transition duration-300 hover:border-[#737A1A]/70 hover:bg-[#737A1A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C]"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               Start a project
               <ArrowUpRight
@@ -476,25 +470,25 @@ export default function SeoHero() {
           </div>
 
           {/* Service benefits */}
-          <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/50">
+          <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
             <span className="inline-flex items-center gap-2">
-              <Check size={14} className="text-[#A0A73C]" />
+              <Check size={14} className="text-ink" />
               Search-focused strategy
             </span>
 
             <span className="inline-flex items-center gap-2">
-              <Check size={14} className="text-[#A0A73C]" />
+              <Check size={14} className="text-ink" />
               Technical foundations
             </span>
 
             <span className="inline-flex items-center gap-2">
-              <Check size={14} className="text-[#A0A73C]" />
+              <Check size={14} className="text-ink" />
               Sustainable growth
             </span>
           </div>
 
           {/* SEO process */}
-          <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5">
+          <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-line pt-5">
             {[
               { number: "01", title: "Discover", subtitle: "Find opportunities" },
               { number: "02", title: "Optimize", subtitle: "Build relevance" },
@@ -505,18 +499,18 @@ export default function SeoHero() {
                 className={
                   index === 0
                     ? ""
-                    : "border-l border-white/10 pl-4 sm:pl-6"
+                    : "border-l border-line pl-4 sm:pl-6"
                 }
               >
-                <p className="text-[10px] font-medium tracking-[0.18em] text-[#A0A73C]">
+                <p className="text-caption font-medium text-muted">
                   {item.number}
                 </p>
 
-                <p className="mt-2 text-sm font-semibold text-white/90">
+                <p className="mt-2 text-sm font-semibold text-ink">
                   {item.title}
                 </p>
 
-                <p className="mt-1 text-[10px] text-white/40 sm:text-xs">
+                <p className="mt-1 text-caption text-muted sm:text-xs">
                   {item.subtitle}
                 </p>
               </div>
@@ -528,15 +522,12 @@ export default function SeoHero() {
         <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-5 rounded-[2.5rem] border border-white/[0.045] sm:-inset-7"
+            className="pointer-events-none absolute -inset-5 rounded-card border border-line sm:-inset-7"
           />
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-10 rounded-full bg-[#737A1A]/10 blur-[80px]"
-          />
+          
 
-          <div className="relative aspect-square overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#080808] shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:rounded-[2rem]">
+          <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-bg shadow-soft sm:rounded-card">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full"
@@ -545,27 +536,27 @@ export default function SeoHero() {
 
             {/* Panel header */}
             <div className="absolute left-4 right-4 top-4 flex items-center justify-between sm:left-6 sm:right-6 sm:top-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3 py-2 backdrop-blur-md">
-                <Search size={12} className="text-[#A0A73C]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 backdrop-blur-md">
+                <Search size={12} className="text-ink" />
 
-                <span className="text-[9px] uppercase tracking-[0.18em] text-white/65 sm:text-[10px]">
+                <span className="text-caption text-ink">
                   Organic search
                 </span>
               </div>
 
-              <span className="font-mono text-[9px] tracking-widest text-white/30 sm:text-[10px]">
+              <span className="text-caption text-muted">
                 SEO / 001
               </span>
             </div>
 
             {/* Floating analytics card */}
-            <div className="absolute right-3 top-[19%] w-[132px] rounded-xl border border-white/10 bg-[#101010]/90 p-3 shadow-2xl backdrop-blur-xl sm:right-6 sm:w-[160px] sm:p-4 motion-safe:animate-[seoFloat_6s_ease-in-out_infinite]">
+            <div className="absolute right-3 top-[19%] w-[132px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:right-6 sm:w-[160px] sm:p-4 motion-safe:animate-[seoFloat_6s_ease-in-out_infinite]">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-wider text-white/45 sm:text-[10px]">
+                <span className="text-caption text-muted">
                   Visibility
                 </span>
 
-                <TrendingUp size={13} className="text-[#A0A73C]" />
+                <TrendingUp size={13} className="text-ink" />
               </div>
 
               <div className="mt-3 flex h-9 items-end gap-1">
@@ -573,8 +564,8 @@ export default function SeoHero() {
                   (bar, index) => (
                     <div
                       key={index}
-                      className={`flex-1 rounded-t-sm ${
-                        index === 8 ? "bg-[#91982F]" : "bg-white/20"
+                      className={`flex-1 rounded-t-field ${
+                        index === 8 ? "bg-bg" : "bg-bg"
                       }`}
                       style={{ height: `${bar * 0.38}px` }}
                     />
@@ -582,62 +573,62 @@ export default function SeoHero() {
                 )}
               </div>
 
-              <p className="mt-2 text-[9px] text-white/40">
+              <p className="mt-2 text-caption text-muted">
                 Organic discovery
               </p>
             </div>
 
             {/* Floating keyword card */}
-            <div className="absolute bottom-[24%] left-3 w-[145px] rounded-xl border border-[#737A1A]/35 bg-[#101108]/95 p-3 shadow-xl backdrop-blur-xl sm:bottom-[22%] sm:left-6 sm:w-[172px] sm:p-4 motion-safe:animate-[seoFloat_5s_ease-in-out_infinite_reverse]">
+            <div className="absolute bottom-[24%] left-3 w-[145px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:bottom-[22%] sm:left-6 sm:w-[172px] sm:p-4 motion-safe:animate-[seoFloat_5s_ease-in-out_infinite_reverse]">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#737A1A]/20">
-                  <Search size={14} className="text-[#B5BE45]" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-field bg-bg">
+                  <Search size={14} className="text-ink" />
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-semibold text-white/90 sm:text-xs">
+                  <p className="text-caption font-semibold text-ink sm:text-xs">
                     Search intent
                   </p>
 
-                  <p className="mt-1 text-[9px] text-white/40">
+                  <p className="mt-1 text-caption text-muted">
                     Relevant discovery
                   </p>
                 </div>
               </div>
 
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <span className="rounded-full border border-white/10 px-2 py-1 text-[8px] text-white/50">
+                <span className="rounded-full border border-line px-2 py-1 text-caption text-muted">
                   Keywords
                 </span>
 
-                <span className="rounded-full border border-[#737A1A]/30 bg-[#737A1A]/10 px-2 py-1 text-[8px] text-[#B5BE45]">
+                <span className="rounded-full border border-line bg-bg px-2 py-1 text-caption text-muted">
                   Intent
                 </span>
               </div>
             </div>
 
             {/* Floating click signal */}
-            <div className="absolute right-3 top-[46%] hidden items-center gap-2 rounded-full border border-white/10 bg-black/75 px-3 py-2 shadow-xl backdrop-blur-md sm:flex">
-              <MousePointer2 size={13} className="text-[#A0A73C]" />
-              <span className="text-[9px] text-white/60">
+            <div className="absolute right-3 top-[46%] hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 shadow-soft backdrop-blur-md sm:flex">
+              <MousePointer2 size={13} className="text-ink" />
+              <span className="text-caption text-muted">
                 Search to discovery
               </span>
             </div>
 
             {/* Bottom panel footer */}
-            <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/10 bg-black/65 px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
+            <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line bg-surface px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">
+                <p className="text-caption text-muted">
                   The SEO journey
                 </p>
 
-                <p className="mt-1.5 text-sm font-semibold text-white/90 sm:text-base">
-                  Search <span className="text-[#91982F]">→</span> Visibility{" "}
-                  <span className="text-[#91982F]">→</span> Growth
+                <p className="mt-1.5 text-sm font-semibold text-ink sm:text-base">
+                  Search <span className="text-muted">→</span> Visibility{" "}
+                  <span className="text-muted">→</span> Growth
                 </p>
               </div>
 
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-[#A0A73C]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink">
                 <BarChart3 size={15} />
               </div>
             </div>
@@ -646,7 +637,7 @@ export default function SeoHero() {
           {/* Decorative corner */}
           <div
             aria-hidden="true"
-            className="absolute -bottom-3 -right-3 -z-10 h-20 w-20 rounded-br-[2rem] border-b border-r border-[#737A1A]/40"
+            className="absolute -bottom-3 -right-3 -z-10 h-20 w-20 rounded-br-card border-b border-r border-line"
           />
         </div>
       </div>
@@ -654,7 +645,7 @@ export default function SeoHero() {
       {/* Bottom accent */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/50 to-transparent"
+        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
       />
 
       <style jsx>{`

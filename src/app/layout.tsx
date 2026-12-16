@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-import SiteHeader from "@/components/layout/SiteHeader";
-import SiteFooter from "@/components/layout/SiteFooter";
-import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
+import { splashScript } from "@/components/app/Splash";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const nunito = localFont({
+  variable: "--font-nunito",
+  src: "../fonts/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -106,8 +105,28 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
-    apple: "/icon.png",
+    apple: "/icons/app/apple-touch-icon.png",
   },
+
+  appleWebApp: {
+    capable: true,
+    title: "IMX",
+    statusBarStyle: "default",
+  },
+
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+  },
+
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  colorScheme: "only light",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -116,61 +135,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.variable}>
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4NF8FW6631"
-          strategy="afterInteractive"
-        />
-
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            window.gtag = gtag;
-
-            gtag('js', new Date());
-            gtag('config', 'G-4NF8FW6631');
-          `}
-        </Script>
-
-        {/* Google Tag Manager */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
-            (function(w,d,s,l,i){
-              w[l]=w[l]||[];
-              w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-              var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),
-                  dl=l!='dataLayer'?'&l='+l:'';
-              j.async=true;
-              j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-              f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-MB2QH6T4');
-          `}
-        </Script>
-
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-MB2QH6T4"
-            height="0"
-            width="0"
-            style={{
-              display: "none",
-              visibility: "hidden",
-            }}
-          />
-        </noscript>
-
-        <SiteHeader />
-
+    // The splash script adds a class before React loads
+    <html lang="en" className={nunito.variable} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
         {children}
-
-        <FloatingContactButtons />
-
-        <SiteFooter />
       </body>
     </html>
   );

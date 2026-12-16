@@ -80,15 +80,15 @@ export default function UiUxHero() {
         Math.max(width, height) * 0.65
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.13)");
-      glow.addColorStop(0.55, "rgba(115,122,26,0.035)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.13)");
+      glow.addColorStop(0.55, "rgba(110,110,100,0.035)");
+      glow.addColorStop(1, "rgba(236,235,226,0)");
 
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
       // Fine grid
-      ctx.strokeStyle = "rgba(255,255,255,0.055)";
+      ctx.strokeStyle = "rgba(90,90,80,0.055)";
       ctx.lineWidth = 1;
 
       for (let x = 0; x < width; x += 28) {
@@ -126,8 +126,8 @@ export default function UiUxHero() {
 
         ctx.strokeStyle =
           index === 1
-            ? "rgba(145,153,40,0.28)"
-            : "rgba(255,255,255,0.1)";
+            ? "rgba(110,110,100,0.28)"
+            : "rgba(90,90,80,0.1)";
 
         ctx.setLineDash(index === 2 ? [3, 7] : []);
         ctx.stroke();
@@ -147,8 +147,8 @@ export default function UiUxHero() {
         ctx.arc(x, y, i % 3 === 0 ? 2.4 : 1.3, 0, Math.PI * 2);
         ctx.fillStyle =
           i % 3 === 0
-            ? "rgba(190,198,72,0.95)"
-            : "rgba(255,255,255,0.35)";
+            ? "rgba(110,110,100,0.95)"
+            : "rgba(90,90,80,0.35)";
         ctx.fill();
       }
 
@@ -157,7 +157,7 @@ export default function UiUxHero() {
 
       ctx.save();
       ctx.shadowBlur = 32;
-      ctx.shadowColor = "rgba(115,122,26,0.24)";
+      ctx.shadowColor = "rgba(110,110,100,0.24)";
 
       ctx.beginPath();
       ctx.arc(cx, cy, nodeRadius, 0, Math.PI * 2);
@@ -169,13 +169,13 @@ export default function UiUxHero() {
         cy + nodeRadius
       );
 
-      gradient.addColorStop(0, "rgba(115,122,26,0.3)");
-      gradient.addColorStop(1, "rgba(115,122,26,0.04)");
+      gradient.addColorStop(0, "rgba(110,110,100,0.3)");
+      gradient.addColorStop(1, "rgba(110,110,100,0.04)");
 
       ctx.fillStyle = gradient;
       ctx.fill();
 
-      ctx.strokeStyle = "rgba(160,167,60,0.65)";
+      ctx.strokeStyle = "rgba(110,110,100,0.65)";
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.restore();
@@ -185,7 +185,7 @@ export default function UiUxHero() {
       ctx.translate(cx, cy);
       ctx.rotate(Math.sin(time * 0.6) * 0.08);
 
-      ctx.strokeStyle = "rgba(190,198,72,0.95)";
+      ctx.strokeStyle = "rgba(110,110,100,0.95)";
       ctx.lineWidth = 1.4;
 
       ctx.strokeRect(-15, -15, 30, 30);
@@ -205,7 +205,7 @@ export default function UiUxHero() {
       ctx.restore();
 
       // Crosshair details
-      ctx.strokeStyle = "rgba(255,255,255,0.2)";
+      ctx.strokeStyle = "rgba(90,90,80,0.2)";
       ctx.lineWidth = 1;
 
       const crossSize = 7;
@@ -257,53 +257,47 @@ export default function UiUxHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="opacity-40 pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "68px 68px",
           maskImage:
             "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
         }}
       />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-10 h-[480px] w-[480px] rounded-full bg-[#737A1A]/15 blur-[140px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 bottom-0 h-[420px] w-[420px] rounded-full bg-[#737A1A]/[0.07] blur-[130px]"
-      />
+      
 
       {/* Main */}
       <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1600px] items-center gap-14 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:px-12 lg:py-24 xl:px-16">
         {/* Left content */}
         <div className="relative z-10 max-w-2xl">
           <div className="mb-8 flex items-center gap-3">
-            <span className="h-px w-9 bg-[#91982F]" />
+            <span className="h-px w-9 bg-line" />
 
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/55 sm:text-xs">
+            <span className="text-caption font-semibold text-muted sm:text-xs">
               UI/UX Design Studio
             </span>
 
-            <Sparkles size={14} className="text-[#91982F]" />
+            <Sparkles size={14} className="text-ink" />
           </div>
 
-          <h1 className="text-[clamp(3.1rem,6.2vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.075em]">
+          <h1 className="type-large-title">
             Design that
             <span className="block">feels right.</span>
-            <span className="mt-2 block text-[#91982F]">
+            <span className="mt-2 block text-muted">
               Works better.
             </span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+          <p className="mt-8 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
             We turn complex ideas into clear, intuitive digital experiences.
             From first wireframe to polished interface, every detail is
             designed to make your product easier to understand and better
@@ -314,7 +308,7 @@ export default function UiUxHero() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="#ui-ux-types"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#737A1A] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
             >
               Explore our design services
               <ArrowDown
@@ -325,7 +319,7 @@ export default function UiUxHero() {
 
             <Link
               href="/contact"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 border border-white/15 px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-[#737A1A]/60 hover:bg-[#737A1A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C]"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
             >
               Start a project
               <ArrowUpRight
@@ -336,21 +330,21 @@ export default function UiUxHero() {
           </div>
 
           {/* Benefits */}
-          <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/50">
+          <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
             {[
               "User-first thinking",
               "Purposeful interfaces",
               "Scalable design systems",
             ].map((item) => (
               <span key={item} className="inline-flex items-center gap-2">
-                <Check size={13} className="text-[#A0A73C]" />
+                <Check size={13} className="text-ink" />
                 {item}
               </span>
             ))}
           </div>
 
           {/* Process strip */}
-          <div className="mt-12 grid grid-cols-3 border-t border-white/10 pt-5">
+          <div className="mt-12 grid grid-cols-3 border-t border-line pt-5">
             {[
               { number: "01", title: "Discover", text: "Understand people" },
               { number: "02", title: "Design", text: "Shape the experience" },
@@ -359,18 +353,18 @@ export default function UiUxHero() {
               <div
                 key={step.number}
                 className={
-                  index === 0 ? "pr-3" : "border-l border-white/10 pl-4 sm:pl-6"
+                  index === 0 ? "pr-3" : "border-l border-line pl-4 sm:pl-6"
                 }
               >
-                <span className="font-mono text-[10px] text-[#A0A73C]">
+                <span className="text-caption text-muted">
                   / {step.number}
                 </span>
 
-                <p className="mt-2 text-sm font-semibold text-white/90">
+                <p className="mt-2 text-sm font-semibold text-ink">
                   {step.title}
                 </p>
 
-                <p className="mt-1 text-[10px] leading-5 text-white/40 sm:text-xs">
+                <p className="mt-1 text-caption leading-5 text-muted sm:text-xs">
                   {step.text}
                 </p>
               </div>
@@ -383,30 +377,27 @@ export default function UiUxHero() {
           {/* Outer frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 border border-white/[0.06] sm:-inset-6"
+            className="pointer-events-none absolute -inset-4 border border-line sm:-inset-6"
           />
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-10 rounded-full bg-[#737A1A]/10 blur-[90px]"
-          />
+          
 
-          <div className="relative overflow-hidden border border-white/10 bg-[#080808] shadow-[0_35px_100px_rgba(0,0,0,0.55)]">
+          <div className="relative overflow-hidden border border-line bg-bg shadow-soft rounded-card">
             {/* Window header */}
-            <div className="flex h-12 items-center justify-between border-b border-white/10 px-4 sm:px-5">
+            <div className="flex h-12 items-center justify-between border-b border-line px-4 sm:px-5">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-white/20" />
-                <span className="h-2 w-2 rounded-full bg-white/20" />
-                <span className="h-2 w-2 rounded-full bg-white/20" />
+                <span className="h-2 w-2 rounded-full bg-muted" />
+                <span className="h-2 w-2 rounded-full bg-muted" />
+                <span className="h-2 w-2 rounded-full bg-muted" />
               </div>
 
-              <span className="text-[8px] uppercase tracking-[0.22em] text-white/35 sm:text-[9px]">
+              <span className="text-caption text-muted">
                 IMX / Experience Lab
               </span>
 
-              <div className="flex items-center gap-2 text-[#A0A73C]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                <span className="text-[8px] uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                <span className="text-caption">
                   Live preview
                 </span>
               </div>
@@ -414,18 +405,18 @@ export default function UiUxHero() {
 
             <div className="grid grid-cols-[100px_minmax(0,1fr)] sm:grid-cols-[145px_minmax(0,1fr)]">
               {/* Sidebar */}
-              <aside className="border-r border-white/10 bg-white/[0.012] p-2.5 sm:p-4">
+              <aside className="border-r border-line bg-surface p-2.5 sm:p-4">
                 <div className="mb-5 flex items-center gap-2 px-1.5 pt-1">
-                  <div className="flex h-6 w-6 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                  <div className="flex h-6 w-6 items-center justify-center bg-bg text-ink rounded-field">
                     <Layers3 size={12} />
                   </div>
 
-                  <span className="hidden text-[9px] font-semibold tracking-wide text-white/70 sm:block">
+                  <span className="hidden text-caption font-semibold text-ink sm:block">
                     Design system
                   </span>
                 </div>
 
-                <p className="mb-3 px-1.5 text-[7px] uppercase tracking-[0.15em] text-white/30 sm:text-[8px]">
+                <p className="mb-3 px-1.5 text-caption text-muted">
                   Components
                 </p>
 
@@ -439,20 +430,20 @@ export default function UiUxHero() {
                         type="button"
                         onClick={() => setActiveComponent(name)}
                         aria-pressed={active}
-                        className={`flex w-full items-center gap-2 border px-2 py-2.5 text-left transition-colors duration-200 sm:px-2.5 ${
+                        className={`flex w-full items-center gap-2 border px-2 py-2.5 text-left transition-colors duration-200 sm:px-2.5 rounded-full ${
                           active
-                            ? "border-[#737A1A]/35 bg-[#737A1A]/10 text-white/90"
-                            : "border-transparent text-white/35 hover:border-white/10 hover:text-white/70"
+                            ? "border-line bg-bg text-ink"
+                            : "border-transparent text-muted hover:border-muted hover:text-ink"
                         }`}
                       >
                         <Icon
                           size={12}
                           className={
-                            active ? "shrink-0 text-[#A0A73C]" : "shrink-0"
+                            active ? "shrink-0 text-brand" : "shrink-0"
                           }
                         />
 
-                        <span className="truncate text-[8px] sm:text-[9px]">
+                        <span className="truncate text-caption">
                           {name}
                         </span>
                       </button>
@@ -460,18 +451,18 @@ export default function UiUxHero() {
                   })}
                 </div>
 
-                <div className="mt-6 border-t border-white/10 pt-4">
-                  <p className="mb-4 text-[7px] uppercase tracking-[0.15em] text-white/30 sm:text-[8px]">
+                <div className="mt-6 border-t border-line pt-4">
+                  <p className="mb-4 text-caption text-muted">
                     Color palette
                   </p>
 
                   <div className="flex flex-wrap gap-1.5">
-                    {["#737A1A", "#A0A73C", "#FFFFFF", "#343434"].map(
+                    {["var(--muted)", "var(--muted)", "var(--bg)", "var(--text)"].map(
                       (color) => (
                         <div
                           key={color}
                           title={color}
-                          className="h-4 w-4 border border-white/10 sm:h-5 sm:w-5"
+                          className="h-4 w-4 border border-line sm:h-5 sm:w-5"
                           style={{ backgroundColor: color }}
                         />
                       )
@@ -479,46 +470,46 @@ export default function UiUxHero() {
                   </div>
                 </div>
 
-                <div className="mt-6 hidden border-t border-white/10 pt-4 sm:block">
-                  <div className="flex items-center gap-2 text-white/35">
+                <div className="mt-6 hidden border-t border-line pt-4 sm:block">
+                  <div className="flex items-center gap-2 text-muted">
                     <Type size={12} />
-                    <span className="text-[8px] uppercase tracking-wider">
+                    <span className="text-caption">
                       Typography
                     </span>
                   </div>
 
                   <div className="mt-4 space-y-2">
-                    <div className="h-2.5 w-16 bg-white/20" />
-                    <div className="h-1.5 w-20 bg-white/10" />
-                    <div className="h-1.5 w-12 bg-white/10" />
+                    <div className="h-2.5 w-16 bg-bg" />
+                    <div className="h-1.5 w-20 bg-line" />
+                    <div className="h-1.5 w-12 bg-line" />
                   </div>
                 </div>
               </aside>
 
               {/* Main canvas */}
               <div className="relative min-w-0">
-                <div className="flex items-center justify-between border-b border-white/10 px-3 py-3 sm:px-5">
+                <div className="flex items-center justify-between border-b border-line px-3 py-3 sm:px-5">
                   <div>
-                    <p className="text-[8px] uppercase tracking-[0.18em] text-white/35">
+                    <p className="text-caption text-muted">
                       Canvas / 01
                     </p>
 
-                    <p className="mt-1 text-[10px] font-medium text-white/80 sm:text-xs">
+                    <p className="mt-1 text-caption font-medium text-ink sm:text-xs">
                       Interface playground
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1 rounded-full border border-white/10 p-1">
+                  <div className="flex items-center gap-1 rounded-full border border-line p-1">
                     {(["Desktop", "Mobile"] as const).map((mode) => (
                       <button
                         key={mode}
                         type="button"
                         onClick={() => setPreviewMode(mode)}
                         aria-pressed={previewMode === mode}
-                        className={`px-2 py-1 text-[8px] transition-colors sm:px-3 ${
+                        className={`px-2 py-1 text-caption transition-colors sm:px-3 rounded-full ${
                           previewMode === mode
-                            ? "bg-[#737A1A] text-white"
-                            : "text-white/40 hover:text-white/80"
+                            ? "bg-brand text-on-brand"
+                            : "text-muted hover:text-ink"
                         }`}
                       >
                         {mode}
@@ -537,62 +528,62 @@ export default function UiUxHero() {
 
                   {/* Preview card */}
                   <div
-                    className={`relative z-10 mx-auto mt-4 border border-white/10 bg-[#0c0c0c] shadow-2xl transition-all duration-500 ${
+                    className={`relative z-10 mx-auto mt-4 border border-line bg-surface shadow-soft transition-all duration-500 rounded-card ${
                       previewMode === "Mobile"
                         ? "max-w-[210px]"
                         : "max-w-[360px]"
                     }`}
                   >
                     {/* Mini website navbar */}
-                    <div className="flex items-center justify-between border-b border-white/10 px-3 py-3 sm:px-4">
+                    <div className="flex items-center justify-between border-b border-line px-3 py-3 sm:px-4">
                       <div className="flex items-center gap-1.5">
-                        <span className="h-4 w-4 bg-[#737A1A]" />
-                        <span className="h-1.5 w-10 bg-white/35" />
+                        <span className="h-4 w-4 bg-bg" />
+                        <span className="h-1.5 w-10 bg-line" />
                       </div>
 
                       {previewMode === "Desktop" ? (
                         <div className="flex items-center gap-2">
-                          <span className="h-1 w-5 bg-white/15" />
-                          <span className="h-1 w-5 bg-white/15" />
-                          <span className="h-1 w-5 bg-white/15" />
+                          <span className="h-1 w-5 bg-line" />
+                          <span className="h-1 w-5 bg-line" />
+                          <span className="h-1 w-5 bg-line" />
                         </div>
                       ) : (
                         <div className="space-y-1">
-                          <span className="block h-px w-4 bg-white/50" />
-                          <span className="block h-px w-4 bg-white/50" />
+                          <span className="block h-px w-4 bg-line" />
+                          <span className="block h-px w-4 bg-line" />
                         </div>
                       )}
                     </div>
 
                     {/* Hero preview */}
                     <div className="relative overflow-hidden px-3 py-5 sm:px-5 sm:py-7">
-                      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#737A1A]/15 blur-3xl" />
+                      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-bg blur-3xl" />
 
                       <div className="relative">
-                        <span className="inline-flex items-center gap-1.5 text-[7px] uppercase tracking-[0.15em] text-[#A0A73C]">
-                          <span className="h-1 w-1 rounded-full bg-[#A0A73C]" />
+                        <span className="inline-flex items-center gap-1.5 text-caption text-muted">
+                          <span className="h-1 w-1 rounded-full bg-muted" />
                           {activeComponent} / Preview
                         </span>
 
-                        <h3 className="mt-3 max-w-[230px] text-xl font-semibold leading-[1.05] tracking-[-0.06em] text-white sm:text-3xl">
+                        <h3 className="type-headline mt-3 max-w-[230px] text-ink">
                           Less noise.
-                          <span className="block text-[#91982F]">
+                          <span className="block text-muted">
                             More meaning.
                           </span>
                         </h3>
 
-                        <p className="mt-3 max-w-[220px] text-[8px] leading-4 text-white/45 sm:text-[9px] sm:leading-5">
+                        <p className="mt-3 max-w-[220px] text-caption leading-4 text-muted sm:leading-5">
                           A thoughtful digital experience built around what
                           people need.
                         </p>
 
                         <div className="mt-4 flex items-center gap-2">
-                          <span className="inline-flex items-center gap-2 bg-[#737A1A] px-3 py-2 text-[8px] font-medium text-white">
+                          <span className="inline-flex items-center gap-2 bg-bg px-3 py-2 text-caption font-medium text-ink rounded-full">
                             Explore
                             <MoveUpRight size={10} />
                           </span>
 
-                          <span className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-2 text-[8px] text-white/55">
+                          <span className="inline-flex items-center gap-1.5 border border-line px-2.5 py-2 text-caption text-muted rounded-full">
                             <Eye size={10} />
                             Preview
                           </span>
@@ -600,33 +591,33 @@ export default function UiUxHero() {
                       </div>
 
                       {/* Selected component details */}
-                      <div className="relative mt-5 border border-white/10 bg-white/[0.025] p-3">
+                      <div className="relative mt-5 border border-line bg-bg p-3 rounded-card">
                         <div className="mb-3 flex items-center justify-between">
-                          <span className="text-[8px] font-medium text-white/75">
+                          <span className="text-caption font-medium text-ink">
                             {activeComponent}
                           </span>
 
-                          <span className="text-[7px] text-[#A0A73C]">
+                          <span className="text-caption text-muted">
                             Active state
                           </span>
                         </div>
 
                         {activeComponent === "Typography" && (
                           <div className="space-y-2">
-                            <div className="text-lg font-semibold tracking-tight">
+                            <div className="text-lg font-semibold">
                               Aa Bb Cc
                             </div>
-                            <div className="h-1.5 w-4/5 bg-white/20" />
-                            <div className="h-1.5 w-3/5 bg-white/10" />
+                            <div className="h-1.5 w-4/5 bg-line" />
+                            <div className="h-1.5 w-3/5 bg-line" />
                           </div>
                         )}
 
                         {activeComponent === "Buttons" && (
                           <div className="flex flex-wrap gap-2">
-                            <span className="bg-[#737A1A] px-3 py-2 text-[8px]">
+                            <span className="bg-surface px-3 py-2 text-caption rounded-full">
                               Primary action
                             </span>
-                            <span className="border border-white/15 px-3 py-2 text-[8px] text-white/60">
+                            <span className="border border-line px-3 py-2 text-caption text-muted rounded-full">
                               Secondary
                             </span>
                           </div>
@@ -634,35 +625,35 @@ export default function UiUxHero() {
 
                         {activeComponent === "Inputs" && (
                           <div className="space-y-2">
-                            <div className="border border-white/15 px-3 py-2 text-[8px] text-white/30">
+                            <div className="border border-line px-3 py-2 text-caption text-muted rounded-full">
                               Your email address
                             </div>
-                            <div className="h-1 w-20 bg-[#737A1A]/70" />
+                            <div className="h-1 w-20 bg-ink" />
                           </div>
                         )}
 
                         {activeComponent === "Cards" && (
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="border border-white/10 p-2">
-                              <div className="h-4 w-4 bg-[#737A1A]/40" />
-                              <div className="mt-3 h-1.5 w-full bg-white/20" />
-                              <div className="mt-2 h-1 w-2/3 bg-white/10" />
+                            <div className="border border-line p-2">
+                              <div className="h-4 w-4 bg-surface" />
+                              <div className="mt-3 h-1.5 w-full bg-line" />
+                              <div className="mt-2 h-1 w-2/3 bg-line" />
                             </div>
-                            <div className="border border-white/10 p-2">
-                              <div className="h-4 w-4 border border-[#737A1A]/50" />
-                              <div className="mt-3 h-1.5 w-full bg-white/20" />
-                              <div className="mt-2 h-1 w-2/3 bg-white/10" />
+                            <div className="border border-line p-2">
+                              <div className="h-4 w-4 border border-line" />
+                              <div className="mt-3 h-1.5 w-full bg-line" />
+                              <div className="mt-2 h-1 w-2/3 bg-line" />
                             </div>
                           </div>
                         )}
 
                         {activeComponent === "Navigation" && (
-                          <div className="flex items-center justify-between border border-white/10 p-2">
-                            <div className="h-3 w-3 bg-[#737A1A]" />
+                          <div className="flex items-center justify-between border border-line p-2">
+                            <div className="h-3 w-3 bg-surface" />
                             <div className="flex gap-2">
-                              <span className="h-1 w-4 bg-white/20" />
-                              <span className="h-1 w-4 bg-white/20" />
-                              <span className="h-1 w-4 bg-white/20" />
+                              <span className="h-1 w-4 bg-line" />
+                              <span className="h-1 w-4 bg-line" />
+                              <span className="h-1 w-4 bg-line" />
                             </div>
                           </div>
                         )}
@@ -677,12 +668,12 @@ export default function UiUxHero() {
                         ].map(([number, label]) => (
                           <div
                             key={number}
-                            className="border border-white/[0.08] px-2 py-2"
+                            className="border border-line px-2 py-2 rounded-full"
                           >
-                            <span className="text-[7px] text-[#A0A73C]">
+                            <span className="text-caption text-muted">
                               {number}
                             </span>
-                            <p className="mt-1 text-[7px] text-white/50">
+                            <p className="mt-1 text-caption text-muted">
                               {label}
                             </p>
                           </div>
@@ -691,14 +682,14 @@ export default function UiUxHero() {
                     </div>
 
                     {/* Preview footer */}
-                    <div className="flex items-center justify-between border-t border-white/10 px-3 py-2.5 sm:px-4">
-                      <span className="text-[7px] uppercase tracking-[0.15em] text-white/30">
+                    <div className="flex items-center justify-between border-t border-line px-3 py-2.5 sm:px-4">
+                      <span className="text-caption text-muted">
                         Crafted by IMX
                       </span>
 
                       <div className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                        <span className="text-[7px] text-white/45">
+                        <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                        <span className="text-caption text-muted">
                           Design system ready
                         </span>
                       </div>
@@ -706,16 +697,16 @@ export default function UiUxHero() {
                   </div>
 
                   {/* Floating annotation */}
-                  <div className="absolute left-3 top-[30%] z-20 hidden border border-white/10 bg-[#101010]/95 p-3 shadow-xl backdrop-blur-xl sm:block">
+                  <div className="absolute left-3 top-[30%] z-20 hidden border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:block rounded-card">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                      <div className="flex h-7 w-7 items-center justify-center bg-bg text-ink rounded-field">
                         <PenTool size={13} />
                       </div>
                       <div>
-                        <p className="text-[8px] font-medium text-white/85">
+                        <p className="text-caption font-medium text-ink">
                           Intentional details
                         </p>
-                        <p className="mt-1 text-[7px] text-white/40">
+                        <p className="mt-1 text-caption text-muted">
                           Every pixel has a purpose
                         </p>
                       </div>
@@ -723,16 +714,16 @@ export default function UiUxHero() {
                   </div>
 
                   {/* Floating status */}
-                  <div className="absolute bottom-[14%] right-3 z-20 hidden border border-[#737A1A]/30 bg-[#111207]/95 px-3 py-2.5 shadow-xl sm:block">
+                  <div className="absolute bottom-[14%] right-3 z-20 hidden border border-line bg-surface px-3 py-2.5 shadow-soft sm:block rounded-full">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                      <span className="flex h-6 w-6 items-center justify-center bg-bg text-ink rounded-field">
                         <Check size={12} />
                       </span>
                       <div>
-                        <p className="text-[8px] font-medium text-white/80">
+                        <p className="text-caption font-medium text-ink">
                           System aligned
                         </p>
-                        <p className="mt-1 text-[7px] text-white/40">
+                        <p className="mt-1 text-caption text-muted">
                           Consistent by design
                         </p>
                       </div>
@@ -742,15 +733,15 @@ export default function UiUxHero() {
               </div>
 
               {/* Bottom status bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.015] px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                  <span className="text-[8px] uppercase tracking-[0.17em] text-white/40">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                  <span className="text-caption text-muted">
                     Design in progress
                   </span>
                 </div>
 
-                <span className="font-mono text-[8px] text-white/25">
+                <span className="text-caption text-muted">
                   IMX / UX-001
                 </span>
               </div>
@@ -759,31 +750,31 @@ export default function UiUxHero() {
             {/* Decorative corner marks */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-20 w-20 border-b border-r border-[#737A1A]/45"
+              className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-20 w-20 border-b border-r border-line"
             />
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-3 -top-3 -z-10 h-12 w-12 border-l border-t border-[#737A1A]/30"
+              className="pointer-events-none absolute -left-3 -top-3 -z-10 h-12 w-12 border-l border-t border-line"
             />
           </div>
         </div>
       </div>
 
       {/* Bottom metadata */}
-      <div className="relative mx-auto flex max-w-[1600px] flex-col gap-3 border-t border-white/10 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12 xl:px-16">
-        <p className="text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">
+      <div className="relative mx-auto flex max-w-[1600px] flex-col gap-3 border-t border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12 xl:px-16">
+        <p className="text-caption text-muted">
           UX Research · UI Design · Prototyping · Design Systems
         </p>
 
-        <p className="text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">
+        <p className="text-caption text-muted">
           IMX Digital Studio / Design with intention
         </p>
       </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/60 to-transparent"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
       />
     </section>
   );

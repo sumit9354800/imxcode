@@ -6,19 +6,19 @@ export default function PricingWebsiteDevelopment() {
   const { eyebrow, title, description, plans } = pricingWebsiteDevelopment;
 
   return (
-    <section className="bg-[#f5f5f0] px-6 py-20 md:px-10 lg:px-16 lg:py-28">
+    <section className="bg-bg px-6 py-20 md:px-10 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-14 max-w-3xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+          <p className="mb-4 text-sm font-semibold text-muted">
             {eyebrow}
           </p>
 
-          <h2 className="text-4xl font-semibold tracking-tight text-black md:text-5xl lg:text-6xl">
+          <h2 className="type-title text-ink">
             {title}
           </h2>
 
-          <p className="mt-6 max-w-2xl text-base leading-7 text-black/60 md:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted md:text-lg">
             {description}
           </p>
         </div>
@@ -28,16 +28,16 @@ export default function PricingWebsiteDevelopment() {
           {plans.map((plan) => (
             <article
               key={plan.name}
-              className={`relative flex flex-col overflow-hidden border ${
+              className={`relative flex flex-col overflow-hidden border rounded-card ${
                 plan.popular
-                  ? "border-[#737A1A] bg-black text-white"
-                  : "border-black/10 bg-white text-black"
+                  ? "border-ink bg-surface text-ink"
+                  : "border-line bg-bg text-ink"
               }`}
             >
               {/* Popular Badge */}
               {plan.popular && (
                 <div className="absolute right-5 top-5">
-                  <span className="bg-[#737A1A] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white">
+                  <span className="bg-bg px-3 py-1.5 text-caption font-bold text-ink rounded-full">
                     Most Popular
                   </span>
                 </div>
@@ -47,20 +47,20 @@ export default function PricingWebsiteDevelopment() {
                 {/* Plan */}
                 <div>
                   <p
-                    className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-                      plan.popular ? "text-[#737A1A]" : "text-black/45"
+                    className={`text-xs font-semibold ${
+                      plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
                     {plan.name}
                   </p>
 
                   <div className="mt-5 flex items-end gap-2">
-                    <span className="text-4xl font-semibold tracking-tight md:text-5xl">
+                    <span className="text-4xl font-semibold md:text-5xl">
                       {plan.price}
                     </span>
                     <span
                       className={`mb-1 text-sm ${
-                        plan.popular ? "text-white/45" : "text-black/40"
+                        plan.popular ? "text-muted" : "text-muted"
                       }`}
                     >
                       onwards
@@ -69,7 +69,7 @@ export default function PricingWebsiteDevelopment() {
 
                   <p
                     className={`mt-5 min-h-[72px] text-sm leading-6 ${
-                      plan.popular ? "text-white/60" : "text-black/55"
+                      plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
                     {plan.description}
@@ -79,15 +79,15 @@ export default function PricingWebsiteDevelopment() {
                 {/* Divider */}
                 <div
                   className={`my-7 h-px ${
-                    plan.popular ? "bg-white/10" : "bg-black/10"
+                    plan.popular ? "bg-line" : "bg-line"
                   }`}
                 />
 
                 {/* Features */}
                 <div className="flex-1">
                   <p
-                    className={`mb-5 text-xs font-semibold uppercase tracking-[0.15em] ${
-                      plan.popular ? "text-white/40" : "text-black/40"
+                    className={`mb-5 text-xs font-semibold ${
+                      plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
                     What's included
@@ -100,10 +100,10 @@ export default function PricingWebsiteDevelopment() {
                         className="flex items-start gap-3 text-sm"
                       >
                         <span
-                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center ${
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-field ${
                             plan.popular
-                              ? "bg-[#737A1A] text-white"
-                              : "bg-black text-white"
+                              ? "bg-brand text-on-brand"
+                              : "bg-ink text-bg"
                           }`}
                         >
                           <Check size={12} strokeWidth={2.5} />
@@ -111,7 +111,7 @@ export default function PricingWebsiteDevelopment() {
 
                         <span
                           className={
-                            plan.popular ? "text-white/75" : "text-black/65"
+                            plan.popular ? "text-ink" : "text-ink"
                           }
                         >
                           {feature}
@@ -124,12 +124,12 @@ export default function PricingWebsiteDevelopment() {
                 {/* Suitable For */}
                 <div
                   className={`mt-8 border-t pt-6 ${
-                    plan.popular ? "border-white/10" : "border-black/10"
+                    plan.popular ? "border-line" : "border-line"
                   }`}
                 >
                   <p
-                    className={`mb-3 text-xs font-semibold uppercase tracking-[0.15em] ${
-                      plan.popular ? "text-white/40" : "text-black/40"
+                    className={`mb-3 text-xs font-semibold ${
+                      plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
                     Suitable for
@@ -139,10 +139,10 @@ export default function PricingWebsiteDevelopment() {
                     {plan.suitableFor.map((item) => (
                       <span
                         key={item}
-                        className={`border px-2.5 py-1.5 text-xs ${
+                        className={`border px-2.5 py-1.5 text-xs rounded-full ${
                           plan.popular
-                            ? "border-white/10 text-white/55"
-                            : "border-black/10 text-black/50"
+                            ? "border-line text-muted"
+                            : "border-line text-muted"
                         }`}
                       >
                         {item}
@@ -154,10 +154,10 @@ export default function PricingWebsiteDevelopment() {
                 {/* CTA */}
                 <Link
                   href={plan.cta.href}
-                  className={`mt-8 flex items-center justify-between px-5 py-4 text-sm font-semibold transition ${
+                  className={`mt-8 flex items-center justify-between px-5 py-4 text-sm font-semibold transition rounded-full ${
                     plan.popular
-                      ? "bg-[#737A1A] text-white hover:bg-[#626817]"
-                      : "bg-black text-white hover:bg-[#737A1A]"
+                      ? "bg-brand text-on-brand hover:bg-brand"
+                      : "bg-ink text-bg hover:bg-brand"
                   }`}
                 >
                   {plan.cta.label}
@@ -168,41 +168,41 @@ export default function PricingWebsiteDevelopment() {
             </article>
           ))}
         </div>
-        <div className="mt-12 grid border border-black/10 bg-white md:grid-cols-4">
-          <div className="border-b border-black/10 p-6 md:border-b-0 md:border-r">
-            <p className="text-sm font-semibold text-black">Free Hosting</p>
-            <p className="mt-2 text-xs leading-5 text-black/50">
+        <div className="mt-12 grid border border-line bg-surface md:grid-cols-4 rounded-card overflow-hidden">
+          <div className="border-b border-line p-6 md:border-b-0 md:border-r">
+            <p className="text-sm font-semibold text-ink">Free Hosting</p>
+            <p className="mt-2 text-xs leading-5 text-muted">
               Hosting included with your website plan.
             </p>
           </div>
 
-          <div className="border-b border-black/10 p-6 md:border-b-0 md:border-r">
-            <p className="text-sm font-semibold text-black">Free SSL</p>
-            <p className="mt-2 text-xs leading-5 text-black/50">
+          <div className="border-b border-line p-6 md:border-b-0 md:border-r">
+            <p className="text-sm font-semibold text-ink">Free SSL</p>
+            <p className="mt-2 text-xs leading-5 text-muted">
               Secure HTTPS connection included.
             </p>
           </div>
 
-          <div className="border-b border-black/10 p-6 md:border-b-0 md:border-r">
-            <p className="text-sm font-semibold text-black">Launch Support</p>
-            <p className="mt-2 text-xs leading-5 text-black/50">
+          <div className="border-b border-line p-6 md:border-b-0 md:border-r">
+            <p className="text-sm font-semibold text-ink">Launch Support</p>
+            <p className="mt-2 text-xs leading-5 text-muted">
               We help you get the website live.
             </p>
           </div>
 
           <div className="p-6">
-            <p className="text-sm font-semibold text-black">
+            <p className="text-sm font-semibold text-ink">
               Post-Launch Support
             </p>
-            <p className="mt-2 text-xs leading-5 text-black/50">
+            <p className="mt-2 text-xs leading-5 text-muted">
               Support period depends on your selected plan.
             </p>
           </div>
         </div>
 
         {/* Bottom Note */}
-        <div className="mt-8 border-l-2 border-[#737A1A] pl-5">
-          <p className="text-sm leading-6 text-black/55">
+        <div className="mt-8 border-l-2 border-line pl-5">
+          <p className="text-sm leading-6 text-muted">
             Prices are starting prices. Final pricing may vary depending on
             pages, functionality, integrations, content, custom design and
             overall project requirements.

@@ -3,63 +3,63 @@ import { ArrowRight } from "lucide-react";
 
 export default function UiUxProcess() {
   return (
-    <section className="relative overflow-hidden bg-white text-black">
+    <section className="relative overflow-hidden bg-bg text-ink">
       <div className="mx-auto max-w-[1600px] px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
         {/* Header */}
         <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#737A1A]" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-black/45">
+              <span className="text-caption font-semibold text-muted">
                 Design Process
               </span>
             </div>
 
-            <p className="mt-7 max-w-sm text-sm leading-6 text-black/50">
+            <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
               We move from understanding the problem to validating the
               experience before it reaches development.
             </p>
           </div>
 
-          <h2 className="max-w-5xl text-[clamp(2.5rem,5vw,5.4rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          <h2 className="type-title max-w-5xl">
             Think first.
             <br />
-            <span className="text-[#737A1A]">Design with purpose.</span>
+            <span className="text-muted">Design with purpose.</span>
           </h2>
         </div>
 
         {/* Process */}
-        <div className="mt-16 border-t border-black/10">
+        <div className="mt-16 border-t border-line">
           {uiUxProcess.map((step, index) => (
             <div
               key={step.number}
-              className="group grid border-b border-black/10 py-8 sm:py-10 lg:grid-cols-[90px_0.75fr_1.25fr_70px] lg:items-center lg:gap-10"
+              className="group grid border-b border-line py-8 sm:py-10 lg:grid-cols-[90px_0.75fr_1.25fr_70px] lg:items-center lg:gap-10"
             >
               {/* Number */}
               <div>
-                <span className="text-[10px] font-semibold tracking-[0.2em] text-[#737A1A]">
+                <span className="text-caption font-semibold text-muted">
                   {step.number}
                 </span>
               </div>
 
               {/* Title */}
               <div className="mt-4 lg:mt-0">
-                <h3 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl lg:text-4xl">
+                <h3 className="type-headline">
                   {step.title}
                 </h3>
               </div>
 
               {/* Description */}
               <div className="mt-4 max-w-xl lg:mt-0">
-                <p className="text-sm leading-6 text-black/55 sm:text-base sm:leading-7">
+                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">
                   {step.description}
                 </p>
               </div>
 
               {/* Arrow */}
               <div className="mt-6 flex lg:mt-0 lg:justify-end">
-                <div className="flex h-11 w-11 items-center justify-center border border-black/10 transition-all duration-300 group-hover:border-[#737A1A] group-hover:bg-[#737A1A]">
+                <div className="flex h-11 w-11 items-center justify-center border border-line transition-all duration-300 group-hover:border-muted group-hover:bg-ink rounded-field">
                   <ArrowRight
                     size={17}
                     strokeWidth={1.5}
@@ -70,47 +70,47 @@ export default function UiUxProcess() {
 
               {/* Mobile flow indicator */}
               {index < uiUxProcess.length - 1 && (
-                <div className="mt-8 h-px w-12 bg-black/5 lg:hidden" />
+                <div className="mt-8 h-px w-12 bg-line lg:hidden" />
               )}
             </div>
           ))}
         </div>
 
         {/* Design loop */}
-        <div className="mt-14 overflow-hidden bg-black text-white">
+        <div className="mt-14 overflow-hidden bg-surface text-ink">
           <div className="grid lg:grid-cols-[0.75fr_1.25fr]">
-            <div className="border-b border-white/10 px-7 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
-              <span className="text-[9px] uppercase tracking-[0.25em] text-[#737A1A]">
+            <div className="border-b border-line px-7 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
+              <span className="text-caption text-muted">
                 Design Loop
               </span>
 
-              <p className="mt-4 max-w-sm text-sm leading-6 text-white/45">
+              <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
                 Strong design is rarely the first idea. We use feedback and
                 iteration to make the experience clearer with every pass.
               </p>
             </div>
 
             <div className="px-6 py-8 sm:px-10 sm:py-10">
-              <div className="grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-px border border-line bg-bg sm:grid-cols-4 rounded-card overflow-hidden">
                 {["Understand", "Explore", "Prototype", "Refine"].map(
                   (label, index) => (
                     <div
                       key={label}
-                      className={`min-h-[100px] bg-black p-5 ${
-                        index === 0 ? "bg-[#737A1A]/10" : ""
+                      className={`min-h-[100px] bg-surface p-5 ${
+                        index === 0 ? "bg-surface" : ""
                       }`}
                     >
                       <span
-                        className={`text-[9px] tracking-[0.18em] ${
+                        className={`text-caption ${
                           index === 0
-                            ? "text-[#737A1A]"
-                            : "text-white/25"
+                            ? "text-muted"
+                            : "text-muted"
                         }`}
                       >
                         0{index + 1}
                       </span>
 
-                      <p className="mt-6 text-sm font-medium text-white/65">
+                      <p className="mt-6 text-sm font-medium text-ink">
                         {label}
                       </p>
                     </div>
@@ -122,13 +122,13 @@ export default function UiUxProcess() {
         </div>
 
         {/* Closing */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl text-sm leading-6 text-black/50 sm:text-base">
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-6 text-muted sm:text-base">
             Every design decision should make the product easier to understand,
             easier to use and easier to build.
           </p>
 
-          <span className="text-[9px] font-medium uppercase tracking-[0.24em] text-black/30">
+          <span className="text-caption font-medium text-muted">
             Discover · Structure · Design · Validate
           </span>
         </div>

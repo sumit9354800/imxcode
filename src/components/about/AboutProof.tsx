@@ -4,81 +4,26 @@ import { aboutProof } from "@/data/about-proof";
 
 export default function AboutProof() {
   return (
-    <section className="relative overflow-hidden bg-black text-white">
+    <section className="relative overflow-hidden bg-surface text-ink">
       {/* =====================================================
           AMBIENT BACKGROUND
       ====================================================== */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -left-40
-          top-10
-          h-[360px]
-          w-[360px]
-          rounded-full
-          bg-[#737A1A]/[0.08]
-          blur-[130px]
-        "
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-40
-          bottom-0
-          h-[420px]
-          w-[420px]
-          rounded-full
-          bg-[#737A1A]/[0.06]
-          blur-[140px]
-        "
-      />
+      
 
       {/* =====================================================
           TECHNICAL GRID
       ====================================================== */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          opacity-[0.45]
-          [background-image:linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)]
-          [background-size:72px_72px]
-          [mask-image:linear-gradient(to_bottom,black,transparent_92%)]
-        "
-      />
+      
 
       {/* =====================================================
           BACKGROUND NUMBER
       ====================================================== */}
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-8
-          -top-5
-          select-none
-          font-black
-          text-[14rem]
-          leading-none
-          tracking-[-0.12em]
-          text-white/[0.025]
-          sm:text-[20rem]
-          lg:text-[27rem]
-        "
-      >
-        09
-      </div>
+      
 
       {/* =====================================================
           MAIN CONTAINER
@@ -94,30 +39,30 @@ export default function AboutProof() {
 
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#737A1A]" />
+              <span className="h-px w-9 bg-line" />
 
-              <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.28em] text-[#9ba044] sm:text-[9px]">
+              <span className="text-caption font-semibold text-muted">
                 {aboutProof.eyebrow}
               </span>
             </div>
 
             <div className="hidden items-center gap-3 lg:flex">
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">
+              <span className="text-caption text-muted">
                 Proof / 09
               </span>
 
-              <span className="h-px w-8 bg-white/10" />
+              <span className="h-px w-8 bg-line" />
             </div>
           </div>
 
           {/* Main heading */}
 
           <div>
-            <h2 className="max-w-5xl text-[clamp(2.6rem,5vw,5.5rem)] font-semibold leading-[0.9] tracking-[-0.075em]">
+            <h2 className="type-title max-w-5xl">
               {aboutProof.title}
             </h2>
 
-            <p className="mt-5 max-w-2xl text-sm leading-6 text-white/45 sm:text-[15px] sm:leading-7">
+            <p className="mt-5 max-w-2xl text-sm leading-6 text-muted sm:text-sm sm:leading-7">
               {aboutProof.description}
             </p>
           </div>
@@ -127,63 +72,26 @@ export default function AboutProof() {
             STATISTICS
         ====================================================== */}
 
-        <div className="relative mt-10 border-y border-white/[0.08] sm:mt-12">
+        <div className="relative mt-10 border-y border-line sm:mt-12">
           {/* Desktop connection line */}
 
           <div
             aria-hidden="true"
-            className="
-              pointer-events-none
-              absolute
-              left-[12.5%]
-              right-[12.5%]
-              top-1/2
-              hidden
-              h-px
-              bg-gradient-to-r
-              from-transparent
-              via-[#737A1A]/20
-              to-transparent
-              lg:block
-            "
+            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-1/2 hidden h-px bg-gradient-to-r from-transparent via-line to-transparent lg:block"
           />
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4">
             {aboutProof.stats.map((stat, index) => (
               <article
                 key={stat.label}
-                className="
-                  group
-                  relative
-                  min-h-[220px]
-                  overflow-hidden
-                  border-white/[0.08]
-                  px-5
-                  py-7
-                  transition-all
-                  duration-300
-                  hover:bg-white/[0.025]
-                  sm:px-6
-                  sm:py-8
-                  lg:min-h-[235px]
-                  lg:px-7
-                "
+                className="group relative min-h-[220px] overflow-hidden border-line px-5 py-7 transition-all duration-300 hover:bg-bg sm:px-6 sm:py-8 lg:min-h-[235px] lg:px-7"
               >
                 {/* Vertical separators */}
 
                 {index !== 0 && (
                   <span
                     aria-hidden="true"
-                    className="
-                      absolute
-                      left-0
-                      top-8
-                      hidden
-                      h-[calc(100%-4rem)]
-                      w-px
-                      bg-white/[0.08]
-                      sm:block
-                    "
+                    className="absolute left-0 top-8 hidden h-[calc(100%-4rem)] w-px bg-line sm:block"
                   />
                 )}
 
@@ -191,41 +99,18 @@ export default function AboutProof() {
 
                 <span
                   aria-hidden="true"
-                  className="
-                    absolute
-                    left-5
-                    right-5
-                    top-0
-                    h-px
-                    origin-left
-                    scale-x-0
-                    bg-[#737A1A]
-                    transition-transform
-                    duration-500
-                    group-hover:scale-x-100
-                    sm:left-6
-                    sm:right-6
-                  "
+                  className="absolute left-5 right-5 top-0 h-px origin-left scale-x-0 bg-line transition-transform duration-500 group-hover:scale-x-100 sm:left-6 sm:right-6"
                 />
 
                 {/* Top row */}
 
                 <div className="relative flex items-center justify-between">
-                  <span className="font-mono text-[8px] font-semibold tracking-[0.18em] text-white/25">
+                  <span className="text-caption font-semibold text-muted">
                     0{index + 1}
                   </span>
 
                   <ArrowUpRight
-                    className="
-                      h-4
-                      w-4
-                      text-white/20
-                      transition-all
-                      duration-300
-                      group-hover:-translate-y-1
-                      group-hover:translate-x-1
-                      group-hover:text-[#9ba044]
-                    "
+                    className="h-4 w-4 text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink"
                     strokeWidth={1.4}
                   />
                 </div>
@@ -233,31 +118,31 @@ export default function AboutProof() {
                 {/* Value */}
 
                 <div className="relative mt-10">
-                  <div className="font-mono text-[3.5rem] font-semibold leading-none tracking-[-0.08em] text-[#9ba044] sm:text-[4rem]">
+                  <div className="text-4xl font-semibold text-muted sm:text-4xl">
                     {stat.value}
                   </div>
 
-                  <div className="mt-4 h-px w-10 bg-[#737A1A] transition-all duration-300 group-hover:w-16" />
+                  <div className="mt-4 h-px w-10 bg-line transition-all duration-300 group-hover:w-16" />
                 </div>
 
                 {/* Label */}
 
-                <h3 className="relative mt-4 text-base font-medium tracking-[-0.02em] text-white/90 sm:text-lg">
+                <h3 className="type-headline relative mt-4 text-ink">
                   {stat.label}
                 </h3>
 
                 {/* Description */}
 
-                <p className="relative mt-2 max-w-xs text-[12px] leading-5 text-white/35">
+                <p className="relative mt-2 max-w-xs text-caption leading-5 text-muted">
                   {stat.description}
                 </p>
 
                 {/* Bottom marker */}
 
-                <div className="absolute bottom-5 left-5 flex items-center gap-2 sm:left-6">
-                  <span className="h-1 w-1 rounded-full bg-[#737A1A]" />
+                <div className="relative mt-5 flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-muted" />
 
-                  <span className="font-mono text-[6px] uppercase tracking-[0.18em] text-white/20">
+                  <span className="text-caption text-muted">
                     Verified metric
                   </span>
                 </div>
@@ -270,20 +155,20 @@ export default function AboutProof() {
             BOTTOM PROOF STATEMENT
         ====================================================== */}
 
-        <div className="mt-10 border-t border-white/[0.08] pt-7 sm:mt-12 sm:pt-8">
+        <div className="mt-10 border-t border-line pt-7 sm:mt-12 sm:pt-8">
           <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
             {/* Statement */}
 
             <div>
               <div className="mb-4 flex items-center gap-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
-                <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.2em] text-white/25">
+                <span className="text-caption font-semibold text-muted">
                   Our track record
                 </span>
               </div>
 
-              <p className="max-w-4xl text-[clamp(1.5rem,3vw,3rem)] font-medium leading-[1.05] tracking-[-0.055em] text-white/90">
+              <p className="max-w-4xl text-4xl font-medium text-ink">
                 {aboutProof.statement}
               </p>
             </div>
@@ -292,34 +177,12 @@ export default function AboutProof() {
 
             <Link
               href="/work"
-              className="
-                group
-                inline-flex
-                w-fit
-                items-center
-                gap-3
-                border-b
-                border-[#737A1A]
-                pb-2
-                text-xs
-                font-medium
-                text-white
-                transition-colors
-                duration-300
-                hover:text-[#9ba044]
-              "
+              className="group inline-flex w-fit items-center gap-3 border-b border-line pb-2 text-xs font-medium text-ink transition-colors duration-300 hover:text-brand"
             >
               See our work
 
               <ArrowUpRight
-                className="
-                  h-4
-                  w-4
-                  transition-transform
-                  duration-300
-                  group-hover:-translate-y-1
-                  group-hover:translate-x-1
-                "
+                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                 strokeWidth={1.5}
               />
             </Link>
@@ -330,12 +193,12 @@ export default function AboutProof() {
             BOTTOM META
         ====================================================== */}
 
-        <div className="mt-8 flex items-center justify-between border-t border-white/[0.06] pt-4">
-          <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-white/20">
+        <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
+          <span className="text-caption text-muted">
             IMX Digital Studio
           </span>
 
-          <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-white/20">
+          <span className="text-caption text-muted">
             About / 09
           </span>
         </div>

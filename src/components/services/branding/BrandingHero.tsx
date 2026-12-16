@@ -72,12 +72,12 @@ export default function BrandingHero() {
       });
 
       const faces = [
-        { points: [0, 1, 5, 4], color: "rgba(115,122,26,0.18)" },
-        { points: [1, 2, 6, 5], color: "rgba(115,122,26,0.42)" },
-        { points: [4, 5, 6, 7], color: "rgba(115,122,26,0.12)" },
-        { points: [0, 4, 7, 3], color: "rgba(255,255,255,0.035)" },
-        { points: [3, 2, 6, 7], color: "rgba(255,255,255,0.025)" },
-        { points: [0, 1, 2, 3], color: "rgba(255,255,255,0.025)" },
+        { points: [0, 1, 5, 4], color: "rgba(110,110,100,0.18)" },
+        { points: [1, 2, 6, 5], color: "rgba(110,110,100,0.42)" },
+        { points: [4, 5, 6, 7], color: "rgba(110,110,100,0.12)" },
+        { points: [0, 4, 7, 3], color: "rgba(90,90,80,0.035)" },
+        { points: [3, 2, 6, 7], color: "rgba(90,90,80,0.025)" },
+        { points: [0, 1, 2, 3], color: "rgba(90,90,80,0.025)" },
       ];
 
       faces
@@ -102,7 +102,7 @@ export default function BrandingHero() {
           ctx.fillStyle = face.color;
           ctx.fill();
 
-          ctx.strokeStyle = "rgba(185,190,119,0.65)";
+          ctx.strokeStyle = "rgba(110,110,100,0.65)";
           ctx.lineWidth = 1;
           ctx.stroke();
         });
@@ -112,7 +112,7 @@ export default function BrandingHero() {
         ctx.beginPath();
         ctx.arc(point.x, point.y, i % 2 === 0 ? 2.5 : 1.5, 0, Math.PI * 2);
         ctx.fillStyle =
-          i % 2 === 0 ? "rgba(190,196,100,0.95)" : "rgba(255,255,255,0.7)";
+          i % 2 === 0 ? "rgba(110,110,100,0.95)" : "rgba(90,90,80,0.7)";
         ctx.fill();
       });
     };
@@ -138,9 +138,9 @@ export default function BrandingHero() {
         scale * 0.49
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.2)");
-      glow.addColorStop(0.48, "rgba(115,122,26,0.065)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.2)");
+      glow.addColorStop(0.48, "rgba(110,110,100,0.065)");
+      glow.addColorStop(1, "rgba(236,235,226,0)");
 
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -163,8 +163,8 @@ export default function BrandingHero() {
 
         ctx.strokeStyle =
           r === 3
-            ? "rgba(115,122,26,0.36)"
-            : "rgba(255,255,255,0.075)";
+            ? "rgba(110,110,100,0.36)"
+            : "rgba(90,90,80,0.075)";
 
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -185,7 +185,7 @@ export default function BrandingHero() {
         ctx.moveTo(Math.cos(angle) * r1, Math.sin(angle) * r1);
         ctx.lineTo(Math.cos(angle) * r2, Math.sin(angle) * r2);
 
-        ctx.strokeStyle = "rgba(255,255,255,0.055)";
+        ctx.strokeStyle = "rgba(90,90,80,0.055)";
         ctx.stroke();
       }
 
@@ -210,8 +210,8 @@ export default function BrandingHero() {
 
         ctx.strokeStyle =
           i === 1
-            ? "rgba(115,122,26,0.7)"
-            : "rgba(255,255,255,0.16)";
+            ? "rgba(110,110,100,0.7)"
+            : "rgba(90,90,80,0.16)";
 
         ctx.lineWidth = i === 1 ? 1.4 : 1;
         ctx.stroke();
@@ -224,7 +224,7 @@ export default function BrandingHero() {
         ctx.beginPath();
         ctx.arc(px, py, i === 1 ? 4 : 2.5, 0, Math.PI * 2);
         ctx.fillStyle =
-          i === 1 ? "rgba(190,196,100,1)" : "rgba(255,255,255,0.65)";
+          i === 1 ? "rgba(110,110,100,1)" : "rgba(90,90,80,0.65)";
         ctx.fill();
 
         ctx.restore();
@@ -246,7 +246,7 @@ export default function BrandingHero() {
 
       const emblemSize = scale * 0.19;
 
-      ctx.shadowColor = "rgba(115,122,26,0.45)";
+      ctx.shadowColor = "rgba(110,110,100,0.45)";
       ctx.shadowBlur = 35;
 
       const emblemGradient = ctx.createLinearGradient(
@@ -256,9 +256,9 @@ export default function BrandingHero() {
         emblemSize / 2
       );
 
-      emblemGradient.addColorStop(0, "#929849");
-      emblemGradient.addColorStop(0.5, "#737A1A");
-      emblemGradient.addColorStop(1, "#42470D");
+      emblemGradient.addColorStop(0, "#6e6e64");
+      emblemGradient.addColorStop(0.5, "#6e6e64");
+      emblemGradient.addColorStop(1, "#ecebe2");
 
       ctx.beginPath();
       ctx.roundRect(
@@ -283,7 +283,7 @@ export default function BrandingHero() {
       ctx.lineTo(emblemSize * 0.03, -emblemSize * 0.2);
       ctx.closePath();
 
-      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.strokeStyle = "rgba(90,90,80,0.95)";
       ctx.lineWidth = Math.max(1.5, scale * 0.004);
       ctx.stroke();
 
@@ -297,7 +297,7 @@ export default function BrandingHero() {
         scale * 0.015
       );
 
-      ctx.strokeStyle = "rgba(255,255,255,0.2)";
+      ctx.strokeStyle = "rgba(90,90,80,0.2)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -316,8 +316,8 @@ export default function BrandingHero() {
 
         ctx.fillStyle =
           i % 4 === 0
-            ? "rgba(175,184,82,0.95)"
-            : "rgba(255,255,255,0.42)";
+            ? "rgba(110,110,100,0.95)"
+            : "rgba(90,90,80,0.42)";
 
         ctx.fill();
       }
@@ -336,7 +336,7 @@ export default function BrandingHero() {
         ctx.lineTo(x, y);
         ctx.lineTo(x + dx * 12, y);
 
-        ctx.strokeStyle = "rgba(255,255,255,0.24)";
+        ctx.strokeStyle = "rgba(90,90,80,0.24)";
         ctx.lineWidth = 1;
         ctx.stroke();
       });
@@ -359,14 +359,14 @@ export default function BrandingHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Technical background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.065]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage:
             "linear-gradient(to bottom, black, transparent 95%)",
@@ -374,38 +374,32 @@ export default function BrandingHero() {
       />
 
       {/* Ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 top-10 h-[440px] w-[440px] rounded-full bg-[#737A1A]/15 blur-[130px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/4 h-[420px] w-[420px] rounded-full bg-[#737A1A]/10 blur-[140px]"
-      />
+      
 
       {/* Vertical guide */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[5%] top-0 hidden w-px bg-white/[0.06] xl:block"
+        className="pointer-events-none absolute bottom-0 left-[5%] top-0 hidden w-px bg-line xl:block"
       />
 
       <div className="relative mx-auto max-w-[1600px] px-6 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-10 lg:px-12 lg:pt-12 xl:px-16">
         {/* Top metadata */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-5">
+        <div className="flex items-center justify-between border-b border-line pb-5">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#737A1A]" />
-            <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-white/55 sm:text-xs">
+            <span className="h-px w-8 bg-line" />
+            <span className="text-caption font-medium text-muted sm:text-xs">
               IMX / Branding Studio
             </span>
           </div>
 
           <div className="hidden items-center gap-2.5 sm:flex">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-50 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#929849]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bg opacity-50 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-muted" />
             </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-white/35">
+            <span className="text-caption text-muted">
               Strategy · Identity · Design
             </span>
           </div>
@@ -415,26 +409,26 @@ export default function BrandingHero() {
         <div className="grid items-center gap-8 py-12 sm:gap-10 sm:py-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-5 lg:py-16 xl:gap-10 xl:py-20">
           {/* Copy */}
           <div className="relative z-10 max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#737A1A]/30 bg-[#737A1A]/10 px-3.5 py-2">
-              <Asterisk size={14} className="text-[#A4AB4B]" />
-              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B6BB76]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3.5 py-2">
+              <Asterisk size={14} className="text-ink" />
+              <span className="text-caption font-medium text-muted">
                 Brands with a point of view
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-[clamp(2.85rem,6.2vw,6.4rem)] font-semibold leading-[0.91] tracking-[-0.075em]">
+            <h1 className="type-large-title max-w-3xl">
               Make your
               <br />
               brand{" "}
-              <span className="relative inline-block text-[#929849]">
+              <span className="relative inline-block text-muted">
                 impossible
-                <span className="absolute -bottom-1 left-1 h-[3px] w-[42%] bg-[#737A1A] sm:bottom-0" />
+                <span className="absolute -bottom-1 left-1 h-[3px] w-[42%] bg-ink sm:bottom-0" />
               </span>
               <br />
-              to ignore<span className="text-[#737A1A]">.</span>
+              to ignore<span className="text-muted">.</span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/55 sm:mt-8 sm:text-base sm:leading-8 lg:text-lg">
+            <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8 lg:text-lg">
               We turn your vision into a distinctive brand identity — from
               strategy and visual language to the details people recognize,
               remember and trust.
@@ -444,7 +438,7 @@ export default function BrandingHero() {
             <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
               <Link
                 href="#branding-types"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#737A1A] px-6 py-3 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#929849] hover:text-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3 text-sm font-medium text-on-brand transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-on-brand"
               >
                 Explore our branding
                 <ArrowDown
@@ -455,7 +449,7 @@ export default function BrandingHero() {
 
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white/85 transition duration-300 hover:border-[#737A1A] hover:bg-[#737A1A]/10 hover:text-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg hover:text-on-brand"
               >
                 Start a project
                 <ArrowUpRight
@@ -466,7 +460,7 @@ export default function BrandingHero() {
             </div>
 
             {/* Brand process */}
-            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5 sm:mt-12 sm:pt-6">
+            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-line pt-5 sm:mt-12 sm:pt-6">
               {[
                 { number: "01", label: "Discover", detail: "Strategy" },
                 { number: "02", label: "Define", detail: "Identity" },
@@ -474,15 +468,15 @@ export default function BrandingHero() {
               ].map((item, index) => (
                 <div
                   key={item.number}
-                  className={index > 0 ? "border-l border-white/10 pl-4 sm:pl-6" : ""}
+                  className={index > 0 ? "border-l border-line pl-4 sm:pl-6" : ""}
                 >
-                  <span className="font-mono text-[10px] text-[#929849]">
+                  <span className="text-caption text-muted">
                     {item.number}
                   </span>
-                  <p className="mt-2 text-sm font-medium text-white/90 sm:text-base">
+                  <p className="mt-2 text-sm font-medium text-ink sm:text-base">
                     {item.label}
                   </p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/35 sm:text-xs">
+                  <p className="mt-1 text-caption text-muted sm:text-xs">
                     {item.detail}
                   </p>
                 </div>
@@ -492,7 +486,7 @@ export default function BrandingHero() {
 
           {/* Animated brand identity visual */}
           <div className="relative mx-auto w-full max-w-[610px] lg:max-w-none">
-            <div className="relative aspect-square overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#080908] sm:rounded-[2rem]">
+            <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-bg sm:rounded-card">
               {/* Canvas scene */}
               <canvas
                 ref={canvasRef}
@@ -502,27 +496,27 @@ export default function BrandingHero() {
 
               {/* Corner metadata */}
               <div className="absolute left-4 top-4 z-10 flex items-center gap-2 sm:left-6 sm:top-6">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#929849]" />
-                <span className="text-[9px] uppercase tracking-[0.2em] text-white/50 sm:text-[10px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                <span className="text-caption text-muted">
                   Identity system / 001
                 </span>
               </div>
 
-              <div className="absolute right-4 top-4 z-10 font-mono text-[9px] text-white/30 sm:right-6 sm:top-6 sm:text-[10px]">
+              <div className="absolute right-4 top-4 z-10 text-caption text-muted sm:right-6 sm:top-6">
                 IMX—BS
               </div>
 
               {/* Floating brand card */}
-              <div className="absolute left-[6%] top-[29%] z-10 animate-[brandFloat_6s_ease-in-out_infinite] rounded-xl border border-white/10 bg-[#10110D]/90 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-md sm:left-[7%] sm:p-4 motion-reduce:animate-none">
+              <div className="absolute left-[6%] top-[29%] z-10 animate-[brandFloat_6s_ease-in-out_infinite] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-md sm:left-[7%] sm:p-4 motion-reduce:animate-none">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#737A1A] sm:h-9 sm:w-9">
-                    <Asterisk size={21} className="text-white" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-field bg-brand sm:h-9 sm:w-9">
+                    <Asterisk size={21} className="text-on-brand" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-medium text-white sm:text-xs">
+                    <p className="text-caption font-medium text-ink sm:text-xs">
                       Visual identity
                     </p>
-                    <p className="mt-1 text-[9px] text-white/40">
+                    <p className="mt-1 text-caption text-muted">
                       Distinct by design
                     </p>
                   </div>
@@ -530,31 +524,31 @@ export default function BrandingHero() {
               </div>
 
               {/* Floating palette card */}
-              <div className="absolute right-[5%] top-[42%] z-10 animate-[brandFloat_7s_ease-in-out_infinite] rounded-xl border border-white/10 bg-[#10110D]/90 p-3 backdrop-blur-md [animation-delay:-2s] sm:right-[6%] sm:p-4 motion-reduce:animate-none">
-                <p className="mb-2.5 text-[9px] uppercase tracking-[0.16em] text-white/45">
+              <div className="absolute right-[5%] top-[42%] z-10 animate-[brandFloat_7s_ease-in-out_infinite] rounded-field border border-line bg-surface p-3 backdrop-blur-md [animation-delay:-2s] sm:right-[6%] sm:p-4 motion-reduce:animate-none">
+                <p className="mb-2.5 text-caption text-muted">
                   Brand palette
                 </p>
                 <div className="flex gap-1.5">
-                  <span className="h-5 w-5 rounded-full border border-white/10 bg-[#737A1A]" />
-                  <span className="h-5 w-5 rounded-full border border-white/10 bg-[#D7D9C2]" />
-                  <span className="h-5 w-5 rounded-full border border-white/10 bg-[#171814]" />
-                  <span className="h-5 w-5 rounded-full border border-white/10 bg-[#85877A]" />
+                  <span className="h-5 w-5 rounded-full border border-on-brand/30 bg-brand" />
+                  <span className="h-5 w-5 rounded-full border border-line bg-bg" />
+                  <span className="h-5 w-5 rounded-full border border-bg/20 bg-ink" />
+                  <span className="h-5 w-5 rounded-full border border-line bg-bg" />
                 </div>
               </div>
 
               {/* Bottom editorial label */}
-              <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between border-t border-white/10 pt-4 sm:bottom-6 sm:left-6 sm:right-6 sm:pt-5">
+              <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between border-t border-line pt-4 sm:bottom-6 sm:left-6 sm:right-6 sm:pt-5">
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.22em] text-white/35 sm:text-[10px]">
+                  <p className="text-caption text-muted">
                     Brand direction
                   </p>
-                  <p className="mt-1 text-sm font-medium tracking-tight sm:text-base">
+                  <p className="mt-1 text-sm font-medium sm:text-base">
                     Built to be remembered.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-[#929849]">
-                  <span className="hidden text-[9px] uppercase tracking-[0.16em] sm:block">
+                <div className="flex items-center gap-2 text-muted">
+                  <span className="hidden text-caption sm:block">
                     Explore identity
                   </span>
                   <MoveUpRight size={17} />
@@ -562,22 +556,22 @@ export default function BrandingHero() {
               </div>
 
               {/* Decorative coordinate */}
-              <div className="absolute bottom-[19%] left-[7%] z-10 hidden font-mono text-[9px] text-white/25 sm:block">
+              <div className="absolute bottom-[19%] left-[7%] z-10 hidden text-caption text-muted sm:block">
                 X 072.18 / Y 014.06
               </div>
 
-              <div className="absolute right-[7%] top-[19%] z-10 hidden h-5 w-5 border-r border-t border-[#737A1A]/70 sm:block" />
-              <div className="absolute bottom-[19%] right-[7%] z-10 hidden h-5 w-5 border-b border-r border-[#737A1A]/70 sm:block" />
+              <div className="absolute right-[7%] top-[19%] z-10 hidden h-5 w-5 border-r border-t border-line sm:block" />
+              <div className="absolute bottom-[19%] right-[7%] z-10 hidden h-5 w-5 border-b border-r border-line sm:block" />
             </div>
 
             {/* Below visual metadata */}
             <div className="mt-4 flex items-center justify-between gap-4 px-1">
-              <p className="text-[9px] uppercase tracking-[0.16em] text-white/35 sm:text-[10px] sm:tracking-[0.2em]">
+              <p className="text-caption text-muted">
                 Strategy meets expression
               </p>
               <div className="flex items-center gap-2">
-                <span className="h-px w-6 bg-[#737A1A]" />
-                <span className="text-[9px] uppercase tracking-[0.16em] text-white/45 sm:text-[10px]">
+                <span className="h-px w-6 bg-line" />
+                <span className="text-caption text-muted">
                   Designed with intent
                 </span>
               </div>
@@ -586,13 +580,13 @@ export default function BrandingHero() {
         </div>
 
         {/* Bottom strip */}
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
-          <p className="text-[9px] uppercase tracking-[0.18em] text-white/30 sm:text-[10px] sm:tracking-[0.24em]">
+        <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          <p className="text-caption text-muted">
             Brand strategy / Visual identity / Brand systems
           </p>
           <Link
             href="/contact"
-            className="group inline-flex w-fit items-center gap-2 text-xs text-white/55 transition hover:text-[#A4AB4B]"
+            className="group inline-flex w-fit items-center gap-2 text-xs text-muted transition hover:text-brand"
           >
             Have a brand in mind?
             <ArrowUpRight

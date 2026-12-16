@@ -1,4 +1,5 @@
-import Image from "next/image";
+import SmartImage from "@/components/images/SmartImage";
+import { blogImageKey } from "@/lib/images";
 import Link from "next/link";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 
@@ -14,14 +15,14 @@ export default function BlogRelated({
   const posts = getRelatedPosts(currentSlug);
 
   return (
-    <section className="border-t border-black/10 bg-white px-6 py-20 md:px-10 lg:px-16 lg:py-28">
+    <section className="border-t border-line bg-bg px-6 py-20 md:px-10 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#737A1A]">
+          <p className="mb-4 text-xs font-semibold text-muted">
             Keep Exploring
           </p>
 
-          <h2 className="text-3xl font-semibold tracking-tight text-black md:text-5xl">
+          <h2 className="type-title text-ink">
             More from the journal.
           </h2>
         </div>
@@ -30,23 +31,17 @@ export default function BlogRelated({
           {posts.map((post) => (
             <article
               key={post.id}
-              className="group flex flex-col overflow-hidden border border-black/10 bg-[#f5f5f0]"
+              className="group flex flex-col overflow-hidden border border-line bg-bg rounded-card"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-
-                <span className="absolute left-5 top-5 bg-[#737A1A] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+              <div className="relative aspect-[16/10] overflow-hidden bg-bg">
+                  <SmartImage slot={blogImageKey[post.id]} alt={post.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, 33vw" />
+                  <span className="absolute left-5 top-5 bg-surface px-3 py-1.5 text-caption font-semibold text-ink rounded-full">
                   {post.category}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center gap-2 text-xs text-black/35">
+                <div className="flex items-center gap-2 text-xs text-muted">
                   <span>{post.date}</span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
@@ -55,17 +50,17 @@ export default function BlogRelated({
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-xl font-semibold leading-tight tracking-tight text-black transition group-hover:text-[#737A1A]">
+                <h3 className="type-headline mt-4 text-ink transition">
                   {post.title}
                 </h3>
 
-                <p className="mt-4 line-clamp-3 text-sm leading-6 text-black/50">
+                <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted">
                   {post.excerpt}
                 </p>
 
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="mt-7 flex items-center gap-2 text-sm font-semibold text-black transition hover:text-[#737A1A]"
+                  className="mt-7 flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-brand"
                 >
                   Read article
                   <ArrowUpRight size={16} />

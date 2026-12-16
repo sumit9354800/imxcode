@@ -1,7 +1,3 @@
-
-
-const CLOUDINARY_BASE_URL = "CLOUDINARY_URL=cloudinary://627225648269252:oAsDPxbuPTYWLbsUzkEho37mPnE@njq5pi5g";
-
 import assets from "../data/cloudinary-assets.json";
 
 type CloudinaryAssetNode = {

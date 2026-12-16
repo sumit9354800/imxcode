@@ -77,9 +77,9 @@ export default function AdminPanelHero() {
         scale * 0.5
       );
 
-      glow.addColorStop(0, "rgba(115,122,26,0.22)");
-      glow.addColorStop(0.45, "rgba(115,122,26,0.07)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
+      glow.addColorStop(0, "rgba(110,110,100,0.22)");
+      glow.addColorStop(0.45, "rgba(110,110,100,0.07)");
+      glow.addColorStop(1, "rgba(236,235,226,0)");
 
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -104,8 +104,8 @@ export default function AdminPanelHero() {
 
         ctx.strokeStyle =
           i === 4
-            ? "rgba(115,122,26,0.35)"
-            : "rgba(255,255,255,0.075)";
+            ? "rgba(110,110,100,0.35)"
+            : "rgba(90,90,80,0.075)";
 
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -132,8 +132,8 @@ export default function AdminPanelHero() {
 
         ctx.strokeStyle =
           i === 1
-            ? "rgba(115,122,26,0.75)"
-            : "rgba(255,255,255,0.15)";
+            ? "rgba(110,110,100,0.75)"
+            : "rgba(90,90,80,0.15)";
 
         ctx.lineWidth = i === 1 ? 1.5 : 1;
         ctx.stroke();
@@ -146,7 +146,7 @@ export default function AdminPanelHero() {
         ctx.beginPath();
         ctx.arc(px, py, i === 1 ? 3.5 : 2, 0, Math.PI * 2);
         ctx.fillStyle =
-          i === 1 ? "#A4AB4B" : "rgba(255,255,255,0.65)";
+          i === 1 ? "#6e6e64" : "rgba(90,90,80,0.65)";
         ctx.fill();
 
         ctx.restore();
@@ -184,12 +184,12 @@ export default function AdminPanelHero() {
       });
 
       const faces = [
-        { points: [0, 1, 5, 4], color: "rgba(115,122,26,0.16)" },
-        { points: [1, 2, 6, 5], color: "rgba(115,122,26,0.38)" },
-        { points: [4, 5, 6, 7], color: "rgba(115,122,26,0.12)" },
-        { points: [0, 4, 7, 3], color: "rgba(255,255,255,0.035)" },
-        { points: [3, 2, 6, 7], color: "rgba(255,255,255,0.025)" },
-        { points: [0, 1, 2, 3], color: "rgba(255,255,255,0.025)" },
+        { points: [0, 1, 5, 4], color: "rgba(110,110,100,0.16)" },
+        { points: [1, 2, 6, 5], color: "rgba(110,110,100,0.38)" },
+        { points: [4, 5, 6, 7], color: "rgba(110,110,100,0.12)" },
+        { points: [0, 4, 7, 3], color: "rgba(90,90,80,0.035)" },
+        { points: [3, 2, 6, 7], color: "rgba(90,90,80,0.025)" },
+        { points: [0, 1, 2, 3], color: "rgba(90,90,80,0.025)" },
       ];
 
       faces
@@ -216,7 +216,7 @@ export default function AdminPanelHero() {
           ctx.fillStyle = face.color;
           ctx.fill();
 
-          ctx.strokeStyle = "rgba(170,178,92,0.72)";
+          ctx.strokeStyle = "rgba(110,110,100,0.72)";
           ctx.lineWidth = 1;
           ctx.stroke();
         });
@@ -233,8 +233,8 @@ export default function AdminPanelHero() {
         ctx.arc(x, y, i % 4 === 0 ? 3 : 1.5, 0, Math.PI * 2);
         ctx.fillStyle =
           i % 4 === 0
-            ? "rgba(175,184,82,0.95)"
-            : "rgba(255,255,255,0.45)";
+            ? "rgba(110,110,100,0.95)"
+            : "rgba(90,90,80,0.45)";
         ctx.fill();
       }
 
@@ -249,7 +249,7 @@ export default function AdminPanelHero() {
       ctx.moveTo(cx, cy + scale * 0.22);
       ctx.lineTo(cx, cy + scale * 0.3);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.3)";
+      ctx.strokeStyle = "rgba(90,90,80,0.3)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -284,39 +284,39 @@ export default function AdminPanelHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Technical grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage: "linear-gradient(to bottom, black, transparent 95%)",
         }}
       />
 
       {/* Ambient glows */}
-      <div className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-[#737A1A]/15 blur-[140px]" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-white/[0.025] blur-[120px]" />
+      
+      
 
       <div className="relative mx-auto max-w-[1600px] px-6 pb-10 pt-8 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16 lg:pt-10 xl:px-16">
         {/* Top metadata */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-5">
+        <div className="flex items-center justify-between border-b border-line pb-5">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#737A1A]" />
-            <span className="text-[10px] font-medium uppercase tracking-[0.27em] text-white/50 sm:text-xs">
+            <span className="h-px w-8 bg-line" />
+            <span className="text-caption font-medium text-muted sm:text-xs">
               Custom Admin Panels
             </span>
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
             <span className="relative flex h-2 w-2">
-              <span className="absolute h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-50 motion-reduce:animate-none" />
-              <span className="relative h-2 w-2 rounded-full bg-[#929849]" />
+              <span className="absolute h-full w-full animate-ping rounded-full bg-bg opacity-50 motion-reduce:animate-none" />
+              <span className="relative h-2 w-2 rounded-full bg-muted" />
             </span>
-            <span className="text-[9px] uppercase tracking-[0.2em] text-white/35">
+            <span className="text-caption text-muted">
               Business control systems
             </span>
           </div>
@@ -326,22 +326,22 @@ export default function AdminPanelHero() {
         <div className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:py-16 xl:gap-12 xl:py-20">
           {/* Left content */}
           <div className="relative z-10">
-            <div className="mb-6 inline-flex items-center gap-2.5 border border-[#737A1A]/30 bg-[#737A1A]/10 px-3.5 py-2">
-              <LayoutDashboard size={14} className="text-[#A4AB4B]" />
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#C0C58A] sm:text-[10px]">
+            <div className="mb-6 inline-flex items-center gap-2.5 border border-line bg-bg px-3.5 py-2 rounded-full">
+              <LayoutDashboard size={14} className="text-ink" />
+              <span className="text-caption text-muted">
                 Your business, one command center
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-[clamp(2.8rem,5.7vw,6rem)] font-semibold leading-[0.92] tracking-[-0.075em]">
+            <h1 className="type-large-title max-w-3xl">
               Put your entire
               <br />
               operation
               <br />
-              <span className="text-[#929849]">in control.</span>
+              <span className="text-muted">in control.</span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/55 sm:mt-8 sm:text-base sm:leading-8">
+            <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8">
               We build custom admin panels that turn complex business
               operations into clear, manageable workflows — giving your team
               one place to control the systems behind your digital product.
@@ -350,7 +350,7 @@ export default function AdminPanelHero() {
             <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
               <Link
                 href="#admin-panel-types"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#737A1A] px-6 py-3 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#929849] hover:text-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3 text-sm font-medium text-on-brand transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-on-brand rounded-full"
               >
                 Explore systems
                 <ArrowDown
@@ -361,7 +361,7 @@ export default function AdminPanelHero() {
 
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 border border-white/15 px-6 py-3 text-sm font-medium text-white transition duration-300 hover:border-[#737A1A] hover:bg-[#737A1A]/10"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg rounded-full"
               >
                 Start a project
                 <ArrowUpRight
@@ -372,7 +372,7 @@ export default function AdminPanelHero() {
             </div>
 
             {/* Capability indicators */}
-            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5 sm:mt-12 sm:pt-6">
+            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-line pt-5 sm:mt-12 sm:pt-6">
               {[
                 { number: "01", label: "Monitor", detail: "Live insights" },
                 { number: "02", label: "Manage", detail: "Workflows" },
@@ -382,17 +382,17 @@ export default function AdminPanelHero() {
                   key={item.number}
                   className={
                     index
-                      ? "border-l border-white/10 pl-4 sm:pl-6"
+                      ? "border-l border-line pl-4 sm:pl-6"
                       : ""
                   }
                 >
-                  <span className="font-mono text-[10px] text-[#929849]">
+                  <span className="text-caption text-muted">
                     {item.number}
                   </span>
-                  <p className="mt-2 text-sm font-medium text-white/90 sm:text-base">
+                  <p className="mt-2 text-sm font-medium text-ink sm:text-base">
                     {item.label}
                   </p>
-                  <p className="mt-1 text-[9px] text-white/40 sm:text-xs">
+                  <p className="mt-1 text-caption text-muted sm:text-xs">
                     {item.detail}
                   </p>
                 </div>
@@ -412,34 +412,34 @@ export default function AdminPanelHero() {
             </div>
 
             {/* Dashboard window */}
-            <div className="relative z-10 animate-[adminFloat_7s_ease-in-out_infinite] border border-white/15 bg-[#080908]/95 shadow-[0_35px_100px_rgba(0,0,0,0.55)] backdrop-blur-xl motion-reduce:animate-none">
+            <div className="relative z-10 animate-[adminFloat_7s_ease-in-out_infinite] border border-line bg-bg shadow-soft backdrop-blur-xl motion-reduce:animate-none rounded-card">
               {/* Browser top bar */}
-              <div className="flex h-11 items-center justify-between border-b border-white/10 px-3 sm:h-12 sm:px-5">
+              <div className="flex h-11 items-center justify-between border-b border-line px-3 sm:h-12 sm:px-5">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#737A1A]" />
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <ShieldCheck size={12} className="text-[#929849]" />
-                  <span className="text-[8px] uppercase tracking-[0.2em] text-white/35 sm:text-[9px]">
+                  <ShieldCheck size={12} className="text-ink" />
+                  <span className="text-caption text-muted">
                     IMX / Control Center
                   </span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="hidden text-[8px] text-white/30 sm:block">
+                  <span className="hidden text-caption text-muted sm:block">
                     Secure
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-[#737A1A]" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
                 </div>
               </div>
 
               <div className="grid grid-cols-[46px_minmax(0,1fr)] sm:grid-cols-[66px_minmax(0,1fr)]">
                 {/* Sidebar */}
-                <aside className="border-r border-white/10 bg-white/[0.015] p-2 sm:p-3">
-                  <div className="flex h-8 items-center justify-center bg-[#737A1A] text-black sm:h-9">
+                <aside className="border-r border-line bg-surface p-2 sm:p-3">
+                  <div className="flex h-8 items-center justify-center bg-bg text-ink sm:h-9">
                     <LayoutDashboard size={15} />
                   </div>
 
@@ -448,10 +448,10 @@ export default function AdminPanelHero() {
                       (Icon, index) => (
                         <div
                           key={index}
-                          className={`flex h-7 w-7 items-center justify-center ${
+                          className={`flex h-7 w-7 items-center justify-center rounded-field ${
                             index === 0
-                              ? "bg-[#737A1A]/15 text-[#A4AB4B]"
-                              : "text-white/30"
+                              ? "bg-bg text-ink"
+                              : "text-muted"
                           }`}
                         >
                           <Icon size={14} strokeWidth={1.5} />
@@ -460,8 +460,8 @@ export default function AdminPanelHero() {
                     )}
                   </div>
 
-                  <div className="mt-10 border-t border-white/10 pt-4">
-                    <div className="mx-auto h-5 w-5 rounded-full border border-white/15 bg-white/5" />
+                  <div className="mt-10 border-t border-line pt-4">
+                    <div className="mx-auto h-5 w-5 rounded-full border border-line bg-bg" />
                   </div>
                 </aside>
 
@@ -470,22 +470,22 @@ export default function AdminPanelHero() {
                   {/* Dashboard heading */}
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[7px] uppercase tracking-[0.2em] text-white/35 sm:text-[8px]">
+                      <p className="text-caption text-muted">
                         Dashboard overview
                       </p>
-                      <h2 className="mt-2 text-sm font-medium tracking-tight text-white/90 sm:text-lg">
+                      <h2 className="type-title mt-2 text-ink">
                         Good morning, Admin
                       </h2>
-                      <p className="mt-1 text-[8px] text-white/35 sm:text-[10px]">
+                      <p className="mt-1 text-caption text-muted">
                         Here&apos;s what&apos;s happening today.
                       </p>
                     </div>
 
-                    <div className="flex h-7 shrink-0 items-center gap-1.5 border border-white/10 px-2 sm:gap-2 sm:px-3">
-                      <span className="text-[7px] text-white/45 sm:text-[9px]">
+                    <div className="flex h-7 shrink-0 items-center gap-1.5 border border-line px-2 sm:gap-2 sm:px-3 rounded-full">
+                      <span className="text-caption text-muted">
                         This month
                       </span>
-                      <ChevronDown size={10} className="text-white/35" />
+                      <ChevronDown size={10} className="text-muted" />
                     </div>
                   </div>
 
@@ -494,21 +494,21 @@ export default function AdminPanelHero() {
                     {metrics.map((metric, index) => (
                       <div
                         key={metric.label}
-                        className="min-w-0 border border-white/10 bg-white/[0.025] p-2 sm:p-3"
+                        className="min-w-0 border border-line bg-surface p-2 sm:p-3 rounded-card"
                       >
-                        <p className="truncate text-[6px] uppercase tracking-[0.1em] text-white/35 sm:text-[8px] sm:tracking-[0.14em]">
+                        <p className="truncate text-caption text-muted">
                           {metric.label}
                         </p>
 
-                        <p className="mt-2 truncate text-[11px] font-medium text-white/90 sm:text-lg">
+                        <p className="mt-2 truncate text-caption font-medium text-ink sm:text-lg">
                           {metric.value}
                         </p>
 
                         <p
-                          className={`mt-1 truncate text-[7px] sm:text-[9px] ${
+                          className={`mt-1 truncate text-caption ${
                             index === 0
-                              ? "text-[#A4AB4B]"
-                              : "text-white/40"
+                              ? "text-muted"
+                              : "text-muted"
                           }`}
                         >
                           {metric.change}
@@ -518,20 +518,20 @@ export default function AdminPanelHero() {
                   </div>
 
                   {/* Performance chart */}
-                  <div className="mt-3 border border-white/10 bg-white/[0.015] p-3 sm:mt-4 sm:p-4">
+                  <div className="mt-3 border border-line bg-surface p-3 sm:mt-4 sm:p-4 rounded-card">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-[7px] uppercase tracking-[0.16em] text-white/35 sm:text-[8px]">
+                        <p className="text-caption text-muted">
                           Performance analytics
                         </p>
-                        <p className="mt-1 text-xs font-medium text-white/85 sm:text-sm">
+                        <p className="mt-1 text-xs font-medium text-ink sm:text-sm">
                           Business growth
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[#929849]">
+                      <div className="flex items-center gap-1.5 text-muted">
                         <Activity size={13} />
-                        <span className="text-[7px] sm:text-[9px]">
+                        <span className="text-caption">
                           Trending up
                         </span>
                       </div>
@@ -541,7 +541,7 @@ export default function AdminPanelHero() {
                       {[0, 1, 2, 3].map((line) => (
                         <div
                           key={line}
-                          className="absolute inset-x-0 border-t border-white/[0.055]"
+                          className="absolute inset-x-0 border-t border-line"
                           style={{ top: `${line * 33}%` }}
                         />
                       ))}
@@ -564,12 +564,12 @@ export default function AdminPanelHero() {
                           >
                             <stop
                               offset="0%"
-                              stopColor="#737A1A"
+                              stopColor="var(--muted)"
                               stopOpacity="0.35"
                             />
                             <stop
                               offset="100%"
-                              stopColor="#737A1A"
+                              stopColor="var(--muted)"
                               stopOpacity="0"
                             />
                           </linearGradient>
@@ -582,23 +582,23 @@ export default function AdminPanelHero() {
 
                         <path
                           d="M0 100 C35 95 52 88 82 91 S125 65 157 76 S200 62 230 65 S275 40 310 48 S354 28 386 36 S450 14 500 7"
-                          stroke="#929849"
+                          stroke="var(--muted)"
                           strokeWidth="2"
                           vectorEffect="non-scaling-stroke"
                         />
 
-                        <circle cx="386" cy="36" r="3" fill="#B9C16B" />
+                        <circle cx="386" cy="36" r="3" fill="var(--brand)" />
                         <circle
                           cx="386"
                           cy="36"
                           r="7"
-                          stroke="#737A1A"
+                          stroke="var(--muted)"
                           strokeOpacity=".65"
                         />
                       </svg>
                     </div>
 
-                    <div className="mt-2 flex justify-between text-[7px] text-white/25 sm:text-[8px]">
+                    <div className="mt-2 flex justify-between text-caption text-muted">
                       <span>WEEK 01</span>
                       <span>WEEK 02</span>
                       <span>WEEK 03</span>
@@ -608,14 +608,14 @@ export default function AdminPanelHero() {
 
                   {/* Bottom analytics */}
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
-                    <div className="border border-white/10 p-2.5 sm:p-3">
+                    <div className="border border-line p-2.5 sm:p-3">
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-[7px] uppercase tracking-[0.12em] text-white/35 sm:text-[8px]">
+                        <p className="text-caption text-muted">
                           Activity volume
                         </p>
                         <BarChart3
                           size={12}
-                          className="text-[#929849]"
+                          className="text-ink"
                         />
                       </div>
 
@@ -623,38 +623,38 @@ export default function AdminPanelHero() {
                         {chartBars.map((bar, index) => (
                           <div
                             key={index}
-                            className="flex-1 bg-[#737A1A]/80 transition-colors duration-300 hover:bg-[#B4BB61]"
+                            className="flex-1 bg-surface transition-colors duration-300"
                             style={{ height: `${bar}%` }}
                           />
                         ))}
                       </div>
                     </div>
 
-                    <div className="border border-white/10 p-2.5 sm:p-3">
+                    <div className="border border-line p-2.5 sm:p-3">
                       <div className="flex items-center justify-between">
-                        <p className="text-[7px] uppercase tracking-[0.12em] text-white/35 sm:text-[8px]">
+                        <p className="text-caption text-muted">
                           System health
                         </p>
                         <ShieldCheck
                           size={12}
-                          className="text-[#929849]"
+                          className="text-ink"
                         />
                       </div>
 
                       <div className="mt-3 flex items-center gap-2">
                         <span className="relative flex h-2 w-2">
-                          <span className="absolute h-full w-full animate-ping rounded-full bg-[#737A1A] opacity-40 motion-reduce:animate-none" />
-                          <span className="relative h-2 w-2 rounded-full bg-[#929849]" />
+                          <span className="absolute h-full w-full animate-ping rounded-full bg-surface opacity-40 motion-reduce:animate-none" />
+                          <span className="relative h-2 w-2 rounded-full bg-muted" />
                         </span>
-                        <span className="text-[9px] font-medium text-white/80 sm:text-[11px]">
+                        <span className="text-caption font-medium text-ink">
                           All systems operational
                         </span>
                       </div>
 
-                      <div className="mt-3 h-1 bg-white/10">
-                        <div className="h-full w-[94%] bg-[#737A1A]" />
+                      <div className="mt-3 h-1 bg-line">
+                        <div className="h-full w-[94%] bg-ink" />
                       </div>
-                      <p className="mt-1.5 text-[7px] text-white/30 sm:text-[8px]">
+                      <p className="mt-1.5 text-caption text-muted">
                         System status overview
                       </p>
                     </div>
@@ -664,28 +664,28 @@ export default function AdminPanelHero() {
             </div>
 
             {/* Floating workflow card */}
-            <div className="absolute -bottom-5 -left-2 z-20 hidden animate-[adminFloat_6s_ease-in-out_infinite] border border-white/10 bg-[#10110D]/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:block lg:-left-5">
+            <div className="absolute -bottom-5 -left-2 z-20 hidden animate-[adminFloat_6s_ease-in-out_infinite] border border-line bg-bg px-4 py-3 shadow-soft backdrop-blur-xl sm:block lg:-left-5 rounded-full">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center bg-[#737A1A]/15 text-[#A4AB4B]">
+                <div className="flex h-9 w-9 items-center justify-center bg-surface text-ink rounded-field">
                   <Layers3 size={17} />
                 </div>
                 <div>
-                  <p className="text-[8px] uppercase tracking-[0.17em] text-white/35">
+                  <p className="text-caption text-muted">
                     Workflow engine
                   </p>
                   <p className="mt-1 text-xs font-medium">
                     Everything connected
                   </p>
                 </div>
-                <ArrowUpRight size={14} className="text-[#929849]" />
+                <ArrowUpRight size={14} className="text-ink" />
               </div>
             </div>
 
             {/* Floating live status card */}
-            <div className="absolute -right-2 -top-5 z-20 hidden animate-[adminFloat_7s_ease-in-out_infinite] border border-[#737A1A]/30 bg-[#737A1A] px-4 py-3 text-black shadow-[0_15px_40px_rgba(0,0,0,0.3)] [animation-delay:-2s] sm:block lg:-right-4 motion-reduce:animate-none">
+            <div className="absolute -right-2 -top-5 z-20 hidden animate-[adminFloat_7s_ease-in-out_infinite] border border-line bg-bg px-4 py-3 text-ink shadow-soft [animation-delay:-2s] sm:block lg:-right-4 motion-reduce:animate-none rounded-full">
               <div className="flex items-center gap-2">
                 <Zap size={15} />
-                <span className="text-[9px] font-semibold uppercase tracking-[0.14em]">
+                <span className="text-caption font-semibold">
                   Centralized control
                 </span>
               </div>
@@ -696,12 +696,12 @@ export default function AdminPanelHero() {
 
             {/* Visual caption */}
             <div className="mt-5 flex items-center justify-between gap-3 px-1">
-              <p className="text-[9px] uppercase tracking-[0.15em] text-white/35 sm:text-[10px] sm:tracking-[0.2em]">
+              <p className="text-caption text-muted">
                 One interface. Every workflow.
               </p>
               <div className="flex items-center gap-2">
-                <span className="h-px w-5 bg-[#737A1A]" />
-                <span className="text-[9px] uppercase tracking-[0.14em] text-white/45 sm:text-[10px]">
+                <span className="h-px w-5 bg-line" />
+                <span className="text-caption text-muted">
                   Control / 001
                 </span>
               </div>
@@ -710,14 +710,14 @@ export default function AdminPanelHero() {
         </div>
 
         {/* Footer metadata */}
-        <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
-          <span className="text-[9px] uppercase tracking-[0.16em] text-white/30 sm:text-[10px] sm:tracking-[0.22em]">
+        <div className="mt-4 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          <span className="text-caption text-muted">
             Dashboards · Workflows · Analytics · Control
           </span>
 
           <Link
             href="/contact"
-            className="group inline-flex w-fit items-center gap-2 text-xs text-white/50 transition hover:text-[#A4AB4B]"
+            className="group inline-flex w-fit items-center gap-2 text-xs text-muted transition hover:text-brand"
           >
             Build your control center
             <ArrowUpRight

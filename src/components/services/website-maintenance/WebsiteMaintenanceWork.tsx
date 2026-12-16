@@ -6,18 +6,18 @@ export default function WebsiteMaintenanceWork() {
   const projects = websiteMaintenanceWorkProjects.slice(0, 3);
 
   return (
-    <section className="bg-black px-6 py-20 text-white sm:px-8 lg:px-10 lg:py-28">
+    <section className="bg-surface px-6 py-20 text-ink sm:px-8 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[#737A1A]">
+            <span className="text-xs font-medium text-muted">
               Selected work
             </span>
 
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+            <h2 className="type-title mt-4 max-w-2xl">
               Digital experiences
-              <span className="block text-[#737A1A]">
+              <span className="block text-muted">
                 built to last.
               </span>
             </h2>
@@ -25,7 +25,7 @@ export default function WebsiteMaintenanceWork() {
 
           <Link
             href="/work"
-            className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-white transition-colors hover:text-[#737A1A]"
+            className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand"
           >
             View all work
             <ArrowUpRight
@@ -42,10 +42,10 @@ export default function WebsiteMaintenanceWork() {
               <Link
                 key={project.id}
                 href={`/work#${project.id}`}
-                className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.025] transition-colors hover:border-[#737A1A]/50"
+                className="group overflow-hidden rounded-card border border-line bg-bg transition-colors hover:border-muted"
               >
                 {/* Project visual */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.04]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                   {project.image ? (
                     <img
                       src={project.image}
@@ -54,33 +54,33 @@ export default function WebsiteMaintenanceWork() {
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center">
-                      <span className="text-5xl font-semibold tracking-[-0.08em] text-white/10">
+                      <span className="text-5xl font-semibold text-line">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
                   )}
 
-                  <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/0" />
+                  <div className="absolute inset-0 bg-scrim/10 transition-colors group-hover:bg-scrim/0" />
                 </div>
 
                 {/* Project details */}
                 <div className="p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs uppercase tracking-[0.18em] text-[#737A1A]">
+                    <span className="text-xs text-brand">
                       {project.category}
                     </span>
 
                     <ArrowUpRight
                       size={17}
-                      className="text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#737A1A]"
+                      className="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
                     />
                   </div>
 
-                  <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em]">
+                  <h3 className="type-headline mt-4">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-white/45">
+                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted">
                     {project.description}
                   </p>
 
@@ -89,7 +89,7 @@ export default function WebsiteMaintenanceWork() {
                       {project.technologies.slice(0, 3).map((technology) => (
                         <span
                           key={technology}
-                          className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-white/40"
+                          className="rounded-full border border-line px-3 py-1 text-caption text-muted"
                         >
                           {technology}
                         </span>
@@ -101,25 +101,25 @@ export default function WebsiteMaintenanceWork() {
             ))}
           </div>
         ) : (
-          <div className="mt-12 rounded-[1.75rem] border border-white/10 bg-white/[0.025] px-6 py-16 sm:px-10 sm:py-20">
+          <div className="mt-12 rounded-card border border-line bg-bg px-6 py-16 sm:px-10 sm:py-20">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-2xl">
-                <span className="text-xs font-medium uppercase tracking-[0.24em] text-[#737A1A]">
+                <span className="text-xs font-medium text-muted">
                   Coming soon
                 </span>
 
-                <h3 className="mt-4 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
+                <h3 className="type-headline mt-4">
                   Our website maintenance work is on the way.
                 </h3>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-white/40">
+                <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
                   We&apos;re preparing selected maintenance and ongoing support
                   projects to showcase how we keep digital experiences healthy,
                   reliable and evolving.
                 </p>
               </div>
 
-              <span className="shrink-0 text-xs font-medium uppercase tracking-[0.2em] text-white/25">
+              <span className="shrink-0 text-xs font-medium text-muted">
                 Work in progress
               </span>
             </div>
@@ -127,8 +127,8 @@ export default function WebsiteMaintenanceWork() {
         )}
 
         {/* Bottom */}
-        <div className="mt-12 border-t border-white/10 pt-6">
-          <p className="max-w-2xl text-sm leading-6 text-white/40">
+        <div className="mt-12 border-t border-line pt-6">
+          <p className="max-w-2xl text-sm leading-6 text-muted">
             We build and support digital experiences with the long-term health
             of the website in mind.
           </p>

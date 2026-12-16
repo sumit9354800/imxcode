@@ -90,7 +90,7 @@ export default function WebApplicationHero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="relative isolate overflow-hidden bg-surface text-ink">
       {/* Background grid */}
       <div
         aria-hidden="true"
@@ -105,29 +105,23 @@ export default function WebApplicationHero() {
       />
 
       {/* Ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-12 h-[520px] w-[520px] rounded-full bg-[#737A1A]/15 blur-[150px]"
-      />
+      
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-[15%] h-[420px] w-[420px] rounded-full bg-[#737A1A]/10 blur-[140px]"
-      />
+      
 
       <div className="relative mx-auto max-w-[1600px] px-6 pb-8 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24 xl:px-16">
         {/* Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="h-px w-9 bg-[#A0A73C]" />
+            <span className="h-px w-9 bg-line" />
 
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/55 sm:text-xs">
+            <span className="text-caption font-semibold text-muted sm:text-xs">
               Custom Web Applications
             </span>
           </div>
 
-          <div className="hidden items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/35 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
+          <div className="hidden items-center gap-2 text-caption text-muted sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-muted" />
             Engineered for your workflow
           </div>
         </div>
@@ -136,23 +130,23 @@ export default function WebApplicationHero() {
         <div className="grid items-center gap-14 py-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:py-16 xl:gap-16">
           {/* Left content */}
           <div className="relative z-10 max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 border border-white/10 bg-white/[0.025] px-3 py-2">
-              <Command size={13} className="text-[#A0A73C]" />
+            <div className="mb-6 inline-flex items-center gap-2 border border-line bg-bg px-3 py-2 rounded-full">
+              <Command size={13} className="text-ink" />
 
-              <span className="text-[9px] uppercase tracking-[0.2em] text-white/55">
+              <span className="text-caption text-muted">
                 Your business. Your platform.
               </span>
             </div>
 
-            <h1 className="text-[clamp(3.1rem,6.3vw,7rem)] font-semibold leading-[0.91] tracking-[-0.075em]">
+            <h1 className="type-large-title">
               Software built
               <span className="block">around your</span>
-              <span className="mt-2 block text-[#91982F]">
+              <span className="mt-2 block text-muted">
                 business.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+            <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
               We build custom web applications that turn complex processes,
               data and workflows into intuitive digital experiences your team
               and customers can actually use.
@@ -161,7 +155,7 @@ export default function WebApplicationHero() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#application-types"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#737A1A] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
               >
                 Explore applications
 
@@ -173,7 +167,7 @@ export default function WebApplicationHero() {
 
               <Link
                 href="/contact"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 border border-white/15 px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-[#737A1A]/70 hover:bg-[#737A1A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A0A73C]"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
               >
                 Discuss your project
 
@@ -185,39 +179,39 @@ export default function WebApplicationHero() {
             </div>
 
             {/* Capabilities */}
-            <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/50">
+            <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
               {[
                 "Custom-built systems",
                 "Connected workflows",
                 "Scalable architecture",
               ].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2">
-                  <Check size={13} className="text-[#A0A73C]" />
+                  <Check size={13} className="text-ink" />
                   {item}
                 </span>
               ))}
             </div>
 
             {/* Workflow process */}
-            <div className="mt-12 grid grid-cols-3 border-t border-white/10 pt-5">
+            <div className="mt-12 grid grid-cols-3 border-t border-line pt-5">
               {workflowSteps.map((step, index) => (
                 <div
                   key={step.number}
                   className={
                     index === 0
                       ? "pr-3"
-                      : "border-l border-white/10 pl-4 sm:pl-6"
+                      : "border-l border-line pl-4 sm:pl-6"
                   }
                 >
-                  <span className="font-mono text-[10px] text-[#A0A73C]">
+                  <span className="text-caption text-muted">
                     / {step.number}
                   </span>
 
-                  <p className="mt-2 text-sm font-semibold text-white/90">
+                  <p className="mt-2 text-sm font-semibold text-ink">
                     {step.title}
                   </p>
 
-                  <p className="mt-1 text-[10px] leading-5 text-white/40 sm:text-xs">
+                  <p className="mt-1 text-caption leading-5 text-muted sm:text-xs">
                     {step.description}
                   </p>
                 </div>
@@ -230,73 +224,70 @@ export default function WebApplicationHero() {
             {/* Technical framing */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 border border-white/[0.06] sm:-inset-6"
+              className="pointer-events-none absolute -inset-4 border border-line sm:-inset-6"
             />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[12%] rounded-full bg-[#737A1A]/10 blur-[90px]"
-            />
+            
 
             {/* Floating top status */}
-            <div className="absolute -right-2 -top-5 z-20 hidden items-center gap-3 border border-white/10 bg-[#10110b]/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:flex lg:-right-5">
-              <div className="flex h-8 w-8 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+            <div className="absolute -right-2 -top-5 z-20 hidden items-center gap-3 border border-line bg-bg px-4 py-3 shadow-soft backdrop-blur-xl sm:flex lg:-right-5 rounded-full">
+              <div className="flex h-8 w-8 items-center justify-center bg-surface text-ink rounded-field">
                 <Zap size={15} />
               </div>
 
               <div>
-                <p className="text-[9px] font-medium text-white/85">
+                <p className="text-caption font-medium text-ink">
                   Workflow engine
                 </p>
 
-                <p className="mt-1 flex items-center gap-1.5 text-[8px] text-white/40">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
+                <p className="mt-1 flex items-center gap-1.5 text-caption text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   All systems operational
                 </p>
               </div>
             </div>
 
             {/* Dashboard frame */}
-            <div className="relative overflow-hidden border border-white/10 bg-[#090a08] shadow-[0_35px_100px_rgba(0,0,0,0.6)]">
+            <div className="relative overflow-hidden border border-line bg-bg shadow-soft rounded-card">
               {/* Browser chrome */}
-              <div className="flex h-12 items-center justify-between border-b border-white/10 px-3 sm:px-5">
+              <div className="flex h-12 items-center justify-between border-b border-line px-3 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
-                  <span className="h-2 w-2 rounded-full bg-white/20" />
-                  <span className="h-2 w-2 rounded-full bg-[#737A1A]" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
+                  <span className="h-2 w-2 rounded-full bg-muted" />
                 </div>
 
-                <div className="mx-3 flex h-7 min-w-0 max-w-[220px] flex-1 items-center justify-center gap-2 border border-white/[0.07] bg-white/[0.025] px-3">
+                <div className="mx-3 flex h-7 min-w-0 max-w-[220px] flex-1 items-center justify-center gap-2 border border-line bg-surface px-3 rounded-full">
                   <LockKeyhole
                     size={10}
-                    className="shrink-0 text-[#A0A73C]"
+                    className="shrink-0 text-ink"
                   />
 
-                  <span className="truncate text-[8px] tracking-wide text-white/35">
+                  <span className="truncate text-caption text-muted">
                     app.yourbusiness.com
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden text-[8px] uppercase tracking-wider text-white/35 sm:block">
+                  <span className="hidden text-caption text-muted sm:block">
                     Live preview
                   </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 </div>
               </div>
 
               {/* App header */}
-              <div className="flex items-center justify-between border-b border-white/[0.07] px-3 py-3 sm:px-5">
+              <div className="flex items-center justify-between border-b border-line px-3 py-3 sm:px-5">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-surface text-ink rounded-field">
                     <Layers3 size={15} />
                   </div>
 
                   <div className="min-w-0">
-                    <p className="truncate text-[10px] font-semibold text-white/90 sm:text-xs">
+                    <p className="truncate text-caption font-semibold text-ink sm:text-xs">
                       Workspace overview
                     </p>
-                    <p className="mt-1 text-[8px] text-white/35">
+                    <p className="mt-1 text-caption text-muted">
                       Monday, 09:41 AM
                     </p>
                   </div>
@@ -306,12 +297,12 @@ export default function WebApplicationHero() {
                   <button
                     type="button"
                     aria-label="Search workspace preview"
-                    className="flex h-8 w-8 items-center justify-center border border-white/10 text-white/40 transition-colors hover:border-[#737A1A]/50 hover:text-[#A0A73C]"
+                    className="flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:border-muted hover:text-brand"
                   >
                     <Search size={13} />
                   </button>
 
-                  <div className="flex h-8 w-8 items-center justify-center border border-[#737A1A]/30 bg-[#737A1A]/15 text-[9px] font-semibold text-[#C0C66A]">
+                  <div className="flex h-8 w-8 items-center justify-center border border-line bg-surface text-caption font-semibold text-ink rounded-field">
                     IM
                   </div>
                 </div>
@@ -320,13 +311,13 @@ export default function WebApplicationHero() {
               {/* Dashboard body */}
               <div className="grid grid-cols-[42px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)]">
                 {/* Sidebar */}
-                <aside className="border-r border-white/[0.07] bg-white/[0.012] p-2 sm:p-3">
+                <aside className="border-r border-line bg-surface p-2 sm:p-3">
                   <div className="mb-4 hidden items-center justify-between px-2 sm:flex">
-                    <span className="text-[8px] uppercase tracking-[0.18em] text-white/30">
+                    <span className="text-caption text-muted">
                       Workspace
                     </span>
 
-                    <Settings2 size={11} className="text-white/25" />
+                    <Settings2 size={11} className="text-muted" />
                   </div>
 
                   <nav aria-label="Dashboard preview" className="space-y-1">
@@ -336,35 +327,35 @@ export default function WebApplicationHero() {
                       return (
                         <div
                           key={item.label}
-                          className={`flex min-h-9 items-center justify-center gap-2 px-2 sm:justify-start ${
+                          className={`flex min-h-9 items-center justify-center gap-2 px-2 sm:justify-start rounded-full ${
                             item.active
-                              ? "border border-[#737A1A]/25 bg-[#737A1A]/15 text-[#C0C66A]"
-                              : "text-white/35"
+                              ? "border border-line bg-bg text-muted"
+                              : "text-muted"
                           }`}
                           title={item.label}
                         >
                           <Icon size={13} className="shrink-0" />
 
-                          <span className="hidden truncate text-[9px] sm:block">
+                          <span className="hidden truncate text-caption sm:block">
                             {item.label}
                           </span>
 
                           {item.active && (
-                            <span className="ml-auto hidden h-1 w-1 rounded-full bg-[#A0A73C] sm:block" />
+                            <span className="ml-auto hidden h-1 w-1 rounded-full bg-muted sm:block" />
                           )}
                         </div>
                       );
                     })}
                   </nav>
 
-                  <div className="mt-6 hidden border-t border-white/[0.07] pt-4 sm:block">
-                    <p className="px-2 text-[8px] uppercase tracking-[0.18em] text-white/25">
+                  <div className="mt-6 hidden border-t border-line pt-4 sm:block">
+                    <p className="px-2 text-caption text-muted">
                       System status
                     </p>
 
                     <div className="mt-3 flex items-center gap-2 px-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                      <span className="text-[8px] text-white/45">
+                      <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                      <span className="text-caption text-muted">
                         Connected
                       </span>
                     </div>
@@ -375,16 +366,16 @@ export default function WebApplicationHero() {
                 <div className="min-w-0 p-3 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-semibold tracking-tight text-white/90 sm:text-base">
+                      <p className="text-sm font-semibold text-ink sm:text-base">
                         Business analytics
                       </p>
 
-                      <p className="mt-1 text-[8px] leading-4 text-white/35 sm:text-[9px]">
+                      <p className="mt-1 text-caption leading-4 text-muted">
                         Monitor your business performance in one place.
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-1.5 border border-white/10 px-2 py-1.5 text-[8px] text-white/45">
+                    <div className="flex items-center gap-1.5 border border-line px-2 py-1.5 text-caption text-muted rounded-full">
                       Last 30 days
                       <ChevronRight size={10} />
                     </div>
@@ -400,19 +391,19 @@ export default function WebApplicationHero() {
                         aria-pressed={activeMetric === index}
                         className={`min-w-0 border p-2 text-left transition-colors duration-200 sm:p-3 ${
                           activeMetric === index
-                            ? "border-[#737A1A]/50 bg-[#737A1A]/[0.09]"
-                            : "border-white/[0.08] bg-white/[0.015] hover:border-white/20"
+                            ? "border-line bg-surface"
+                            : "border-line bg-surface hover:border-muted"
                         }`}
                       >
-                        <span className="block truncate text-[7px] text-white/40 sm:text-[8px]">
+                        <span className="block truncate text-caption text-muted">
                           {metric.label}
                         </span>
 
-                        <span className="mt-2 block truncate text-[12px] font-semibold tracking-tight text-white/90 sm:text-lg">
+                        <span className="mt-2 block truncate text-caption font-semibold text-ink sm:text-lg">
                           {metric.value}
                         </span>
 
-                        <span className="mt-1 flex items-center gap-1 text-[7px] text-[#A0A73C] sm:text-[8px]">
+                        <span className="mt-1 flex items-center gap-1 text-caption text-muted">
                           <Activity size={9} />
                           {metric.change}
                         </span>
@@ -421,21 +412,21 @@ export default function WebApplicationHero() {
                   </div>
 
                   {/* Analytics chart */}
-                  <div className="mt-3 border border-white/[0.08] bg-white/[0.012] p-3 sm:p-4">
+                  <div className="mt-3 border border-line bg-surface p-3 sm:p-4 rounded-card">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-[9px] font-medium text-white/75 sm:text-[10px]">
+                        <p className="text-caption font-medium text-ink">
                           {metrics[activeMetric].label}
                         </p>
 
-                        <p className="mt-1 text-[8px] text-white/30">
+                        <p className="mt-1 text-caption text-muted">
                           Performance overview
                         </p>
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                        <span className="text-[7px] text-white/35">
+                        <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                        <span className="text-caption text-muted">
                           Current period
                         </span>
                       </div>
@@ -446,7 +437,7 @@ export default function WebApplicationHero() {
                         {[0, 1, 2, 3].map((line) => (
                           <div
                             key={line}
-                            className="border-t border-dashed border-white/[0.07]"
+                            className="border-t border-dashed border-line"
                           />
                         ))}
                       </div>
@@ -461,11 +452,11 @@ export default function WebApplicationHero() {
                               className={`w-full transition-[height] duration-500 ${
                                 index ===
                                 metrics[activeMetric].bars.length - 1
-                                  ? "bg-[#A0A73C]"
+                                  ? "bg-bg"
                                   : index >=
                                       metrics[activeMetric].bars.length - 4
-                                    ? "bg-[#737A1A]/65"
-                                    : "bg-[#737A1A]/30"
+                                    ? "bg-bg"
+                                    : "bg-bg"
                               }`}
                               style={{ height: `${bar}%` }}
                             />
@@ -474,7 +465,7 @@ export default function WebApplicationHero() {
                       </div>
                     </div>
 
-                    <div className="mt-2 flex justify-between font-mono text-[7px] text-white/25">
+                    <div className="mt-2 flex justify-between text-caption text-muted">
                       <span>01 JUN</span>
                       <span>08 JUN</span>
                       <span>15 JUN</span>
@@ -484,49 +475,49 @@ export default function WebApplicationHero() {
                   </div>
 
                   {/* Activity table */}
-                  <div className="mt-3 border border-white/[0.08]">
-                    <div className="flex items-center justify-between border-b border-white/[0.07] px-3 py-2.5">
-                      <span className="text-[8px] font-medium text-white/70 sm:text-[9px]">
+                  <div className="mt-3 border border-line">
+                    <div className="flex items-center justify-between border-b border-line px-3 py-2.5">
+                      <span className="text-caption font-medium text-ink">
                         Recent activity
                       </span>
 
-                      <span className="text-[7px] text-[#A0A73C]">
+                      <span className="text-caption text-muted">
                         View all
                       </span>
                     </div>
 
-                    <div className="divide-y divide-white/[0.05]">
+                    <div className="divide-y divide-line">
                       {activityRows.map((row) => (
                         <div
                           key={row.name}
                           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2"
                         >
                           <div className="flex min-w-0 items-center gap-2">
-                            <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-white/10 bg-white/[0.04] text-[7px] text-white/55">
+                            <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-line bg-surface text-caption text-muted rounded-field">
                               {row.initials}
                             </div>
 
                             <div className="min-w-0">
-                              <p className="truncate text-[8px] text-white/75">
+                              <p className="truncate text-caption text-ink">
                                 {row.name}
                               </p>
 
-                              <p className="mt-0.5 truncate text-[7px] text-white/30">
+                              <p className="mt-0.5 truncate text-caption text-muted">
                                 {row.type}
                               </p>
                             </div>
                           </div>
 
                           <div className="text-right">
-                            <p className="text-[8px] text-white/70">
+                            <p className="text-caption text-ink">
                               {row.amount}
                             </p>
 
                             <p
-                              className={`mt-0.5 text-[7px] ${
+                              className={`mt-0.5 text-caption ${
                                 row.status === "Completed"
-                                  ? "text-[#A0A73C]"
-                                  : "text-white/35"
+                                  ? "text-muted"
+                                  : "text-muted"
                               }`}
                             >
                               {row.status}
@@ -540,33 +531,33 @@ export default function WebApplicationHero() {
               </div>
 
               {/* Dashboard bottom bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] px-3 py-2.5 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 py-2.5 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A0A73C]" />
-                  <span className="text-[7px] text-white/35">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+                  <span className="text-caption text-muted">
                     Application systems connected
                   </span>
                 </div>
 
-                <span className="font-mono text-[7px] text-white/25">
+                <span className="text-caption text-muted">
                   BUILD / DEPLOY / SCALE
                 </span>
               </div>
             </div>
 
             {/* Floating integration card */}
-            <div className="absolute -bottom-5 -left-3 z-20 hidden border border-[#737A1A]/30 bg-[#101108]/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:block lg:-left-7">
+            <div className="absolute -bottom-5 -left-3 z-20 hidden border border-line bg-bg px-4 py-3 shadow-soft backdrop-blur-xl sm:block lg:-left-7 rounded-full">
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center bg-[#737A1A]/20 text-[#A0A73C]">
+                <div className="flex h-8 w-8 items-center justify-center bg-surface text-ink rounded-field">
                   <Workflow size={15} />
                 </div>
 
                 <div>
-                  <p className="text-[9px] font-medium text-white/85">
+                  <p className="text-caption font-medium text-ink">
                     Connected workflows
                   </p>
 
-                  <p className="mt-1 text-[8px] text-white/40">
+                  <p className="mt-1 text-caption text-muted">
                     One seamless system
                   </p>
                 </div>
@@ -574,15 +565,15 @@ export default function WebApplicationHero() {
             </div>
 
             {/* Floating security badge */}
-            <div className="absolute bottom-[19%] -right-2 z-20 hidden border border-white/10 bg-[#101010]/95 px-3 py-3 shadow-xl backdrop-blur-xl sm:block lg:-right-5">
+            <div className="absolute bottom-[19%] -right-2 z-20 hidden border border-line bg-bg px-3 py-3 shadow-soft backdrop-blur-xl sm:block lg:-right-5 rounded-full">
               <div className="flex items-center gap-2">
-                <LockKeyhole size={13} className="text-[#A0A73C]" />
+                <LockKeyhole size={13} className="text-ink" />
 
                 <div>
-                  <p className="text-[8px] font-medium text-white/80">
+                  <p className="text-caption font-medium text-ink">
                     Secure by design
                   </p>
-                  <p className="mt-1 text-[7px] text-white/35">
+                  <p className="mt-1 text-caption text-muted">
                     Access controlled
                   </p>
                 </div>
@@ -590,14 +581,14 @@ export default function WebApplicationHero() {
             </div>
 
             {/* Optional visual status */}
-            <div className="absolute left-3 top-3 z-20 flex items-center gap-2 border border-white/10 bg-black/80 px-2.5 py-2 backdrop-blur sm:left-5 sm:top-5">
+            <div className="absolute left-3 top-3 z-20 flex items-center gap-2 border border-line bg-bg px-2.5 py-2 backdrop-blur sm:left-5 sm:top-5 rounded-full">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  dashboardReady ? "bg-[#A0A73C]" : "bg-white/30"
+                  dashboardReady ? "bg-muted" : "bg-muted"
                 }`}
               />
 
-              <span className="text-[7px] uppercase tracking-[0.15em] text-white/55">
+              <span className="text-caption text-muted">
                 {dashboardReady ? "Interactive preview" : "App preview"}
               </span>
             </div>
@@ -609,21 +600,21 @@ export default function WebApplicationHero() {
                 aria-label={menuOpen ? "Close preview menu" : "Open preview menu"}
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((open) => !open)}
-                className="flex h-8 w-8 items-center justify-center border border-white/15 bg-black/90 text-white/70"
+                className="flex h-8 w-8 items-center justify-center border border-bg/20 bg-ink text-bg"
               >
                 <Menu size={14} />
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 top-10 w-36 border border-white/10 bg-[#10110b] p-2 shadow-xl">
+                <div className="absolute right-0 top-10 w-36 border border-line bg-bg p-2 shadow-soft rounded-card">
                   {navigationItems.map((item) => {
                     const Icon = item.icon;
 
                     return (
                       <div
                         key={item.label}
-                        className={`flex items-center gap-2 px-2 py-2 text-[9px] ${
-                          item.active ? "text-[#C0C66A]" : "text-white/50"
+                        className={`flex items-center gap-2 px-2 py-2 text-caption ${
+                          item.active ? "text-muted" : "text-muted"
                         }`}
                       >
                         <Icon size={12} />
@@ -638,14 +629,14 @@ export default function WebApplicationHero() {
         </div>
 
         {/* Bottom metadata */}
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">
+        <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-caption text-muted">
             Custom software · Digital workflows · Business systems
           </span>
 
           <Link
             href="#application-types"
-            className="group inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-white/45 transition-colors hover:text-[#A0A73C] sm:text-[10px]"
+            className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand"
           >
             Explore what is possible
 
@@ -660,7 +651,7 @@ export default function WebApplicationHero() {
       {/* Bottom accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#737A1A]/60 to-transparent"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
       />
     </section>
   );

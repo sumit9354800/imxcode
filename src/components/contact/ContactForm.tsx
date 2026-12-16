@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Mail, Phone, MessageCircle } from "lucide-react";
 
-import { contactDetails, contactProjectTypes } from "@/data/contact";
+import { contactProjectTypes } from "@/data/contact";
+import { useSettings } from "@/components/app/SettingsProvider";
+import { whatsappLink } from "@/lib/utils";
 
 function trackLead(formName: string) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -19,6 +21,7 @@ function generateVerificationCode() {
 }
 
 export default function ContactForm() {
+  const contactDetails = useSettings();
   const [projectType, setProjectType] = useState("");
   const [verificationCode, setVerificationCode] = useState("");
   const [userCode, setUserCode] = useState("");
@@ -153,31 +156,31 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="project-form" className="bg-white text-black">
+    <section id="project-form" className="bg-bg text-ink">
       <div className="mx-auto max-w-[1600px] px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
           {/* LEFT */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#737A1A]" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-black/40">
+              <span className="text-caption font-semibold text-muted">
                 Start a Project
               </span>
             </div>
 
-            <h2 className="mt-6 max-w-lg text-[clamp(2.4rem,4.5vw,5rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
+            <h2 className="type-title mt-6 max-w-lg">
               Tell us what you&apos;re building.
             </h2>
 
-            <p className="mt-5 max-w-md text-sm leading-6 text-black/50 sm:text-base sm:leading-7">
+            <p className="mt-5 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
               Give us a little context about your project. You don&apos;t need
               everything figured out yet — we can shape the direction together.
             </p>
 
             {/* Contact Details */}
-            <div className="mt-8 border-t border-black/10 pt-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/35">
+            <div className="mt-8 border-t border-line pt-6">
+              <p className="text-caption font-semibold text-muted">
                 Prefer to reach us directly?
               </p>
 
@@ -187,11 +190,11 @@ export default function ContactForm() {
                   href={`mailto:${contactDetails.email}`}
                   className="group flex items-center gap-3"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center border border-black/10 transition-colors duration-300 group-hover:border-[#737A1A]">
+                  <span className="flex h-9 w-9 items-center justify-center border border-line transition-colors duration-300 group-hover:border-muted rounded-field">
                     <Mail size={15} strokeWidth={1.5} />
                   </span>
 
-                  <span className="text-sm text-black/55 transition-colors duration-300 group-hover:text-black">
+                  <span className="text-sm text-muted transition-colors duration-300 group-hover:text-ink">
                     {contactDetails.email}
                   </span>
                 </a>
@@ -201,27 +204,27 @@ export default function ContactForm() {
                   href={`tel:${contactDetails.phone.replace(/\s/g, "")}`}
                   className="group flex items-center gap-3"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center border border-black/10 transition-colors duration-300 group-hover:border-[#737A1A]">
+                  <span className="flex h-9 w-9 items-center justify-center border border-line transition-colors duration-300 group-hover:border-muted rounded-field">
                     <Phone size={15} strokeWidth={1.5} />
                   </span>
 
-                  <span className="text-sm text-black/55 transition-colors duration-300 group-hover:text-black">
+                  <span className="text-sm text-muted transition-colors duration-300 group-hover:text-ink">
                     {contactDetails.phone}
                   </span>
                 </a>
 
                 {/* WhatsApp */}
                 <a
-                  href={contactDetails.whatsappUrl}
+                  href={whatsappLink(contactDetails.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-3"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center border border-black/10 transition-colors duration-300 group-hover:border-[#737A1A]">
+                  <span className="flex h-9 w-9 items-center justify-center border border-line transition-colors duration-300 group-hover:border-muted rounded-field">
                     <MessageCircle size={15} strokeWidth={1.5} />
                   </span>
 
-                  <span className="text-sm text-black/55 transition-colors duration-300 group-hover:text-black">
+                  <span className="text-sm text-muted transition-colors duration-300 group-hover:text-ink">
                     {contactDetails.whatsapp}
                   </span>
                 </a>
@@ -229,27 +232,27 @@ export default function ContactForm() {
             </div>
 
             {/* Trust Points */}
-            <div className="mt-8 space-y-3 border-t border-black/10 pt-6">
+            <div className="mt-8 space-y-3 border-t border-line pt-6">
               <div className="flex items-center gap-3">
-                <Check size={15} strokeWidth={2} className="text-[#737A1A]" />
+                <Check size={15} strokeWidth={2} className="text-ink" />
 
-                <span className="text-xs text-black/45">
+                <span className="text-xs text-muted">
                   No fixed package required
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <Check size={15} strokeWidth={2} className="text-[#737A1A]" />
+                <Check size={15} strokeWidth={2} className="text-ink" />
 
-                <span className="text-xs text-black/45">
+                <span className="text-xs text-muted">
                   Built around your requirements
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <Check size={15} strokeWidth={2} className="text-[#737A1A]" />
+                <Check size={15} strokeWidth={2} className="text-ink" />
 
-                <span className="text-xs text-black/45">
+                <span className="text-xs text-muted">
                   Clear next steps after enquiry
                 </span>
               </div>
@@ -260,7 +263,7 @@ export default function ContactForm() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="border-t border-black/10 pt-8"
+            className="border-t border-line pt-8"
           >
             {/* Honeypot */}
             <div
@@ -283,7 +286,7 @@ export default function ContactForm() {
             {/* Name + Email */}
             <div className="grid gap-8 sm:grid-cols-2">
               <label className="block">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+                <span className="text-caption font-semibold text-muted">
                   Your name
                 </span>
 
@@ -293,12 +296,12 @@ export default function ContactForm() {
                   required
                   autoComplete="name"
                   placeholder="Your full name"
-                  className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
+                  className="mt-3 w-full border-b border-line bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-brand"
                 />
               </label>
 
               <label className="block">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+                <span className="text-caption font-semibold text-muted">
                   Email
                 </span>
 
@@ -308,7 +311,7 @@ export default function ContactForm() {
                   required
                   autoComplete="email"
                   placeholder="you@company.com"
-                  className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
+                  className="mt-3 w-full border-b border-line bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-brand"
                 />
               </label>
             </div>
@@ -316,7 +319,7 @@ export default function ContactForm() {
             {/* Company + Phone */}
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               <label className="block">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+                <span className="text-caption font-semibold text-muted">
                   Company
                 </span>
 
@@ -325,12 +328,12 @@ export default function ContactForm() {
                   name="company"
                   autoComplete="organization"
                   placeholder="Company or organization"
-                  className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
+                  className="mt-3 w-full border-b border-line bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-brand"
                 />
               </label>
 
               <label className="block">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+                <span className="text-caption font-semibold text-muted">
                   Phone
                 </span>
 
@@ -340,14 +343,14 @@ export default function ContactForm() {
                   required
                   autoComplete="tel"
                   placeholder="+91 XXXXX XXXXX"
-                  className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
+                  className="mt-3 w-full border-b border-line bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-brand"
                 />
               </label>
             </div>
 
             {/* Project Type */}
             <div className="mt-10">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+              <span className="text-caption font-semibold text-muted">
                 What do you need?
               </span>
 
@@ -360,10 +363,10 @@ export default function ContactForm() {
                       key={type.id}
                       type="button"
                       onClick={() => setProjectType(type.id)}
-                      className={`border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
+                      className={`border px-4 py-2.5 text-xs font-medium transition-all duration-300 rounded-full ${
                         active
-                          ? "border-black bg-black text-white"
-                          : "border-black/10 bg-white text-black/55 hover:border-[#737A1A] hover:text-black"
+                          ? "border-bg/20 bg-ink text-bg"
+                          : "border-line bg-surface text-muted hover:border-muted hover:text-ink"
                       }`}
                     >
                       {type.label}
@@ -375,7 +378,7 @@ export default function ContactForm() {
 
             {/* Message */}
             <label className="mt-10 block">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+              <span className="text-caption font-semibold text-muted">
                 Tell us about the project
               </span>
 
@@ -384,27 +387,27 @@ export default function ContactForm() {
                 rows={4}
                 required
                 placeholder="What are you looking to build?"
-                className="mt-3 w-full resize-none border-b border-black/15 bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
+                className="mt-3 w-full resize-none border-b border-line bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-brand"
               />
             </label>
 
             {/* Verification */}
-            <div className="mt-10 border-t border-black/10 pt-7">
+            <div className="mt-10 border-t border-line pt-7">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
                 <div className="shrink-0">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+                  <span className="text-caption font-semibold text-muted">
                     Enter code
                   </span>
 
-                  <div className="mt-3 flex h-12 items-center border border-black/10 bg-black px-5">
-                    <span className="select-none text-lg font-semibold tracking-[0.35em] text-[#737A1A]">
+                  <div className="mt-3 flex h-12 items-center border border-line bg-surface px-5 rounded-card">
+                    <span className="select-none text-lg font-semibold text-muted">
                       {verificationCode}
                     </span>
                   </div>
                 </div>
 
                 <label className="block flex-1">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">
+                  <span className="text-caption font-semibold text-muted">
                     Verification code
                   </span>
 
@@ -419,7 +422,7 @@ export default function ContactForm() {
                       setUserCode(event.target.value.replace(/\D/g, ""))
                     }
                     placeholder="Enter the 4-digit code"
-                    className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-base tracking-[0.15em] outline-none transition-colors placeholder:text-black/25 focus:border-[#737A1A]"
+                    className="mt-3 w-full border-b border-line bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-brand"
                   />
                 </label>
               </div>
@@ -427,7 +430,7 @@ export default function ContactForm() {
               <button
                 type="button"
                 onClick={refreshCode}
-                className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-black/35 transition-colors hover:text-[#737A1A]"
+                className="mt-3 text-caption font-medium text-muted transition-colors hover:text-brand"
               >
                 Generate another code
               </button>
@@ -435,17 +438,17 @@ export default function ContactForm() {
 
             {/* Error */}
             {error && (
-              <div className="mt-6 border-l-2 border-[#737A1A] bg-black/[0.03] px-4 py-3">
-                <p className="text-xs text-black/60">{error}</p>
+              <div className="mt-6 rounded-field border border-line bg-surface px-4 py-3">
+                <p className="text-xs text-muted">{error}</p>
               </div>
             )}
 
             {/* Success */}
             {success && (
-              <div className="mt-6 flex items-center gap-3 border-l-2 border-[#737A1A] bg-[#737A1A]/10 px-4 py-3">
-                <Check size={16} className="shrink-0 text-[#737A1A]" />
+              <div className="mt-6 flex items-center gap-3 rounded-field border border-line bg-surface px-4 py-3">
+                <Check size={16} className="shrink-0 text-ink" />
 
-                <p className="text-xs text-black/65">
+                <p className="text-xs text-ink">
                   Your enquiry has been sent successfully. We&apos;ll get back
                   to you soon.
                 </p>
@@ -453,15 +456,15 @@ export default function ContactForm() {
             )}
 
             {/* Submit */}
-            <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-sm text-[11px] leading-5 text-black/35">
+            <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-sm text-caption leading-5 text-muted">
                 We&apos;ll use your details only to respond to your enquiry.
               </p>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="group inline-flex shrink-0 items-center justify-center gap-3 bg-[#737A1A] px-6 py-3.5 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-1 hover:bg-[#858c20] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                className="group inline-flex shrink-0 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 rounded-full"
               >
                 {submitting ? "Sending..." : "Send enquiry"}
 

@@ -8,36 +8,36 @@ export default function WebApplicationCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="bg-black text-white">
+    <section className="bg-surface text-ink">
       <div className="mx-auto max-w-[1600px] px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
 
         {/* Header */}
-        <div className="grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+        <div className="grid gap-8 border-b border-line pb-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#737A1A]" />
+              <span className="h-px w-8 bg-line" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/40">
+              <span className="text-caption font-semibold text-muted">
                 Application Capabilities
               </span>
             </div>
 
-            <p className="mt-5 max-w-sm text-sm leading-6 text-white/40">
+            <p className="mt-5 max-w-sm text-sm leading-6 text-muted">
               The systems behind the interface matter just as much as the
               experience people see.
             </p>
           </div>
 
-          <h2 className="max-w-4xl text-[clamp(2.5rem,5vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.065em]">
+          <h2 className="type-title max-w-4xl">
             Built to handle the complexity behind your digital product.
           </h2>
         </div>
 
         {/* Capability layout */}
-        <div className="mt-10 grid gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-10 grid gap-px overflow-hidden border border-line bg-bg lg:grid-cols-[0.8fr_1.2fr] rounded-card">
 
           {/* Navigation */}
-          <div className="bg-black">
+          <div className="bg-surface">
             {webApplicationCapabilities.map((capability, index) => {
               const active = activeIndex === index;
 
@@ -46,17 +46,17 @@ export default function WebApplicationCapabilities() {
                   key={capability.number}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`group flex w-full items-start gap-5 border-b border-white/10 px-5 py-6 text-left transition-all duration-300 last:border-b-0 sm:px-7 ${
+                  className={`group flex w-full items-start gap-5 border-b border-line px-5 py-6 text-left transition-all duration-300 last:border-b-0 sm:px-7 rounded-full ${
                     active
-                      ? "bg-white/[0.06]"
-                      : "hover:bg-white/[0.025]"
+                      ? "bg-bg"
+                      : "hover:bg-bg"
                   }`}
                 >
                   <span
-                    className={`pt-1 text-[10px] font-medium tracking-[0.2em] ${
+                    className={`pt-1 text-caption font-medium ${
                       active
-                        ? "text-[#737A1A]"
-                        : "text-white/25"
+                        ? "text-brand"
+                        : "text-muted"
                     }`}
                   >
                     {capability.number}
@@ -66,8 +66,8 @@ export default function WebApplicationCapabilities() {
                     <span
                       className={`block text-sm font-medium sm:text-base ${
                         active
-                          ? "text-white"
-                          : "text-white/55 group-hover:text-white"
+                          ? "text-ink"
+                          : "text-muted group-hover:text-ink"
                       }`}
                     >
                       {capability.title}
@@ -76,8 +76,8 @@ export default function WebApplicationCapabilities() {
                     <span
                       className={`mt-2 block max-w-md text-xs leading-5 transition-all duration-300 ${
                         active
-                          ? "text-white/40"
-                          : "text-white/20"
+                          ? "text-muted"
+                          : "text-muted"
                       }`}
                     >
                       {capability.description}
@@ -89,8 +89,8 @@ export default function WebApplicationCapabilities() {
                     strokeWidth={1.5}
                     className={`mt-1 shrink-0 transition-all duration-300 ${
                       active
-                        ? "text-[#737A1A]"
-                        : "text-white/15 group-hover:text-white/40"
+                        ? "text-brand"
+                        : "text-muted group-hover:text-ink"
                     }`}
                   />
                 </button>
@@ -99,7 +99,7 @@ export default function WebApplicationCapabilities() {
           </div>
 
           {/* Active capability */}
-          <div className="relative min-h-[420px] bg-[#0b0b0b]">
+          <div className="relative min-h-[420px] bg-surface">
 
             {/* Grid */}
             <div
@@ -107,10 +107,10 @@ export default function WebApplicationCapabilities() {
               className="pointer-events-none absolute inset-0 opacity-[0.055]"
             >
               <div
-                className="absolute inset-0"
+                className="opacity-40 absolute inset-0"
                 style={{
                   backgroundImage:
-                    "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+                    "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
                   backgroundSize: "64px 64px",
                 }}
               />
@@ -120,12 +120,12 @@ export default function WebApplicationCapabilities() {
 
               {/* Top */}
               <div className="flex items-center justify-between">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-white/25">
+                <span className="text-caption text-muted">
                   Technical layer
                 </span>
 
-                <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#737A1A]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#737A1A]" />
+                <span className="flex items-center gap-2 text-caption text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   Active
                 </span>
               </div>
@@ -133,18 +133,18 @@ export default function WebApplicationCapabilities() {
               {/* Content */}
               <div>
                 <div className="mb-8 flex items-center gap-4">
-                  <span className="text-[clamp(4rem,8vw,8rem)] font-semibold leading-none tracking-[-0.08em] text-white/[0.06]">
+                  <span className="text-4xl font-semibold text-line">
                     {webApplicationCapabilities[activeIndex].number}
                   </span>
 
-                  <div className="h-px flex-1 bg-white/10" />
+                  <div className="h-px flex-1 bg-line" />
                 </div>
 
-                <h3 className="max-w-2xl text-[clamp(2rem,4vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.06em]">
+                <h3 className="type-headline max-w-2xl">
                   {webApplicationCapabilities[activeIndex].title}
                 </h3>
 
-                <p className="mt-5 max-w-xl text-sm leading-6 text-white/45 sm:text-base sm:leading-7">
+                <p className="mt-5 max-w-xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
                   {webApplicationCapabilities[activeIndex].description}
                 </p>
               </div>
@@ -155,12 +155,12 @@ export default function WebApplicationCapabilities() {
                   (item) => (
                     <div
                       key={item}
-                      className="border border-white/10 bg-white/[0.025] px-4 py-3"
+                      className="border border-line bg-bg px-4 py-3 rounded-full"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="h-1.5 w-1.5 shrink-0 bg-[#737A1A]" />
+                        <span className="h-1.5 w-1.5 shrink-0 bg-muted" />
 
-                        <span className="text-xs text-white/60">
+                        <span className="text-xs text-muted">
                           {item}
                         </span>
                       </div>
@@ -174,13 +174,13 @@ export default function WebApplicationCapabilities() {
         </div>
 
         {/* Bottom statement */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-xs leading-5 text-white/35 sm:text-sm">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-xs leading-5 text-muted sm:text-sm">
             From architecture and data to interfaces and performance, every
             layer works together as one application.
           </p>
 
-          <span className="text-[10px] uppercase tracking-[0.2em] text-white/25">
+          <span className="text-caption text-muted">
             Technology · Experience · Reliability
           </span>
         </div>
