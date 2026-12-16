@@ -7,5 +7,5 @@ out/
 *.log
 .DS_Store
 /data/
-/public/uploads/
+# /public/uploads/
 *.tsbuildinfo
