@@ -1,4 +1,3 @@
-import { eq } from "drizzle-orm";
 import { Mail, Phone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
@@ -9,7 +8,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { deleteOrder } from "@/lib/admin/actions";
 import { adminRead, formatDate } from "@/lib/admin/data";
-import { orders, type OrderStatus } from "@/lib/db/schema";
+import type { OrderStatus } from "@/lib/db/schema";
 import { getSettings } from "@/lib/db/queries";
 import { formatINR, whatsappLink } from "@/lib/utils";
 
@@ -25,29 +24,29 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const id = Number((await params).id);
   const db = await adminRead();
   const [order, { businessName }] = await Promise.all([
-    Number.isInteger(id) ? db.query.orders.findFirst({ where: eq(orders.id, id), with: { customer: true, items: true } }) : undefined,
+    db.orders.findOne({ _id: id }),
     getSettings(),
   ]);
   if (!order) notFound();
   const { customer } = order;
-  const message = `Hi ${customer.name}, this is ${businessName}. About order #${order.id}: ${updates[order.status]}`;
+  const message = `Hi ${customer.name}, this is ${businessName}. About order #${order._id}: ${updates[order.status]}`;
 
   return (
     <>
-      <PageHeader title={`Order #${order.id}`}>
-        <ConfirmDelete what={`order #${order.id}`} action={deleteOrder.bind(null, order.id)} />
+      <PageHeader title={`Order #${order._id}`}>
+        <ConfirmDelete what={`order #${order._id}`} action={deleteOrder.bind(null, order._id)} />
       </PageHeader>
       <div className="grid gap-3 lg:grid-cols-[1fr_340px]">
         <div className="space-y-3">
           <Card>
             <h2 className="mb-4 text-base font-semibold">Status</h2>
-            <OrderStatusFlow id={order.id} status={order.status} />
+            <OrderStatusFlow id={order._id} status={order.status} />
           </Card>
           <Card>
             <h2 className="text-base font-semibold">Items</h2>
             <ul className="mt-2 divide-y divide-line">
-              {order.items.map((item) => (
-                <li key={item.id} className="flex items-baseline justify-between gap-4 py-3 text-sm">
+              {order.items.map((item, i) => (
+                <li key={i} className="flex items-baseline justify-between gap-4 py-3 text-sm">
                   <span>
                     {item.name}
                     {item.quantity > 1 && <span className="text-muted"> × {item.quantity}</span>}

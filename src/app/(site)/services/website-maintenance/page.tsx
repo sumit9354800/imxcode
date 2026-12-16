@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
 import WebsiteMaintenanceHero from "@/components/services/website-maintenance/WebsiteMaintenanceHero";
 import WebsiteMaintenanceTypes from "@/components/services/website-maintenance/WebsiteMaintenanceTypes";
@@ -5,6 +6,12 @@ import WebsiteMaintenanceCapabilities from "@/components/services/website-mainte
 import WebsiteMaintenanceProcess from "@/components/services/website-maintenance/WebsiteMaintenanceProcess";
 import WebsiteMaintenanceWork from "@/components/services/website-maintenance/WebsiteMaintenanceWork";
 import WebsiteMaintenanceFinalCta from "@/components/services/website-maintenance/WebsiteMaintenanceFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Website Maintenance & Support",
+  description: "Updates, backups, security, speed checks and content changes to keep your website healthy after launch.",
+  path: "/services/website-maintenance",
+});
 
 export default function WebsiteMaintenancePage() {
   return (

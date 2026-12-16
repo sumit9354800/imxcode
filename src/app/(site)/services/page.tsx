@@ -1,9 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 import { ImageStrip, PageBanner } from "@/components/images/ImageSections";
 import { serviceGroups } from "@/data/navigation";
 import type { ImageKey } from "@/lib/images";
 import ServicesHero from "@/components/services/ServicesHero";
 import ServicesDirectory from "@/components/services/ServicesDirectory";
 import ServicesFinalCta from "@/components/services/ServicesFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Web Development, Design & Digital Services",
+  description: "Websites, web apps, e-commerce, UI/UX, branding, SEO, video and maintenance from one studio. See every service IMX offers.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

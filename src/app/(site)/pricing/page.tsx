@@ -1,9 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, SplitEditorial } from "@/components/images/ImageSections";
 import { faqItems } from "@/data/faq";
 import { getPricing } from "@/lib/db/queries";
 import PricingHero from "@/components/pricing/PricingHero";
 import PricingProcess from "@/components/pricing/PricingProcess";
 import PricingCategoryTabs from "@/components/pricing/PricingCategoryTabs";
+
+export const metadata = pageMetadata({
+  title: "Website, App & Design Pricing in India",
+  description: "Clear starting prices for websites, apps, e-commerce stores, UI/UX and video editing in India, with what each package includes.",
+  path: "/pricing",
+});
 
 const startQuestion = faqItems[faqItems.length - 1];
 

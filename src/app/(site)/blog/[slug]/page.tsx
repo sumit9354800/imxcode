@@ -128,12 +128,12 @@ export async function generateMetadata({
     description: article.excerpt,
 
     alternates: {
-      canonical: `https://imxcode.in/blog/${article.slug}`,
+      canonical: `https://www.imxcode.in/blog/${article.slug}`,
     },
 
     openGraph: {
       type: "article",
-      url: `https://imxcode.in/blog/${article.slug}`,
+      url: `https://www.imxcode.in/blog/${article.slug}`,
       title: article.title,
       description: article.excerpt,
       siteName: "IMX Digital Studio",

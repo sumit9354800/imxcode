@@ -1,8 +1,6 @@
 import "server-only";
 
-import { and, count, eq, gt, lt } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
-import { rateLimits } from "@/lib/db/schema";
 
 /** Vercel and most proxies set x-forwarded-for; the first entry is the visitor */
 export function clientIp(headers: Headers) {
@@ -17,14 +15,9 @@ export async function tooMany(key: string, max: number, seconds: number) {
   try {
     const db = await getDb();
     if (!db) return false;
-    const now = Math.floor(Date.now() / 1000);
-    await db.insert(rateLimits).values({ key, at: now });
-    const [{ n }] = await db
-      .select({ n: count() })
-      .from(rateLimits)
-      .where(and(eq(rateLimits.key, key), gt(rateLimits.at, now - seconds)));
-    if (Math.random() < 0.05) await db.delete(rateLimits).where(lt(rateLimits.at, now - 86_400));
-    return n > max;
+    const now = new Date();
+    await db.rateLimits.insertOne({ key, at: now });
+    return (await db.rateLimits.countDocuments({ key, at: { $gt: new Date(now.getTime() - seconds * 1000) } })) > max;
   } catch (error) {
     console.error("Rate limit check failed:", error);
     return false;
@@ -33,5 +26,5 @@ export async function tooMany(key: string, max: number, seconds: number) {
 
 export async function clearAttempts(key: string) {
   const db = await getDb();
-  await db?.delete(rateLimits).where(eq(rateLimits.key, key));
+  await db?.rateLimits.deleteMany({ key });
 }

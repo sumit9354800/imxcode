@@ -3,7 +3,6 @@ import PageHeader from "@/components/admin/PageHeader";
 import type { ImageManifest } from "@/components/images/ImageManifestProvider";
 import { navigation, serviceGroups } from "@/data/navigation";
 import { adminRead } from "@/lib/admin/data";
-import { siteImages } from "@/lib/db/schema";
 import generated from "@/lib/generated/image-manifest.json";
 import { readImageFolder } from "@/lib/image-files";
 import { images, type ImageSlot } from "@/lib/images";
@@ -20,7 +19,7 @@ const pageName = (page: string) => names[page] ?? (page === "/team/[id]" ? "Team
 
 export default async function ImagesPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const [{ page }, db] = await Promise.all([searchParams, adminRead()]);
-  const added = new Map((await db.select().from(siteImages)).map((row) => [row.path, row.url]));
+  const added = new Map((await db.siteImages.find().toArray()).map((row) => [row._id, row.url]));
   const files = process.env.NODE_ENV === "development" ? readImageFolder() : (generated as ImageManifest);
 
   const spot = (path: string, ratio: string, size: string, fallback?: string): ManagedSpot => {

@@ -1,6 +1,5 @@
 import "server-only";
 
-import { asc, eq } from "drizzle-orm";
 import { cache } from "react";
 
 import { pricingAppDevelopment } from "@/data/pricing-app-development";
@@ -10,8 +9,7 @@ import { pricingVideoEditing } from "@/data/pricing-video-editing";
 import { pricingWebsiteDevelopment, type PricingPlan } from "@/data/pricing-website-development";
 import { defaultSettings, type SiteSettings } from "@/data/settings";
 import { workProjects, type WorkProject } from "@/data/work";
-import { getDb } from "./client";
-import { categories, packages, projects, settings, siteImages } from "./schema";
+import { getDb, type Database } from "./client";
 
 /** A project as the public pages use it, whichever source it came from */
 export type SiteProject = WorkProject & { images: string[] };
@@ -22,39 +20,37 @@ const staticProjects = (): SiteProject[] =>
     .sort((a, b) => a.order - b.order)
     .map((project) => ({ ...project, images: [project.image] }));
 
-/** Runs a query, or returns the built-in data if the database can't answer */
-async function withFallback<T>(
-  what: string,
-  query: (db: NonNullable<Awaited<ReturnType<typeof getDb>>>) => Promise<T | null>,
-  fallback: () => T,
-): Promise<T> {
-  try {
-    const db = await getDb();
-    return (db && (await query(db))) ?? fallback();
-  } catch (error) {
-    console.warn(`Using built-in ${what}; the database did not answer:`, error instanceof Error ? error.message : error);
-    return fallback();
-  }
+/**
+ * Reads from MongoDB. The built-in data is used only when no database is set
+ * up, or the collection is still empty. If MongoDB is set up but fails, this
+ * throws: Next.js then keeps serving the last good page, so a short outage can
+ * never make the site jump back to its old content.
+ */
+async function read<T>(query: (db: Database) => Promise<T | null>, builtIn: () => T): Promise<T> {
+  const db = await getDb();
+  return (db && (await query(db))) ?? builtIn();
 }
 
 export const getProjects = cache((): Promise<SiteProject[]> =>
-  withFallback(
-    "projects",
+  read(
     async (db) => {
-      const rows = await db
-        .select({ project: projects, service: categories.name })
-        .from(projects)
-        .innerJoin(categories, eq(projects.categoryId, categories.id))
-        .orderBy(asc(projects.sortOrder), asc(projects.id));
-      // Empty table means "not seeded yet". All drafts means "show nothing".
+      const [rows, categories] = await Promise.all([
+        db.projects.find().sort({ sortOrder: 1, _id: 1 }).toArray(),
+        db.categories.find().toArray(),
+      ]);
+      // Empty means "not set up yet". All drafts means "show nothing".
       if (!rows.length) return null;
       return rows
-        .filter(({ project }) => project.status === "published")
-        .map(({ project, service }): SiteProject => ({
+        .filter((project) => project.status === "published")
+        .map((project): SiteProject => ({
           id: project.slug,
+          previousIds: project.previousSlugs,
+          client: project.clientName,
+          seoTitle: project.seoTitle,
+          seoDescription: project.seoDescription,
           title: project.title,
           category: project.label,
-          service: service as WorkProject["service"],
+          service: (categories.find((item) => item._id === project.categoryId)?.name ?? "Web Development") as WorkProject["service"],
           projectType: project.projectType,
           year: project.year,
           role: project.role,
@@ -87,10 +83,9 @@ const staticPricing: Record<string, PricingSet> = {
 };
 
 export const getPricing = cache((): Promise<Record<string, PricingSet>> =>
-  withFallback(
-    "pricing",
+  read(
     async (db) => {
-      const rows = await db.select().from(packages).orderBy(asc(packages.sortOrder), asc(packages.id));
+      const rows = await db.packages.find().sort({ sortOrder: 1, _id: 1 }).toArray();
       if (!rows.length) return null;
       return Object.fromEntries(
         Object.entries(staticPricing).map(([key, set]) => [
@@ -118,12 +113,12 @@ export const getPricing = cache((): Promise<Record<string, PricingSet>> =>
 );
 
 export const getSettings = cache((): Promise<SiteSettings> =>
-  withFallback(
-    "settings",
+  read(
     async (db) => {
-      const rows = await db.select().from(settings);
-      const known = rows.filter((row) => row.key in defaultSettings);
-      return { ...defaultSettings, ...Object.fromEntries(known.map((row) => [row.key, row.value])) };
+      const saved = await db.settings.findOne({ _id: "site" });
+      if (!saved) return null;
+      const keys = Object.keys(defaultSettings) as (keyof SiteSettings)[];
+      return Object.fromEntries(keys.map((key) => [key, saved[key] ?? defaultSettings[key]])) as SiteSettings;
     },
     () => defaultSettings,
   ),
@@ -131,9 +126,8 @@ export const getSettings = cache((): Promise<SiteSettings> =>
 
 /** Slot pictures added in the admin, keyed by slot path */
 export const getSiteImages = cache((): Promise<Record<string, { src: string }>> =>
-  withFallback(
-    "pictures",
-    async (db) => Object.fromEntries((await db.select().from(siteImages)).map((row) => [row.path, { src: row.url }])),
+  read(
+    async (db) => Object.fromEntries((await db.siteImages.find().toArray()).map((row) => [row._id, { src: row.url }])),
     () => ({}),
   ),
 );

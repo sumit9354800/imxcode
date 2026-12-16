@@ -83,7 +83,7 @@ export default function SiteMobileChrome() {
         }
       />
       <PullToRefresh />
-      <BottomNav id="site-tabs" label="Main navigation" tabs={tabs} />
+      <BottomNav label="Main navigation" tabs={tabs} />
       <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="More">
         <ul className="overflow-hidden rounded-card bg-surface">
           {moreLinks.map((item) => (

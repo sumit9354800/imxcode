@@ -13,9 +13,10 @@ const nextConfig: NextConfig = {
       pathname: `/${cloud}/**`,
     })),
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 86_400,
   },
 
-  serverExternalPackages: ["better-sqlite3", "@libsql/client"],
+  serverExternalPackages: ["mongodb"],
 
   experimental: {
     optimizePackageImports: ["lucide-react"],

@@ -139,7 +139,7 @@ export default function WebsiteDevelopmentCapabilities() {
                 </div>
 
                 {/* Large index */}
-                <span className="shrink-0 text-3xl text-line sm:text-3xl">
+                <span className="shrink-0 text-3xl text-muted sm:text-3xl">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>

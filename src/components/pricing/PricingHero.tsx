@@ -271,9 +271,9 @@ export default function PricingHero() {
                           Architecture
                         </span>
 
-                        <h3 className="type-headline mt-1">
+                        <p className="type-headline mt-1">
                           Scope-based
-                        </h3>
+                        </p>
                       </div>
 
                       <span className="text-4xl font-semibold text-muted">

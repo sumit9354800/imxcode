@@ -339,48 +339,48 @@ Priority 2 (77) fills the sections between. Priority 3 (79) is optional: avatars
 
 | Slot | Filename | Desktop size | Mobile file and size | Ratio | Priority | What it shows |
 |---|---|---|---|---|---|---|
-| proj-1 gallery 2 | `work/proj-1/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | FOSTIIMA Business School Website: home page on a phone |
-| proj-1 gallery 3 | `work/proj-1/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | FOSTIIMA Business School Website: an inner page on a laptop |
-| proj-1 gallery 4 | `work/proj-1/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | FOSTIIMA Business School Website: a close-up of an interface detail |
-| proj-1 gallery 5 | `work/proj-1/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | FOSTIIMA Business School Website: the site in use, lifestyle shot |
-| proj-2 gallery 2 | `work/proj-2/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | MRTECHYCOOL Business Website: home page on a phone |
-| proj-2 gallery 3 | `work/proj-2/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | MRTECHYCOOL Business Website: an inner page on a laptop |
-| proj-2 gallery 4 | `work/proj-2/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | MRTECHYCOOL Business Website: a close-up of an interface detail |
-| proj-2 gallery 5 | `work/proj-2/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | MRTECHYCOOL Business Website: the site in use, lifestyle shot |
-| proj-3 gallery 2 | `work/proj-3/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | Growje Business Website: home page on a phone |
-| proj-3 gallery 3 | `work/proj-3/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | Growje Business Website: an inner page on a laptop |
-| proj-3 gallery 4 | `work/proj-3/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | Growje Business Website: a close-up of an interface detail |
-| proj-3 gallery 5 | `work/proj-3/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | Growje Business Website: the site in use, lifestyle shot |
-| proj-4 gallery 2 | `work/proj-4/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | United Institute Educational Portal: home page on a phone |
-| proj-4 gallery 3 | `work/proj-4/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | United Institute Educational Portal: an inner page on a laptop |
-| proj-4 gallery 4 | `work/proj-4/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | United Institute Educational Portal: a close-up of an interface detail |
-| proj-4 gallery 5 | `work/proj-4/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | United Institute Educational Portal: the site in use, lifestyle shot |
-| proj-5 gallery 2 | `work/proj-5/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: home page on a phone |
-| proj-5 gallery 3 | `work/proj-5/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: an inner page on a laptop |
-| proj-5 gallery 4 | `work/proj-5/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: a close-up of an interface detail |
-| proj-5 gallery 5 | `work/proj-5/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: the site in use, lifestyle shot |
-| proj-6 gallery 2 | `work/proj-6/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | STACKED — Immersive 3D Experience: home page on a phone |
-| proj-6 gallery 3 | `work/proj-6/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | STACKED — Immersive 3D Experience: an inner page on a laptop |
-| proj-6 gallery 4 | `work/proj-6/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | STACKED — Immersive 3D Experience: a close-up of an interface detail |
-| proj-6 gallery 5 | `work/proj-6/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | STACKED — Immersive 3D Experience: the site in use, lifestyle shot |
-| proj-7 gallery 2 | `work/proj-7/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | KiranaGo — Grocery E-commerce: home page on a phone |
-| proj-7 gallery 3 | `work/proj-7/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | KiranaGo — Grocery E-commerce: an inner page on a laptop |
-| proj-7 gallery 4 | `work/proj-7/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | KiranaGo — Grocery E-commerce: a close-up of an interface detail |
-| proj-7 gallery 5 | `work/proj-7/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | KiranaGo — Grocery E-commerce: the site in use, lifestyle shot |
-| proj-8 gallery 2 | `work/proj-8/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | FreshCart Organics Web Application: home page on a phone |
-| proj-8 gallery 3 | `work/proj-8/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | FreshCart Organics Web Application: an inner page on a laptop |
-| proj-8 gallery 4 | `work/proj-8/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | FreshCart Organics Web Application: a close-up of an interface detail |
-| proj-8 gallery 5 | `work/proj-8/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | FreshCart Organics Web Application: the site in use, lifestyle shot |
-| proj-9 gallery 2 | `work/proj-9/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | Airbnb Clone — Full-Stack Rental Platform: home page on a phone |
-| proj-9 gallery 3 | `work/proj-9/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | Airbnb Clone — Full-Stack Rental Platform: an inner page on a laptop |
-| proj-9 gallery 4 | `work/proj-9/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | Airbnb Clone — Full-Stack Rental Platform: a close-up of an interface detail |
-| proj-9 gallery 5 | `work/proj-9/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | Airbnb Clone — Full-Stack Rental Platform: the site in use, lifestyle shot |
-| proj-10 gallery 2 | `work/proj-10/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | Myntra Fashion E-Commerce UI: home page on a phone |
-| proj-10 gallery 3 | `work/proj-10/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | Myntra Fashion E-Commerce UI: an inner page on a laptop |
-| proj-10 gallery 4 | `work/proj-10/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | Myntra Fashion E-Commerce UI: a close-up of an interface detail |
-| proj-10 gallery 5 | `work/proj-10/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | Myntra Fashion E-Commerce UI: the site in use, lifestyle shot |
-| proj-11 gallery 2 | `work/proj-11/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: home page on a phone |
-| proj-11 gallery 3 | `work/proj-11/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: an inner page on a laptop |
-| proj-11 gallery 4 | `work/proj-11/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: a close-up of an interface detail |
-| proj-11 gallery 5 | `work/proj-11/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: the site in use, lifestyle shot |
+| fostiima-business-school-website gallery 2 | `work/proj-1/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | FOSTIIMA Business School Website: home page on a phone |
+| fostiima-business-school-website gallery 3 | `work/proj-1/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | FOSTIIMA Business School Website: an inner page on a laptop |
+| fostiima-business-school-website gallery 4 | `work/proj-1/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | FOSTIIMA Business School Website: a close-up of an interface detail |
+| fostiima-business-school-website gallery 5 | `work/proj-1/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | FOSTIIMA Business School Website: the site in use, lifestyle shot |
+| mrtechycool-website gallery 2 | `work/proj-2/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | MRTECHYCOOL Business Website: home page on a phone |
+| mrtechycool-website gallery 3 | `work/proj-2/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | MRTECHYCOOL Business Website: an inner page on a laptop |
+| mrtechycool-website gallery 4 | `work/proj-2/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | MRTECHYCOOL Business Website: a close-up of an interface detail |
+| mrtechycool-website gallery 5 | `work/proj-2/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | MRTECHYCOOL Business Website: the site in use, lifestyle shot |
+| growje-website gallery 2 | `work/proj-3/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | Growje Business Website: home page on a phone |
+| growje-website gallery 3 | `work/proj-3/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | Growje Business Website: an inner page on a laptop |
+| growje-website gallery 4 | `work/proj-3/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | Growje Business Website: a close-up of an interface detail |
+| growje-website gallery 5 | `work/proj-3/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | Growje Business Website: the site in use, lifestyle shot |
+| united-institute-website gallery 2 | `work/proj-4/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | United Institute Educational Portal: home page on a phone |
+| united-institute-website gallery 3 | `work/proj-4/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | United Institute Educational Portal: an inner page on a laptop |
+| united-institute-website gallery 4 | `work/proj-4/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | United Institute Educational Portal: a close-up of an interface detail |
+| united-institute-website gallery 5 | `work/proj-4/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | United Institute Educational Portal: the site in use, lifestyle shot |
+| mx-sammy-sales-crm gallery 2 | `work/proj-5/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: home page on a phone |
+| mx-sammy-sales-crm gallery 3 | `work/proj-5/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: an inner page on a laptop |
+| mx-sammy-sales-crm gallery 4 | `work/proj-5/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: a close-up of an interface detail |
+| mx-sammy-sales-crm gallery 5 | `work/proj-5/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | MX SAMMY | B2B Sales & Revenue Analytics CRM: the site in use, lifestyle shot |
+| stacked-3d-website gallery 2 | `work/proj-6/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | STACKED — Immersive 3D Experience: home page on a phone |
+| stacked-3d-website gallery 3 | `work/proj-6/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | STACKED — Immersive 3D Experience: an inner page on a laptop |
+| stacked-3d-website gallery 4 | `work/proj-6/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | STACKED — Immersive 3D Experience: a close-up of an interface detail |
+| stacked-3d-website gallery 5 | `work/proj-6/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | STACKED — Immersive 3D Experience: the site in use, lifestyle shot |
+| kiranago-grocery-ecommerce gallery 2 | `work/proj-7/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | KiranaGo — Grocery E-commerce: home page on a phone |
+| kiranago-grocery-ecommerce gallery 3 | `work/proj-7/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | KiranaGo — Grocery E-commerce: an inner page on a laptop |
+| kiranago-grocery-ecommerce gallery 4 | `work/proj-7/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | KiranaGo — Grocery E-commerce: a close-up of an interface detail |
+| kiranago-grocery-ecommerce gallery 5 | `work/proj-7/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | KiranaGo — Grocery E-commerce: the site in use, lifestyle shot |
+| freshcart-organics-ecommerce gallery 2 | `work/proj-8/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | FreshCart Organics Web Application: home page on a phone |
+| freshcart-organics-ecommerce gallery 3 | `work/proj-8/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | FreshCart Organics Web Application: an inner page on a laptop |
+| freshcart-organics-ecommerce gallery 4 | `work/proj-8/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | FreshCart Organics Web Application: a close-up of an interface detail |
+| freshcart-organics-ecommerce gallery 5 | `work/proj-8/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | FreshCart Organics Web Application: the site in use, lifestyle shot |
+| airbnb-clone gallery 2 | `work/proj-9/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | Airbnb Clone — Full-Stack Rental Platform: home page on a phone |
+| airbnb-clone gallery 3 | `work/proj-9/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | Airbnb Clone — Full-Stack Rental Platform: an inner page on a laptop |
+| airbnb-clone gallery 4 | `work/proj-9/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | Airbnb Clone — Full-Stack Rental Platform: a close-up of an interface detail |
+| airbnb-clone gallery 5 | `work/proj-9/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | Airbnb Clone — Full-Stack Rental Platform: the site in use, lifestyle shot |
+| myntra-clone-ui gallery 2 | `work/proj-10/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | Myntra Fashion E-Commerce UI: home page on a phone |
+| myntra-clone-ui gallery 3 | `work/proj-10/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | Myntra Fashion E-Commerce UI: an inner page on a laptop |
+| myntra-clone-ui gallery 4 | `work/proj-10/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | Myntra Fashion E-Commerce UI: a close-up of an interface detail |
+| myntra-clone-ui gallery 5 | `work/proj-10/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | Myntra Fashion E-Commerce UI: the site in use, lifestyle shot |
+| india-travel-safari-website gallery 2 | `work/proj-11/2.jpg` | 1200x1500 | Same file | 4/5 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: home page on a phone |
+| india-travel-safari-website gallery 3 | `work/proj-11/3.jpg` | 1600x1200 | Same file | 4/3 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: an inner page on a laptop |
+| india-travel-safari-website gallery 4 | `work/proj-11/4.jpg` | 1200x1200 | Same file | 1/1 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: a close-up of an interface detail |
+| india-travel-safari-website gallery 5 | `work/proj-11/5.jpg` | 2000x1125 | Same file | 16/9 | 3 | India Travel Safari — Premium Goa Holiday Landing Page: the site in use, lifestyle shot |
 

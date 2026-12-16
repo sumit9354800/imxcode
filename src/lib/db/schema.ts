@@ -1,158 +1,117 @@
-import { relations, sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import type { Binary } from "mongodb";
+import type { SiteSettings } from "@/data/settings";
 
-const id = () => integer("id").primaryKey({ autoIncrement: true });
-const createdAt = () =>
-  integer("created_at", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`);
+/**
+ * What each MongoDB collection holds. Ids are small numbers (see `nextId`),
+ * which keeps admin links short and gives orders a readable number.
+ */
 
-/** Disciplines a project can belong to, e.g. "Web Development" */
-export const categories = sqliteTable("categories", {
-  id: id(),
-  name: text("name").notNull().unique(),
-  slug: text("slug").notNull().unique(),
-  sortOrder: integer("sort_order").notNull().default(0),
-});
+export type CategoryDoc = { _id: number; name: string; slug: string; sortOrder: number };
 
 /** Portfolio projects: what /work, the home page and /industries show */
-export const projects = sqliteTable(
-  "projects",
-  {
-    id: id(),
-    slug: text("slug").notNull().unique(),
-    title: text("title").notNull(),
-    categoryId: integer("category_id").notNull().references(() => categories.id),
-    /** Free-text line shown on cards, e.g. "Commercial / Education" */
-    label: text("label").notNull().default(""),
-    projectType: text("project_type", { enum: ["Client Project", "Independent Project"] }).notNull(),
-    year: text("year").notNull().default(""),
-    role: text("role").notNull().default(""),
-    description: text("description").notNull(),
-    challenges: text("challenges").notNull().default(""),
-    solution: text("solution").notNull().default(""),
-    technologies: text("technologies", { mode: "json" }).$type<string[]>().notNull().default([]),
-    features: text("features", { mode: "json" }).$type<string[]>().notNull().default([]),
-    images: text("images", { mode: "json" }).$type<string[]>().notNull().default([]),
-    liveUrl: text("live_url").notNull().default(""),
-    githubUrl: text("github_url").notNull().default(""),
-    featured: integer("featured", { mode: "boolean" }).notNull().default(false),
-    status: text("status", { enum: ["draft", "published"] }).notNull().default("draft"),
-    sortOrder: integer("sort_order").notNull().default(0),
-    createdAt: createdAt(),
-  },
-  (t) => [index("projects_status_idx").on(t.status, t.sortOrder)],
-);
+export type ProjectDoc = {
+  _id: number;
+  slug: string;
+  title: string;
+  categoryId: number;
+  /** Free-text line shown on cards, e.g. "Commercial / Education" */
+  label: string;
+  projectType: "Client Project" | "Independent Project";
+  year: string;
+  role: string;
+  description: string;
+  challenges: string;
+  solution: string;
+  technologies: string[];
+  features: string[];
+  images: string[];
+  liveUrl: string;
+  githubUrl: string;
+  /** Client's business name, as people search for it */
+  clientName: string;
+  /** Optional. Built from the other fields when empty */
+  seoTitle: string;
+  seoDescription: string;
+  /** Older addresses that forward to this project */
+  previousSlugs: string[];
+  featured: boolean;
+  status: "draft" | "published";
+  sortOrder: number;
+  createdAt: Date;
+};
 
 /** Priced packages: what /pricing shows and what orders are made of */
-export const packages = sqliteTable("packages", {
-  id: id(),
+export type PackageDoc = {
+  _id: number;
   /** Matches a tab id in src/data/pricing-categories.ts */
-  categoryKey: text("category_key").notNull(),
-  name: text("name").notNull(),
+  categoryKey: string;
+  name: string;
   /** Whole rupees */
-  price: integer("price").notNull(),
+  price: number;
   /** Shows "+" after the price */
-  priceIsMinimum: integer("price_is_minimum", { mode: "boolean" }).notNull().default(false),
-  description: text("description").notNull(),
-  delivery: text("delivery").notNull().default(""),
-  popular: integer("popular", { mode: "boolean" }).notNull().default(false),
-  features: text("features", { mode: "json" }).$type<string[]>().notNull().default([]),
-  suitableFor: text("suitable_for", { mode: "json" }).$type<string[]>().notNull().default([]),
-  ctaLabel: text("cta_label").notNull().default(""),
-  status: text("status", { enum: ["draft", "published"] }).notNull().default("published"),
-  sortOrder: integer("sort_order").notNull().default(0),
-  createdAt: createdAt(),
-});
+  priceIsMinimum: boolean;
+  description: string;
+  delivery: string;
+  popular: boolean;
+  features: string[];
+  suitableFor: string[];
+  ctaLabel: string;
+  status: "draft" | "published";
+  sortOrder: number;
+  createdAt: Date;
+};
 
-export const customers = sqliteTable("customers", {
-  id: id(),
-  name: text("name").notNull(),
-  phone: text("phone").notNull().default(""),
-  email: text("email").notNull().default(""),
-  company: text("company").notNull().default(""),
-  createdAt: createdAt(),
-});
+export type Contact = { name: string; phone: string; email: string; company: string };
+export type CustomerDoc = Contact & { _id: number; createdAt: Date };
 
 export const ORDER_STATUSES = ["New", "Confirmed", "In progress", "Delivered", "Cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-export const orders = sqliteTable(
-  "orders",
-  {
-    id: id(),
-    customerId: integer("customer_id").notNull().references(() => customers.id),
-    enquiryId: integer("enquiry_id"),
-    status: text("status", { enum: ORDER_STATUSES }).notNull().default("New"),
-    /** Whole rupees, fixed when the order is saved */
-    total: integer("total").notNull().default(0),
-    notes: text("notes").notNull().default(""),
-    createdAt: createdAt(),
-  },
-  (t) => [index("orders_created_idx").on(t.createdAt)],
-);
+export type OrderItem = { packageId: number | null; name: string; price: number; quantity: number };
 
-export const orderItems = sqliteTable(
-  "order_items",
-  {
-    id: id(),
-    orderId: integer("order_id").notNull().references(() => orders.id, { onDelete: "cascade" }),
-    packageId: integer("package_id"),
-    /** Copied from the package, so later edits never change old orders */
-    name: text("name").notNull(),
-    price: integer("price").notNull(),
-    quantity: integer("quantity").notNull().default(1),
-  },
-  (t) => [index("order_items_order_idx").on(t.orderId)],
-);
+/** Items and the customer's details are stored inside the order, so one write saves it all */
+export type OrderDoc = {
+  _id: number;
+  customerId: number;
+  customer: Contact;
+  enquiryId: number | null;
+  status: OrderStatus;
+  /** Whole rupees, fixed when the order is saved */
+  total: number;
+  notes: string;
+  items: OrderItem[];
+  createdAt: Date;
+};
 
 export const ENQUIRY_STATUSES = ["New", "Replied", "Converted", "Closed"] as const;
 export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
 
-export const enquiries = sqliteTable(
-  "enquiries",
-  {
-    id: id(),
-    name: text("name").notNull(),
-    email: text("email").notNull(),
-    phone: text("phone").notNull().default(""),
-    company: text("company").notNull().default(""),
-    service: text("service").notNull().default(""),
-    message: text("message").notNull(),
-    status: text("status", { enum: ENQUIRY_STATUSES }).notNull().default("New"),
-    createdAt: createdAt(),
-  },
-  (t) => [index("enquiries_created_idx").on(t.createdAt)],
-);
+export type EnquiryDoc = Contact & {
+  _id: number;
+  service: string;
+  message: string;
+  status: EnquiryStatus;
+  createdAt: Date;
+};
 
-export const settings = sqliteTable("settings", {
-  key: text("key").primaryKey(),
-  value: text("value").notNull(),
-});
+/** One document, `_id: "site"` */
+export type SettingsDoc = { _id: string } & Partial<SiteSettings>;
 
-/** Pictures added in the admin, one per slot path from src/lib/images.ts */
-export const siteImages = sqliteTable("site_images", {
-  path: text("path").primaryKey(),
-  url: text("url").notNull(),
-  updatedAt: integer("updated_at", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
-});
+/** Pictures chosen in the admin. `_id` is the slot path from src/lib/images.ts */
+export type SiteImageDoc = { _id: string; url: string; updatedAt: Date };
 
-/** Counts attempts for rate limiting; works across serverless instances */
-export const rateLimits = sqliteTable(
-  "rate_limits",
-  {
-    id: id(),
-    key: text("key").notNull(),
-    at: integer("at").notNull(),
-  },
-  (t) => [index("rate_limits_key_idx").on(t.key, t.at)],
-);
+/** The picture files themselves. `_id` is the file name */
+export type UploadDoc = { _id: string; data: Binary; createdAt: Date; /** Set when replaced. MongoDB deletes it a day later */ retiredAt?: Date };
 
-export const projectsRelations = relations(projects, ({ one }) => ({
-  category: one(categories, { fields: [projects.categoryId], references: [categories.id] }),
-}));
-export const ordersRelations = relations(orders, ({ one, many }) => ({
-  customer: one(customers, { fields: [orders.customerId], references: [customers.id] }),
-  items: many(orderItems),
-}));
-export const orderItemsRelations = relations(orderItems, ({ one }) => ({
-  order: one(orders, { fields: [orderItems.orderId], references: [orders.id] }),
-}));
+/** Attempts for rate limiting. MongoDB deletes them after a day */
+export type RateLimitDoc = { key: string; at: Date };
+
+export type CounterDoc = { _id: string; seq: number };
+export type MetaDoc = { _id: string; at: Date };
+
+/** A document the way pages use it: `id` in place of `_id` */
+export type WithId<T extends { _id: unknown }> = Omit<T, "_id"> & { id: T["_id"] };
+
+export function withId<T extends { _id: unknown }>({ _id, ...rest }: T): WithId<T> {
+  return { ...rest, id: _id } as WithId<T>;
+}

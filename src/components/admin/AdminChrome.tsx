@@ -87,7 +87,6 @@ export default function AdminChrome({ newEnquiries }: { newEnquiries: number }) 
         }
       />
       <BottomNav
-        id="admin-tabs"
         label="Admin"
         tabs={[
           tab("Overview"),

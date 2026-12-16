@@ -565,12 +565,12 @@ export default function UiUxHero() {
                           {activeComponent} / Preview
                         </span>
 
-                        <h3 className="type-headline mt-3 max-w-[230px] text-ink">
+                        <p className="type-headline mt-3 max-w-[230px] text-ink">
                           Less noise.
                           <span className="block text-muted">
                             More meaning.
                           </span>
-                        </h3>
+                        </p>
 
                         <p className="mt-3 max-w-[220px] text-caption leading-4 text-muted sm:leading-5">
                           A thoughtful digital experience built around what

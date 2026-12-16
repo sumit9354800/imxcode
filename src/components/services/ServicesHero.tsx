@@ -34,6 +34,12 @@ export default function ServicesHero() {
     };
 
     const draw = () => {
+      // Off screen: wait without drawing
+      if (canvas.getBoundingClientRect().bottom < 0) {
+        animationFrame = requestAnimationFrame(draw);
+        return;
+      }
+
       const rect = canvas.getBoundingClientRect();
       const width = rect.width;
       const height = rect.height;

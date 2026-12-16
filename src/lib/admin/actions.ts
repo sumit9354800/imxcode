@@ -1,18 +1,17 @@
 "use server";
 
-import { and, asc, eq, max, ne, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { adminIsConfigured, checkLogin, requireAdmin } from "@/lib/auth";
-import { getDb, runTogether } from "@/lib/db/client";
-import { customers, enquiries, orderItems, orders, packages, projects, settings, siteImages } from "@/lib/db/schema";
+import { getDb, nextId } from "@/lib/db/client";
+import { setupDatabase } from "@/lib/db/setup";
 import { images, type ImageSlot } from "@/lib/images";
 import { clearAttempts, clientIp, tooMany } from "@/lib/rate-limit";
 import { SESSION_COOKIE, SESSION_SECONDS, signSession } from "@/lib/session";
-import { saveImage, UploadError } from "@/lib/uploads";
+import { retireImage, saveImage, UploadError } from "@/lib/uploads";
 import { slugify } from "@/lib/utils";
 import {
   enquiryStatusSchema,
@@ -32,7 +31,8 @@ const FAILED: FormState = { message: "That didn't save. Try again, and check the
 async function adminDb() {
   await requireAdmin();
   const db = await getDb();
-  if (!db) throw new Error("No database. Run `npm run db:migrate`, or set TURSO_DATABASE_URL.");
+  if (!db) throw new Error("No database. Set MONGODB_URI.");
+  await setupDatabase(db);
   return db;
 }
 
@@ -105,16 +105,14 @@ export async function setSiteImage(form: FormData): Promise<{ url?: string; erro
   if (!(file instanceof File)) return { error: "Choose a picture first." };
   try {
     const url = await saveImage(file);
-    await db
-      .insert(siteImages)
-      .values({ path, url })
-      .onConflictDoUpdate({ target: siteImages.path, set: { url, updatedAt: new Date() } });
+    const before = await db.siteImages.findOneAndUpdate({ _id: path }, { $set: { url, updatedAt: new Date() } }, { upsert: true });
+    if (before) await retireImage(before.url);
     refreshSite();
     return { url };
   } catch (error) {
     if (error instanceof UploadError) return { error: error.message };
     console.error("Site picture could not be saved:", error);
-    return { error: "The picture could not be saved. If you just updated the site, run `npm run db:migrate`." };
+    return { error: "The picture could not be saved. Try again." };
   }
 }
 
@@ -122,7 +120,8 @@ export async function setSiteImage(form: FormData): Promise<{ url?: string; erro
 export async function removeSiteImage(path: string): Promise<{ error?: string }> {
   const db = await adminDb();
   try {
-    await db.delete(siteImages).where(eq(siteImages.path, z.string().parse(path)));
+    const removed = await db.siteImages.findOneAndDelete({ _id: z.string().parse(path) });
+    if (removed) await retireImage(removed.url);
   } catch (error) {
     console.error("Site picture could not be removed:", error);
     return { error: "The picture could not be removed. Try again." };
@@ -142,17 +141,25 @@ export async function saveProject(id: number | null, _: FormState, form: FormDat
   if (!slug) return { message: "Check the highlighted fields.", errors: { slug: "Use letters or numbers" } };
 
   try {
-    const [taken] = await db
-      .select({ id: projects.id })
-      .from(projects)
-      .where(id ? and(eq(projects.slug, slug), ne(projects.id, id)) : eq(projects.slug, slug));
+    const taken = await db.projects.findOne({ slug, ...(id && { _id: { $ne: id } }) });
     if (taken) return { message: "Check the highlighted fields.", errors: { slug: "Another project already uses this address" } };
 
     if (id) {
-      await db.update(projects).set({ ...parsed.data, slug }).where(eq(projects.id, id));
+      // Keep old addresses working, so links and Google rankings survive a change
+      const before = await db.projects.findOne({ _id: id });
+      if (!before) return { message: "This project was deleted. Go back to the list." };
+      const previousSlugs = [...new Set([...before.previousSlugs, before.slug])].filter((item) => item !== slug);
+      await db.projects.updateOne({ _id: id }, { $set: { ...parsed.data, slug, previousSlugs } });
     } else {
-      const [{ last }] = await db.select({ last: max(projects.sortOrder) }).from(projects);
-      await db.insert(projects).values({ ...parsed.data, slug, sortOrder: (last ?? 0) + 1 });
+      const last = await db.projects.find().sort({ sortOrder: -1 }).limit(1).next();
+      await db.projects.insertOne({
+        _id: await nextId(db, "projects"),
+        ...parsed.data,
+        slug,
+        previousSlugs: [],
+        sortOrder: (last?.sortOrder ?? 0) + 1,
+        createdAt: new Date(),
+      });
     }
   } catch (error) {
     console.error("Project save failed:", error);
@@ -165,28 +172,21 @@ export async function saveProject(id: number | null, _: FormState, form: FormDat
 
 export async function deleteProject(id: number) {
   const db = await adminDb();
-  await db.delete(projects).where(eq(projects.id, idSchema.parse(id)));
+  await db.projects.deleteOne({ _id: idSchema.parse(id) });
   refreshSite();
   redirect("/admin/projects");
 }
 
 export async function setProjectStatus(id: number, published: boolean) {
   const db = await adminDb();
-  await db
-    .update(projects)
-    .set({ status: published ? "published" : "draft" })
-    .where(eq(projects.id, idSchema.parse(id)));
+  await db.projects.updateOne({ _id: idSchema.parse(id) }, { $set: { status: published ? "published" : "draft" } });
   refreshSite();
 }
 
 export async function reorderProjects(ids: number[]) {
   const db = await adminDb();
   const order = z.array(idSchema).max(1000).parse(ids);
-  const known = new Set((await db.select({ id: projects.id }).from(projects)).map((row) => row.id));
-  await runTogether(
-    db,
-    order.filter((id) => known.has(id)).map((id, i) => db.update(projects).set({ sortOrder: i + 1 }).where(eq(projects.id, id))),
-  );
+  await Promise.all(order.map((projectId, i) => db.projects.updateOne({ _id: projectId }, { $set: { sortOrder: i + 1 } })));
   refreshSite();
 }
 
@@ -199,13 +199,15 @@ export async function savePackage(id: number | null, _: FormState, form: FormDat
 
   try {
     if (id) {
-      await db.update(packages).set(parsed.data).where(eq(packages.id, id));
+      await db.packages.updateOne({ _id: id }, { $set: parsed.data });
     } else {
-      const [{ last }] = await db
-        .select({ last: max(packages.sortOrder) })
-        .from(packages)
-        .where(eq(packages.categoryKey, parsed.data.categoryKey));
-      await db.insert(packages).values({ ...parsed.data, sortOrder: (last ?? -1) + 1 });
+      const last = await db.packages.find({ categoryKey: parsed.data.categoryKey }).sort({ sortOrder: -1 }).limit(1).next();
+      await db.packages.insertOne({
+        _id: await nextId(db, "packages"),
+        ...parsed.data,
+        sortOrder: (last?.sortOrder ?? -1) + 1,
+        createdAt: new Date(),
+      });
     }
   } catch (error) {
     console.error("Package save failed:", error);
@@ -218,7 +220,7 @@ export async function savePackage(id: number | null, _: FormState, form: FormDat
 
 export async function deletePackage(id: number) {
   const db = await adminDb();
-  await db.delete(packages).where(eq(packages.id, idSchema.parse(id)));
+  await db.packages.deleteOne({ _id: idSchema.parse(id) });
   refreshSite();
   redirect("/admin/packages");
 }
@@ -233,26 +235,26 @@ export async function createOrder(input: unknown): Promise<FormState> {
 
   let orderId: number;
   try {
+    const contact = { name, phone, email, company };
     // Reuse the customer when the phone or email is already known
-    const matches = [phone && eq(customers.phone, phone), email && eq(customers.email, email)].filter((m) => m !== "");
-    const [existing] = matches.length
-      ? await db.select().from(customers).where(or(...matches)).orderBy(asc(customers.id)).limit(1)
-      : [];
-    const customer = existing ?? (await db.insert(customers).values({ name, phone, email, company }).returning())[0];
+    const matches = [...(phone ? [{ phone }] : []), ...(email ? [{ email }] : [])];
+    const existing = matches.length ? await db.customers.find({ $or: matches }).sort({ _id: 1 }).limit(1).next() : null;
+    const customerId = existing?._id ?? (await nextId(db, "customers"));
+    if (!existing) await db.customers.insertOne({ _id: customerId, ...contact, createdAt: new Date() });
 
-    const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const [order] = await db.insert(orders).values({ customerId: customer.id, enquiryId, notes, total }).returning();
-    orderId = order.id;
-
-    try {
-      await runTogether(db, [
-        db.insert(orderItems).values(items.map((item) => ({ ...item, orderId }))),
-        ...(enquiryId ? [db.update(enquiries).set({ status: "Converted" }).where(eq(enquiries.id, enquiryId))] : []),
-      ]);
-    } catch (error) {
-      await db.delete(orders).where(eq(orders.id, orderId));
-      throw error;
-    }
+    orderId = await nextId(db, "orders");
+    await db.orders.insertOne({
+      _id: orderId,
+      customerId,
+      customer: contact,
+      enquiryId: enquiryId ?? null,
+      status: "New",
+      total: items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+      notes,
+      items,
+      createdAt: new Date(),
+    });
+    if (enquiryId) await db.enquiries.updateOne({ _id: enquiryId }, { $set: { status: "Converted" } });
   } catch (error) {
     console.error("Order save failed:", error);
     return FAILED;
@@ -264,17 +266,13 @@ export async function createOrder(input: unknown): Promise<FormState> {
 
 export async function setOrderStatus(id: number, status: string) {
   const db = await adminDb();
-  await db.update(orders).set({ status: orderStatusSchema.parse(status) }).where(eq(orders.id, idSchema.parse(id)));
+  await db.orders.updateOne({ _id: idSchema.parse(id) }, { $set: { status: orderStatusSchema.parse(status) } });
   revalidatePath("/admin", "layout");
 }
 
 export async function deleteOrder(id: number) {
   const db = await adminDb();
-  const orderId = idSchema.parse(id);
-  await runTogether(db, [
-    db.delete(orderItems).where(eq(orderItems.orderId, orderId)),
-    db.delete(orders).where(eq(orders.id, orderId)),
-  ]);
+  await db.orders.deleteOne({ _id: idSchema.parse(id) });
   revalidatePath("/admin", "layout");
   redirect("/admin/orders");
 }
@@ -283,13 +281,13 @@ export async function deleteOrder(id: number) {
 
 export async function setEnquiryStatus(id: number, status: string) {
   const db = await adminDb();
-  await db.update(enquiries).set({ status: enquiryStatusSchema.parse(status) }).where(eq(enquiries.id, idSchema.parse(id)));
+  await db.enquiries.updateOne({ _id: idSchema.parse(id) }, { $set: { status: enquiryStatusSchema.parse(status) } });
   revalidatePath("/admin", "layout");
 }
 
 export async function deleteEnquiry(id: number) {
   const db = await adminDb();
-  await db.delete(enquiries).where(eq(enquiries.id, idSchema.parse(id)));
+  await db.enquiries.deleteOne({ _id: idSchema.parse(id) });
   revalidatePath("/admin", "layout");
 }
 
@@ -301,12 +299,7 @@ export async function saveSettings(_: FormState, form: FormData): Promise<FormSt
   if (!parsed.success) return formErrors(parsed.error);
 
   try {
-    await runTogether(
-      db,
-      Object.entries(parsed.data).map(([key, value]) =>
-        db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } }),
-      ),
-    );
+    await db.settings.updateOne({ _id: "site" }, { $set: parsed.data }, { upsert: true });
   } catch (error) {
     console.error("Settings save failed:", error);
     return FAILED;

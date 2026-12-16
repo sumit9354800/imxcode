@@ -1,9 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
 import WebApplicationHero from "@/components/services/web-application-development/WebApplicationHero";
 import WebApplicationTypes from "@/components/services/web-application-development/WebApplicationTypes";
 import WebApplicationCapabilities from "@/components/services/web-application-development/WebApplicationCapabilities";
 import WebApplicationProcess from "@/components/services/web-application-development/WebApplicationProcess";
 import WebApplicationWork from "@/components/services/web-application-development/WebApplicationWork";
+
+export const metadata = pageMetadata({
+  title: "Web Application Development Services",
+  description: "Custom web applications, portals and SaaS products built by IMX, from user flows and interface to backend and database.",
+  path: "/services/web-application-development",
+});
 
 export default function WebApplicationDevelopmentPage() {
   return (

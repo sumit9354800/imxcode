@@ -10,7 +10,14 @@ export type ProjectType =
   | "Independent Project";
 
 export type WorkProject = {
+  /** Page address: /work/<id> */
   id: string;
+  /** Older addresses that should forward to this page */
+  previousIds?: string[];
+  /** Client's business name, as people search for it. Client projects only. */
+  client?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   title: string;
   category: string;
   service: WorkService;
@@ -32,7 +39,9 @@ export type WorkProject = {
 export const workProjects: WorkProject[] = [
   {
     service: "Web Development",
-    id: "proj-1",
+    id: "fostiima-business-school-website",
+    previousIds: ["proj-1"],
+    client: "FOSTIIMA Business School",
     title: "FOSTIIMA Business School Website",
     category: "Full-Stack Development / Institutional Website",
     projectType:"Client Project",
@@ -76,7 +85,9 @@ export const workProjects: WorkProject[] = [
   },
   {
     service: "Web Development",
-    id: "proj-2",
+    id: "mrtechycool-website",
+    previousIds: ["proj-2"],
+    client: "MRTECHYCOOL",
     title: "MRTECHYCOOL Business Website",
     projectType:"Client Project",
     category: "Client Project / Commercial",
@@ -113,7 +124,9 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-3",
+    id: "growje-website",
+    previousIds: ["proj-3"],
+    client: "Growje",
     title: "Growje Business Website",
     projectType:"Client Project",
     category: "Client Project / Commercial",
@@ -150,7 +163,9 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-4",
+    id: "united-institute-website",
+    previousIds: ["proj-4"],
+    client: "United Institute",
     title: "United Institute Educational Portal",
     projectType:"Client Project",
     category: "Commercial / Education",
@@ -187,7 +202,8 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-5",
+    id: "mx-sammy-sales-crm",
+    previousIds: ["proj-5"],
     title: "MX SAMMY | B2B Sales & Revenue Analytics CRM",
     projectType:"Independent Project",
     category: "Full Stack / SaaS CRM",
@@ -225,7 +241,8 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-6",
+    id: "stacked-3d-website",
+    previousIds: ["proj-6"],
     title: "STACKED — Immersive 3D Experience",
     projectType:"Independent Project",
     category: "Creative Engineering / 3D Web",
@@ -255,7 +272,8 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-7",
+    id: "kiranago-grocery-ecommerce",
+    previousIds: ["proj-7"],
     title: "KiranaGo — Grocery E-commerce",
     projectType:"Independent Project",
     category: "Web Application / Hyperlocal Delivery",
@@ -285,7 +303,8 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-8",
+    id: "freshcart-organics-ecommerce",
+    previousIds: ["proj-8"],
     title: "FreshCart Organics Web Application",
     projectType:"Independent Project",
     category: "E-Commerce Application",
@@ -322,7 +341,8 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-9",
+    id: "airbnb-clone",
+    previousIds: ["proj-9"],
     title: "Airbnb Clone — Full-Stack Rental Platform",
     projectType:"Independent Project",
     category: "Web Application / Architecture Study",
@@ -359,7 +379,8 @@ export const workProjects: WorkProject[] = [
 
   {
     service: "Web Development",
-    id: "proj-10",
+    id: "myntra-clone-ui",
+    previousIds: ["proj-10"],
     title: "Myntra Fashion E-Commerce UI",
     projectType:"Independent Project",
     category: "Frontend Engineering / UI Reproduction",
@@ -388,7 +409,9 @@ export const workProjects: WorkProject[] = [
   },
   {
     service: "Web Development",
-    id: "proj-11",
+    id: "india-travel-safari-website",
+    previousIds: ["proj-11"],
+    client: "India Travel Safari",
     title: "India Travel Safari — Premium Goa Holiday Landing Page",
     projectType:"Client Project",
     category: "Frontend Engineering / Travel & Tourism",

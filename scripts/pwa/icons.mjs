@@ -21,4 +21,6 @@ await icon("icon-512.png", 512, 0.8);
 await icon("maskable-192.png", 192, 0.62);
 await icon("maskable-512.png", 512, 0.62);
 await icon("apple-touch-icon.png", 180, 0.74);
+// Browser tab icon: the same favicon, small enough to load instantly
+await sharp("public/icons/favicon.png").resize(48, 48).png().toFile(`${OUT}/favicon-48.png`);
 console.log(`Icons written to ${OUT}`);

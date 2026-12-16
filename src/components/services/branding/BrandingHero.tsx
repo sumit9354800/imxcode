@@ -118,6 +118,12 @@ export default function BrandingHero() {
     };
 
     const draw = () => {
+      // Off screen: wait without drawing
+      if (!reducedMotion && canvas.getBoundingClientRect().bottom < 0) {
+        animationFrame = requestAnimationFrame(draw);
+        return;
+      }
+
       if (!ctx || !canvas) return;
 
       ctx.clearRect(0, 0, width, height);

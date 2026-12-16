@@ -43,6 +43,9 @@ export const projectSchema = z.object({
     .pipe(z.array(picture).max(12, "Use 12 pictures or fewer")),
   liveUrl: link,
   githubUrl: link,
+  clientName: text(100),
+  seoTitle: text(70),
+  seoDescription: text(200),
   featured: checkbox,
   status: z.enum(["draft", "published"]),
 });

@@ -5,15 +5,17 @@ import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import { Checkbox, keepValues, SaveBar, Section, useFocusFirstError } from "@/components/admin/FormParts";
 import ImageField from "@/components/admin/ImageField";
 import { Field, Input, Select, Textarea } from "@/components/ui/Input";
+import { projectSeo } from "@/lib/project-seo";
 import { deleteProject, saveProject } from "@/lib/admin/actions";
-import type { projects } from "@/lib/db/schema";
+import type { ProjectDoc, WithId } from "@/lib/db/schema";
 
-type Project = typeof projects.$inferSelect;
+type Project = WithId<ProjectDoc>;
 
 export default function ProjectForm({ project, categories }: { project?: Project; categories: { id: number; name: string }[] }) {
   const [state, action, pending] = useActionState(saveProject.bind(null, project?.id ?? null), {});
   const form = useFocusFirstError(state);
   const errors = state.errors ?? {};
+  const written = project && projectSeo({ ...project, client: project.clientName, seoTitle: "", seoDescription: "" });
   const bad = (name: string) => ({ error: errors[name] });
   const aria = (name: string) => ({ id: name, name, "aria-invalid": errors[name] ? true : undefined });
 
@@ -42,10 +44,13 @@ export default function ProjectForm({ project, categories }: { project?: Project
             <option>Independent Project</option>
           </Select>
         </Field>
+        <Field label="Client's business name" htmlFor="clientName" hint="Exactly as people type it in Google. Leave empty for your own projects" {...bad("clientName")}>
+          <Input {...aria("clientName")} defaultValue={project?.clientName} />
+        </Field>
         <Field label="Card label" htmlFor="label" hint="For example: Commercial / Education" {...bad("label")}>
           <Input {...aria("label")} defaultValue={project?.label} />
         </Field>
-        <Field label="Page address" htmlFor="slug" hint="Leave empty to use the name" {...bad("slug")}>
+        <Field label="Page address" htmlFor="slug" hint="Use the client name and “website”. Old links keep working if you change it" {...bad("slug")}>
           <Input {...aria("slug")} defaultValue={project?.slug} />
         </Field>
         <Field label="Your role" htmlFor="role" {...bad("role")}>
@@ -71,6 +76,15 @@ export default function ProjectForm({ project, categories }: { project?: Project
         </Field>
         <Field label="Features" htmlFor="features" hint="One per line" {...bad("features")}>
           <Textarea {...aria("features")} defaultValue={project?.features.join("\n")} />
+        </Field>
+      </Section>
+
+      <Section title="Google search result">
+        <Field label="Title" htmlFor="seoTitle" hint="Optional, about 55 characters. Leave empty and it is written for you" {...bad("seoTitle")}>
+          <Input {...aria("seoTitle")} maxLength={70} defaultValue={project?.seoTitle} placeholder={written?.title} />
+        </Field>
+        <Field label="Description" htmlFor="seoDescription" hint="Optional, about 150 characters" {...bad("seoDescription")}>
+          <Textarea {...aria("seoDescription")} maxLength={200} defaultValue={project?.seoDescription} placeholder={written?.description} />
         </Field>
       </Section>
 

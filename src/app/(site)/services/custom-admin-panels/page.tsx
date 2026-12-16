@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
 import AdminPanelHero from "@/components/services/custom-admin-panels/AdminPanelHero";
 import AdminPanelTypes from "@/components/services/custom-admin-panels/AdminPanelTypes";
@@ -5,6 +6,12 @@ import AdminPanelCapabilities from "@/components/services/custom-admin-panels/Ad
 import AdminPanelProcess from "@/components/services/custom-admin-panels/AdminPanelProcess";
 import AdminPanelWork from "@/components/services/custom-admin-panels/AdminPanelWork";
 import AdminPanelFinalCta from "@/components/services/custom-admin-panels/AdminPanelFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Custom Admin Panel & Dashboard Development",
+  description: "Admin panels and dashboards built around how your team works: content, orders, users, roles and reports.",
+  path: "/services/custom-admin-panels",
+});
 
 export default function CustomAdminPanelsPage() {
   return (

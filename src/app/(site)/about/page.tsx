@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { ImageStrip, OverlapImages, PageBanner } from "@/components/images/ImageSections";
 import { workProcessSteps } from "@/data/work-process";
 import type { ImageKey } from "@/lib/images";
@@ -7,6 +8,12 @@ import AboutBeliefs from "@/components/about/AboutBeliefs";
 import AboutWhyImx from "@/components/about/AboutWhyImx";
 import AboutProof from "@/components/about/AboutProof";
 import AboutFinalCta from "@/components/about/AboutFinalCta";
+
+export const metadata = pageMetadata({
+  title: "About Our Digital Studio",
+  description: "Meet IMX, a digital studio in India where developers, designers and creatives plan, design and build websites and brands together.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

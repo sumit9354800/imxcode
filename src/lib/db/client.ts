@@ -1,74 +1,80 @@
-import fs from "node:fs";
-import path from "node:path";
-import type { LibSQLDatabase } from "drizzle-orm/libsql";
+import { MongoClient, type Db } from "mongodb";
 
-import * as schema from "./schema";
+import type {
+  CategoryDoc,
+  CounterDoc,
+  CustomerDoc,
+  EnquiryDoc,
+  MetaDoc,
+  OrderDoc,
+  PackageDoc,
+  ProjectDoc,
+  RateLimitDoc,
+  SettingsDoc,
+  SiteImageDoc,
+  UploadDoc,
+} from "./schema";
 
 /**
- * Two interchangeable drivers behind one type:
- *  - TURSO_DATABASE_URL set  -> Turso / libSQL (use this on Vercel)
- *  - otherwise               -> better-sqlite3 with a local file
- *
- * Always `await` queries. better-sqlite3 answers immediately and libSQL over
- * the network, and awaiting works for both. Use `runTogether` for writes that
- * must succeed or fail as one, because the drivers' transaction APIs differ.
+ * MongoDB connection. Localhost and the live site use the same database when
+ * they have the same MONGODB_URI, so there is only one copy of your content.
  */
-export type Database = LibSQLDatabase<typeof schema>;
 
-export function databasePath() {
-  return path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATABASE_PATH || "./data/app.db");
+function collections(db: Db) {
+  return {
+    categories: db.collection<CategoryDoc>("categories"),
+    projects: db.collection<ProjectDoc>("projects"),
+    packages: db.collection<PackageDoc>("packages"),
+    customers: db.collection<CustomerDoc>("customers"),
+    orders: db.collection<OrderDoc>("orders"),
+    enquiries: db.collection<EnquiryDoc>("enquiries"),
+    settings: db.collection<SettingsDoc>("settings"),
+    siteImages: db.collection<SiteImageDoc>("site_images"),
+    uploads: db.collection<UploadDoc>("uploads"),
+    rateLimits: db.collection<RateLimitDoc>("rate_limits"),
+    counters: db.collection<CounterDoc>("counters"),
+    meta: db.collection<MetaDoc>("meta"),
+  };
 }
 
-const store = globalThis as unknown as { __imxDb?: Promise<Database> };
+export type Database = ReturnType<typeof collections>;
 
-async function connect(): Promise<Database> {
-  const url = process.env.TURSO_DATABASE_URL;
+export class DatabaseError extends Error {}
 
-  if (url) {
-    const [{ drizzle }, { createClient }] = await Promise.all([
-      import("drizzle-orm/libsql"),
-      import("@libsql/client"),
-    ]);
-    return drizzle(createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN }), { schema });
-  }
+const store = globalThis as unknown as { __imxMongo?: Promise<MongoClient> };
 
-  const [{ drizzle }, { default: Sqlite }] = await Promise.all([
-    import("drizzle-orm/better-sqlite3"),
-    import("better-sqlite3"),
-  ]);
-  const file = databasePath();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const sqlite = new Sqlite(file);
-  sqlite.pragma("journal_mode = WAL");
-  sqlite.pragma("foreign_keys = ON");
-  sqlite.pragma("busy_timeout = 5000");
-  return drizzle(sqlite, { schema }) as unknown as Database;
+export const databaseIsConfigured = () => Boolean(process.env.MONGODB_URI);
+
+function connect(uri: string) {
+  // Created inside the promise so a badly formed address is reported the same way
+  return Promise.resolve()
+    .then(() => new MongoClient(uri, { maxPoolSize: 10, maxIdleTimeMS: 60_000, serverSelectionTimeoutMS: 10_000 }).connect())
+    .catch((error) => {
+      store.__imxMongo = undefined;
+      throw new DatabaseError(
+        "MongoDB could not be reached. Check MONGODB_URI (user name, password) and, in Atlas > Network Access, allow 0.0.0.0/0 so Vercel can connect. " +
+          `Details: ${error instanceof Error ? error.message : error}`,
+      );
+    });
 }
 
-/** Connects, creating the local file if needed. For scripts. */
-export function openDb(): Promise<Database> {
-  store.__imxDb ??= connect().catch((error) => {
-    store.__imxDb = undefined;
-    throw error;
-  });
-  return store.__imxDb;
-}
-
-/** For the website: null when no database has been set up yet */
+/** Null when MONGODB_URI isn't set. Throws when it is set but doesn't work. */
 export async function getDb(): Promise<Database | null> {
-  if (!process.env.TURSO_DATABASE_URL && !fs.existsSync(databasePath())) return null;
-  return openDb();
+  const uri = process.env.MONGODB_URI;
+  if (!uri) return null;
+  store.__imxMongo ??= connect(uri);
+  const client = await store.__imxMongo;
+  return collections(client.db(process.env.MONGODB_DB || "imx"));
 }
 
-type Write = { run: () => unknown };
+/** For scripts */
+export async function closeDb() {
+  await (await store.__imxMongo)?.close();
+  store.__imxMongo = undefined;
+}
 
-/** Runs writes as one transaction on either driver */
-export async function runTogether(db: Database, writes: Write[]) {
-  if (!writes.length) return;
-  if (process.env.TURSO_DATABASE_URL) {
-    await db.batch(writes as unknown as Parameters<Database["batch"]>[0]);
-    return;
-  }
-  const sqlite = (db as unknown as { $client: { transaction: (fn: () => void) => () => void } }).$client;
-  sqlite.transaction(() => writes.forEach((write) => write.run()))();
+/** The next number for a collection: 1, 2, 3 and so on, never reused */
+export async function nextId(db: Database, name: "projects" | "packages" | "customers" | "orders" | "enquiries") {
+  const counter = await db.counters.findOneAndUpdate({ _id: name }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: "after" });
+  return counter!.seq;
 }

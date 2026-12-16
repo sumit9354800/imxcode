@@ -1,4 +1,3 @@
-import { desc, eq } from "drizzle-orm";
 import { ChevronRight, Plus } from "lucide-react";
 import Link from "next/link";
 import EmptyState from "@/components/admin/EmptyState";
@@ -7,19 +6,18 @@ import PageHeader from "@/components/admin/PageHeader";
 import StatusBadge from "@/components/admin/StatusBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import { adminRead, formatDate } from "@/lib/admin/data";
-import { ORDER_STATUSES, orders, type OrderStatus } from "@/lib/db/schema";
+import { ORDER_STATUSES, type OrderStatus } from "@/lib/db/schema";
 import { formatINR } from "@/lib/utils";
 
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status } = await searchParams;
   const filter = ORDER_STATUSES.find((s) => s === status) as OrderStatus | undefined;
   const db = await adminRead();
-  const rows = await db.query.orders.findMany({
-    where: filter ? eq(orders.status, filter) : undefined,
-    with: { customer: true, items: true },
-    orderBy: desc(orders.id),
-    limit: 200,
-  });
+  const rows = await db.orders
+    .find(filter ? { status: filter } : {})
+    .sort({ _id: -1 })
+    .limit(200)
+    .toArray();
 
   return (
     <>
@@ -34,11 +32,11 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       ) : (
         <div className="overflow-hidden rounded-card border border-line bg-bg">
           {rows.map((order) => (
-            <Link key={order.id} href={`/admin/orders/${order.id}`} className="flex min-h-[72px] items-center gap-3 border-b border-line px-4 py-2 transition-colors last:border-0 hover:bg-surface">
+            <Link key={order._id} href={`/admin/orders/${order._id}`} className="flex min-h-[72px] items-center gap-3 border-b border-line px-4 py-2 transition-colors last:border-0 hover:bg-surface">
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{order.customer.name}</span>
                 <span className="block truncate text-xs text-muted">
-                  #{order.id} · {order.items.map((item) => item.name).join(", ")}
+                  #{order._id} · {order.items.map((item) => item.name).join(", ")}
                 </span>
                 <span className="block text-caption text-muted">{formatDate(order.createdAt)}</span>
               </span>

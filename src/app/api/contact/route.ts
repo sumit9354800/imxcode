@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 
-import { getDb } from "@/lib/db/client";
-import { enquiries } from "@/lib/db/schema";
+import { getDb, nextId } from "@/lib/db/client";
 import { clientIp, tooMany } from "@/lib/rate-limit";
 
 const optional = (max: number, message: string) => z.string().trim().max(max, message).optional().default("");
@@ -74,7 +73,7 @@ async function saveEnquiry(enquiry: Enquiry) {
   try {
     const db = await getDb();
     if (!db) return false;
-    await db.insert(enquiries).values(enquiry);
+    await db.enquiries.insertOne({ _id: await nextId(db, "enquiries"), ...enquiry, status: "New", createdAt: new Date() });
     return true;
   } catch (error) {
     console.error("Enquiry could not be saved:", error);

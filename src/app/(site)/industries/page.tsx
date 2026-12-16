@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { ImageStrip, PageBanner } from "@/components/images/ImageSections";
 import IndustriesHero from "@/components/industries/IndustriesHero";
 import IndustriesShowcase from "@/components/industries/IndustriesShowcase";
@@ -5,6 +6,12 @@ import IndustryDetailSections from "@/components/industries/IndustryDetailSectio
 import IndustrySolutions from "@/components/industries/IndustrySolutions";
 import IndustrySelectedWork from "@/components/industries/IndustrySelectedWork";
 import IndustriesFinalCta from "@/components/industries/IndustriesFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Websites for Education, E-commerce, Startups & More",
+  description: "How IMX builds websites and digital products for education, e-commerce, startups, real estate, healthcare and professional services.",
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (

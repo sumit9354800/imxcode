@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
+import { SITE_URL } from "@/lib/seo";
 import { splashScript } from "@/components/app/Splash";
 
 const nunito = localFont({
@@ -12,7 +13,7 @@ const nunito = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://imxcode.in"),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default:
@@ -46,17 +47,13 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "IMX Digital Studio",
-      url: "https://imxcode.in",
+      url: SITE_URL,
     },
   ],
 
   creator: "IMX Digital Studio",
   publisher: "IMX Digital Studio",
   category: "technology",
-
-  alternates: {
-    canonical: "https://imxcode.in",
-  },
 
   verification: {
     google: "WlESotBSkGBuV9SvGMkZGrewiFjYA26y_HTQxnov5yM",
@@ -76,7 +73,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    url: "https://imxcode.in",
+    url: SITE_URL,
     siteName: "IMX Digital Studio",
     title:
       "IMX Digital Studio | Web Development, UI/UX Design & Digital Experiences",
@@ -103,8 +100,11 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
+    icon: [
+      { url: "/icons/app/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/app/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/icons/app/favicon-48.png",
     apple: "/icons/app/apple-touch-icon.png",
   },
 

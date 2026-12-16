@@ -1,28 +1,36 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
-// three.js needs the browser, so the scene is loaded client-side only.
-const Scene3D = dynamic(() => import("./Scene3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center">
-      <div className="h-24 w-24 animate-pulse rounded-full bg-surface blur-2xl" />
-    </div>
-  ),
-});
+// three.js is large, so it is only downloaded where it is shown
+const Scene3D = dynamic(() => import("./Scene3D"), { ssr: false });
 
+/** Computers only. Phones skip it: it costs battery and slows the page down. */
 export default function Hero3D() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const fits = window.matchMedia("(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+    if (!fits) return;
+    const timer = setTimeout(() => setReady(true), 600);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div
-      className="relative h-[380px] w-full sm:h-[460px] lg:h-[580px]"
+      className="relative hidden h-[580px] w-full lg:block"
       role="img"
       aria-label="3D illustration of website layers floating above each other"
     >
-      <Scene3D />
-      <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-muted">
-        Move your cursor to tilt the layers
-      </p>
+      {ready && (
+        <>
+          <Scene3D />
+          <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-muted">
+            Move your cursor to tilt the layers
+          </p>
+        </>
+      )}
     </div>
   );
 }

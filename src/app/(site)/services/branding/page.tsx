@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
 import BrandingHero from "@/components/services/branding/BrandingHero";
 import BrandingTypes from "@/components/services/branding/BrandingTypes";
@@ -5,6 +6,12 @@ import BrandingCapabilities from "@/components/services/branding/BrandingCapabil
 import BrandingProcess from "@/components/services/branding/BrandingProcess";
 import BrandingWork from "@/components/services/branding/BrandingWork";
 import BrandingFinalCta from "@/components/services/branding/BrandingFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Branding & Brand Identity Design",
+  description: "Logo, colour, typography and brand guidelines that keep your business recognisable everywhere.",
+  path: "/services/branding",
+});
 
 export default function BrandingPage() {
   return (

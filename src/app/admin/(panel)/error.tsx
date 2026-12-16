@@ -10,7 +10,7 @@ export default function AdminError({ error, reset }: { error: Error; reset: () =
       <p className="mt-2 text-sm text-muted">
         {process.env.NODE_ENV === "development"
           ? error.message
-          : "The database may not be connected. Check TURSO_DATABASE_URL, or run the migrations, then try again."}
+          : "The database may not be connected. Check MONGODB_URI, and in Atlas allow access from anywhere (0.0.0.0/0), then try again."}
       </p>
       <Button onClick={reset} className="mt-5">
         Try again

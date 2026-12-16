@@ -92,7 +92,7 @@ export default function GraphicDesignTypes() {
               </span>
 
               <div className="mt-8 flex items-start justify-between gap-6">
-                <span className="text-6xl font-semibold text-line sm:text-8xl">
+                <span className="text-6xl font-semibold text-muted sm:text-8xl">
                   {activeType.number}
                 </span>
 

@@ -279,8 +279,23 @@ const galleryShots = [
   ["the site in use, lifestyle shot", "16/9", "2000x1125"],
 ] as const;
 
+// These projects had other addresses when their picture folders were made
+const galleryFolder: Record<string, string> = {
+  "fostiima-business-school-website": "proj-1",
+  "mrtechycool-website": "proj-2",
+  "growje-website": "proj-3",
+  "united-institute-website": "proj-4",
+  "mx-sammy-sales-crm": "proj-5",
+  "stacked-3d-website": "proj-6",
+  "kiranago-grocery-ecommerce": "proj-7",
+  "freshcart-organics-ecommerce": "proj-8",
+  "airbnb-clone": "proj-9",
+  "myntra-clone-ui": "proj-10",
+  "india-travel-safari-website": "proj-11",
+};
+
 export function projectGallerySlots(slug: string, title: string): ImageSlot[] {
   return galleryShots.map(([what, ratio, size], index) =>
-    slot(`/work/${slug}`, `work/${slug}/${index + 2}`, ratio, size, `${title}: ${what}`, 3),
+    slot(`/work/${slug}`, `work/${galleryFolder[slug] ?? slug}/${index + 2}`, ratio, size, `${title}: ${what}`, 3),
   );
 }

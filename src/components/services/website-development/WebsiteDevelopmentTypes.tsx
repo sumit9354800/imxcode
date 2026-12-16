@@ -293,7 +293,7 @@ export default function WebsiteDevelopmentTypes() {
                 type="button"
                 aria-label={`Show ${item.title}`}
                 onClick={() => setActiveIndex(index)}
-                className="group flex h-4 items-center"
+                className="group flex h-11 min-w-6 cursor-pointer items-center"
               >
                 <span
                   className={`h-[2px] transition-all duration-300 ${

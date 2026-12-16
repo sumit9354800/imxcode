@@ -1,5 +1,26 @@
 # Changelog
 
+## Home and About pictures
+- `npm run db:images` uploads the 41 pictures in `content/uploads` to MongoDB and puts each in its place (`content/images.json`).
+
+## MongoDB, steadier navigation, faster pages
+- All content and uploaded pictures are now in MongoDB, so localhost and the live site show the same thing and a deploy never removes anything. SQLite, Drizzle and Turso are gone.
+- `npm run db:import` moves existing local data and pictures across.
+- If MongoDB can't be reached, the site keeps its last good pages. A wrong address stops the build with a clear message, so the live version stays up.
+- Phone tab bar: rebuilt without the animation that made it jump. Pages change with a short fade, no sliding and no smooth scroll to the top.
+- Bottom sheets use CSS only; the picture viewer and 3D scene load only when needed. The 3D scene is skipped on phones.
+- The splash screen shows only in the installed app. Analytics loads last. The browser tab icon went from 237 KB to a few KB.
+- Contrast, tap size and heading fixes from Lighthouse.
+
+## Search (SEO)
+- Every public page has its own title, description and canonical address. Before, 23 pages told Google they were copies of the home page.
+- One main domain everywhere: https://www.imxcode.in (`src/lib/seo.ts`).
+- Project pages have readable addresses, such as `/work/growje-website`. The old `/work/proj-3` style addresses forward to them, and so does any address you change later.
+- Client project pages name the client, describe the work and link to the official site.
+- Structured data for the business, the project list, each project and breadcrumbs. Projects and team profiles are in the sitemap.
+- Admin, Projects: new fields for the client's name and the Google title and description. Needs `npm run db:migrate` once.
+- The phone tab bar no longer hides while scrolling.
+
 ## Images from the dashboard, light theme only
 - New admin page `/admin/images`: add, crop, replace or remove the picture in every spot on the site, including banners, backgrounds, phone versions, team photos and blog covers. Needs `npm run db:migrate` once.
 - Team photos and the home page's Creative Work pictures are now editable too. The originals stay until you replace them.

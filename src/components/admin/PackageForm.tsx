@@ -6,9 +6,9 @@ import { Checkbox, keepValues, SaveBar, Section, useFocusFirstError } from "@/co
 import { Field, Input, Select, Textarea } from "@/components/ui/Input";
 import { pricingCategories } from "@/data/pricing-categories";
 import { deletePackage, savePackage } from "@/lib/admin/actions";
-import type { packages } from "@/lib/db/schema";
+import type { PackageDoc, WithId } from "@/lib/db/schema";
 
-export default function PackageForm({ item }: { item?: typeof packages.$inferSelect }) {
+export default function PackageForm({ item }: { item?: WithId<PackageDoc> }) {
   const [state, action, pending] = useActionState(savePackage.bind(null, item?.id ?? null), {});
   const form = useFocusFirstError(state);
   const errors = state.errors ?? {};

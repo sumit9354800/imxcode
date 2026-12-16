@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   description:
     "Explore practical website development, SEO, website performance and security guides to build a better online presence.",
   alternates: {
-    canonical: "https://imxcode.in/resources",
+    canonical: "https://www.imxcode.in/resources",
   },
   openGraph: {
     title: "Practical Web Resources | IMX Digital Studio",
     description:
       "Useful guides for building, improving and maintaining websites.",
-    url: "https://imxcode.in/resources",
+    url: "https://www.imxcode.in/resources",
     type: "website",
   },
 };

@@ -1,16 +1,16 @@
 import Script from "next/script";
 
-/** Google Analytics and Tag Manager, public pages only */
+/** Google Analytics and Tag Manager, public pages only. Loaded last, so they never slow the page down */
 export default function Analytics() {
   return (
     <>
       {/* Google Analytics 4 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-4NF8FW6631"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
 
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){window.dataLayer.push(arguments);}
@@ -22,7 +22,7 @@ export default function Analytics() {
         </Script>
 
       {/* Google Tag Manager */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        <Script id="google-tag-manager" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){
               w[l]=w[l]||[];

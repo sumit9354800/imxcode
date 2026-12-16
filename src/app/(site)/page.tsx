@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import JsonLd from "@/components/app/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 import { BentoGallery, CategoryCards, ImageStrip, InstagramGrid, SplitEditorial } from "@/components/images/ImageSections";
 import StoryCircles from "@/components/images/StoryCircles";
 import HeroSection from "@/components/home/HeroSection";
@@ -26,11 +29,40 @@ const featuredServices: { slot: ImageKey; title: string; href: string }[] = [
 const [technology, design] = aboutWhoWeAre.capabilities;
 const [discover, , designStep, build] = workProcessSteps;
 
+// Title and description come from the root layout
+export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
+
 export default async function HomePage() {
   const [projects, settings] = await Promise.all([getProjects(), getSettings()]);
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: settings.businessName,
+              alternateName: "IMX",
+              url: SITE_URL,
+              logo: `${SITE_URL}/icons/app/icon-512.png`,
+              email: settings.email,
+              telephone: settings.phone,
+              ...(settings.address && { address: settings.address }),
+              sameAs: [settings.instagram, settings.linkedin, settings.behance].filter(Boolean),
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: SITE_URL,
+              name: settings.businessName,
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+          ],
+        }}
+      />
       <StoryCircles items={featuredServices} />
       <HeroSection />
       <TrustSection />

@@ -1,16 +1,16 @@
-import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/admin/PageHeader";
 import ProjectForm from "@/components/admin/ProjectForm";
 import { buttonClass } from "@/components/ui/Button";
 import { adminRead, listCategories } from "@/lib/admin/data";
-import { projects } from "@/lib/db/schema";
+import { withId } from "@/lib/db/schema";
 
 export default async function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
   const db = await adminRead();
-  const [project] = Number.isInteger(id) ? await db.select().from(projects).where(eq(projects.id, id)) : [];
-  if (!project) notFound();
+  const found = await db.projects.findOne({ _id: id });
+  if (!found) notFound();
+  const project = withId(found);
 
   return (
     <>

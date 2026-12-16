@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SmartImage from "@/components/images/SmartImage";
 import { images, teamImageKey } from "@/lib/images";
 import { WideImage } from "@/components/images/ImageSections";
@@ -25,6 +27,18 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const member = teamMembers.find((item) => item.id === id);
+  if (!member) return { title: "Team member not found" };
+  return pageMetadata({
+    title: `${member.name}, ${member.role}`,
+    description: `${member.name} is ${member.role} at IMX Digital Studio. See their skills, experience and projects.`,
+    path: `/team/${member.id}`,
+    image: member.image,
+  });
+}
+
 export default async function TeamProfilePage({
   params,
 }: TeamProfilePageProps) {
@@ -40,7 +54,7 @@ export default async function TeamProfilePage({
   const projects = await getProjects();
   const currentCover = (image: string) => {
     const original = workProjects.find((item) => item.image === image);
-    return projects.find((item) => item.id === original?.id)?.image || image;
+    return projects.find((item) => original && (item.id === original.id || item.previousIds?.includes(original.id)))?.image || image;
   };
 
   return (

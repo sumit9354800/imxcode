@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
 import LandingPageHero from "@/components/services/landing-page-design/LandingPageHero";
 import LandingPageTypes from "@/components/services/landing-page-design/LandingPageTypes";
@@ -5,6 +6,12 @@ import LandingPageCapabilities from "@/components/services/landing-page-design/L
 import LandingPageProcess from "@/components/services/landing-page-design/LandingPageProcess";
 import LandingPageWork from "@/components/services/landing-page-design/LandingPageWork";
 import LandingPageFinalCta from "@/components/services/landing-page-design/LandingPageFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Landing Page Design & Development",
+  description: "Focused landing pages for campaigns and launches, designed by IMX to turn visitors into enquiries.",
+  path: "/services/landing-page-design",
+});
 
 export default function LandingPageDesignPage() {
   return (

@@ -91,7 +91,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* No smooth scrolling here: it makes every page change slide visibly */
   overscroll-behavior-y: none;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--topbar-h) + 16px);
@@ -166,21 +166,56 @@ select {
   padding-bottom: var(--tabbar-space);
 }
 
+/* Page change: content only, no movement, so the bars never shift */
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translate3d(var(--page-dx, 0), 0, 0);
+    opacity: 0.35;
   }
 }
 
 .page-enter {
-  animation: page-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: page-in 160ms ease-out;
 }
 
-@media (max-width: 1023.98px) {
-  .page-enter {
-    --page-dx: 28px;
+/* Bottom sheet */
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
   }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.sheet-panel {
+  animation: sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-backdrop {
+  animation: fade-in 200ms ease-out;
+}
+
+[data-closing] .sheet-panel {
+  animation: sheet-out 220ms ease-in forwards;
+}
+
+[data-closing] .sheet-backdrop {
+  animation: fade-out 220ms ease-in forwards;
 }
 
 @keyframes skeleton {
@@ -724,15 +759,15 @@ select {
   }
 }
 
-/* Splash screen: shown once per session on phones and installed apps */
+/* Splash screen: only when opened as an installed app, never in the browser */
 .splash {
   display: none;
 }
 
-@media (max-width: 1023.98px) {
+@media (display-mode: standalone) {
   .splash {
     display: flex;
-    animation: splash-out 360ms ease 900ms forwards;
+    animation: splash-out 240ms ease 450ms forwards;
   }
 }
 

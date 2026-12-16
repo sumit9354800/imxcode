@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { PageBanner, ServiceGallery } from "@/components/images/ImageSections";
 import UiUxHero from "@/components/services/ui-ux-design/UiUxHero";
 import UiUxTypes from "@/components/services/ui-ux-design/UiUxTypes";
@@ -5,6 +6,12 @@ import UiUxCapabilities from "@/components/services/ui-ux-design/UiUxCapabilitie
 import UiUxProcess from "@/components/services/ui-ux-design/UiUxProcess";
 import UiUxWork from "@/components/services/ui-ux-design/UiUxWork";
 import UiUxFinalCta from "@/components/services/ui-ux-design/UiUxFinalCta";
+
+export const metadata = pageMetadata({
+  title: "UI/UX Design Services",
+  description: "User research, wireframes, prototypes and interface design for websites and apps that are easy to understand and use.",
+  path: "/services/ui-ux-design",
+});
 
 export default function UiUxDesignPage() {
   return (

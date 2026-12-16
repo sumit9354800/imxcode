@@ -117,7 +117,7 @@ export default function UiUxTypes() {
                   <ActiveIcon size={21} strokeWidth={1.5} />
                 </div>
 
-                <span className="text-6xl font-semibold text-line sm:text-8xl">
+                <span className="text-6xl font-semibold text-muted sm:text-8xl">
                   {activeType.number}
                 </span>
               </div>

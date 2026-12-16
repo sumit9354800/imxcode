@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { Check, ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+
+import JsonLd from "@/components/app/JsonLd";
 
 import Gallery, { type GalleryItem } from "@/components/images/Gallery";
 import SmartImage from "@/components/images/SmartImage";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { getProjects } from "@/lib/db/queries";
+import { projectSeo, siteDomain } from "@/lib/project-seo";
+import { absoluteUrl, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { PROJECT_GALLERY_SLOTS, projectGallerySlots } from "@/lib/images";
 
 type Props = { params: Promise<{ id: string }> };
@@ -15,7 +19,11 @@ type Props = { params: Promise<{ id: string }> };
 async function findProject(params: Props["params"]) {
   const { id } = await params;
   const projects = await getProjects();
-  return { projects, project: projects.find((item) => item.id === id) };
+  const project = projects.find((item) => item.id === id);
+  // Old addresses forward for good, which also passes their ranking on
+  const moved = project ? undefined : projects.find((item) => item.previousIds?.includes(id));
+  if (moved) permanentRedirect(`/work/${moved.id}`);
+  return { projects, project };
 }
 
 export async function generateStaticParams() {
@@ -25,16 +33,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await findProject(params);
   if (!project) return { title: "Project not found" };
-  return {
-    title: project.title,
-    description: project.description,
-    alternates: { canonical: `https://imxcode.in/work/${project.id}` },
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      images: [project.image || "/og-image.png"],
-    },
-  };
+  const seo = projectSeo(project);
+  return pageMetadata({ ...seo, path: `/work/${project.id}`, image: project.image || undefined });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -44,26 +44,65 @@ export default async function ProjectPage({ params }: Props) {
   // Uploaded pictures first, then empty slots up to a full gallery
   const uploaded: GalleryItem[] = project.images.map((src, i) => ({
     src,
-    alt: i === 0 ? `${project.title} preview` : `${project.title}, picture ${i + 1}`,
+    alt: i === 0 ? `${project.title}, home page` : `${project.title}, picture ${i + 1}`,
   }));
   const missing = Math.max(0, PROJECT_GALLERY_SLOTS - Math.max(uploaded.length, 1));
   const gallery = [...uploaded, ...(missing ? projectGallerySlots(project.id, project.title).slice(-missing).map((slot) => ({ slot })) : [])];
+
+  const url = absoluteUrl(`/work/${project.id}`);
 
   const related = projects
     .filter((item) => item.id !== project.id)
     .sort((a, b) => Number(b.service === project.service) - Number(a.service === project.service))
     .slice(0, 3);
 
+  const domain = siteDomain(project.liveUrl);
+  const isClient = project.projectType === "Client Project" && Boolean(project.client);
+
   const facts = [
+    ["Client", isClient ? project.client : ""],
     ["Type", project.projectType],
     ["Role", project.role],
     ["Year", project.year],
-  ].filter(([, value]) => value);
+  ].filter((fact): fact is [string, string] => Boolean(fact[1]));
 
   return (
     <main className="bg-bg pb-24 text-ink lg:pb-0">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              "@id": `${url}#project`,
+              name: project.title,
+              description: project.description,
+              url,
+              ...(project.image && { image: absoluteUrl(project.image) }),
+              ...(project.year && { dateCreated: project.year }),
+              keywords: project.technologies.join(", "),
+              creator: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
+              ...(isClient && domain && { about: { "@type": "WebSite", name: project.client, url: project.liveUrl } }),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+                { "@type": "ListItem", position: 3, name: project.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
       <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-4 sm:px-8 lg:px-12 lg:pt-12">
-        <p className="text-xs text-muted">{project.category || project.service}</p>
+        <nav aria-label="Breadcrumb" className="text-xs text-muted">
+          <Link href="/work" className="inline-flex min-h-9 items-center font-medium text-brand">
+            Work
+          </Link>
+          <span aria-hidden="true"> / </span>
+          {project.category || project.service}
+        </nav>
         <h1 data-large-title className="type-large-title mt-2 max-w-4xl">
           {project.title}
         </h1>
@@ -75,6 +114,27 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_340px] lg:gap-16">
           <div className="space-y-10">
+            {isClient && (
+              <section>
+                <h2 className="type-headline">About the {project.client} website</h2>
+                <p className="mt-2 text-base text-muted">
+                  {SITE_NAME} built this website for {project.client}
+                  {project.year && ` in ${project.year}`}
+                  {project.technologies.length > 0 && `, using ${new Intl.ListFormat("en-IN").format(project.technologies.slice(0, 4))}`}. This page
+                  is our case study of the work.
+                  {domain && (
+                    <>
+                      {" "}
+                      For {project.client}&apos;s own services and contact details, visit the official website,{" "}
+                      <a href={project.liveUrl} target="_blank" rel="noopener" className="font-semibold text-brand">
+                        {domain}
+                      </a>
+                      .
+                    </>
+                  )}
+                </p>
+              </section>
+            )}
             {project.challenges && (
               <section>
                 <h2 className="type-headline">Challenge</h2>

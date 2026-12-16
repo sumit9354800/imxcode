@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { ImageStrip, PageBanner, WideImage } from "@/components/images/ImageSections";
 import { teamCultureItems } from "@/data/team-culture";
 import type { ImageKey } from "@/lib/images";
@@ -8,6 +9,12 @@ import TeamMemberSkillsSection from "@/components/team/TeamMemberSkillsSection";
 import HowWeWorkTogether from "@/components/team/HowWeWorkTogether";
 import TeamCultureSection from "@/components/team/TeamCultureSection";
 import TeamFinalCta from "@/components/team/TeamFinalCta";
+
+export const metadata = pageMetadata({
+  title: "Our Team of Developers & Designers",
+  description: "Meet the developers, designers and creatives at IMX who plan and build your website, app and brand.",
+  path: "/team",
+});
 
 export default function TeamPage() {
   return (
