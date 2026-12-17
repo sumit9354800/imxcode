@@ -1,0 +1,74 @@
+{
+  "services": [
+    {
+      "number": 1,
+      "place": "/images/banners/services",
+      "prompt": "Ultra-wide cinematic photo of a long pale stone table in a bright gallery-like studio, a row of different sized screens standing along it: wide monitor, laptop, tablet and phone, each showing a different colourful abstract website layout, soft morning light from tall windows, long gentle shadows, small olive tree at the far right, all screens placed in the centre and right, lower left area calm and darker for a title, all important objects inside the middle horizontal band, empty space above and below, photorealistic, sharp detail, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 2,
+      "place": "/images/banners/services-mobile",
+      "prompt": "Close three-quarter view of a tablet and a phone leaning on a pale stone block, each showing a different colourful abstract website layout, bright studio, soft window light, olive leaves blurred in the foreground, devices in the upper right, lower left calm and darker for a title, photorealistic, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 3,
+      "place": "/images/services/website-development/cover",
+      "prompt": "A miniature modern glass house built from website blocks, its walls are floating browser panels with image and button shapes, warm light glowing inside, standing on a smooth sky blue surface, tiny trees around, premium 3D render, soft shadows, centred, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 4,
+      "place": "/images/services/web-application-development/cover",
+      "prompt": "An isometric 3D machine made of connected glossy modules, small charts, switches, calendar and chat bubble shapes linked by glowing tubes with light moving through them, deep teal background with mint and coral accents, premium 3D render, soft studio light, centred, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 5,
+      "place": "/images/services/ecommerce-development/cover",
+      "prompt": "An open cardboard delivery box on a sunny yellow background, products bursting upward and floating in the air: sneaker, headphones, sunglasses, perfume bottle and a small plant, crisp hard sunlight, sharp playful shadows, high-end advertising photography, centred, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 6,
+      "place": "/images/services/custom-admin-panels/cover",
+      "prompt": "A confident Indian woman shop owner in her thirties standing in her beautiful ceramic and home decor store, holding a tablet that shows a simple abstract dashboard with charts, shelves of colourful pottery softly blurred behind her, warm daylight, natural smile, candid editorial photo, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 7,
+      "place": "/images/services/ui-ux-design/cover",
+      "prompt": "Top view of hands arranging paper cutout app screens and coloured button shapes on a lilac desk, strings connecting the screens into a user journey, small round stickers, tidy layout, soft even daylight, tactile paper texture, editorial photography, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 8,
+      "place": "/images/services/landing-page-design/cover",
+      "prompt": "A glossy 3D rocket lifting off from a laptop screen, the screen shows one bold abstract page with a single large glowing button, soft white and peach clouds around the laptop, coral to pink gradient background, energetic upward movement, premium 3D render, centred, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 9,
+      "place": "/images/services/branding/cover",
+      "prompt": "Stylish corner cafe storefront at golden hour with one consistent cobalt blue and cream identity across the awning, hanging round sign with a simple abstract shape, window, cups and tote bag on an outdoor table, wet street reflections, photorealistic architectural photo, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 10,
+      "place": "/images/services/graphic-design/cover",
+      "prompt": "Large colourful screen print poster being lifted off a printing table, bold abstract shapes in red, cobalt and yellow, wet ink shining, ink-stained hands holding the edges, squeegee and paint jars beside it, print workshop with bright side light, photorealistic, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 11,
+      "place": "/images/services/seo/cover",
+      "prompt": "Aerial view of a green hedge maze at sunrise with one glowing golden path leading straight to a bright location pin at the centre, long shadows, light mist, dreamy but realistic 3D render, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 12,
+      "place": "/images/services/video-editing/cover",
+      "prompt": "A ribbon of film frames flowing through the air in a smooth curve, each frame holding a different vivid scene: ocean wave, city at night, dancer, desert road, deep burgundy background, dramatic rim light, premium 3D render, centred, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 13,
+      "place": "/images/services/motion-graphics/cover",
+      "prompt": "Glossy 3D spheres, rings and cubes frozen mid bounce along a curved path with soft motion trails, electric violet, lime and orange on a light cream background, playful sense of movement, premium 3D render, clean studio light, centred, no readable text, no logos, no watermark"
+    },
+    {
+      "number": 14,
+      "place": "/images/services/website-maintenance/cover",
+      "prompt": "An open laptop seen as a precision watch, golden gears and tiny parts visible inside its body, a hand with fine tweezers placing one glowing gear, soft green workbench mat, neat small tools beside it, macro photography look, warm focused light, no readable text, no logos, no watermark"
+    }
+  ]
+}

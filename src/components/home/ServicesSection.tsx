@@ -22,7 +22,7 @@ export default function ServicesSection() {
       ========================================================== */}
 
       <div
-        className="relative mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16"
+        className="relative mx-auto max-w-[1500px] px-5 py-10 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16"
       >
         {/* =======================================================
             HEADER
@@ -99,8 +99,8 @@ export default function ServicesSection() {
             COMPACT SERVICE GRID
         ======================================================== */}
 
-        <div className="mt-12 sm:mt-14 lg:mt-16">
-          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
+        <div className="mt-7 sm:mt-14 lg:mt-16">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
             {homeServiceGroups.map((group, index) => {
               const Icon = group.icon;
 
@@ -111,7 +111,7 @@ export default function ServicesSection() {
                   className="group block"
                 >
                   <article
-                    className="relative flex h-full min-h-[255px] flex-col overflow-hidden rounded-card border border-line bg-surface p-5 shadow-soft backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-muted hover:shadow-soft sm:min-h-[270px] sm:p-6 lg:p-7"
+                    className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-card border border-line bg-surface p-4 shadow-soft backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-muted hover:shadow-soft sm:min-h-[270px] sm:p-6 lg:p-7"
                   >
                     {/* =================================================
                         HOVER LIGHT
@@ -157,10 +157,10 @@ export default function ServicesSection() {
                         CONTENT
                     ================================================== */}
 
-                    <div className="relative mt-8">
+                    <div className="relative mt-4 sm:mt-8">
                       <div className="flex items-start justify-between gap-5">
                         <h3
-                          className="type-headline max-w-[80%] text-ink transition-transform duration-500 group-hover:translate-x-1"
+                          className="type-headline sm:max-w-[80%] text-ink transition-transform duration-500 group-hover:translate-x-1"
                         >
                           {group.title}
                         </h3>
@@ -168,14 +168,14 @@ export default function ServicesSection() {
                         {/* Arrow */}
                         <span
                           aria-hidden="true"
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-xs text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-muted group-hover:bg-ink group-hover:text-bg"
+                          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-xs text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-muted group-hover:bg-ink group-hover:text-bg sm:flex"
                         >
                           ↗
                         </span>
                       </div>
 
                       {/* Services */}
-                      <div className="mt-4 flex max-w-[90%] flex-wrap gap-x-2 gap-y-1.5">
+                      <div className="mt-2 flex flex-col gap-y-1 sm:mt-4 sm:flex-row sm:flex-wrap sm:gap-x-2 sm:max-w-[90%] sm:gap-y-1.5">
                         {group.services.map((service, serviceIndex) => (
                           <span
                             key={service}
@@ -184,7 +184,7 @@ export default function ServicesSection() {
                             {service}
 
                             {serviceIndex < group.services.length - 1 && (
-                              <span className="ml-2 text-brand">·</span>
+                              <span className="ml-2 hidden text-brand sm:inline">·</span>
                             )}
                           </span>
                         ))}
@@ -195,8 +195,8 @@ export default function ServicesSection() {
                         BOTTOM
                     ================================================== */}
 
-                    <div className="relative mt-auto pt-6 ">
-                      <div className="flex items-end justify-between gap-5">
+                    <div className="relative mt-auto pt-4 sm:pt-6">
+                      <div className="hidden items-end justify-between gap-5 sm:flex">
                         <p className="max-w-[82%] text-caption leading-5 text-muted transition-colors duration-300 group-hover:text-ink sm:text-xs">
                           {group.description}
                         </p>
@@ -207,7 +207,7 @@ export default function ServicesSection() {
                       </div>
 
                       {/* Progress */}
-                      <div className="mt-4 h-px w-full overflow-hidden bg-line">
+                      <div className="h-px w-full sm:mt-4 overflow-hidden bg-line">
                         <div
                           className="h-full w-[12%] bg-muted transition-all duration-700 group-hover:w-full group-hover:bg-ink"
                         />

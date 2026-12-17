@@ -26,7 +26,7 @@ export default function TrustSection() {
       ========================================================== */}
 
       <div
-        className="relative mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16"
+        className="relative mx-auto max-w-[1500px] px-5 py-10 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16"
       >
         {/* =======================================================
             HEADER
@@ -89,7 +89,7 @@ export default function TrustSection() {
             TRUST NETWORK
         ======================================================== */}
 
-        <div className="relative mt-12 sm:mt-14 lg:mt-16">
+        <div className="relative mt-7 sm:mt-14 lg:mt-16">
           {/* Central connection line */}
           <div
             aria-hidden="true"
@@ -102,14 +102,14 @@ export default function TrustSection() {
             className="pointer-events-none absolute left-[8%] top-1/2 hidden h-px w-24 bg-gradient-to-r from-transparent via-line to-transparent lg:block motion-safe:animate-[trustSignal_4s_linear_infinite]"
           />
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
             {trustItems.map((item, index) => (
               <div
                 key={item}
                 className="group relative"
               >
                 <div
-                  className="relative flex h-full min-h-[190px] flex-col overflow-hidden rounded-card border border-line bg-bg p-5 backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-muted hover:bg-bg hover:shadow-soft sm:p-6"
+                  className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-card border border-line bg-bg p-4 backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-muted hover:bg-bg hover:shadow-soft sm:min-h-[190px] sm:p-6"
                 >
                   {/* Inner glow */}
                   
@@ -142,9 +142,9 @@ export default function TrustSection() {
                       CENTER VISUAL
                   ================================================== */}
 
-                  <div className="relative mt-8">
+                  <div className="relative mt-4 sm:mt-8">
                     <div
-                      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface transition-all duration-500 group-hover:border-muted group-hover:shadow-soft"
+                      className="relative hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-surface transition-all duration-500 group-hover:border-muted group-hover:shadow-soft sm:flex"
                     >
                       {/* Core */}
                       <span
@@ -160,7 +160,7 @@ export default function TrustSection() {
 
                     {/* Title */}
                     <h3
-                      className="type-headline mt-5 text-ink transition-colors duration-300"
+                      className="type-headline text-ink sm:mt-5 transition-colors duration-300"
                     >
                       {item}
                     </h3>
@@ -170,7 +170,7 @@ export default function TrustSection() {
                       FOOTER
                   ================================================== */}
 
-                  <div className="relative mt-auto pt-6 ">
+                  <div className="relative mt-auto pt-4 sm:pt-6">
                     <div className="flex items-center justify-between">
                       <span className="text-caption text-muted">
                         Sector / {String(index + 1).padStart(2, "0")}

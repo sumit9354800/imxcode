@@ -15,7 +15,9 @@
     "admin:password": "node scripts/admin-password.mjs",
     "db:setup": "tsx scripts/db/setup.ts",
     "db:import": "tsx scripts/db/import-local.ts",
-    "db:images": "tsx scripts/db/images.ts"
+    "db:images": "tsx scripts/db/images.ts",
+    "images:make": "tsx scripts/images/make.ts",
+    "images:place": "tsx scripts/images/place.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
