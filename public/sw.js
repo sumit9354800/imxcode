@@ -4,13 +4,18 @@
  * - Pictures: cached copy now, fresh copy for next time
  * - Pages: network first, then the last copy seen, then /offline
  * The admin, API routes and other sites are never touched.
+ *
+ * On localhost it removes itself: `npm run dev` reuses file names, so a saved
+ * copy would show old code after every change.
  */
-const VERSION = "v1";
+const VERSION = "v2";
+const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 const STATIC = `imx-static-${VERSION}`;
 const PICTURES = `imx-pictures-${VERSION}`;
 const PAGES = `imx-pages-${VERSION}`;
 
 self.addEventListener("install", (event) => {
+  if (LOCAL) return event.waitUntil(self.skipWaiting());
   event.waitUntil(
     caches
       .open(PAGES)
@@ -24,9 +29,10 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key.startsWith("imx-") && !key.endsWith(VERSION)).map((key) => caches.delete(key))),
+        Promise.all(keys.filter((key) => key.startsWith("imx-") && (LOCAL || !key.endsWith(VERSION))).map((key) => caches.delete(key))),
       )
-      .then(() => self.clients.claim()),
+      .then(() => self.clients.claim())
+      .then(() => LOCAL && self.registration.unregister()),
   );
 });
 
@@ -82,6 +88,7 @@ async function page(request) {
 }
 
 self.addEventListener("fetch", (event) => {
+  if (LOCAL) return;
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
