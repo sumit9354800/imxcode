@@ -1,14 +1,14 @@
 "use client";
 
 import SmartImage from "@/components/images/SmartImage";
+import { useStickyTabs } from "@/components/work/useStickyTabs";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import {
-  type WorkService,
   type WorkProject,
   type ProjectType,
 } from "@/data/work";
-import { inTab, workTabs } from "@/data/work-services";
+import { inTab, workTabs, type WorkTab } from "@/data/work-services";
 
 const PROJECTS_PER_SLIDE = 8;
 
@@ -70,21 +70,21 @@ function ProjectCarousel({
           {slides.map((slide, slideIndex) => (
             <div
               key={`${carouselKey}-${slideIndex}`}
-              className="no-scrollbar flex w-full shrink-0 snap-x snap-mandatory gap-3 overflow-x-auto sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9"
+              className={`no-scrollbar grid w-full shrink-0 snap-x snap-mandatory grid-flow-col gap-x-3 gap-y-5 overflow-x-auto sm:grid-flow-row sm:grid-cols-2 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9 ${slide.length > 2 ? "max-sm:grid-rows-2" : ""} ${slide.length > 4 ? "auto-cols-[46%]" : "auto-cols-[calc(50%-6px)]"}`}
             >
               {slide.map((project, index) => {
                 const globalIndex = slideIndex * PROJECTS_PER_SLIDE + index;
 
                 return (
-                  <article key={project.id} className="group w-[78%] min-w-0 shrink-0 snap-start sm:w-auto">
+                  <article key={project.id} className="group min-w-0 snap-start">
                     <div className="relative overflow-hidden rounded-card border border-line bg-surface p-1 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-muted group-hover:shadow-soft">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-bg">
-                        <SmartImage src={project.image} alt={project.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw" />
+                        <SmartImage src={project.image} alt={project.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 1024px) 46vw, 24vw" />
 
                         <div className="absolute inset-0 bg-scrim/5 transition-all duration-500 group-hover:bg-scrim/20" />
                         
 
-                        <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
+                        <div className="absolute left-4 right-4 top-4 hidden items-center sm:flex justify-between">
                           <span className="rounded-full border border-line bg-surface px-2.5 py-1 text-caption text-ink backdrop-blur-md">
                             {String(globalIndex + 1).padStart(2, "0")}
                           </span>
@@ -109,7 +109,7 @@ function ProjectCarousel({
                       </div>
                     </div>
 
-                    <div className="px-1 pt-4">
+                    <div className="px-1 pt-3 sm:pt-4">
                       <div className="flex items-center justify-between gap-3">
                         <p className="truncate text-caption font-medium text-muted">
                           {project.category}
@@ -119,7 +119,7 @@ function ProjectCarousel({
                         </span>
                       </div>
 
-                      <h3 className="type-headline mt-1.5 truncate text-ink transition-colors duration-300">
+                      <h3 className="type-headline mt-1 truncate text-ink max-sm:!text-sm sm:mt-1.5 transition-colors duration-300">
                         {project.title}
                       </h3>
 
@@ -141,7 +141,8 @@ function ProjectCarousel({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-caption font-medium text-muted transition-all duration-300 hover:border-muted hover:text-ink"
                           >
-                            <Github size={10} /> GitHub
+                            <Github size={10} aria-hidden="true" />
+                            <span className="max-sm:sr-only">GitHub</span>
                           </a>
                         )}
                       </div>
@@ -228,7 +229,9 @@ export default function ProjectsCarousel({
   projects: WorkProject[];
 }) {
   const [activeService, setActiveService] =
-    useState<WorkService>("Web Development");
+    useState<WorkTab>("All");
+
+  const { start, reveal } = useStickyTabs();
 
   const serviceTabs = useMemo(() => workTabs(allProjects), [allProjects]);
 
@@ -251,13 +254,13 @@ export default function ProjectsCarousel({
   );
 
   return (
-    <section className="relative overflow-hidden bg-surface text-ink">
+    <section className="relative overflow-clip bg-surface text-ink">
       {/* Ambient background */}
       
       
       
 
-      <div className="relative mx-auto max-w-[1600px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
+      <div className="relative mx-auto max-w-[1600px] px-5 py-10 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
         {/* Header */}
         <div className="grid gap-8 lg:grid-cols-[0.45fr_1.55fr] lg:gap-14">
           <div className="flex items-start gap-3">
@@ -299,8 +302,9 @@ export default function ProjectsCarousel({
         </div>
 
         {/* Service tabs */}
-        <div className="mt-10 border-y border-line">
-          <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={start} className="mt-8 sm:mt-10" />
+        <div className="sticky top-[var(--topbar-h)] z-30 -mx-5 border-y border-line bg-surface/95 px-5 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:top-[72px] lg:-mx-12 lg:px-12 xl:-mx-16 xl:px-16">
+          <div className="relative flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {serviceTabs.map((tab) => {
               const isActive = activeService === tab.id;
 
@@ -308,7 +312,10 @@ export default function ProjectsCarousel({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveService(tab.id)}
+                  onClick={(event) => {
+                    setActiveService(tab.id);
+                    reveal(event.currentTarget);
+                  }}
                   aria-pressed={isActive}
                   className={`group relative shrink-0 px-5 py-4 text-left transition-all duration-300 sm:px-7 lg:px-9 ${
                     isActive
@@ -335,7 +342,7 @@ export default function ProjectsCarousel({
                       {String(tab.count).padStart(2, "0")}
                     </span>
                   </div>
-                  <p className="mt-1 text-caption text-muted">{tab.label}</p>
+                  <p className="mt-1 text-caption text-muted">{tab.id === "All" ? "All work" : tab.label}</p>
                 </button>
               );
             })}
@@ -387,7 +394,7 @@ export default function ProjectsCarousel({
               Projects coming soon.
             </h3>
             <p className="mt-2 max-w-sm px-5 text-sm leading-6 text-muted">
-              We&apos;re preparing selected {activeService.toLowerCase()} work
+              We&apos;re preparing selected {activeService === "All" ? "" : `${activeService.toLowerCase()} `}work
               for this collection.
             </p>
             <span className="mt-5 text-caption text-muted">

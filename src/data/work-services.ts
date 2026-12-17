@@ -23,25 +23,31 @@ export const workServices = [
 
 export type WorkService = (typeof workServices)[number]["name"];
 
+/** A tab on Home and /work: one service, or everything */
+export type WorkTab = WorkService | "All";
+
 export const serviceName = (id: number): WorkService => workServices.find((service) => service.id === id)?.name ?? "Web Development";
 export const serviceId = (name: WorkService) => workServices.find((service) => service.name === name)?.id ?? 1;
 
 /** Whether a project of this service belongs under a tab */
-export function inTab(service: WorkService, tab: WorkService) {
+export function inTab(service: WorkService, tab: WorkTab) {
+  if (tab === "All") return true;
   const own = workServices.find((item) => item.name === service);
   return own && "tabs" in own ? (own.tabs as readonly string[]).includes(tab) : service === tab;
 }
 
-/** The tabs to show. Newer services get one once they have a project */
+/** The tabs to show, "All" first. Newer services get one once they have a project */
 export function workTabs(projects: { service: WorkService; published: boolean }[]) {
-  return workServices
+  const all = { id: "All" as WorkTab, label: "All", shortLabel: "All", count: projects.filter((project) => project.published).length };
+  const tabs = workServices
     .filter((service) => !("tabs" in service))
     .map(({ name, shortLabel, ...rest }) => ({
-      id: name as WorkService,
+      id: name as WorkTab,
       label: name as string,
       shortLabel: shortLabel as string,
       count: projects.filter((project) => project.published && inTab(project.service, name)).length,
       always: "alwaysShown" in rest,
     }))
     .filter((tab) => tab.always || tab.count > 0);
+  return [all, ...tabs];
 }

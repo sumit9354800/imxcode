@@ -2,11 +2,12 @@
 
 import SmartImage from "@/components/images/SmartImage";
 import ProjectQuickView from "@/components/work/ProjectQuickView";
+import { useStickyTabs } from "@/components/work/useStickyTabs";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Eye, Github } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { WorkProject, WorkService } from "@/data/work";
-import { inTab, workTabs } from "@/data/work-services";
+import type { WorkProject } from "@/data/work";
+import { inTab, workTabs, type WorkTab } from "@/data/work-services";
 
 type ProjectGroupProps = {
   title: string;
@@ -25,10 +26,10 @@ function ProjectCard({
   onQuickView: (project: WorkProject) => void;
 }) {
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-muted hover:shadow-soft">
+    <article className="group flex min-w-0 max-md:last:odd:col-span-2 max-md:last:odd:[&_.shot]:aspect-[16/9] flex-col overflow-hidden rounded-card border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-muted hover:shadow-soft">
       <Link href={`/work/${project.id}`} aria-label={project.title} className="block min-w-0">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg">
-          <SmartImage src={project.image} alt={`${project.title} project preview`} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" />
+        <div className="shot relative aspect-[4/3] w-full md:aspect-[16/10] overflow-hidden bg-bg">
+          <SmartImage src={project.image} alt={`${project.title} project preview`} fill zoom reveal={false} rounded={false} sizes="(max-width: 1023px) 50vw, 33vw" />
           <div className="pointer-events-none absolute inset-0 bg-scrim/2 transition-colors duration-500 group-hover:bg-scrim/6" />
           <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-on-brand opacity-0 transition-all duration-300 group-hover:opacity-100">
             <ArrowUpRight size={16} strokeWidth={1.8} />
@@ -36,27 +37,27 @@ function ProjectCard({
         </div>
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-3 md:p-6">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <p className="min-w-0 truncate text-caption font-semibold text-muted">
             {project.category}
           </p>
-          <span className="shrink-0 text-caption font-medium text-muted">
+          <span className="hidden shrink-0 text-caption font-medium text-muted md:block">
             {project.year}
           </span>
         </div>
 
         <Link href={`/work/${project.id}`} className="block min-w-0">
-          <h3 className="type-headline mt-4 line-clamp-2 transition-colors duration-300">
+          <h3 className="type-headline mt-1 line-clamp-2 max-md:!text-sm max-md:!leading-5 md:mt-4 transition-colors duration-300">
             {project.title}
           </h3>
         </Link>
 
-        <p className="mt-3 line-clamp-3 text-xs leading-6 text-muted sm:text-sm">
+        <p className="mt-3 hidden text-sm leading-6 text-muted md:line-clamp-3">
           {project.description}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
+        <div className="mt-5 hidden flex-wrap gap-1.5 md:flex">
           {project.technologies.slice(0, 4).map((technology) => (
             <span
               key={technology}
@@ -67,16 +68,18 @@ function ProjectCard({
           ))}
         </div>
 
-        <div className="mt-5 border-t border-line pt-4" />
-        <div className="mt-auto flex min-w-0 flex-wrap items-center gap-2 pt-5">
+        <div className="mt-5 hidden border-t border-line pt-4 md:block" />
+        <div className="mt-auto flex min-w-0 items-center gap-2 pt-3 md:flex-wrap md:pt-5">
           {project.liveUrl && (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/link inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-3.5 py-2.5 text-caption font-medium text-on-brand transition-colors duration-300 hover:bg-brand"
+            className="group/link inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 md:py-2.5 text-caption font-medium text-on-brand transition-colors duration-300 hover:bg-brand"
           >
-            Live Website
+            <span>
+              Live<span className="hidden md:inline"> Website</span>
+            </span>
             <ExternalLink
               size={12}
               className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
@@ -89,7 +92,7 @@ function ProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/github inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2.5 text-caption font-medium text-ink transition-colors duration-300 hover:border-muted hover:text-brand"
+              className="group/github hidden shrink-0 items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2.5 text-caption font-medium text-ink transition-colors duration-300 hover:border-muted hover:text-brand md:inline-flex"
             >
               GitHub
               <Github
@@ -102,14 +105,16 @@ function ProjectCard({
           <button
             type="button"
             onClick={() => onQuickView(project)}
-            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center px-2 text-xs font-medium text-ink"
+            aria-label={`Quick view: ${project.title}`}
+            className="relative ml-auto inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-xs font-medium text-ink transition after:absolute after:-inset-1 active:scale-95 md:ml-0 md:h-11 md:w-auto md:border-0 md:px-2 md:after:hidden"
           >
-            Quick view
+            <Eye size={15} aria-hidden="true" className="md:hidden" />
+            <span className="hidden md:inline">Quick view</span>
           </button>
 
           <Link
             href={`/work/${project.id}`}
-            className="group/detail ml-auto inline-flex shrink-0 items-center gap-1 text-caption font-medium text-muted transition-colors duration-300 hover:text-brand"
+            className="group/detail ml-auto hidden md:inline-flex shrink-0 items-center gap-1 text-caption font-medium text-muted transition-colors duration-300 hover:text-brand"
           >
             View
             <ArrowUpRight
@@ -153,7 +158,7 @@ function ProjectGroup({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 animate-[fadeIn_0.45s_ease-out] md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <div className="grid grid-cols-2 gap-3 animate-[fadeIn_0.45s_ease-out] md:gap-5 lg:grid-cols-3 lg:gap-6">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} onQuickView={onQuickView} />
         ))}
@@ -162,7 +167,7 @@ function ProjectGroup({
   );
 }
 
-function EmptyState({ service }: { service: WorkService }) {
+function EmptyState({ service }: { service: WorkTab }) {
   return (
     <div className="relative flex min-h-[280px] flex-col py-10 items-center justify-center overflow-hidden rounded-card border border-line bg-surface px-6 text-center">
       <div
@@ -195,8 +200,10 @@ export default function FeaturedWork({
   projects: WorkProject[];
 }) {
   const [activeService, setActiveService] =
-    useState<WorkService>("Web Development");
+    useState<WorkTab>("All");
   const [quickView, setQuickView] = useState<WorkProject | null>(null);
+
+  const { start, reveal } = useStickyTabs();
 
   const serviceTabs = useMemo(() => workTabs(allProjects), [allProjects]);
 
@@ -220,7 +227,7 @@ export default function FeaturedWork({
   return (
     <section
       id="featured-work"
-      className="relative overflow-hidden bg-bg text-ink"
+      className="relative overflow-clip bg-bg text-ink"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         
@@ -235,7 +242,7 @@ export default function FeaturedWork({
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1600px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
+      <div className="relative mx-auto max-w-[1600px] px-5 py-10 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
         <div className="grid gap-8 lg:grid-cols-[0.55fr_1.45fr] lg:gap-12">
           <div className="flex items-start gap-3">
             <span className="mt-2 h-px w-8 shrink-0 bg-line" />
@@ -255,8 +262,9 @@ export default function FeaturedWork({
           </div>
         </div>
 
-        <div className="mt-10 border-y border-line sm:mt-14">
-          <div className="flex w-full overflow-x-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={start} className="mt-8 sm:mt-14" />
+        <div className="sticky top-[var(--topbar-h)] z-30 -mx-5 border-y border-line bg-bg/95 px-5 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:top-[72px] lg:-mx-12 lg:px-12 xl:-mx-16 xl:px-16">
+          <div className="relative flex w-full overflow-x-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {serviceTabs.map((tab, index) => {
               const isActive = activeService === tab.id;
 
@@ -264,18 +272,23 @@ export default function FeaturedWork({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveService(tab.id)}
+                  onClick={(event) => {
+                    setActiveService(tab.id);
+                    reveal(event.currentTarget);
+                  }}
                   aria-pressed={isActive}
-                  className={`group relative flex min-w-fit shrink-0 items-center gap-2.5 px-4 py-5 text-left transition-colors duration-300 sm:px-6 ${isActive ? "text-ink" : "text-muted hover:text-ink"}`}
+                  className={`group relative flex min-w-fit shrink-0 items-center gap-2.5 px-4 py-4 text-left sm:py-5 transition-colors duration-300 sm:px-6 ${isActive ? "text-ink" : "text-muted hover:text-ink"}`}
                 >
                   <span
                     className={`absolute bottom-0 left-0 h-[2px] bg-brand transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
                   />
-                  <span
-                    className={`text-caption font-medium ${isActive ? "text-brand" : "text-muted"}`}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  {index > 0 && (
+                    <span
+                      className={`text-caption font-medium ${isActive ? "text-brand" : "text-muted"}`}
+                    >
+                      {String(index).padStart(2, "0")}
+                    </span>
+                  )}
                   <span className="hidden text-caption font-semibold sm:block">
                     {tab.label}
                   </span>
@@ -293,7 +306,7 @@ export default function FeaturedWork({
           </div>
         </div>
 
-        <div className="mt-10 border-t border-line pt-8 sm:mt-14 sm:pt-10">
+        <div className="pt-8 sm:pt-14">
           {projects.length > 0 ? (
             <div key={activeService}>
               <ProjectGroup
