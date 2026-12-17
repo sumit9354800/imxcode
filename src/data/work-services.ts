@@ -9,7 +9,7 @@ export const workServices = [
   { id: 1, name: "Web Development", shortLabel: "Web", alwaysShown: true },
   { id: 6, name: "Web Applications", shortLabel: "Web apps" },
   // Shown under both of its tabs, so it has no tab of its own
-  { id: 7, name: "Website + Web Application", shortLabel: "Web", tabs: ["Web Development", "Web Applications"] },
+  { id: 7, name: "Web Development / Web Application", shortLabel: "Web", tabs: ["Web Development", "Web Applications"] },
   { id: 8, name: "E-commerce", shortLabel: "E-commerce" },
   { id: 9, name: "App Development", shortLabel: "Apps" },
   { id: 10, name: "Admin Panels", shortLabel: "Admin" },
