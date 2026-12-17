@@ -8,18 +8,7 @@ import {
   type WorkProject,
   type ProjectType,
 } from "@/data/work";
-
-const serviceTabs: {
-  id: WorkService;
-  label: string;
-  shortLabel: string;
-}[] = [
-  { id: "Web Development", label: "Web Development", shortLabel: "Web" },
-  { id: "UI/UX Design", label: "UI/UX Design", shortLabel: "UI/UX" },
-  { id: "Graphic Design", label: "Graphic Design", shortLabel: "Graphic" },
-  { id: "Branding", label: "Branding", shortLabel: "Branding" },
-  { id: "Video & Motion", label: "Video & Motion", shortLabel: "Motion" },
-];
+import { inTab, workTabs } from "@/data/work-services";
 
 const PROJECTS_PER_SLIDE = 8;
 
@@ -241,11 +230,13 @@ export default function ProjectsCarousel({
   const [activeService, setActiveService] =
     useState<WorkService>("Web Development");
 
+  const serviceTabs = useMemo(() => workTabs(allProjects), [allProjects]);
+
   const projects = useMemo(
     () =>
       allProjects
         .filter(
-          (project) => project.published && project.service === activeService,
+          (project) => project.published && inTab(project.service, activeService),
         )
         .sort((a, b) => a.order - b.order),
     [allProjects, activeService],
@@ -312,9 +303,6 @@ export default function ProjectsCarousel({
           <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {serviceTabs.map((tab) => {
               const isActive = activeService === tab.id;
-              const count = allProjects.filter(
-                (project) => project.published && project.service === tab.id,
-              ).length;
 
               return (
                 <button
@@ -344,7 +332,7 @@ export default function ProjectsCarousel({
                       {tab.shortLabel}
                     </span>
                     <span className="text-caption text-muted">
-                      {String(count).padStart(2, "0")}
+                      {String(tab.count).padStart(2, "0")}
                     </span>
                   </div>
                   <p className="mt-1 text-caption text-muted">{tab.label}</p>

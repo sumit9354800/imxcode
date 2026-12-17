@@ -9,6 +9,7 @@ import { pricingVideoEditing } from "@/data/pricing-video-editing";
 import { pricingWebsiteDevelopment, type PricingPlan } from "@/data/pricing-website-development";
 import { defaultSettings, type SiteSettings } from "@/data/settings";
 import { workProjects, type WorkProject } from "@/data/work";
+import { serviceName } from "@/data/work-services";
 import { getDb, type Database } from "./client";
 
 /** A project as the public pages use it, whichever source it came from */
@@ -34,10 +35,7 @@ async function read<T>(query: (db: Database) => Promise<T | null>, builtIn: () =
 export const getProjects = cache((): Promise<SiteProject[]> =>
   read(
     async (db) => {
-      const [rows, categories] = await Promise.all([
-        db.projects.find().sort({ sortOrder: 1, _id: 1 }).toArray(),
-        db.categories.find().toArray(),
-      ]);
+      const rows = await db.projects.find().sort({ sortOrder: 1, _id: 1 }).toArray();
       // Empty means "not set up yet". All drafts means "show nothing".
       if (!rows.length) return null;
       return rows
@@ -50,7 +48,7 @@ export const getProjects = cache((): Promise<SiteProject[]> =>
           seoDescription: project.seoDescription,
           title: project.title,
           category: project.label,
-          service: (categories.find((item) => item._id === project.categoryId)?.name ?? "Web Development") as WorkProject["service"],
+          service: serviceName(project.categoryId),
           projectType: project.projectType,
           year: project.year,
           role: project.role,

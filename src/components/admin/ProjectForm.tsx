@@ -5,17 +5,18 @@ import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import { Checkbox, keepValues, SaveBar, Section, useFocusFirstError } from "@/components/admin/FormParts";
 import ImageField from "@/components/admin/ImageField";
 import { Field, Input, Select, Textarea } from "@/components/ui/Input";
+import { serviceName, workServices } from "@/data/work-services";
 import { projectSeo } from "@/lib/project-seo";
 import { deleteProject, saveProject } from "@/lib/admin/actions";
 import type { ProjectDoc, WithId } from "@/lib/db/schema";
 
 type Project = WithId<ProjectDoc>;
 
-export default function ProjectForm({ project, categories }: { project?: Project; categories: { id: number; name: string }[] }) {
+export default function ProjectForm({ project }: { project?: Project }) {
   const [state, action, pending] = useActionState(saveProject.bind(null, project?.id ?? null), {});
   const form = useFocusFirstError(state);
   const errors = state.errors ?? {};
-  const written = project && projectSeo({ ...project, client: project.clientName, seoTitle: "", seoDescription: "" });
+  const written = project && projectSeo({ ...project, service: serviceName(project.categoryId), client: project.clientName, seoTitle: "", seoDescription: "" });
   const bad = (name: string) => ({ error: errors[name] });
   const aria = (name: string) => ({ id: name, name, "aria-invalid": errors[name] ? true : undefined });
 
@@ -31,7 +32,7 @@ export default function ProjectForm({ project, categories }: { project?: Project
         </Field>
         <Field label="Service" htmlFor="categoryId" {...bad("categoryId")}>
           <Select {...aria("categoryId")} defaultValue={project?.categoryId}>
-            {categories.map((category) => (
+            {workServices.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
               </option>

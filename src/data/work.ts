@@ -1,9 +1,6 @@
-export type WorkService =
-  | "Web Development"
-  | "UI/UX Design"
-  | "Graphic Design"
-  | "Branding"
-  | "Video & Motion";
+import type { WorkService } from "./work-services";
+
+export type { WorkService };
 
 export type ProjectType =
   | "Client Project"
@@ -201,7 +198,7 @@ export const workProjects: WorkProject[] = [
   },
 
   {
-    service: "Web Development",
+    service: "Web Applications",
     id: "mx-sammy-sales-crm",
     previousIds: ["proj-5"],
     title: "MX SAMMY | B2B Sales & Revenue Analytics CRM",
@@ -271,7 +268,7 @@ export const workProjects: WorkProject[] = [
   },
 
   {
-    service: "Web Development",
+    service: "E-commerce",
     id: "kiranago-grocery-ecommerce",
     previousIds: ["proj-7"],
     title: "KiranaGo — Grocery E-commerce",
@@ -302,7 +299,7 @@ export const workProjects: WorkProject[] = [
   },
 
   {
-    service: "Web Development",
+    service: "E-commerce",
     id: "freshcart-organics-ecommerce",
     previousIds: ["proj-8"],
     title: "FreshCart Organics Web Application",
@@ -340,7 +337,7 @@ export const workProjects: WorkProject[] = [
   },
 
   {
-    service: "Web Development",
+    service: "Web Applications",
     id: "airbnb-clone",
     previousIds: ["proj-9"],
     title: "Airbnb Clone — Full-Stack Rental Platform",

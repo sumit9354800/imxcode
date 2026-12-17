@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { pricingCategories } from "@/data/pricing-categories";
+import { workServices } from "@/data/work-services";
 import { ENQUIRY_STATUSES, ORDER_STATUSES } from "@/lib/db/schema";
 
 const text = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters`).default("");
@@ -19,7 +20,7 @@ const picture = z.string().regex(/^(\/(uploads|images|creative|team)\/[\w./-]+|h
 export const projectSchema = z.object({
   title: required(160, "Give the project a name"),
   slug: text(80),
-  categoryId: z.coerce.number().int().positive("Choose a service"),
+  categoryId: z.coerce.number().refine((id) => workServices.some((service) => service.id === id), "Choose a service"),
   label: text(120),
   projectType: z.enum(["Client Project", "Independent Project"]),
   year: z.string().trim().regex(/^(\d{4})?$/, "Use a four-digit year").default(""),

@@ -4,12 +4,10 @@ import { pricingUiUxGraphic } from "../../data/pricing-ui-ux-graphic";
 import { pricingVideoEditing } from "../../data/pricing-video-editing";
 import { pricingWebsiteDevelopment, type PricingPlan } from "../../data/pricing-website-development";
 import { defaultSettings } from "../../data/settings";
-import { workProjects, type WorkService } from "../../data/work";
-import { slugify } from "../utils";
+import { workProjects } from "../../data/work";
+import { serviceId } from "../../data/work-services";
 import type { Database } from "./client";
 import type { PackageDoc, ProjectDoc } from "./schema";
-
-const services: WorkService[] = ["Web Development", "UI/UX Design", "Graphic Design", "Branding", "Video & Motion"];
 
 const pricing: Record<string, PricingPlan[]> = {
   "website-development": pricingWebsiteDevelopment.plans,
@@ -43,6 +41,20 @@ export async function createIndexes(db: Database) {
 let done = false;
 
 /**
+ * Databases set up before Web Applications and E-commerce existed have every
+ * built-in project under Web Development. Moves those once. Projects already
+ * changed in the admin, or added there, are left alone.
+ */
+async function sortIntoNewServices(db: Database) {
+  if (await db.meta.findOne({ _id: "services" })) return;
+  for (const { id, previousIds = [], service } of workProjects) {
+    if (service === "Web Development") continue;
+    await db.projects.updateOne({ slug: { $in: [id, ...previousIds] }, categoryId: 1 }, { $set: { categoryId: serviceId(service) } });
+  }
+  await db.meta.updateOne({ _id: "services" }, { $set: { at: new Date() } }, { upsert: true });
+}
+
+/**
  * Copies the site's built-in projects, prices and contact details into an
  * empty database. Runs once, on the first admin visit or `npm run db:setup`.
  * Returns false when there was nothing to do.
@@ -50,6 +62,7 @@ let done = false;
 export async function setupDatabase(db: Database): Promise<boolean> {
   if (done) return false;
   if (await db.meta.findOne({ _id: "setup" })) {
+    await sortIntoNewServices(db);
     done = true;
     return false;
   }
@@ -57,16 +70,11 @@ export async function setupDatabase(db: Database): Promise<boolean> {
   const now = new Date();
   await createIndexes(db);
 
-  await addMissing(
-    db.categories,
-    services.map((name, i) => ({ _id: i + 1, name, slug: slugify(name), sortOrder: i })),
-  );
-
   const projects: ProjectDoc[] = workProjects.map((project, i) => ({
     _id: i + 1,
     slug: project.id,
     title: project.title,
-    categoryId: services.indexOf(project.service) + 1,
+    categoryId: serviceId(project.service),
     label: project.category,
     projectType: project.projectType,
     year: project.year,
@@ -113,6 +121,7 @@ export async function setupDatabase(db: Database): Promise<boolean> {
 
   await raiseCounters(db);
   await db.meta.updateOne({ _id: "setup" }, { $set: { at: now } }, { upsert: true });
+  await db.meta.updateOne({ _id: "services" }, { $set: { at: now } }, { upsert: true });
   done = true;
   return true;
 }

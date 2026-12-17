@@ -1,5 +1,6 @@
 import "server-only";
 
+import { serviceName } from "@/data/work-services";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db/client";
 import { withId, type OrderStatus } from "@/lib/db/schema";
@@ -80,7 +81,7 @@ export async function getNewEnquiryCount() {
 
 export async function listProjects() {
   const db = await adminRead();
-  const [rows, categories] = await Promise.all([db.projects.find().sort({ sortOrder: 1, _id: 1 }).toArray(), db.categories.find().toArray()]);
+  const rows = await db.projects.find().sort({ sortOrder: 1, _id: 1 }).toArray();
   return rows.map((row) => ({
     id: row._id,
     slug: row.slug,
@@ -88,14 +89,9 @@ export async function listProjects() {
     label: row.label,
     images: row.images,
     status: row.status,
-    service: categories.find((category) => category._id === row.categoryId)?.name ?? "",
+    service: serviceName(row.categoryId),
     type: row.projectType,
   }));
-}
-
-export async function listCategories() {
-  const db = await adminRead();
-  return (await db.categories.find().sort({ sortOrder: 1 }).toArray()).map(withId);
 }
 
 export async function listPackages() {

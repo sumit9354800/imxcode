@@ -3,13 +3,16 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import SmartImage from "@/components/images/SmartImage";
+import { inTab } from "@/data/work-services";
 import { getProjects } from "@/lib/db/queries";
 
 export default async function WebsiteDevelopmentWork() {
   const projects = (await getProjects())
     .filter(
       (project) =>
-        project.published && project.projectType === "Client Project",
+        project.published &&
+        project.projectType === "Client Project" &&
+        (inTab(project.service, "Web Development") || project.service === "E-commerce"),
     )
     .slice(0, 5);
 

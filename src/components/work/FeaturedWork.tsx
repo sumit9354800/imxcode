@@ -6,14 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { WorkProject, WorkService } from "@/data/work";
-
-const serviceTabs: { id: WorkService; label: string; shortLabel: string }[] = [
-  { id: "Web Development", label: "Web Development", shortLabel: "Web" },
-  { id: "UI/UX Design", label: "UI/UX Design", shortLabel: "UI/UX" },
-  { id: "Graphic Design", label: "Graphic Design", shortLabel: "Graphic" },
-  { id: "Branding", label: "Branding", shortLabel: "Branding" },
-  { id: "Video & Motion", label: "Video & Motion", shortLabel: "Motion" },
-];
+import { inTab, workTabs } from "@/data/work-services";
 
 type ProjectGroupProps = {
   title: string;
@@ -205,11 +198,13 @@ export default function FeaturedWork({
     useState<WorkService>("Web Development");
   const [quickView, setQuickView] = useState<WorkProject | null>(null);
 
+  const serviceTabs = useMemo(() => workTabs(allProjects), [allProjects]);
+
   const projects = useMemo(
     () =>
       allProjects
         .filter(
-          (project) => project.published && project.service === activeService,
+          (project) => project.published && inTab(project.service, activeService),
         )
         .sort((a, b) => a.order - b.order),
     [allProjects, activeService],
@@ -263,9 +258,6 @@ export default function FeaturedWork({
         <div className="mt-10 border-y border-line sm:mt-14">
           <div className="flex w-full overflow-x-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {serviceTabs.map((tab, index) => {
-              const count = allProjects.filter(
-                (project) => project.published && project.service === tab.id,
-              ).length;
               const isActive = activeService === tab.id;
 
               return (
@@ -293,7 +285,7 @@ export default function FeaturedWork({
                   <span
                     className={`flex h-5 min-w-5 items-center justify-center rounded-full border px-1.5 text-caption font-medium ${isActive ? "border-line bg-surface text-brand" : "border-line text-muted"}`}
                   >
-                    {count}
+                    {tab.count}
                   </span>
                 </button>
               );
