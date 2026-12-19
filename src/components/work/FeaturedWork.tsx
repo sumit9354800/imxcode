@@ -26,10 +26,10 @@ function ProjectCard({
   onQuickView: (project: WorkProject) => void;
 }) {
   return (
-    <article className="group flex min-w-0 max-md:last:odd:col-span-2 max-md:last:odd:[&_.shot]:aspect-[16/9] flex-col overflow-hidden rounded-card border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-muted hover:shadow-soft">
+    <article className="group flex w-[84%] min-w-0 shrink-0 snap-start flex-col md:w-auto overflow-hidden rounded-card border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-muted hover:shadow-soft">
       <Link href={`/work/${project.id}`} aria-label={project.title} className="block min-w-0">
-        <div className="shot relative aspect-[4/3] w-full md:aspect-[16/10] overflow-hidden bg-bg">
-          <SmartImage src={project.image} alt={`${project.title} project preview`} fill zoom reveal={false} rounded={false} sizes="(max-width: 1023px) 50vw, 33vw" />
+        <div className="shot relative aspect-[16/10] w-full overflow-hidden bg-bg">
+          <SmartImage src={project.image} alt={`${project.title} project preview`} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 84vw, (max-width: 1023px) 50vw, 33vw" />
           <div className="pointer-events-none absolute inset-0 bg-scrim/2 transition-colors duration-500 group-hover:bg-scrim/6" />
           <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-on-brand opacity-0 transition-all duration-300 group-hover:opacity-100">
             <ArrowUpRight size={16} strokeWidth={1.8} />
@@ -37,7 +37,7 @@ function ProjectCard({
         </div>
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col p-3 md:p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-4 md:p-6">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <p className="min-w-0 truncate text-caption font-semibold text-muted">
             {project.category}
@@ -48,12 +48,12 @@ function ProjectCard({
         </div>
 
         <Link href={`/work/${project.id}`} className="block min-w-0">
-          <h3 className="type-headline mt-1 line-clamp-2 max-md:!text-sm max-md:!leading-5 md:mt-4 transition-colors duration-300">
+          <h3 className="type-headline mt-2 line-clamp-2 md:mt-4 transition-colors duration-300">
             {project.title}
           </h3>
         </Link>
 
-        <p className="mt-3 hidden text-sm leading-6 text-muted md:line-clamp-3">
+        <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted md:mt-3 md:line-clamp-3 md:text-sm md:leading-6">
           {project.description}
         </p>
 
@@ -69,7 +69,7 @@ function ProjectCard({
         </div>
 
         <div className="mt-5 hidden border-t border-line pt-4 md:block" />
-        <div className="mt-auto flex min-w-0 items-center gap-2 pt-3 md:flex-wrap md:pt-5">
+        <div className="mt-auto flex min-w-0 items-center gap-2 pt-4 md:flex-wrap md:pt-5">
           {project.liveUrl && (
           <a
             href={project.liveUrl}
@@ -158,7 +158,7 @@ function ProjectGroup({
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 animate-[fadeIn_0.45s_ease-out] md:gap-5 lg:grid-cols-3 lg:gap-6">
+      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 animate-[fadeIn_0.45s_ease-out] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-6">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} onQuickView={onQuickView} />
         ))}
