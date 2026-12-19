@@ -62,7 +62,7 @@ function ProjectCarousel({
         </div>
       )}
 
-      <div className="overflow-hidden">
+      <div className="overflow-hidden max-sm:-mx-5">
         <div
           className="flex will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -70,7 +70,7 @@ function ProjectCarousel({
           {slides.map((slide, slideIndex) => (
             <div
               key={`${carouselKey}-${slideIndex}`}
-              className={`no-scrollbar grid w-full shrink-0 snap-x snap-mandatory grid-flow-col gap-x-3 gap-y-5 overflow-x-auto sm:grid-flow-row sm:grid-cols-2 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9 ${slide.length > 2 ? "max-sm:grid-rows-2" : ""} ${slide.length > 4 ? "auto-cols-[46%]" : "auto-cols-[calc(50%-6px)]"}`}
+              className={`no-scrollbar grid w-full shrink-0 snap-x snap-mandatory auto-cols-[84%] grid-flow-col max-sm:scroll-px-5 max-sm:px-5 gap-x-3 gap-y-5 overflow-x-auto sm:grid-flow-row sm:grid-cols-2 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9`}
             >
               {slide.map((project, index) => {
                 const globalIndex = slideIndex * PROJECTS_PER_SLIDE + index;
@@ -79,12 +79,12 @@ function ProjectCarousel({
                   <article key={project.id} className="group min-w-0 snap-start">
                     <div className="relative overflow-hidden rounded-card border border-line bg-surface p-1 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-muted group-hover:shadow-soft">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-bg">
-                        <SmartImage src={project.image} alt={project.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 1024px) 46vw, 24vw" />
+                        <SmartImage src={project.image} alt={project.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 639px) 84vw, (max-width: 1024px) 46vw, 24vw" />
 
                         <div className="absolute inset-0 bg-scrim/5 transition-all duration-500 group-hover:bg-scrim/20" />
                         
 
-                        <div className="absolute left-4 right-4 top-4 hidden items-center sm:flex justify-between">
+                        <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
                           <span className="rounded-full border border-line bg-surface px-2.5 py-1 text-caption text-ink backdrop-blur-md">
                             {String(globalIndex + 1).padStart(2, "0")}
                           </span>
@@ -119,7 +119,7 @@ function ProjectCarousel({
                         </span>
                       </div>
 
-                      <h3 className="type-headline mt-1 truncate text-ink max-sm:!text-sm sm:mt-1.5 transition-colors duration-300">
+                      <h3 className="type-headline mt-1.5 truncate text-ink transition-colors duration-300">
                         {project.title}
                       </h3>
 
@@ -142,7 +142,7 @@ function ProjectCarousel({
                             className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-caption font-medium text-muted transition-all duration-300 hover:border-muted hover:text-ink"
                           >
                             <Github size={10} aria-hidden="true" />
-                            <span className="max-sm:sr-only">GitHub</span>
+                            <span>GitHub</span>
                           </a>
                         )}
                       </div>
