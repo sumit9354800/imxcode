@@ -123,7 +123,7 @@ export default function IndustriesShowcase() {
 
         <div className="mt-14 lg:mt-20">
           <div className="overflow-hidden border-y border-line">
-            <div className="grid lg:grid-cols-[280px_1fr]">
+            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr]">
               {/* =================================================
                   INDUSTRY INDEX
               ================================================== */}
@@ -143,7 +143,7 @@ export default function IndustriesShowcase() {
 
                 {/* Industry list */}
 
-                <div className="flex overflow-x-auto lg:block">
+                <div data-scroll-row className="flex overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:block [&::-webkit-scrollbar]:hidden">
                   {industriesShowcase.map((industry, index) => {
                     const isActive = industry.id === activeId;
 

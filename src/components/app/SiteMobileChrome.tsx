@@ -50,7 +50,7 @@ export default function SiteMobileChrome() {
         more.textContent = open ? "Show less" : more.getAttribute("data-label");
         return;
       }
-      const option = (event.target as Element | null)?.closest?.("[data-tabs] > *");
+      const option = (event.target as Element | null)?.closest?.("[data-tabs] > *, [data-scroll-row] > *");
       const row = option?.parentElement;
       if (!option || !row) return;
       for (const item of row.children) item.toggleAttribute("data-on", item === option);
