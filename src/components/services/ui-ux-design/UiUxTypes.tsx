@@ -62,7 +62,7 @@ export default function UiUxTypes() {
         {/* Main */}
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           {/* Selector */}
-          <div className="border-t border-line">
+          <div data-tabs className="border-t border-line">
             {uiUxTypes.map((type, index) => {
               const active = index === activeIndex;
 

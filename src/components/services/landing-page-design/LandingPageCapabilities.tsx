@@ -36,7 +36,7 @@ export default function LandingPageCapabilities() {
         </div>
 
         {/* Capability selector */}
-        <div className="mt-16 grid gap-px overflow-hidden rounded-card border border-line bg-bg lg:grid-cols-4">
+        <div data-tabs className="mt-16 grid gap-px overflow-hidden rounded-card border border-line bg-bg lg:grid-cols-4">
           {landingPageCapabilities.map((capability, index) => {
             const isActive = activeIndex === index;
 

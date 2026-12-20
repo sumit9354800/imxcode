@@ -97,7 +97,7 @@ export default async function WebsiteDevelopmentWork() {
         ================================================== */}
 
         {projects.length > 0 ? (
-          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          <div data-swipe className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {projects.map((project, index) => (
               <Link
                 key={project.id}

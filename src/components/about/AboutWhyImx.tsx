@@ -138,7 +138,7 @@ export default function AboutWhyImx() {
               </div>
 
               {/* Navigation */}
-              <div className="p-2">
+              <div data-tabs className="p-2">
                 {aboutWhyImx.items.map((item, index) => {
                   const isActive = activeIndex === index;
 
@@ -321,14 +321,14 @@ export default function AboutWhyImx() {
                 </div>
 
                 {/* Mini indicators */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-5">
                   {aboutWhyImx.items.map((item, index) => (
                     <button
                       key={item.number}
                       type="button"
                       onClick={() => handleSelect(index)}
                       aria-label={`View ${item.title}`}
-                      className={` h-1.5 rounded-full transition-all duration-300 ${
+                      className={`relative h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-x-2 after:-inset-y-4 after:content-[''] ${
                           activeIndex === index
                             ? "w-8 bg-muted"
                             : "w-1.5 bg-muted hover:bg-surface"

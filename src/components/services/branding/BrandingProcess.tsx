@@ -27,7 +27,7 @@ export default function BrandingProcess() {
         </div>
 
         {/* Process */}
-        <div className="mt-16 border-t border-line">
+        <div data-swipe="cards" className="mt-16 border-t border-line">
           {brandingProcess.map((step, index) => (
             <div
               key={step.number}

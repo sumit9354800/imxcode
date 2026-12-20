@@ -37,7 +37,7 @@ export default function WebApplicationCapabilities() {
         <div className="mt-10 grid gap-px overflow-hidden border border-line bg-bg lg:grid-cols-[0.8fr_1.2fr] rounded-card">
 
           {/* Navigation */}
-          <div className="bg-surface">
+          <div data-tabs className="bg-surface">
             {webApplicationCapabilities.map((capability, index) => {
               const active = activeIndex === index;
 

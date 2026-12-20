@@ -73,7 +73,7 @@ export default function BlogLatest() {
 
         {/* Articles */}
         {filteredPosts.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-swipe className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post) => (
               <article
                 key={post.id}

@@ -11,7 +11,7 @@ const shell = "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16";
 /* Slim page banner. Its title is the iOS "large title" on phones. */
 export function PageBanner({ slot, title }: { slot: ImageKey; title: string }) {
   return (
-    <div className={cn(shell, "pb-3 pt-1 lg:pb-6 lg:pt-6")}>
+    <div data-page-banner className={cn(shell, "pb-3 pt-1 lg:pb-6 lg:pt-6")}>
       <BannerFrame slot={slot} priority className="min-h-[210px]">
         <p data-large-title className="type-large-title">
           {title}
@@ -123,7 +123,7 @@ export function CategoryCards({
 }) {
   return (
     <section aria-label={label} className="bg-bg">
-      <div className={cn(shell, "grid grid-cols-2 gap-3 py-12 md:grid-cols-3 lg:gap-5 lg:py-16 xl:grid-cols-6")}>
+      <div data-swipe="tiles" className={cn(shell, "grid grid-cols-2 gap-3 py-12 md:grid-cols-3 lg:gap-5 lg:py-16 xl:grid-cols-6")}>
         {items.map((item) => (
           <Link key={item.href} href={item.href} className="group block active:scale-[0.98] transition-transform">
             <BannerFrame slot={item.slot} compact ratio="3/4" sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 17vw">
@@ -161,7 +161,7 @@ const bento: { slot: ImageKey; className: string }[] = [
 export function BentoGallery() {
   return (
     <section aria-label="Studio gallery" className="bg-bg">
-      <div className={cn(shell, "grid auto-rows-[calc((100vw-52px)/2)] grid-cols-2 gap-3 py-12 sm:auto-rows-[calc((100vw-76px)/2)] lg:auto-rows-[minmax(0,19vw)] lg:grid-cols-4 lg:gap-5 lg:py-20 2xl:auto-rows-[340px]")}>
+      <div data-swipe="bento" className={cn(shell, "grid auto-rows-[calc((100vw-52px)/2)] grid-cols-2 gap-3 py-12 sm:auto-rows-[calc((100vw-76px)/2)] lg:auto-rows-[minmax(0,19vw)] lg:grid-cols-4 lg:gap-5 lg:py-20 2xl:auto-rows-[340px]")}>
         {bento.map((tile) => (
           <div key={tile.slot} className={cn("group relative", tile.className)}>
             <SmartImage slot={tile.slot} fill zoom sizes="(max-width: 1023px) 100vw, 50vw" className="rounded-card" />

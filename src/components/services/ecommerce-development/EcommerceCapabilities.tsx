@@ -43,7 +43,7 @@ export default function EcommerceCapabilities() {
         {/* Capability layout */}
         <div className="mt-16 grid border-t border-line lg:grid-cols-[1fr_1.2fr]">
           {/* Capability list */}
-          <div className="border-r border-line">
+          <div data-tabs className="border-r border-line">
             {ecommerceCapabilities.map((capability, index) => {
               const active = index === activeIndex;
 

@@ -91,7 +91,7 @@ export default function WebsiteDevelopmentCapabilities() {
             CAPABILITY GRID
         ================================================== */}
 
-        <div className="mt-10 grid gap-px overflow-hidden border border-line bg-bg lg:mt-12 lg:grid-cols-2 rounded-card">
+        <div data-swipe="cards" className="mt-10 grid gap-px overflow-hidden border border-line bg-bg lg:mt-12 lg:grid-cols-2 rounded-card">
           {websiteCapabilities.map((capability, index) => (
             <div
               key={capability.number}

@@ -27,7 +27,7 @@ export default function WebsiteMaintenanceProcess() {
         </div>
 
         {/* Process timeline */}
-        <div className="mt-16 border-t border-line">
+        <div data-swipe="cards" className="mt-16 border-t border-line">
           {websiteMaintenanceProcess.map((step, index) => (
             <div
               key={step.number}

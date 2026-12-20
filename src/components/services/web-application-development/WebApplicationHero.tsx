@@ -220,7 +220,7 @@ export default function WebApplicationHero() {
           </div>
 
           {/* Right: application preview */}
-          <div className="relative mx-auto w-full max-w-[760px] lg:ml-auto">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[760px] lg:ml-auto">
             {/* Technical framing */}
             <div
               aria-hidden="true"

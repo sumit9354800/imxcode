@@ -44,7 +44,7 @@ export default function AboutHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[calc(100svh-80px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
 
       {/* =====================================================
           BACKGROUND
@@ -190,7 +190,7 @@ export default function AboutHero() {
               RIGHT 3D VISUAL
           ================================================== */}
 
-          <div className="relative flex min-h-[390px] items-center justify-center lg:min-h-[570px]">
+          <div className="max-lg:hidden relative flex min-h-[390px] items-center justify-center lg:min-h-[570px]">
 
             <div
               className="relative h-[330px] w-[330px] transition-transform duration-300 ease-out sm:h-[430px] sm:w-[430px] lg:h-[530px] lg:w-[530px]"

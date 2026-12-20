@@ -105,7 +105,7 @@ export default function ContactCTASection() {
               3D PROJECT LAUNCH CORE
           ================================================== */}
 
-          <div className="photo-hide relative flex min-h-[350px] items-center justify-center sm:min-h-[420px]">
+          <div className="photo-hide relative max-lg:hidden flex min-h-[350px] items-center justify-center sm:min-h-[420px]">
             {/* Faint giant number */}
             
 

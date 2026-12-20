@@ -1,5 +1,24 @@
 # Changelog
 
+## Phones: shorter pages, clearer sections
+- Hero sections under a page banner start right away; their artwork is hidden below 1024px and its canvas animation does not run.
+- Option lists that switch a panel (`data-tabs`) become one sideways row of chips, so the panel sits right under them.
+- Long stacks of cards (`data-swipe`) become a sideways row with the next card peeking in; short facts (`data-grid2`) go two to a row.
+- Pricing feature lists show 6 lines with a "more" button on phones.
+- Rules are at the end of `src/app/globals.css`; the small script for chips and "more" is in `SiteMobileChrome.tsx`.
+
+## Project tabs
+- Home and /work have an "All" tab, shown first. The tabs stay on screen while the projects scroll.
+- Phones show projects two across. On /work the description and technologies are in the quick view.
+
+## More services for projects
+- Home and /work have an "All" tab, which opens first.
+- The service list is now in `src/data/work-services.ts` and has 12 entries, including Web Applications, E-commerce, App Development and Web Development / Web Application. New services get a tab on Home and /work once they have a published project.
+- The CRM and Airbnb projects moved to Web Applications, KiranaGo and FreshCart to E-commerce. This happens once, on the next admin visit.
+
+## Pictures made and placed by command
+- `npm run images:make -- services` makes pictures from `content/prompts.json` with OpenAI. `npm run images:place -- services` crops them and puts them on the site.
+
 ## Home and About pictures
 - `npm run db:images` uploads the 41 pictures in `content/uploads` to MongoDB and puts each in its place (`content/images.json`).
 

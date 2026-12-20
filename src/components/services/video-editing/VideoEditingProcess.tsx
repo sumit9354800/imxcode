@@ -26,7 +26,7 @@ export default function VideoEditingProcess() {
         </div>
 
         {/* Process timeline */}
-        <div className="mt-16 border-t border-line">
+        <div data-swipe="cards" className="mt-16 border-t border-line">
           {videoEditingProcess.map((step, index) => (
             <div
               key={step.number}

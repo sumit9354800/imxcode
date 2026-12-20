@@ -20,6 +20,8 @@ export default function WebsiteMaintenanceHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -318,7 +320,7 @@ export default function WebsiteMaintenanceHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
+    <section className="relative isolate min-h-[calc(100svh-80px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* Background */}
       <div
         aria-hidden="true"
@@ -450,7 +452,7 @@ export default function WebsiteMaintenanceHero() {
           </div>
 
           {/* Right Visual */}
-          <div className="relative mx-auto w-full max-w-[700px] lg:ml-auto">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[700px] lg:ml-auto">
             <div className="relative aspect-square w-full">
               {/* Animated Canvas */}
               <canvas

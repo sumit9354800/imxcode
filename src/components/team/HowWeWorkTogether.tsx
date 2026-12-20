@@ -70,7 +70,7 @@ export default function HowWeWorkTogether() {
             className="absolute left-0 right-0 top-[34px] hidden h-px bg-line lg:block"
           />
 
-          <div className="grid gap-0 lg:grid-cols-4">
+          <div data-swipe className="grid gap-0 lg:grid-cols-4">
             {teamCollaborationItems.map((item, index) => (
               <div
                 key={item.number}

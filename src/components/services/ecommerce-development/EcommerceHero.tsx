@@ -26,6 +26,8 @@ export default function EcommerceHero() {
     const ctx = canvas?.getContext("2d");
 
     if (!canvas || !ctx) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     let animationFrame = 0;
     let time = 0;
@@ -371,7 +373,7 @@ export default function EcommerceHero() {
           </div>
 
           {/* Commerce visual */}
-          <div className="relative mx-auto w-full max-w-[700px] lg:max-w-none">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[700px] lg:max-w-none">
             {/* Canvas background */}
             <div className="pointer-events-none absolute inset-[-8%]">
               <canvas

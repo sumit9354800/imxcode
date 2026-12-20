@@ -160,7 +160,7 @@ export default function AboutWhoWeAre() {
               CAPABILITY CARDS
           ================================================== */}
 
-          <div className="grid gap-3 lg:grid-cols-3">
+          <div data-swipe className="grid gap-3 lg:grid-cols-3">
             {aboutWhoWeAre.capabilities.map((item, index) => {
               const Icon = capabilityIcons[index % capabilityIcons.length];
 

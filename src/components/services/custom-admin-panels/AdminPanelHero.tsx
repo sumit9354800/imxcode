@@ -32,6 +32,8 @@ export default function AdminPanelHero() {
     const ctx = canvas?.getContext("2d");
 
     if (!canvas || !ctx) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     let frame = 0;
     let time = 0;
@@ -401,7 +403,7 @@ export default function AdminPanelHero() {
           </div>
 
           {/* Right dashboard scene */}
-          <div className="relative mx-auto w-full max-w-[700px] lg:max-w-none">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[700px] lg:max-w-none">
             {/* Canvas behind dashboard */}
             <div className="pointer-events-none absolute inset-[-8%]">
               <canvas

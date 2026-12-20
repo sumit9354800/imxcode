@@ -54,7 +54,7 @@ export default function IndustrySolutions() {
         </div>
 
         {/* Compact Solution Matrix */}
-        <div className="mt-10 grid gap-px overflow-hidden border border-line bg-bg md:grid-cols-2 rounded-card">
+        <div data-swipe="cards" className="mt-10 grid gap-px overflow-hidden border border-line bg-bg md:grid-cols-2 rounded-card">
           {industrySolutions.map((solution) => (
             <article
               key={solution.number}

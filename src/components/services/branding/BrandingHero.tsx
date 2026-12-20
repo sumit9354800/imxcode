@@ -13,6 +13,8 @@ export default function BrandingHero() {
     const ctx = canvas?.getContext("2d");
 
     if (!canvas || !ctx) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     let animationFrame = 0;
     let time = 0;
@@ -491,7 +493,7 @@ export default function BrandingHero() {
           </div>
 
           {/* Animated brand identity visual */}
-          <div className="relative mx-auto w-full max-w-[610px] lg:max-w-none">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[610px] lg:max-w-none">
             <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-bg sm:rounded-card">
               {/* Canvas scene */}
               <canvas

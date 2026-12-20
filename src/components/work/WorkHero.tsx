@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function WorkHero() {
   return (
-    <section className="relative min-h-[calc(100svh-76px)] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[calc(100svh-76px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* =========================================================
           AMBIENT LIGHT
       ========================================================= */}
@@ -106,7 +106,7 @@ export default function WorkHero() {
               RIGHT — 3D OBJECT
           ===================================================== */}
 
-          <div className="relative flex min-h-[420px] items-center justify-center lg:min-h-[560px]">
+          <div className="max-lg:hidden relative flex min-h-[420px] items-center justify-center lg:min-h-[560px]">
             {/* Outer ring */}
             <div
               aria-hidden="true"

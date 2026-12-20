@@ -20,6 +20,8 @@ export default function SeoHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -519,7 +521,7 @@ export default function SeoHero() {
         </div>
 
         {/* Right visual */}
-        <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
+        <div className="max-lg:hidden relative mx-auto w-full max-w-[600px] lg:ml-auto">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-5 rounded-card border border-line sm:-inset-7"

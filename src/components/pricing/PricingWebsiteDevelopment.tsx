@@ -24,7 +24,7 @@ export default function PricingWebsiteDevelopment() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div data-swipe className="grid gap-5 lg:grid-cols-3">
           {plans.map((plan) => (
             <article
               key={plan.name}
@@ -93,7 +93,7 @@ export default function PricingWebsiteDevelopment() {
                     What's included
                   </p>
 
-                  <ul className="space-y-3.5">
+                  <ul data-more className="space-y-3.5">
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
@@ -119,6 +119,11 @@ export default function PricingWebsiteDevelopment() {
                       </li>
                     ))}
                   </ul>
+                  {plan.features.length > 6 && (
+                    <button type="button" data-more-toggle className="mt-4 text-sm font-medium text-brand underline underline-offset-4 lg:hidden">
+                      + {plan.features.length - 6} more included
+                    </button>
+                  )}
                 </div>
 
                 {/* Suitable For */}

@@ -15,6 +15,8 @@ export default function GraphicDesignHero() {
     const ctx = canvas?.getContext("2d");
 
     if (!canvas || !ctx) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     let animationFrame = 0;
     let time = 0;
@@ -509,7 +511,7 @@ export default function GraphicDesignHero() {
           </div>
 
           {/* Design visual */}
-          <div className="relative mx-auto w-full max-w-[650px] lg:max-w-none">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[650px] lg:max-w-none">
             {/* Canvas artwork */}
             <div className="pointer-events-none absolute inset-[-7%]">
               <canvas

@@ -38,6 +38,30 @@ export default function SiteMobileChrome() {
   const settings = useSettings();
   const [moreOpen, setMoreOpen] = useState(false);
 
+  // Phones show option lists ([data-tabs]) as a sideways row: bring the chosen one into view
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const more = (event.target as Element | null)?.closest?.("[data-more-toggle]");
+      const list = more?.previousElementSibling;
+      if (more && list?.hasAttribute("data-more")) {
+        const open = !list.hasAttribute("data-open");
+        list.toggleAttribute("data-open", open);
+        more.setAttribute("data-label", more.getAttribute("data-label") ?? more.textContent ?? "");
+        more.textContent = open ? "Show less" : more.getAttribute("data-label");
+        return;
+      }
+      const option = (event.target as Element | null)?.closest?.("[data-tabs] > *");
+      const row = option?.parentElement;
+      if (!option || !row) return;
+      for (const item of row.children) item.toggleAttribute("data-on", item === option);
+      if (row.scrollWidth <= row.clientWidth) return;
+      const left = (option as HTMLElement).offsetLeft - (row.clientWidth - (option as HTMLElement).offsetWidth) / 2;
+      row.scrollTo({ left, behavior: "smooth" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   // Lets the back chevron know there is a previous page inside the site
   useEffect(() => {
     const seen = sessionStorage.getItem("imx-path");

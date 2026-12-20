@@ -804,3 +804,149 @@ select {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Phones and tablets: lists of options that switch a panel ([data-tabs]) turn
+   into one sideways row of chips, so the panel they change sits right below.
+--------------------------------------------------------------------------- */
+@media (max-width: 1023.98px) {
+  [data-tabs] {
+    /* takes the width it is given, never widens what it sits in */
+    width: 0;
+    min-width: 100%;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 12px !important;
+    margin-top: 0 !important;
+    border-width: 0 0 1px !important;
+    border-radius: 0 !important;
+    background: var(--color-surface) !important;
+    grid-template-columns: none !important;
+  }
+  [data-tabs]::-webkit-scrollbar { display: none; }
+  [data-tabs] > * {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+    border: 1px solid var(--color-line) !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+    scroll-snap-align: center;
+    font-size: 14px;
+  }
+  [data-tabs] > [data-on],
+  [data-tabs]:not(:has(> [data-on])) > :first-child {
+    border-color: var(--color-ink) !important;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+  [data-tabs] > * span > span ~ span { display: none !important; }
+  [data-tabs] > * :is(span, div)[class*="rounded-full"] {
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    font-size: 12px !important;
+  }
+  [data-tabs] > * :is(span, div)[class*="rounded-full"]:empty { display: none !important; }
+  [data-tabs] > * * { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  [data-tabs] > * :is(svg, p, ul, img, [aria-hidden="true"]) { display: none !important; }
+  [data-tabs] > * :is(div, span, h3, h4, strong) { display: inline !important; font-size: inherit !important; line-height: 1.3 !important; width: auto !important; }
+}
+
+/* Phones and tablets: a long stack of cards ([data-swipe]) becomes one sideways
+   row, one card at a time with the next one peeking in. data-swipe="cards" also
+   gives each item its own card, for lists drawn as rows of a single frame.
+   [data-grid2] puts short items (numbers, facts) two to a row. */
+@media (max-width: 1023.98px) {
+  [data-swipe] {
+    /* takes the width it is given, never widens what it sits in */
+    width: 0;
+    min-width: calc(100% + 40px);
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -20px;
+    padding: 2px 20px 6px;
+    scroll-padding-inline: 20px;
+    grid-template-columns: none !important;
+    align-items: stretch !important;
+  }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe] > * {
+    flex: 0 0 84% !important;
+    width: auto !important;
+    max-width: none !important;
+    scroll-snap-align: start;
+    margin: 0 !important;
+  }
+  [data-swipe="cards"] {
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+  [data-swipe="cards"] > * {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line) !important;
+    border-radius: var(--radius-card);
+    padding: 20px !important;
+  }
+  [data-grid2] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Phones and tablets: long feature lists show 6 lines until "more" is tapped */
+@media (max-width: 1023.98px) {
+  [data-more]:not([data-open]) > li:nth-child(n + 7) { display: none; }
+}
+
+@media (max-width: 1023.98px) {
+  /* rows that are also the section's own frame keep its side padding */
+  [data-swipe="tiles"], [data-swipe="bento"] { margin-inline: 0; min-width: 100%; padding: 48px 20px; scroll-padding-inline: 20px; }
+  [data-swipe="tiles"] > * { flex-basis: 42% !important; }
+  [data-swipe="bento"] > * {
+    flex-basis: 72% !important;
+    aspect-ratio: 1;
+    grid-row: auto !important;
+    grid-column: auto !important;
+  }
+}
+
+/* Phones and tablets: the opening section under a page's picture banner starts
+   right away and fits about one screen. The banner already shows the picture,
+   so the hero's own artwork is hidden there (max-lg:hidden in each hero). */
+@media (max-width: 1023.98px) {
+  [data-page-banner] + section,
+  [data-page-banner] + section [class*="min-h-[calc(100svh"] { min-height: 0 !important; }
+  [data-page-banner] + section div:has(h1):is([class*=" pt-"], [class^="pt-"], [class*=" py-"], [class^="py-"]) { padding-top: 12px !important; }
+  [data-page-banner] + section div:has(h1):is([class*=" pb-"], [class^="pb-"], [class*=" py-"], [class^="py-"]) { padding-bottom: 32px !important; }
+  [data-page-banner] + section div:has(h1):is([class*="gap-"]) { row-gap: 24px !important; }
+}
+
+/* Tablets: two cards at a time */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  [data-swipe] > * { flex-basis: 46% !important; }
+  [data-swipe="tiles"] > * { flex-basis: 30% !important; }
+  [data-swipe="bento"] > * { flex-basis: 46% !important; }
+}

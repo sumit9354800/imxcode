@@ -58,7 +58,7 @@ export default function TeamCultureSection() {
         </div>
 
         {/* Editorial Culture List */}
-        <div className="mt-10">
+        <div data-swipe="cards" className="mt-10">
           {teamCultureItems.map((item, index) => (
             <article
               key={item.number}

@@ -60,7 +60,7 @@ export default function WorkCapabilitiesSection() {
         ====================================================== */}
 
         <div className="mt-14 border-t border-line pt-5 sm:mt-20 lg:mt-24">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+          <div data-swipe className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
             {workCapabilities.map((capability) => (
               <article
                 key={capability.number}

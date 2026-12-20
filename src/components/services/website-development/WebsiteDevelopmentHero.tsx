@@ -150,7 +150,7 @@ export default function WebsiteDevelopmentHero() {
           </div>
 
           {/* Right Visual */}
-          <div className="relative mx-auto w-full max-w-[680px] lg:ml-auto">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[680px] lg:ml-auto">
             <div className="relative aspect-square w-full">
               {/* Ambient Light */}
               

@@ -38,7 +38,7 @@ export default function VideoEditingTypes() {
         {/* Selector */}
         <div className="mt-16 grid overflow-hidden rounded-card border border-line lg:grid-cols-[0.85fr_1.15fr]">
           {/* Types */}
-          <div className="border-b border-line lg:border-b-0 lg:border-r">
+          <div data-tabs className="border-b border-line lg:border-b-0 lg:border-r">
             {videoEditingTypes.map((type, index) => {
               const isActive = activeIndex === index;
 

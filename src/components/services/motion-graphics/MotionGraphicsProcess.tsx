@@ -27,7 +27,7 @@ export default function MotionGraphicsProcess() {
         </div>
 
         {/* Process timeline */}
-        <div className="mt-16 border-t border-line">
+        <div data-swipe="cards" className="mt-16 border-t border-line">
           {motionGraphicsProcess.map((step, index) => (
             <div
               key={step.number}

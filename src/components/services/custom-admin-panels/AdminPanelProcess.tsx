@@ -30,7 +30,7 @@ export default function AdminPanelProcess() {
         </div>
 
         {/* Process flow */}
-        <div className="mt-16 border-t border-line">
+        <div data-swipe="cards" className="mt-16 border-t border-line">
           {adminPanelProcess.map((step, index) => (
             <div
               key={step.number}

@@ -37,7 +37,7 @@ export default function WebApplicationTypes() {
         <div className="mt-10 grid lg:grid-cols-[0.7fr_1.3fr]">
 
           {/* Application list */}
-          <div className="border-t border-line">
+          <div data-tabs className="border-t border-line">
             {webApplicationTypes.map((application, index) => {
               const active = index === activeIndex;
 

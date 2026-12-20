@@ -296,7 +296,7 @@ export default function IndustryDetailSections() {
                 </span>
               </div>
 
-              <div className="mt-7 grid gap-px border border-line bg-bg sm:grid-cols-2 rounded-card overflow-hidden">
+              <div data-grid2 className="mt-7 grid gap-px border border-line bg-bg sm:grid-cols-2 rounded-card overflow-hidden">
                 {activeIndustry.solutions.map((solution, index) => (
                   <div
                     key={solution}
@@ -352,7 +352,7 @@ export default function IndustryDetailSections() {
 
               {/* Use case rail */}
 
-              <div className="grid sm:grid-cols-2">
+              <div data-grid2 className="grid sm:grid-cols-2">
                 {activeIndustry.useCases.map((useCase, index) => (
                   <div
                     key={useCase}

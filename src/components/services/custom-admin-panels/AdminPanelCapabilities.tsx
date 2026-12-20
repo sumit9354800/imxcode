@@ -44,7 +44,7 @@ export default function AdminPanelCapabilities() {
         {/* Capability matrix */}
         <div className="mt-16 grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
           {/* Left matrix */}
-          <div className="grid gap-px border border-line bg-bg sm:grid-cols-2 rounded-card overflow-hidden">
+          <div data-tabs className="grid gap-px border border-line bg-bg sm:grid-cols-2 rounded-card overflow-hidden">
             {adminPanelCapabilities.map((capability, index) => {
               const active = index === activeIndex;
 
@@ -110,7 +110,7 @@ export default function AdminPanelCapabilities() {
                     System Layer / {activeCapability.number}
                   </span>
 
-                  <span className="text-5xl font-semibold text-line sm:text-7xl">
+                  <span aria-hidden="true" className="text-5xl font-semibold text-line sm:text-7xl">
                     {activeCapability.number}
                   </span>
                 </div>

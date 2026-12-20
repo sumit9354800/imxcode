@@ -36,7 +36,7 @@ export default function PricingHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[calc(100svh-80px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* =========================================================
           BACKGROUND
       ========================================================= */}
@@ -159,7 +159,7 @@ export default function PricingHero() {
               3D PRICING SYSTEM
           ===================================================== */}
 
-          <div className="relative mx-auto flex h-[430px] w-full max-w-[560px] items-center justify-center sm:h-[500px] lg:h-[540px]">
+          <div className="max-lg:hidden relative mx-auto flex h-[430px] w-full max-w-[560px] items-center justify-center sm:h-[500px] lg:h-[540px]">
             {/* Orbit */}
             <div
               aria-hidden="true"

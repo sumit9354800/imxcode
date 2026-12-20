@@ -30,7 +30,7 @@ export default function BlogHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[calc(100svh-80px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* =====================================================
           BACKGROUND GRID
       ===================================================== */}
@@ -135,7 +135,7 @@ export default function BlogHero() {
               3D JOURNAL MODEL
           =================================================== */}
 
-          <div className="relative mx-auto flex h-[390px] w-full max-w-[520px] items-center justify-center sm:h-[470px] lg:h-[520px]">
+          <div className="max-lg:hidden relative mx-auto flex h-[390px] w-full max-w-[520px] items-center justify-center sm:h-[470px] lg:h-[520px]">
             {/* Orbit */}
             <div
               aria-hidden="true"

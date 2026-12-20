@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export default function ContactHero() {
   return (
-    <section className="relative min-h-[760px] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[760px] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* =====================================================
           BACKGROUND SYSTEM
       ====================================================== */}
@@ -371,7 +371,7 @@ export default function ContactHero() {
               MOBILE 4D MODEL
           ================================================== */}
 
-          <div className="relative flex h-[300px] items-center justify-center lg:hidden">
+          <div className="relative flex h-[300px] items-center justify-center hidden">
             <div className="relative h-[250px] w-[250px] [perspective:900px]">
 
               {/* Orbit */}

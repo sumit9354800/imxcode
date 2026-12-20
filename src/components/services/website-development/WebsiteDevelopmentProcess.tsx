@@ -109,7 +109,7 @@ export default function WebsiteDevelopmentProcess() {
 
             <div className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[25px] hidden h-px bg-line lg:block" />
 
-            <div className="grid gap-px overflow-hidden border border-line bg-surface sm:grid-cols-2 lg:grid-cols-4 rounded-card">
+            <div data-swipe="cards" className="grid gap-px overflow-hidden border border-line bg-surface sm:grid-cols-2 lg:grid-cols-4 rounded-card">
               {websiteProcess.map((step, index) => (
                 <div
                   key={step.number}

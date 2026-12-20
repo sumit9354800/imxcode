@@ -74,7 +74,7 @@ export default function WorkProcessSection() {
             PROCESS SYSTEM
         ====================================================== */}
 
-        <div className="relative mt-14 border-t border-line sm:mt-20">
+        <div data-swipe="cards" className="relative mt-14 border-t border-line sm:mt-20">
           {workProcessSteps.map((step, index) => (
             <div
               key={step.number}

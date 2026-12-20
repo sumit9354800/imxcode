@@ -30,7 +30,7 @@ export default function EcommerceProcess() {
         </div>
 
         {/* Process */}
-        <div className="mt-16 border-t border-line">
+        <div data-swipe="cards" className="mt-16 border-t border-line">
           {ecommerceProcess.map((step, index) => (
             <div
               key={step.number}

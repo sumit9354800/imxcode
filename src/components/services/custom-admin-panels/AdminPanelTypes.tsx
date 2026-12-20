@@ -63,7 +63,7 @@ export default function AdminPanelTypes() {
         {/* Main */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
           {/* Types */}
-          <div className="border-t border-line">
+          <div data-tabs className="border-t border-line">
             {adminPanelTypes.map((type, index) => {
               const active = activeIndex === index;
 

@@ -34,7 +34,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
       </div>
 
       {/* Plans */}
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div data-swipe className="grid gap-5 lg:grid-cols-3">
         {pricingData.plans.map((plan) => (
           <article
             key={plan.name}
@@ -115,7 +115,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                   What&apos;s included
                 </p>
 
-                <ul className="space-y-3">
+                <ul data-more className="space-y-3">
                   {plan.features.map((feature) => (
                     <li
                       key={feature}
@@ -141,6 +141,11 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                     </li>
                   ))}
                 </ul>
+                {plan.features.length > 6 && (
+                  <button type="button" data-more-toggle className="mt-4 text-sm font-medium text-brand underline underline-offset-4 lg:hidden">
+                    + {plan.features.length - 6} more included
+                  </button>
+                )}
               </div>
 
               {/* Suitable For */}

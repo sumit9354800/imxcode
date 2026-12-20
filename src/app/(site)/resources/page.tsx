@@ -176,7 +176,7 @@ export default function ResourcesPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <div data-swipe className="mt-12 grid gap-4 sm:grid-cols-2">
             {topics.map((topic) => {
               const Icon = topic.icon;
               const dark = topic.featured;

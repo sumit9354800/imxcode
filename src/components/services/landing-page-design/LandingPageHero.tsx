@@ -18,6 +18,8 @@ export default function LandingPageHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -388,7 +390,7 @@ export default function LandingPageHero() {
         </div>
 
         {/* Right visual */}
-        <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
+        <div className="max-lg:hidden relative mx-auto w-full max-w-[600px] lg:ml-auto">
           {/* Outer decoration */}
           <div
             aria-hidden="true"

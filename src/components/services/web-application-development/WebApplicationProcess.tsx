@@ -29,7 +29,7 @@ export default function WebApplicationProcess() {
         </div>
 
         {/* Process */}
-        <div className="mt-14">
+        <div data-swipe="cards" className="mt-14">
           {webApplicationProcess.map((step, index) => {
             const isLast =
               index === webApplicationProcess.length - 1;

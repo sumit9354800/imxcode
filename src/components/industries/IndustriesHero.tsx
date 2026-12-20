@@ -59,7 +59,7 @@ export default function IndustriesHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[760px] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[760px] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* =========================================================
           BACKGROUND
       ========================================================== */}
@@ -168,7 +168,7 @@ export default function IndustriesHero() {
           ====================================================== */}
 
           <div
-            className="relative mx-auto h-[560px] w-full max-w-[650px]"
+            className="max-lg:hidden relative mx-auto h-[560px] w-full max-w-[650px]"
             style={{
               perspective: "1400px",
             }}

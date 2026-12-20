@@ -62,7 +62,7 @@ export default function TeamIntroSection() {
 
         {/* Disciplines */}
         <div className="mt-10 border-t border-line">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+          <div data-grid2 className="grid sm:grid-cols-2 lg:grid-cols-4">
             {teamIntro.disciplines.map((discipline, index) => (
               <div
                 key={discipline.number}

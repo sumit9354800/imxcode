@@ -42,7 +42,7 @@ export default function LandingPageTypes() {
         {/* Interactive layout */}
         <div className="mt-14 grid overflow-hidden rounded-card border border-line lg:grid-cols-[0.85fr_1.15fr]">
           {/* Selector */}
-          <div className="border-b border-line bg-surface p-3 lg:border-b-0 lg:border-r">
+          <div data-tabs className="border-b border-line bg-surface p-3 lg:border-b-0 lg:border-r">
             {landingPageTypes.map((type, index) => {
               const isActive = activeIndex === index;
 

@@ -80,7 +80,7 @@ export default function AboutProof() {
             className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-1/2 hidden h-px bg-gradient-to-r from-transparent via-line to-transparent lg:block"
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+          <div data-grid2 className="grid sm:grid-cols-2 lg:grid-cols-4">
             {aboutProof.stats.map((stat, index) => (
               <article
                 key={stat.label}

@@ -66,7 +66,7 @@ export default function TeamMemberSkillsSection() {
         </div>
 
         {/* Skill Matrix */}
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div data-swipe className="mt-8 grid gap-3 sm:grid-cols-2">
           {teamMembers.map((member, memberIndex) => {
             const Icon = skillIcons[memberIndex % skillIcons.length];
 

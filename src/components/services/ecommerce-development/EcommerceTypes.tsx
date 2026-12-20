@@ -47,7 +47,7 @@ export default function EcommerceTypes() {
         {/* Interactive area */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Selector */}
-          <div className="border-t border-line">
+          <div data-tabs className="border-t border-line">
             {ecommerceTypes.map((type, index) => {
               const active = activeIndex === index;
 
@@ -111,7 +111,7 @@ export default function EcommerceTypes() {
                   </h3>
                 </div>
 
-                <span className="text-5xl font-semibold text-line sm:text-7xl">
+                <span aria-hidden="true" className="text-5xl font-semibold text-line sm:text-7xl">
                   {activeType.number}
                 </span>
               </div>

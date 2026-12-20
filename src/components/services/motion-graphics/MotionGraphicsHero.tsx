@@ -19,6 +19,8 @@ export default function MotionGraphicsHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -271,7 +273,7 @@ export default function MotionGraphicsHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-surface text-ink">
+    <section className="relative isolate min-h-[calc(100svh-80px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* Background grid */}
       <div
         aria-hidden="true"
@@ -396,7 +398,7 @@ export default function MotionGraphicsHero() {
           </div>
 
           {/* Motion artwork */}
-          <div className="relative mx-auto w-full max-w-[620px]">
+          <div className="max-lg:hidden relative mx-auto w-full max-w-[620px]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-5 rounded-card border border-line sm:-inset-7"

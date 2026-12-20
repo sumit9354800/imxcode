@@ -80,7 +80,7 @@ export default async function IndustrySelectedWork() {
         </div>
 
         {/* Projects */}
-        <div className="mt-10 grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
+        <div data-swipe className="mt-10 grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
           {selectedProjects.map((project, index) => {
             if (!project) return null;
 

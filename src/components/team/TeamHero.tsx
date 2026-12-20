@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 
 export default function TeamHero() {
   return (
-    <section className="relative min-h-[calc(100svh-76px)] overflow-hidden bg-surface text-ink">
+    <section className="relative min-h-[calc(100svh-76px)] max-lg:min-h-0 overflow-hidden bg-surface text-ink">
       {/* Ambient lighting */}
       
 
@@ -81,7 +81,7 @@ export default function TeamHero() {
           </div>
 
           {/* RIGHT — 3D ORBITAL VISUAL */}
-          <div className="relative mx-auto aspect-square w-full max-w-[620px]">
+          <div className="max-lg:hidden relative mx-auto aspect-square w-full max-w-[620px]">
             {/* Outer glow */}
             
 

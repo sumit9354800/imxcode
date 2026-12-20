@@ -153,7 +153,7 @@ export default function AboutBeliefs() {
 
           {/* Belief cards */}
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div data-swipe className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {aboutBeliefs.items.map((item) => (
               <article
                 key={item.number}

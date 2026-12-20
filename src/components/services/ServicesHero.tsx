@@ -16,6 +16,8 @@ export default function ServicesHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Hidden (for example on phones): nothing to draw, so no animation loop
+    if (!canvas.offsetParent) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -452,7 +454,7 @@ export default function ServicesHero() {
             RIGHT VISUAL
         ================================================= */}
 
-        <div className="relative mt-2 h-[360px] w-full sm:h-[430px] lg:mt-0 lg:h-[590px]">
+        <div className="max-lg:hidden relative mt-2 h-[360px] w-full sm:h-[430px] lg:mt-0 lg:h-[590px]">
           {/* Outer frame */}
           <div
             aria-hidden="true"

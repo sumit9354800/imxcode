@@ -54,7 +54,7 @@ export default function TeamCultureSection() {
         </div>
 
         {/* Compact Culture System */}
-        <div className="mt-8 grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
+        <div data-grid2 className="mt-8 grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
           {teamCultureItems.map((item, index) => (
             <article
               key={item.number}

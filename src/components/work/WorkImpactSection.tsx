@@ -75,7 +75,7 @@ export default function WorkImpactSection() {
         ====================================================== */}
 
         <div className="mt-16 border-y border-line lg:mt-24">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+          <div data-grid2 className="grid sm:grid-cols-2 lg:grid-cols-4">
             {workImpactItems.map((item, index) => {
               const Icon = item.icon;
 
