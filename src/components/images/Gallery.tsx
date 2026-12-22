@@ -68,12 +68,19 @@ export default function Gallery({
           {items.map((item, i) => tile(item, i, "mb-3 break-inside-avoid lg:mb-5"))}
         </div>
       ) : (
-        <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0">
+        <div
+          className={cn(
+            "no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:gap-5 lg:overflow-visible lg:px-0",
+            // The small pictures under the big one fill the row, however many there are
+            ["lg:grid-cols-1", "lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3"][items.length - 1] ?? "lg:grid-cols-4",
+            items.length > 1 && "lg:grid",
+          )}
+        >
           {items.map((item, i) =>
             tile(
               item,
               i,
-              cn("w-[86vw] shrink-0 snap-center lg:w-auto", i === 0 && "lg:col-span-4"),
+              cn(items.length === 1 ? "w-full" : "w-[86vw] shrink-0 snap-center lg:w-auto", i === 0 && "lg:col-span-full"),
               i === 0 ? "16/10" : "4/3",
             ),
           )}

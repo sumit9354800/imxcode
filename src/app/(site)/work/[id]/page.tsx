@@ -9,7 +9,8 @@ import Gallery, { type GalleryItem } from "@/components/images/Gallery";
 import SmartImage from "@/components/images/SmartImage";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
-import { getProjects } from "@/lib/db/queries";
+import { getProjects, getSiteImages } from "@/lib/db/queries";
+import manifest from "@/lib/generated/image-manifest.json";
 import { teamMembers } from "@/data/team";
 import { projectSeo, siteDomain } from "@/lib/project-seo";
 import { absoluteUrl, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -51,8 +52,12 @@ export default async function ProjectPage({ params }: Props) {
     src,
     alt: i === 0 ? `${project.title}, home page` : `${project.title}, picture ${i + 1}`,
   }));
+  // Only slots that really have a picture (from Admin › Images or the image
+  // scripts). Empty ones used to show as dotted boxes on the live site
+  const files = { ...(manifest as Record<string, { src: string }>), ...(await getSiteImages()) };
   const missing = Math.max(0, PROJECT_GALLERY_SLOTS - Math.max(uploaded.length, 1));
-  const gallery = [...uploaded, ...(missing ? projectGallerySlots(project.id, project.title).slice(-missing).map((slot) => ({ slot })) : [])];
+  const filledSlots = (missing ? projectGallerySlots(project.id, project.title).slice(-missing) : []).filter((slot) => files[slot.src]?.src).map((slot) => ({ slot }));
+  const gallery = [...uploaded, ...filledSlots];
 
   const url = absoluteUrl(`/work/${project.id}`);
 
@@ -114,9 +119,11 @@ export default async function ProjectPage({ params }: Props) {
         </h1>
         <p className="mt-4 max-w-3xl text-base text-muted">{project.description}</p>
 
+        {gallery.length > 0 && (
         <div className="mt-7">
           <Gallery items={gallery} layout="product" label={`Pictures of ${project.title}`} />
         </div>
+        )}
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_340px] lg:gap-16">
           <div className="space-y-10">
