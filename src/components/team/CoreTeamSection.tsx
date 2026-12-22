@@ -89,11 +89,11 @@ export default function CoreTeamSection() {
                   <div className="absolute inset-x-3 bottom-3 translate-y-3 opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">
                     <div className="flex items-end justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-caption font-semibold text-brand">
+                        <span className="text-caption font-semibold text-brand font-bold">
                           {member.role}
                         </span>
 
-                        <p className="mt-1 text-caption leading-4 text-ink">
+                        <p className="mt-1 text-caption leading-4 text-white ">
                           {member.shortBio}
                         </p>
                       </div>

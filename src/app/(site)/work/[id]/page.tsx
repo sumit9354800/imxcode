@@ -192,9 +192,9 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </dl>
             {project.technologies.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex min-w-0 flex-wrap gap-1.5">
                 {project.technologies.map((technology) => (
-                  <Badge key={technology} className="bg-bg">
+                  <Badge key={technology} className="max-w-full whitespace-normal break-words bg-bg text-left">
                     {technology}
                   </Badge>
                 ))}

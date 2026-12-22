@@ -53,7 +53,8 @@ export const getProjects = cache((): Promise<SiteProject[]> =>
           year: project.year,
           role: project.role,
           description: project.description,
-          technologies: project.technologies,
+          // One box can hold a comma list ("Next.js, React, MySQL"); show each as its own tag
+          technologies: project.technologies.flatMap((item) => item.split(/\s*,\s*(?![^()]*\))/)).map((item) => item.trim()).filter(Boolean),
           image: project.images[0] ?? "",
           images: project.images,
           liveUrl: project.liveUrl,
