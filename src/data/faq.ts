@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type FAQItem = {
   number: string;
   question: string;
   answer: string;
 };
 
-export const faqItems: FAQItem[] = [
+export const faqItems: FAQItem[] = editable("faq:faqItems", [
   {
     number: "01",
     question: "What kind of projects does IMX work on?",
@@ -35,4 +37,4 @@ export const faqItems: FAQItem[] = [
     answer:
       "Start by sharing your requirements, goals and project context with us. We can then understand the scope and discuss the appropriate direction.",
   },
-];
+]);

@@ -6,6 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { editable } from "@/lib/content/store";
+
 export type WorkImpactItem = {
   value: string;
   label: string;
@@ -13,7 +15,7 @@ export type WorkImpactItem = {
   icon: LucideIcon;
 };
 
-export const workImpactItems: WorkImpactItem[] = [
+export const workImpactItems: WorkImpactItem[] = editable("work-impact:workImpactItems", [
   {
     value: "98+",
     label: "Performance",
@@ -42,4 +44,4 @@ export const workImpactItems: WorkImpactItem[] = [
       "From strategy and interface to engineering and launch.",
     icon: Users,
   },
-];
+]);

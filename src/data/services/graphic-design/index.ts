@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type GraphicDesignType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const graphicDesignTypes: GraphicDesignType[] = [
+export const graphicDesignTypes: GraphicDesignType[] = editable("services/graphic-design/index:graphicDesignTypes", [
   {
     number: "01",
     title: "Marketing Design",
@@ -41,7 +43,7 @@ export const graphicDesignTypes: GraphicDesignType[] = [
     description:
       "Distinctive visual directions that help campaigns communicate a stronger idea across multiple formats.",
   },
-];
+]);
 
 export type GraphicDesignCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type GraphicDesignCapability = {
   items: string[];
 };
 
-export const graphicDesignCapabilities: GraphicDesignCapability[] = [
+export const graphicDesignCapabilities: GraphicDesignCapability[] = editable("services/graphic-design/index:graphicDesignCapabilities", [
   {
     number: "01",
     title: "Creative Direction",
@@ -95,7 +97,7 @@ export const graphicDesignCapabilities: GraphicDesignCapability[] = [
       "Brand Alignment",
     ],
   },
-];
+]);
 
 export type GraphicDesignProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type GraphicDesignProcessStep = {
   description: string;
 };
 
-export const graphicDesignProcess: GraphicDesignProcessStep[] = [
+export const graphicDesignProcess: GraphicDesignProcessStep[] = editable("services/graphic-design/index:graphicDesignProcess", [
   {
     number: "01",
     title: "Understand",
@@ -128,7 +130,7 @@ export const graphicDesignProcess: GraphicDesignProcessStep[] = [
     description:
       "We prepare the final assets for their intended platforms and maintain consistency across the complete set.",
   },
-];
+]);
 
 export type GraphicDesignWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type GraphicDesignWorkProject = {
   image?: string;
 };
 
-export const graphicDesignWorkProjects: GraphicDesignWorkProject[] = [];
+export const graphicDesignWorkProjects: GraphicDesignWorkProject[] = editable("services/graphic-design/index:graphicDesignWorkProjects", []);

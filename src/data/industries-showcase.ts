@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type IndustryShowcaseItem = {
   id: string;
   number: string;
@@ -8,7 +10,7 @@ export type IndustryShowcaseItem = {
   solutions: string[];
 };
 
-export const industriesShowcase: IndustryShowcaseItem[] = [
+export const industriesShowcase: IndustryShowcaseItem[] = editable("industries-showcase:industriesShowcase", [
   {
     id: "education",
     number: "01",
@@ -142,4 +144,4 @@ export const industriesShowcase: IndustryShowcaseItem[] = [
       "Content Platforms",
     ],
   },
-];
+]);

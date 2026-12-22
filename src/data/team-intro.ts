@@ -1,4 +1,6 @@
-export const teamIntro = {
+import { editable } from "@/lib/content/store";
+
+export const teamIntro = editable("team-intro:teamIntro", {
   eyebrow: "Who we are",
   title: "We are a small team with a big digital point of view.",
   description:
@@ -29,4 +31,4 @@ export const teamIntro = {
         "Clear thinking that connects business goals, users and technology before we start building.",
     },
   ],
-};
+});

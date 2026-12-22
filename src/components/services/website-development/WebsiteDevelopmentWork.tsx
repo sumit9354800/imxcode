@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import SmartImage from "@/components/images/SmartImage";
 import { inTab } from "@/data/work-services";
 import { getProjects } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default async function WebsiteDevelopmentWork() {
   const projects = (await getProjects())
@@ -67,13 +68,13 @@ export default async function WebsiteDevelopmentWork() {
               </span>
 
               <span className="text-caption font-semibold text-muted">
-                Selected Work
+                {tx("services/website-development/WebsiteDevelopmentWork#selected-work", "Selected Work")}
               </span>
             </div>
 
             <h2 className="type-title mt-5 max-w-[900px]">
-              Digital experiences
-              <span className="block text-muted">built to be used.</span>
+              {tx("services/website-development/WebsiteDevelopmentWork#digital-experiences", "Digital experiences")}
+              <span className="block text-muted">{tx("services/website-development/WebsiteDevelopmentWork#built-to-be-used", "built to be used.")}</span>
             </h2>
           </div>
 
@@ -81,7 +82,7 @@ export default async function WebsiteDevelopmentWork() {
             href="/work"
             className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-line px-4 py-2.5 text-caption font-medium text-muted transition-all duration-300 hover:border-muted hover:text-ink sm:self-auto"
           >
-            View all work
+            {tx("services/website-development/WebsiteDevelopmentWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={14}
               strokeWidth={1.5}
@@ -209,24 +210,23 @@ export default async function WebsiteDevelopmentWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex rounded-full border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted">
-                  Coming Soon
+                  {tx("services/website-development/WebsiteDevelopmentWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our website development work
-                  <span className="block text-muted">is on the way.</span>
+                  {tx("services/website-development/WebsiteDevelopmentWork#our-website-development-work", "Our website development work")}
+                  <span className="block text-muted">{tx("services/website-development/WebsiteDevelopmentWork#is-on-the-way", "is on the way.")}</span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of websites and digital
-                  experiences. Check back soon to explore the work.
+                  {tx("services/website-development/WebsiteDevelopmentWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of websites and digital experiences. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/website-development/WebsiteDevelopmentWork#explore-our-work", "Explore our work")}
                   <ArrowUpRight
                     size={16}
                     className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -248,7 +248,7 @@ export default async function WebsiteDevelopmentWork() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption text-muted">
-              Web Development / Selected Projects
+              {tx("services/website-development/WebsiteDevelopmentWork#web-development-selected-projects", "Web Development / Selected Projects")}
             </span>
           </div>
 

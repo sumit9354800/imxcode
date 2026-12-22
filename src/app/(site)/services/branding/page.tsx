@@ -6,6 +6,7 @@ import BrandingCapabilities from "@/components/services/branding/BrandingCapabil
 import BrandingProcess from "@/components/services/branding/BrandingProcess";
 import BrandingWork from "@/components/services/branding/BrandingWork";
 import BrandingFinalCta from "@/components/services/branding/BrandingFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Branding & Brand Identity Design",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/branding",
 });
 
-export default function BrandingPage() {
+export default async function BrandingPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-branding-banner" title="Branding" />

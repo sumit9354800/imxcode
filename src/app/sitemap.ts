@@ -2,12 +2,14 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { teamMembers } from "@/data/team";
+import { ensureContent } from "@/lib/content/server";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { getProjects } from "@/lib/db/queries";
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await ensureContent();
   const baseUrl = SITE_URL;
 
   const staticPages: MetadataRoute.Sitemap = [

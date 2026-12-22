@@ -1,4 +1,6 @@
-export const pricingHero = {
+import { editable } from "@/lib/content/store";
+
+export const pricingHero = editable("pricing-hero:pricingHero", {
   eyebrow: "Pricing",
   title: "The right digital solution starts with the right scope.",
   description:
@@ -16,4 +18,4 @@ export const pricingHero = {
     "Flexible solutions",
     "Built around your goals",
   ],
-};
+});

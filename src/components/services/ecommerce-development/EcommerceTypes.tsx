@@ -5,6 +5,7 @@ import {
   ecommerceTypes,
   type EcommerceType,
 } from "@/data/services/ecommerce-development";
+import { tx } from "@/lib/content/store";
 
 export default function EcommerceTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -24,22 +25,20 @@ export default function EcommerceTypes() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Commerce Experiences
+                {tx("services/ecommerce-development/EcommerceTypes#commerce-experiences", "Commerce Experiences")}
               </span>
             </div>
           </div>
 
           <div>
             <h2 className="type-title max-w-4xl">
-              Built around the way
+              {tx("services/ecommerce-development/EcommerceTypes#built-around-the-way", "Built around the way")}
               <br />
-              your customers buy.
+              {tx("services/ecommerce-development/EcommerceTypes#your-customers-buy", "your customers buy.")}
             </h2>
 
             <p className="mt-6 max-w-xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              From focused online stores to custom commerce platforms, we
-              design the experience around your products, customers and
-              business model.
+              {tx("services/ecommerce-development/EcommerceTypes#from-focused-online-stores-to-custom-com", "From focused online stores to custom commerce platforms, we design the experience around your products, customers and business model.")}
             </p>
           </div>
         </div>
@@ -103,7 +102,7 @@ export default function EcommerceTypes() {
               <div className="flex items-start justify-between gap-6">
                 <div>
                   <span className="text-caption font-medium text-muted">
-                    Commerce / {activeType.number}
+                    {tx("services/ecommerce-development/EcommerceTypes#commerce", "Commerce / ")}{activeType.number}
                   </span>
 
                   <h3 className="type-headline mt-5 max-w-xl">
@@ -122,7 +121,7 @@ export default function EcommerceTypes() {
                   <div>
                     <div className="h-2 w-2 rounded-full bg-muted" />
                     <div className="mt-3 text-caption text-muted">
-                      Discover
+                      {tx("services/ecommerce-development/EcommerceTypes#discover", "Discover")}
                     </div>
                   </div>
 
@@ -132,7 +131,7 @@ export default function EcommerceTypes() {
                     <div className="relative mx-auto h-2 w-2 rounded-full border border-line bg-muted" />
 
                     <div className="mt-3 text-center text-caption text-muted">
-                      Decide
+                      {tx("services/ecommerce-development/EcommerceTypes#decide", "Decide")}
                     </div>
                   </div>
 
@@ -142,7 +141,7 @@ export default function EcommerceTypes() {
                     <div className="relative ml-auto h-2 w-2 rounded-full border border-line bg-muted" />
 
                     <div className="mt-3 text-caption text-muted">
-                      Purchase
+                      {tx("services/ecommerce-development/EcommerceTypes#purchase", "Purchase")}
                     </div>
                   </div>
                 </div>
@@ -156,11 +155,11 @@ export default function EcommerceTypes() {
 
                 <div className="mt-8 flex items-center justify-between">
                   <span className="text-caption text-muted">
-                    Customer Journey
+                    {tx("services/ecommerce-development/EcommerceTypes#customer-journey", "Customer Journey")}
                   </span>
 
                   <span className="text-caption text-muted">
-                    IMX Commerce
+                    {tx("services/ecommerce-development/EcommerceTypes#imx-commerce", "IMX Commerce")}
                   </span>
                 </div>
               </div>
@@ -171,8 +170,7 @@ export default function EcommerceTypes() {
         {/* Closing statement */}
         <div className="mt-14 flex justify-end">
           <p className="max-w-2xl border-l-2 border-line pl-5 text-lg font-medium leading-7 sm:text-xl sm:leading-8">
-            Every commerce experience starts with understanding what you sell,
-            who buys it and how they make the decision to purchase.
+            {tx("services/ecommerce-development/EcommerceTypes#every-commerce-experience-starts-with-un", "Every commerce experience starts with understanding what you sell, who buys it and how they make the decision to purchase.")}
           </p>
         </div>
       </div>

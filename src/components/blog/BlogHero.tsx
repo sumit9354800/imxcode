@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, BookOpen, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { blogHero } from "@/data/blog-hero";
+import { tx } from "@/lib/content/store";
 
 export default function BlogHero() {
   const [rotation, setRotation] = useState({
@@ -77,7 +78,7 @@ export default function BlogHero() {
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX / Journal
+            {tx("blog/BlogHero#imx-journal", "IMX / Journal")}
           </span>
         </div>
 
@@ -100,7 +101,7 @@ export default function BlogHero() {
               </div>
 
               <span className="text-caption text-muted">
-                Ideas · Research · Perspective
+                {tx("blog/BlogHero#ideas-research-perspective", "Ideas · Research · Perspective")}
               </span>
             </div>
 
@@ -230,7 +231,7 @@ export default function BlogHero() {
                       <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                       <span className="text-caption text-muted">
-                        Featured Journal
+                        {tx("blog/BlogHero#featured-journal", "Featured Journal")}
                       </span>
                     </div>
 
@@ -242,7 +243,7 @@ export default function BlogHero() {
                   {/* Editorial area */}
                   <div className="relative z-10 px-6 py-7 sm:px-8">
                     <span className="text-caption text-muted">
-                      Perspective
+                      {tx("blog/BlogHero#perspective", "Perspective")}
                     </span>
 
                     <div className="mt-4 space-y-2">
@@ -278,7 +279,7 @@ export default function BlogHero() {
                   {/* Footer */}
                   <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line px-6 py-4 sm:px-8">
                     <span className="text-caption text-muted">
-                      IMX / Insights
+                      {tx("blog/BlogHero#imx-insights", "IMX / Insights")}
                     </span>
 
                     <ArrowUpRight
@@ -300,7 +301,7 @@ export default function BlogHero() {
                 >
                   <div className="flex h-full items-center justify-center">
                     <span className="text-caption text-muted [writing-mode:vertical-rl]">
-                      JOURNAL
+                      {tx("blog/BlogHero#journal", "JOURNAL")}
                     </span>
                   </div>
                 </div>
@@ -317,7 +318,7 @@ export default function BlogHero() {
                 >
                   <div className="flex h-full items-center justify-center">
                     <span className="text-caption text-muted">
-                      Knowledge System
+                      {tx("blog/BlogHero#knowledge-system", "Knowledge System")}
                     </span>
                   </div>
                 </div>
@@ -330,21 +331,21 @@ export default function BlogHero() {
 
             <div className="absolute left-[0%] top-[18%] hidden border border-line bg-bg px-3 py-2 backdrop-blur-md sm:block rounded-full">
               <span className="text-caption text-muted">
-                Latest
+                {tx("blog/BlogHero#latest", "Latest")}
               </span>
 
               <div className="mt-1 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-muted">
-                  Research
+                  {tx("blog/BlogHero#research", "Research")}
                 </span>
               </div>
             </div>
 
             <div className="absolute bottom-[15%] right-[0%] hidden border border-line bg-bg px-3 py-2 backdrop-blur-md sm:block rounded-full">
               <span className="text-caption text-muted">
-                Format
+                {tx("blog/BlogHero#format", "Format")}
               </span>
 
               <div className="mt-1 flex items-center gap-2">
@@ -354,7 +355,7 @@ export default function BlogHero() {
                 />
 
                 <span className="text-caption text-muted">
-                  Editorial
+                  {tx("blog/BlogHero#editorial", "Editorial")}
                 </span>
               </div>
             </div>
@@ -366,7 +367,7 @@ export default function BlogHero() {
 
             {/* Coordinate */}
             <span className="absolute bottom-[7%] left-[5%] text-caption text-muted">
-              Knowledge / 01
+              {tx("blog/BlogHero#knowledge-01", "Knowledge / 01")}
             </span>
           </div>
         </div>
@@ -383,11 +384,11 @@ export default function BlogHero() {
               className="text-ink"
             />
 
-            Explore the journal
+            {tx("blog/BlogHero#explore-the-journal", "Explore the journal")}
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            Technology · Design · Culture
+            {tx("blog/BlogHero#technology-design-culture", "Technology · Design · Culture")}
           </span>
         </div>
       </div>

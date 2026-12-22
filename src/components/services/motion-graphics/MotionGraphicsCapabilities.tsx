@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motionGraphicsCapabilities } from "@/data/services/motion-graphics";
+import { tx } from "@/lib/content/store";
 
 export default function MotionGraphicsCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -15,21 +16,19 @@ export default function MotionGraphicsCapabilities() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Motion capabilities
+              {tx("services/motion-graphics/MotionGraphicsCapabilities#motion-capabilities", "Motion capabilities")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Every movement has
+              {tx("services/motion-graphics/MotionGraphicsCapabilities#every-movement-has", "Every movement has")}
               <span className="block text-muted">
-                a reason.
+                {tx("services/motion-graphics/MotionGraphicsCapabilities#a-reason", "a reason.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            We combine creative direction, animation and digital motion into
-            systems that communicate clearly instead of adding movement just
-            for the sake of movement.
+            {tx("services/motion-graphics/MotionGraphicsCapabilities#we-combine-creative-direction-animation", "We combine creative direction, animation and digital motion into systems that communicate clearly instead of adding movement just for the sake of movement.")}
           </p>
         </div>
 
@@ -80,7 +79,7 @@ export default function MotionGraphicsCapabilities() {
             <div>
               <div className="flex items-center gap-3 text-xs text-muted">
                 <span className="h-px w-7 bg-line" />
-                Capability {activeCapability.number}
+                {tx("services/motion-graphics/MotionGraphicsCapabilities#capability", "Capability ")}{activeCapability.number}
               </div>
 
               <h3 className="type-headline mt-5">
@@ -94,7 +93,7 @@ export default function MotionGraphicsCapabilities() {
 
             <div className="lg:border-l lg:border-line lg:pl-12">
               <p className="text-xs font-medium text-muted">
-                Included
+                {tx("services/motion-graphics/MotionGraphicsCapabilities#included", "Included")}
               </p>
 
               <div className="mt-5">
@@ -120,12 +119,11 @@ export default function MotionGraphicsCapabilities() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Motion should strengthen the idea behind the design, making
-            information easier to understand and experiences more memorable.
+            {tx("services/motion-graphics/MotionGraphicsCapabilities#motion-should-strengthen-the-idea-behind", "Motion should strengthen the idea behind the design, making information easier to understand and experiences more memorable.")}
           </p>
 
           <span className="text-xs text-muted">
-            Design × Motion × Meaning
+            {tx("services/motion-graphics/MotionGraphicsCapabilities#design-motion-meaning", "Design × Motion × Meaning")}
           </span>
         </div>
       </div>

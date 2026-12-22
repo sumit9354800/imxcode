@@ -15,6 +15,7 @@ import {
   Zap,
   ShieldCheck,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 const salesBars = [35, 52, 42, 66, 49, 75, 60, 88, 70, 96, 78, 100];
 
@@ -280,14 +281,14 @@ export default function EcommerceHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              E-commerce Development
+              {tx("services/ecommerce-development/EcommerceHero#e-commerce-development", "E-commerce Development")}
             </span>
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
             <span className="text-caption text-muted">
-              Digital commerce systems
+              {tx("services/ecommerce-development/EcommerceHero#digital-commerce-systems", "Digital commerce systems")}
             </span>
           </div>
         </div>
@@ -299,22 +300,20 @@ export default function EcommerceHero() {
             <div className="mb-6 inline-flex items-center gap-2.5 border border-line bg-bg px-3.5 py-2 rounded-full">
               <ShoppingBag size={14} className="text-ink" />
               <span className="text-caption text-muted">
-                From discovery to checkout
+                {tx("services/ecommerce-development/EcommerceHero#from-discovery-to-checkout", "From discovery to checkout")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              Commerce
+              {tx("services/ecommerce-development/EcommerceHero#commerce", "Commerce")}
               <br />
-              experiences
+              {tx("services/ecommerce-development/EcommerceHero#experiences", "experiences")}
               <br />
-              <span className="text-muted">built to sell.</span>
+              <span className="text-muted">{tx("services/ecommerce-development/EcommerceHero#built-to-sell", "built to sell.")}</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8">
-              We build e-commerce experiences that bring products, customers
-              and business operations together — from high-converting
-              storefronts to custom commerce platforms.
+              {tx("services/ecommerce-development/EcommerceHero#we-build-e-commerce-experiences-that-bri", "We build e-commerce experiences that bring products, customers and business operations together — from high-converting storefronts to custom commerce platforms.")}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
@@ -322,7 +321,7 @@ export default function EcommerceHero() {
                 href="#ecommerce-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3 text-sm font-medium text-on-brand transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-on-brand rounded-full"
               >
-                Explore commerce
+                {tx("services/ecommerce-development/EcommerceHero#explore-commerce", "Explore commerce")}
                 <ArrowDown
                   size={17}
                   strokeWidth={1.8}
@@ -334,7 +333,7 @@ export default function EcommerceHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg rounded-full"
               >
-                Start a project
+                {tx("services/ecommerce-development/EcommerceHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={17}
                   strokeWidth={1.8}
@@ -396,12 +395,12 @@ export default function EcommerceHero() {
                 <div className="flex items-center gap-2">
                   <ShoppingBag size={12} className="text-ink" />
                   <span className="text-caption text-muted">
-                    IMX / Commerce Studio
+                    {tx("services/ecommerce-development/EcommerceHero#imx-commerce-studio", "IMX / Commerce Studio")}
                   </span>
                 </div>
 
                 <span className="text-caption text-muted">
-                  Live
+                  {tx("services/ecommerce-development/EcommerceHero#live", "Live")}
                 </span>
               </div>
 
@@ -412,14 +411,14 @@ export default function EcommerceHero() {
                     <Zap size={11} />
                   </div>
                   <span className="text-caption font-semibold">
-                    FORM / OBJECT
+                    {tx("services/ecommerce-development/EcommerceHero#form-object", "FORM / OBJECT")}
                   </span>
                 </div>
 
                 <div className="hidden items-center gap-4 sm:flex">
-                  <span className="text-caption text-muted">Shop</span>
-                  <span className="text-caption text-muted">Objects</span>
-                  <span className="text-caption text-muted">About</span>
+                  <span className="text-caption text-muted">{tx("services/ecommerce-development/EcommerceHero#shop", "Shop")}</span>
+                  <span className="text-caption text-muted">{tx("services/ecommerce-development/EcommerceHero#objects", "Objects")}</span>
+                  <span className="text-caption text-muted">{tx("services/ecommerce-development/EcommerceHero#about", "About")}</span>
                 </div>
 
                 <div className="relative flex h-7 w-7 items-center justify-center border border-line rounded-field">
@@ -435,7 +434,7 @@ export default function EcommerceHero() {
                 {/* Product stage */}
                 <div className="relative flex min-h-[285px] items-center justify-center overflow-hidden border-r border-line bg-surface p-3 sm:min-h-[390px] sm:p-6">
                   <span className="absolute left-3 top-4 text-caption text-muted sm:left-5 sm:top-5">
-                    Featured object / 01
+                    {tx("services/ecommerce-development/EcommerceHero#featured-object-01", "Featured object / 01")}
                   </span>
 
                   {/* Product frame */}
@@ -457,7 +456,7 @@ export default function EcommerceHero() {
                         </div>
 
                         <span className="absolute bottom-4 left-3 text-caption text-muted sm:bottom-5 sm:left-4">
-                          Designed to last
+                          {tx("services/ecommerce-development/EcommerceHero#designed-to-last", "Designed to last")}
                         </span>
                       </div>
 
@@ -476,13 +475,13 @@ export default function EcommerceHero() {
                   <div className="absolute bottom-4 left-3 flex items-center gap-2 sm:bottom-5 sm:left-5">
                     <span className="h-px w-5 bg-line" />
                     <span className="text-caption text-muted">
-                      Object 001
+                      {tx("services/ecommerce-development/EcommerceHero#object-001", "Object 001")}
                     </span>
                   </div>
 
                   <div className="absolute right-3 top-4 flex items-center gap-1.5 sm:right-5 sm:top-5">
                     <Star size={10} className="text-ink" />
-                    <span className="text-caption text-muted">Featured</span>
+                    <span className="text-caption text-muted">{tx("services/ecommerce-development/EcommerceHero#featured", "Featured")}</span>
                   </div>
                 </div>
 
@@ -491,19 +490,19 @@ export default function EcommerceHero() {
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-caption text-muted">
                       <span className="h-1 w-1 rounded-full bg-muted" />
-                      New collection
+                      {tx("services/ecommerce-development/EcommerceHero#new-collection", "New collection")}
                     </span>
 
                     <h2 className="type-title mt-4 sm:mt-5">
-                      Form
+                      {tx("services/ecommerce-development/EcommerceHero#form", "Form")}
                       <br />
-                      Everyday.
+                      {tx("services/ecommerce-development/EcommerceHero#everyday", "Everyday.")}
                     </h2>
 
                     <p className="mt-2 text-caption leading-4 text-muted sm:leading-5">
-                      Thoughtful design.
+                      {tx("services/ecommerce-development/EcommerceHero#thoughtful-design", "Thoughtful design.")}
                       <br />
-                      Everyday essentials.
+                      {tx("services/ecommerce-development/EcommerceHero#everyday-essentials", "Everyday essentials.")}
                     </p>
 
                     <div className="mt-4 flex items-center gap-1 sm:mt-5">
@@ -521,7 +520,7 @@ export default function EcommerceHero() {
 
                     <div className="mt-5 border-t border-line pt-4 sm:mt-6 sm:pt-5">
                       <span className="text-caption text-muted">
-                        Price
+                        {tx("services/ecommerce-development/EcommerceHero#price", "Price")}
                       </span>
 
                       <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -535,13 +534,13 @@ export default function EcommerceHero() {
 
                       <span className="mt-2 inline-flex items-center gap-1.5 text-caption text-muted">
                         <Package size={10} />
-                        In stock · Ready to ship
+                        {tx("services/ecommerce-development/EcommerceHero#in-stock-ready-to-ship", "In stock · Ready to ship")}
                       </span>
                     </div>
 
                     <div className="mt-5">
                       <span className="text-caption text-muted">
-                        Select finish
+                        {tx("services/ecommerce-development/EcommerceHero#select-finish", "Select finish")}
                       </span>
 
                       <div className="mt-2 flex gap-2">
@@ -557,12 +556,12 @@ export default function EcommerceHero() {
                   <div className="mt-6">
                     <div className="flex h-9 items-center justify-center gap-2 bg-surface text-caption font-semibold text-ink transition-colors sm:h-11">
                       <ShoppingBag size={12} />
-                      Add to cart
+                      {tx("services/ecommerce-development/EcommerceHero#add-to-cart", "Add to cart")}
                     </div>
 
                     <div className="mt-2 flex items-center justify-center gap-1.5 text-caption text-muted">
                       <ShieldCheck size={10} />
-                      Secure checkout
+                      {tx("services/ecommerce-development/EcommerceHero#secure-checkout", "Secure checkout")}
                     </div>
                   </div>
                 </div>
@@ -571,10 +570,10 @@ export default function EcommerceHero() {
               {/* Store footer */}
               <div className="flex items-center justify-between border-t border-line px-3 py-2.5 sm:px-5">
                 <span className="text-caption text-muted">
-                  Product / 001
+                  {tx("services/ecommerce-development/EcommerceHero#product-001", "Product / 001")}
                 </span>
                 <span className="text-caption text-muted">
-                  Crafted for commerce
+                  {tx("services/ecommerce-development/EcommerceHero#crafted-for-commerce", "Crafted for commerce")}
                 </span>
               </div>
             </div>
@@ -588,10 +587,10 @@ export default function EcommerceHero() {
 
                 <div>
                   <span className="block text-caption text-muted">
-                    Commerce flow
+                    {tx("services/ecommerce-development/EcommerceHero#commerce-flow", "Commerce flow")}
                   </span>
                   <span className="mt-1 block text-xs font-medium">
-                    Discover → Purchase
+                    {tx("services/ecommerce-development/EcommerceHero#discover-purchase", "Discover → Purchase")}
                   </span>
                 </div>
               </div>
@@ -605,7 +604,7 @@ export default function EcommerceHero() {
                   />
                 ))}
                 <span className="ml-2 self-center text-caption text-muted">
-                  Growth
+                  {tx("services/ecommerce-development/EcommerceHero#growth", "Growth")}
                 </span>
               </div>
             </div>
@@ -615,25 +614,25 @@ export default function EcommerceHero() {
               <div className="flex items-center gap-2">
                 <ShoppingCart size={15} />
                 <span className="text-caption font-semibold">
-                  Checkout ready
+                  {tx("services/ecommerce-development/EcommerceHero#checkout-ready", "Checkout ready")}
                 </span>
               </div>
 
               <p className="mt-1.5 text-xs font-medium">
-                Built around your business
+                {tx("services/ecommerce-development/EcommerceHero#built-around-your-business", "Built around your business")}
               </p>
             </div>
 
             {/* Visual caption */}
             <div className="mt-5 flex items-center justify-between gap-3 px-1">
               <p className="text-caption text-muted">
-                Storefronts · Commerce · Conversion
+                {tx("services/ecommerce-development/EcommerceHero#storefronts-commerce-conversion", "Storefronts · Commerce · Conversion")}
               </p>
 
               <div className="flex items-center gap-2">
                 <span className="h-px w-5 bg-line" />
                 <span className="text-caption text-muted">
-                  Commerce / 001
+                  {tx("services/ecommerce-development/EcommerceHero#commerce-001", "Commerce / 001")}
                 </span>
               </div>
             </div>
@@ -643,14 +642,14 @@ export default function EcommerceHero() {
         {/* Bottom metadata */}
         <div className="mt-4 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
           <span className="text-caption text-muted">
-            Storefronts · Commerce Systems · Conversion
+            {tx("services/ecommerce-development/EcommerceHero#storefronts-commerce-systems-conversion", "Storefronts · Commerce Systems · Conversion")}
           </span>
 
           <Link
             href="/contact"
             className="group inline-flex w-fit items-center gap-2 text-xs text-muted transition hover:text-brand"
           >
-            Build your commerce experience
+            {tx("services/ecommerce-development/EcommerceHero#build-your-commerce-experience", "Build your commerce experience")}
             <ArrowUpRight
               size={14}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
 import { websiteProcess } from "@/data/services/website-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteDevelopmentProcess() {
   return (
@@ -49,13 +50,13 @@ export default function WebsiteDevelopmentProcess() {
               </span>
 
               <span className="text-caption font-semibold text-muted">
-                How We Build
+                {tx("services/website-development/WebsiteDevelopmentProcess#how-we-build", "How We Build")}
               </span>
             </div>
 
             <div className="mt-5 hidden items-center gap-3 lg:flex">
               <span className="text-caption text-muted">
-                Website / Process
+                {tx("services/website-development/WebsiteDevelopmentProcess#website-process", "Website / Process")}
               </span>
 
               <span className="h-px w-8 bg-line" />
@@ -70,13 +71,12 @@ export default function WebsiteDevelopmentProcess() {
 
           <div>
             <h2 className="type-title max-w-[950px]">
-              From first idea to a website
-              <span className="block text-muted">ready to launch.</span>
+              {tx("services/website-development/WebsiteDevelopmentProcess#from-first-idea-to-a-website", "From first idea to a website")}
+              <span className="block text-muted">{tx("services/website-development/WebsiteDevelopmentProcess#ready-to-launch", "ready to launch.")}</span>
             </h2>
 
             <p className="mt-5 max-w-[680px] text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              A focused process keeps decisions clear, development efficient and
-              the final experience aligned with your goals.
+              {tx("services/website-development/WebsiteDevelopmentProcess#a-focused-process-keeps-decisions-clear", "A focused process keeps decisions clear, development efficient and the final experience aligned with your goals.")}
             </p>
           </div>
         </div>
@@ -94,11 +94,11 @@ export default function WebsiteDevelopmentProcess() {
 
           <div className="mb-4 flex items-center justify-between">
             <span className="text-caption font-semibold text-muted">
-              Project Workflow
+              {tx("services/website-development/WebsiteDevelopmentProcess#project-workflow", "Project Workflow")}
             </span>
 
             <span className="text-caption text-muted">
-              {String(websiteProcess.length).padStart(2, "0")} PHASES
+              {String(websiteProcess.length).padStart(2, "0")}{tx("services/website-development/WebsiteDevelopmentProcess#phases", " PHASES")}
             </span>
           </div>
 
@@ -154,7 +154,7 @@ export default function WebsiteDevelopmentProcess() {
                       <span className="h-px w-6 bg-line transition-all duration-500 group-hover:w-10" />
 
                       <span className="text-caption font-semibold text-muted">
-                        Phase {String(index + 1).padStart(2, "0")}
+                        {tx("services/website-development/WebsiteDevelopmentProcess#phase", "Phase ")}{String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
 
@@ -176,7 +176,7 @@ export default function WebsiteDevelopmentProcess() {
                       <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                       <span className="text-caption text-muted">
-                        Process
+                        {tx("services/website-development/WebsiteDevelopmentProcess#process", "Process")}
                       </span>
                     </div>
 
@@ -204,13 +204,13 @@ export default function WebsiteDevelopmentProcess() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <p className="text-caption font-medium text-muted">
-              Clear process · Thoughtful execution · Confident launch
+              {tx("services/website-development/WebsiteDevelopmentProcess#clear-process-thoughtful-execution-confi", "Clear process · Thoughtful execution · Confident launch")}
             </p>
           </div>
 
           <div className="flex items-center gap-3 text-caption text-muted">
             <Check size={13} strokeWidth={1.5} className="text-ink" />
-            Structured for clarity
+            {tx("services/website-development/WebsiteDevelopmentProcess#structured-for-clarity", "Structured for clarity")}
           </div>
         </div>
       </div>

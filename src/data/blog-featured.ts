@@ -1,4 +1,6 @@
 import { blogPosts } from "./blog";
 
-export const featuredBlogPost =
-  blogPosts.find((post) => post.featured) ?? blogPosts[0];
+/** The article marked as featured in Admin › Blog, else the newest */
+export function getFeaturedBlogPost() {
+  return blogPosts.find((post) => post.featured) ?? blogPosts[0];
+}

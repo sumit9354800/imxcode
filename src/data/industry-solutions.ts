@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type IndustrySolution = {
   number: string;
   title: string;
@@ -6,7 +8,7 @@ export type IndustrySolution = {
   industries: string[];
 };
 
-export const industrySolutions: IndustrySolution[] = [
+export const industrySolutions: IndustrySolution[] = editable("industry-solutions:industrySolutions", [
   {
     number: "01",
     title: "Digital Platforms",
@@ -115,4 +117,4 @@ export const industrySolutions: IndustrySolution[] = [
       "Professional Services",
     ],
   },
-];
+]);

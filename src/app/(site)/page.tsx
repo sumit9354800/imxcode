@@ -16,6 +16,7 @@ import { aboutWhoWeAre } from "@/data/about-who-we-are";
 import { workProcessSteps } from "@/data/work-process";
 import { getProjects, getSettings } from "@/lib/db/queries";
 import type { ImageKey } from "@/lib/images";
+import { ensureContent } from "@/lib/content/server";
 
 const featuredServices: { slot: ImageKey; title: string; href: string }[] = [
   { slot: "homeCategory1", title: "Website Development", href: "/services/website-development" },
@@ -33,6 +34,7 @@ const [discover, , designStep, build] = workProcessSteps;
 export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
 
 export default async function HomePage() {
+  await ensureContent();
   const [projects, settings] = await Promise.all([getProjects(), getSettings()]);
 
   return (

@@ -1,5 +1,7 @@
 import { cloudinaryAsset } from "@/lib/cloudinary";
 
+import { editable } from "@/lib/content/store";
+
 export type CreativeItem = {
   number: string;
   title: string;
@@ -8,7 +10,7 @@ export type CreativeItem = {
   href: string;
 };
 
-export const creativeItems: CreativeItem[] = [
+export const creativeItems: CreativeItem[] = editable("creative:creativeItems", [
   {
     number: "01",
     title: "UI/UX Design",
@@ -40,4 +42,4 @@ export const creativeItems: CreativeItem[] = [
     image: cloudinaryAsset("/creative/video-editing.png"),
     href: "/services/video-editing",
   },
-];
+]);

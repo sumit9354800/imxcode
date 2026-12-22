@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Palette, Layers3, PenTool } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { tx } from "@/lib/content/store";
 
 const designBars = [38, 55, 43, 68, 50, 78, 62, 92, 72, 100];
 
@@ -423,12 +424,12 @@ export default function GraphicDesignHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              Graphic Design
+              {tx("services/graphic-design/GraphicDesignHero#graphic-design", "Graphic Design")}
             </span>
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            Visual systems / 001
+            {tx("services/graphic-design/GraphicDesignHero#visual-systems-001", "Visual systems / 001")}
           </span>
         </div>
 
@@ -439,22 +440,20 @@ export default function GraphicDesignHero() {
             <div className="mb-6 inline-flex items-center gap-2.5 border border-line bg-bg px-3.5 py-2 rounded-full">
               <Palette size={14} className="text-ink" />
               <span className="text-caption text-muted">
-                Ideas into visual identity
+                {tx("services/graphic-design/GraphicDesignHero#ideas-into-visual-identity", "Ideas into visual identity")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              Visuals that make
+              {tx("services/graphic-design/GraphicDesignHero#visuals-that-make", "Visuals that make")}
               <br />
-              ideas
+              {tx("services/graphic-design/GraphicDesignHero#ideas", "ideas")}
               <br />
-              <span className="text-muted">impossible to ignore.</span>
+              <span className="text-muted">{tx("services/graphic-design/GraphicDesignHero#impossible-to-ignore", "impossible to ignore.")}</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8">
-              We create purposeful graphics for brands, campaigns and digital
-              experiences — combining strong composition, clear communication
-              and a distinctive visual language.
+              {tx("services/graphic-design/GraphicDesignHero#we-create-purposeful-graphics-for-brands", "We create purposeful graphics for brands, campaigns and digital experiences — combining strong composition, clear communication and a distinctive visual language.")}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
@@ -462,7 +461,7 @@ export default function GraphicDesignHero() {
                 href="#graphic-design-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3 text-sm font-medium text-on-brand transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-on-brand rounded-full"
               >
-                Explore graphic design
+                {tx("services/graphic-design/GraphicDesignHero#explore-graphic-design", "Explore graphic design")}
                 <ArrowDown
                   size={17}
                   className="transition-transform duration-300 group-hover:translate-y-1"
@@ -473,7 +472,7 @@ export default function GraphicDesignHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg rounded-full"
               >
-                Start a project
+                {tx("services/graphic-design/GraphicDesignHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={17}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -534,7 +533,7 @@ export default function GraphicDesignHero() {
                 <div className="flex items-center gap-2">
                   <Layers3 size={12} className="text-ink" />
                   <span className="text-caption text-muted">
-                    IMX / Design Studio
+                    {tx("services/graphic-design/GraphicDesignHero#imx-design-studio", "IMX / Design Studio")}
                   </span>
                 </div>
 
@@ -571,15 +570,15 @@ export default function GraphicDesignHero() {
                   {/* Vertical typography */}
                   <div className="absolute left-[9%] top-[11%]">
                     <p className="text-caption text-muted">
-                      Visual study / 001
+                      {tx("services/graphic-design/GraphicDesignHero#visual-study-001", "Visual study / 001")}
                     </p>
 
                     <h2 className="type-title mt-5">
-                      MAKE
+                      {tx("services/graphic-design/GraphicDesignHero#make", "MAKE")}
                       <br />
                       <span className="text-muted">A</span>
                       <br />
-                      STATEMENT.
+                      {tx("services/graphic-design/GraphicDesignHero#statement", "STATEMENT.")}
                     </h2>
                   </div>
 
@@ -590,15 +589,15 @@ export default function GraphicDesignHero() {
                     <div className="mt-3 flex items-end justify-between gap-3">
                       <div>
                         <p className="text-caption text-muted">
-                          Art direction
+                          {tx("services/graphic-design/GraphicDesignHero#art-direction", "Art direction")}
                         </p>
                         <p className="mt-1 text-caption font-medium sm:text-xs">
-                          Form / Contrast / Identity
+                          {tx("services/graphic-design/GraphicDesignHero#form-contrast-identity", "Form / Contrast / Identity")}
                         </p>
                       </div>
 
                       <span className="text-caption text-muted">
-                        IMX®
+                        {tx("services/graphic-design/GraphicDesignHero#imx", "IMX®")}
                       </span>
                     </div>
                   </div>
@@ -611,7 +610,7 @@ export default function GraphicDesignHero() {
                 {/* Floating palette */}
                 <div className="absolute bottom-[13%] left-[6%] z-20 border border-line bg-surface p-3 shadow-soft backdrop-blur-md sm:p-4 rounded-card">
                   <p className="mb-2 text-caption text-muted">
-                    Color system
+                    {tx("services/graphic-design/GraphicDesignHero#color-system", "Color system")}
                   </p>
 
                   <div className="flex gap-1.5">
@@ -625,10 +624,10 @@ export default function GraphicDesignHero() {
                 {/* Floating type card */}
                 <div className="absolute right-[5%] top-[11%] z-20 border border-line bg-surface px-3 py-2.5 shadow-soft backdrop-blur-md sm:px-4 sm:py-3 rounded-full">
                   <p className="text-caption text-muted">
-                    Typography
+                    {tx("services/graphic-design/GraphicDesignHero#typography", "Typography")}
                   </p>
                   <p className="mt-1 text-xl font-semibold sm:text-2xl">
-                    Aa<span className="text-muted">.</span>
+                    {tx("services/graphic-design/GraphicDesignHero#aa", "Aa")}<span className="text-muted">.</span>
                   </p>
                 </div>
 
@@ -636,26 +635,26 @@ export default function GraphicDesignHero() {
                 <div className="absolute bottom-[12%] right-[6%] z-20 hidden items-center gap-2 border border-line bg-surface px-3 py-2 text-ink sm:flex rounded-full">
                   <PenTool size={13} />
                   <span className="text-caption font-semibold">
-                    Creative direction
+                    {tx("services/graphic-design/GraphicDesignHero#creative-direction", "Creative direction")}
                   </span>
                 </div>
 
                 {/* Vertical annotation */}
                 <div className="absolute right-[3%] top-[37%] hidden [writing-mode:vertical-rl] text-caption text-muted sm:block">
-                  Structure / Shape / Meaning
+                  {tx("services/graphic-design/GraphicDesignHero#structure-shape-meaning", "Structure / Shape / Meaning")}
                 </div>
               </div>
 
               {/* Frame footer */}
               <div className="flex items-center justify-between border-t border-line px-3 py-3 sm:px-5">
                 <span className="text-caption text-muted">
-                  Concept / Composition / Impact
+                  {tx("services/graphic-design/GraphicDesignHero#concept-composition-impact", "Concept / Composition / Impact")}
                 </span>
 
                 <div className="flex items-center gap-2">
                   <span className="h-px w-5 bg-line" />
                   <span className="text-caption text-muted">
-                    Design system 001
+                    {tx("services/graphic-design/GraphicDesignHero#design-system-001", "Design system 001")}
                   </span>
                 </div>
               </div>
@@ -670,10 +669,10 @@ export default function GraphicDesignHero() {
 
                 <div>
                   <p className="text-caption text-muted">
-                    Design process
+                    {tx("services/graphic-design/GraphicDesignHero#design-process", "Design process")}
                   </p>
                   <p className="mt-1 text-xs font-medium">
-                    One visual language
+                    {tx("services/graphic-design/GraphicDesignHero#one-visual-language", "One visual language")}
                   </p>
                 </div>
               </div>
@@ -684,25 +683,25 @@ export default function GraphicDesignHero() {
               <div className="flex items-center gap-2">
                 <Palette size={14} />
                 <span className="text-caption font-semibold">
-                  Design with purpose
+                  {tx("services/graphic-design/GraphicDesignHero#design-with-purpose", "Design with purpose")}
                 </span>
               </div>
 
               <p className="mt-1.5 text-xs font-medium">
-                Made to be remembered
+                {tx("services/graphic-design/GraphicDesignHero#made-to-be-remembered", "Made to be remembered")}
               </p>
             </div>
 
             {/* Caption */}
             <div className="mt-5 flex items-center justify-between gap-3 px-1">
               <p className="text-caption text-muted">
-                Visual identity · Art direction
+                {tx("services/graphic-design/GraphicDesignHero#visual-identity-art-direction", "Visual identity · Art direction")}
               </p>
 
               <div className="flex items-center gap-2">
                 <span className="h-px w-5 bg-line" />
                 <span className="text-caption text-muted">
-                  IMX / Design
+                  {tx("services/graphic-design/GraphicDesignHero#imx-design", "IMX / Design")}
                 </span>
               </div>
             </div>
@@ -712,14 +711,14 @@ export default function GraphicDesignHero() {
         {/* Bottom metadata */}
         <div className="mt-4 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
           <span className="text-caption text-muted">
-            Branding · Campaigns · Digital Graphics · Art Direction
+            {tx("services/graphic-design/GraphicDesignHero#branding-campaigns-digital-graphics-art", "Branding · Campaigns · Digital Graphics · Art Direction")}
           </span>
 
           <Link
             href="/contact"
             className="group inline-flex w-fit items-center gap-2 text-xs text-muted transition hover:text-brand"
           >
-            Create something distinctive
+            {tx("services/graphic-design/GraphicDesignHero#create-something-distinctive", "Create something distinctive")}
             <ArrowUpRight
               size={14}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

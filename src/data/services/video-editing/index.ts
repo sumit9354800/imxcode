@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type VideoEditingType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const videoEditingTypes: VideoEditingType[] = [
+export const videoEditingTypes: VideoEditingType[] = editable("services/video-editing/index:videoEditingTypes", [
   {
     number: "01",
     title: "Social Media Videos",
@@ -41,7 +43,7 @@ export const videoEditingTypes: VideoEditingType[] = [
     description:
       "Professional video content for businesses, teams, institutions and internal or external communication.",
   },
-];
+]);
 
 export type VideoEditingCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type VideoEditingCapability = {
   items: string[];
 };
 
-export const videoEditingCapabilities: VideoEditingCapability[] = [
+export const videoEditingCapabilities: VideoEditingCapability[] = editable("services/video-editing/index:videoEditingCapabilities", [
   {
     number: "01",
     title: "Editing & Storytelling",
@@ -95,7 +97,7 @@ export const videoEditingCapabilities: VideoEditingCapability[] = [
       "Multiple Exports",
     ],
   },
-];
+]);
 
 export type VideoEditingProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type VideoEditingProcessStep = {
   description: string;
 };
 
-export const videoEditingProcess: VideoEditingProcessStep[] = [
+export const videoEditingProcess: VideoEditingProcessStep[] = editable("services/video-editing/index:videoEditingProcess", [
   {
     number: "01",
     title: "Understand",
@@ -128,7 +130,7 @@ export const videoEditingProcess: VideoEditingProcessStep[] = [
     description:
       "We review the final cut, make refinements and prepare optimized exports for the intended platforms.",
   },
-];
+]);
 
 export type VideoEditingWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type VideoEditingWorkProject = {
   image?: string;
 };
 
-export const videoEditingWorkProjects: VideoEditingWorkProject[] = [];
+export const videoEditingWorkProjects: VideoEditingWorkProject[] = editable("services/video-editing/index:videoEditingWorkProjects", []);

@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { tx } from "@/lib/content/store";
 
 export default function ServicesHero() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -373,23 +374,21 @@ export default function ServicesHero() {
             <span className="h-px w-8 bg-line" />
 
             <p className="text-caption font-semibold text-muted">
-              Digital capabilities
+              {tx("services/ServicesHero#digital-capabilities", "Digital capabilities")}
             </p>
           </div>
 
           {/* Heading */}
           <h1 className="type-large-title mt-6 max-w-4xl">
-            We build the
+            {tx("services/ServicesHero#we-build-the", "We build the")}
             <span className="block text-muted">
-              digital layer.
+              {tx("services/ServicesHero#digital-layer", "digital layer.")}
             </span>
           </h1>
 
           {/* Description */}
           <p className="mt-7 max-w-xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
-            From websites and applications to design, creative production and
-            digital growth, we bring the right capabilities together around
-            what your business needs.
+            {tx("services/ServicesHero#from-websites-and-applications-to-design", "From websites and applications to design, creative production and digital growth, we bring the right capabilities together around what your business needs.")}
           </p>
 
           {/* Actions */}
@@ -398,7 +397,7 @@ export default function ServicesHero() {
               href="#services"
               className="group inline-flex items-center gap-3 bg-brand px-5 py-3.5 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand rounded-full"
             >
-              Explore services
+              {tx("services/ServicesHero#explore-services", "Explore services")}
 
               <ArrowDownRight
                 size={16}
@@ -411,7 +410,7 @@ export default function ServicesHero() {
               href="/contact"
               className="group inline-flex items-center gap-3 border border-line px-5 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg rounded-full"
             >
-              Start a project
+              {tx("services/ServicesHero#start-a-project", "Start a project")}
 
               <ArrowUpRight
                 size={16}
@@ -482,7 +481,7 @@ export default function ServicesHero() {
             <div className="flex items-center gap-2">
               <span className="h-1 w-1 rounded-full bg-muted" />
               <span className="text-caption font-medium text-muted">
-                Strategy
+                {tx("services/ServicesHero#strategy", "Strategy")}
               </span>
             </div>
 
@@ -492,7 +491,7 @@ export default function ServicesHero() {
           <div className="absolute right-[5%] top-[29%] hidden sm:block">
             <div className="flex items-center gap-2">
               <span className="text-caption font-medium text-muted">
-                Technology
+                {tx("services/ServicesHero#technology", "Technology")}
               </span>
 
               <span className="h-1 w-1 rounded-full bg-muted" />
@@ -504,7 +503,7 @@ export default function ServicesHero() {
               <span className="h-1 w-1 rounded-full bg-muted" />
 
               <span className="text-caption font-medium text-muted">
-                Design
+                {tx("services/ServicesHero#design", "Design")}
               </span>
             </div>
           </div>
@@ -512,7 +511,7 @@ export default function ServicesHero() {
           <div className="absolute bottom-[17%] right-[10%] hidden sm:block">
             <div className="flex items-center gap-2">
               <span className="text-caption font-medium text-muted">
-                Growth
+                {tx("services/ServicesHero#growth", "Growth")}
               </span>
 
               <span className="h-1 w-1 rounded-full bg-muted" />
@@ -522,11 +521,11 @@ export default function ServicesHero() {
           {/* Core label */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-[105px] text-center sm:translate-y-[130px]">
             <p className="text-caption font-semibold text-muted">
-              IMX / Digital System
+              {tx("services/ServicesHero#imx-digital-system", "IMX / Digital System")}
             </p>
 
             <p className="mt-1 text-caption text-muted">
-              Connected capabilities
+              {tx("services/ServicesHero#connected-capabilities", "Connected capabilities")}
             </p>
           </div>
 
@@ -554,11 +553,11 @@ export default function ServicesHero() {
       <div className="relative border-t border-line">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12 xl:px-16">
           <span className="text-caption text-muted">
-            Digital systems / creative thinking / measurable growth
+            {tx("services/ServicesHero#digital-systems-creative-thinking-measur", "Digital systems / creative thinking / measurable growth")}
           </span>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX Digital Studio
+            {tx("services/ServicesHero#imx-digital-studio", "IMX Digital Studio")}
           </span>
         </div>
       </div>

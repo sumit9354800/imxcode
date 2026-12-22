@@ -1,5 +1,6 @@
 import { ArrowUpRight, Quote } from "lucide-react";
 import { aboutBeliefs } from "@/data/about-beliefs";
+import { tx } from "@/lib/content/store";
 
 export default function AboutBeliefs() {
   return (
@@ -40,11 +41,11 @@ export default function AboutBeliefs() {
 
           <div className="flex items-center gap-4">
             <span className="hidden text-caption text-muted sm:block">
-              Philosophy / System
+              {tx("about/AboutBeliefs#philosophy-system", "Philosophy / System")}
             </span>
 
             <span className="text-caption text-muted">
-              IMX / 04
+              {tx("about/AboutBeliefs#imx-04", "IMX / 04")}
             </span>
           </div>
         </div>
@@ -61,7 +62,7 @@ export default function AboutBeliefs() {
               <span className="h-px w-10 bg-line" />
 
               <span className="text-caption text-muted">
-                How we think
+                {tx("about/AboutBeliefs#how-we-think", "How we think")}
               </span>
             </div>
 
@@ -72,15 +73,14 @@ export default function AboutBeliefs() {
                 </span>
 
                 <p className="mt-2 text-caption text-muted">
-                  Core beliefs
+                  {tx("about/AboutBeliefs#core-beliefs", "Core beliefs")}
                 </p>
               </div>
 
               <div className="mb-1 h-10 w-px bg-line" />
 
               <p className="max-w-[190px] text-caption leading-5 text-muted">
-                Principles that shape the way we approach every digital
-                experience.
+                {tx("about/AboutBeliefs#principles-that-shape-the-way-we-approac", "Principles that shape the way we approach every digital experience.")}
               </p>
             </div>
           </div>
@@ -89,11 +89,11 @@ export default function AboutBeliefs() {
 
           <div>
             <h2 className="type-title max-w-4xl">
-              How we think
+              {tx("about/AboutBeliefs#how-we-think-2", "How we think")}
               <span className="block">
-                shapes what{" "}
+                {tx("about/AboutBeliefs#shapes-what", "shapes what")}{" "}
                 <span className="relative text-muted">
-                  we build.
+                  {tx("about/AboutBeliefs#we-build", "we build.")}
                   <span className="absolute -bottom-1 left-0 h-px w-1/2 bg-line" />
                 </span>
               </span>
@@ -115,17 +115,15 @@ export default function AboutBeliefs() {
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption font-semibold text-muted">
-                Our philosophy
+                {tx("about/AboutBeliefs#our-philosophy", "Our philosophy")}
               </span>
             </div>
 
             <p className="max-w-5xl text-4xl font-medium text-ink">
-              We believe technology should{" "}
-              <span className="text-muted">simplify</span> complexity,
-              design should{" "}
-              <span className="text-muted">create clarity</span>, and
-              every detail should have a{" "}
-              <span className="text-muted">reason to exist.</span>
+              {tx("about/AboutBeliefs#we-believe-technology-should", "We believe technology should")}{" "}
+              <span className="text-muted">{tx("about/AboutBeliefs#simplify", "simplify")}</span>{tx("about/AboutBeliefs#complexity-design-should", " complexity, design should")}{" "}
+              <span className="text-muted">{tx("about/AboutBeliefs#create-clarity", "create clarity")}</span>{tx("about/AboutBeliefs#and-every-detail-should-have-a", ", and every detail should have a")}{" "}
+              <span className="text-muted">{tx("about/AboutBeliefs#reason-to-exist", "reason to exist.")}</span>
             </p>
           </div>
         </div>
@@ -140,14 +138,14 @@ export default function AboutBeliefs() {
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="text-caption text-muted">
-                What guides us
+                {tx("about/AboutBeliefs#what-guides-us", "What guides us")}
               </span>
 
               <span className="h-px w-10 bg-line" />
             </div>
 
             <span className="text-caption text-muted">
-              05 Principles
+              {tx("about/AboutBeliefs#05-principles", "05 Principles")}
             </span>
           </div>
 
@@ -201,7 +199,7 @@ export default function AboutBeliefs() {
 
                 <div className="relative mt-auto pt-6 flex items-center justify-between ">
                   <span className="text-caption text-muted">
-                    Principle
+                    {tx("about/AboutBeliefs#principle", "Principle")}
                   </span>
 
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
@@ -217,14 +215,14 @@ export default function AboutBeliefs() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-caption font-semibold text-muted">
-            Think deeply · Build intentionally · Keep improving
+            {tx("about/AboutBeliefs#think-deeply-build-intentionally-keep-im", "Think deeply · Build intentionally · Keep improving")}
           </p>
 
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption font-semibold text-muted">
-              IMX / 04
+              {tx("about/AboutBeliefs#imx-04-2", "IMX / 04")}
             </span>
           </div>
         </div>

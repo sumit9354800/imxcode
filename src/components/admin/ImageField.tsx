@@ -12,8 +12,25 @@ import { cn } from "@/lib/utils";
 
 const LIMIT = 12;
 
-/** Several pictures per project: drop or pick files, crop each, drag to reorder */
-export default function ImageField({ name, initial, error }: { name: string; initial: string[]; error?: string }) {
+/**
+ * Several pictures per project: drop or pick files, crop each, drag to reorder.
+ * With `single`, one picture that a new one replaces (team photos, covers).
+ */
+export default function ImageField({
+  name,
+  initial,
+  error,
+  single,
+  ratios,
+  label,
+}: {
+  name: string;
+  initial: string[];
+  error?: string;
+  single?: boolean;
+  ratios?: { label: string; value: number }[];
+  label?: string;
+}) {
   const [images, setImages] = useState(initial);
   const [queue, setQueue] = useState<File[]>([]);
   const [uploading, setUploading] = useState(0);
@@ -25,9 +42,9 @@ export default function ImageField({ name, initial, error }: { name: string; ini
   const add = (files: FileList | null) => {
     if (!files?.length) return;
     const pictures = [...files].filter((file) => file.type.startsWith("image/"));
-    const room = LIMIT - images.length - queue.length - uploading;
+    const room = single ? 1 - queue.length - uploading : LIMIT - images.length - queue.length - uploading;
     setProblem(
-      pictures.length < files.length ? "Only picture files can be added." : pictures.length > room ? `A project can have ${LIMIT} pictures.` : "",
+      pictures.length < files.length ? "Only picture files can be added." : pictures.length > room ? (single ? "Choose one picture." : `A project can have ${LIMIT} pictures.`) : "",
     );
     setQueue((current) => [...current, ...pictures.slice(0, Math.max(0, room))]);
   };
@@ -39,7 +56,7 @@ export default function ImageField({ name, initial, error }: { name: string; ini
     form.set("file", new File([blob], "picture.webp", { type: blob.type }));
     try {
       const result = await uploadImage(form);
-      if (result.url) setImages((current) => [...current, result.url!]);
+      if (result.url) setImages((current) => (single ? [result.url!] : [...current, result.url!]));
       else setProblem(result.error ?? "The picture could not be uploaded.");
     } catch {
       setProblem("The picture could not be uploaded. Check your connection and try again.");
@@ -77,12 +94,12 @@ export default function ImageField({ name, initial, error }: { name: string; ini
         )}
       >
         <ImagePlus size={24} strokeWidth={1.5} aria-hidden="true" className="text-muted" />
-        <span className="text-sm font-semibold">Add pictures</span>
+        <span className="text-sm font-semibold">{single ? (images.length ? "Change picture" : (label ?? "Add a picture")) : "Add pictures"}</span>
         <span id={hint} className="text-xs text-muted">
-          Drop files here or tap to choose. The first picture is the cover.
+          {single ? "Drop a file here or tap to choose." : "Drop files here or tap to choose. The first picture is the cover."}
         </span>
       </button>
-      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden onChange={(event) => { add(event.target.files); event.target.value = ""; }} />
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple={!single} hidden onChange={(event) => { add(event.target.files); event.target.value = ""; }} />
 
       {(problem || error) && (
         <p role="alert" className="mt-2 text-xs text-danger">
@@ -97,7 +114,7 @@ export default function ImageField({ name, initial, error }: { name: string; ini
               <SmartImage src={src} alt="" ratio="4/3" reveal={false} sizes="96px" className="rounded-field" />
             </div>
             <div className="flex-1">
-              {index === 0 ? <Badge tone="brand">Cover</Badge> : <span className="text-xs text-muted">Picture {index + 1}</span>}
+              {single ? <span className="text-xs text-muted">Current picture</span> : index === 0 ? <Badge tone="brand">Cover</Badge> : <span className="text-xs text-muted">Picture {index + 1}</span>}
             </div>
             {index > 0 && (
               <button type="button" onClick={() => makeCover(src)} aria-label={`Make picture ${index + 1} the cover`} className={round}>
@@ -114,7 +131,7 @@ export default function ImageField({ name, initial, error }: { name: string; ini
         <div role="status" aria-label="Uploading picture" className="skeleton mt-2 h-[90px] rounded-card" />
       )}
 
-      <CropSheet key={queue.length} file={queue[0] ?? null} onCancel={() => setQueue((current) => current.slice(1))} onDone={upload} />
+      <CropSheet key={queue.length} file={queue[0] ?? null} {...(ratios && { ratios })} onCancel={() => setQueue((current) => current.slice(1))} onDone={upload} />
     </div>
   );
 }

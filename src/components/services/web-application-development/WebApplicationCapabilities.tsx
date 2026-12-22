@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { webApplicationCapabilities } from "@/data/services/web-application-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebApplicationCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,18 +19,17 @@ export default function WebApplicationCapabilities() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Application Capabilities
+                {tx("services/web-application-development/WebApplicationCapabilities#application-capabilities", "Application Capabilities")}
               </span>
             </div>
 
             <p className="mt-5 max-w-sm text-sm leading-6 text-muted">
-              The systems behind the interface matter just as much as the
-              experience people see.
+              {tx("services/web-application-development/WebApplicationCapabilities#the-systems-behind-the-interface-matter", "The systems behind the interface matter just as much as the experience people see.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-4xl">
-            Built to handle the complexity behind your digital product.
+            {tx("services/web-application-development/WebApplicationCapabilities#built-to-handle-the-complexity-behind-yo", "Built to handle the complexity behind your digital product.")}
           </h2>
         </div>
 
@@ -121,12 +121,12 @@ export default function WebApplicationCapabilities() {
               {/* Top */}
               <div className="flex items-center justify-between">
                 <span className="text-caption text-muted">
-                  Technical layer
+                  {tx("services/web-application-development/WebApplicationCapabilities#technical-layer", "Technical layer")}
                 </span>
 
                 <span className="flex items-center gap-2 text-caption text-muted">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-                  Active
+                  {tx("services/web-application-development/WebApplicationCapabilities#active", "Active")}
                 </span>
               </div>
 
@@ -176,12 +176,11 @@ export default function WebApplicationCapabilities() {
         {/* Bottom statement */}
         <div className="mt-8 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-xs leading-5 text-muted sm:text-sm">
-            From architecture and data to interfaces and performance, every
-            layer works together as one application.
+            {tx("services/web-application-development/WebApplicationCapabilities#from-architecture-and-data-to-interfaces", "From architecture and data to interfaces and performance, every layer works together as one application.")}
           </p>
 
           <span className="text-caption text-muted">
-            Technology · Experience · Reliability
+            {tx("services/web-application-development/WebApplicationCapabilities#technology-experience-reliability", "Technology · Experience · Reliability")}
           </span>
         </div>
 

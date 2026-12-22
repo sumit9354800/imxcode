@@ -1,4 +1,5 @@
 import { workCapabilities } from "@/data/work-capabilities";
+import { tx } from "@/lib/content/store";
 
 export default function WorkCapabilitiesSection() {
   return (
@@ -35,21 +36,20 @@ export default function WorkCapabilitiesSection() {
             <span className="mt-2 h-px w-8 shrink-0 bg-line" />
 
             <p className="text-caption font-medium text-muted">
-              What we bring
+              {tx("work/WorkCapabilitiesSection#what-we-bring", "What we bring")}
             </p>
           </div>
 
           <div>
             <h2 className="type-title max-w-5xl">
-              Built across
+              {tx("work/WorkCapabilitiesSection#built-across", "Built across")}
               <span className="block text-muted">
-                disciplines.
+                {tx("work/WorkCapabilitiesSection#disciplines", "disciplines.")}
               </span>
             </h2>
 
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              Technology, design, creative and growth working together to turn
-              ideas into digital experiences that move businesses forward.
+              {tx("work/WorkCapabilitiesSection#technology-design-creative-and-growth-wo", "Technology, design, creative and growth working together to turn ideas into digital experiences that move businesses forward.")}
             </p>
           </div>
         </div>
@@ -140,11 +140,11 @@ export default function WorkCapabilitiesSection() {
 
                 <div className="mt-7 flex items-center justify-between border-t border-line pt-4">
                   <span className="text-caption font-medium text-muted">
-                    Capability
+                    {tx("work/WorkCapabilitiesSection#capability", "Capability")}
                   </span>
 
                   <span className="text-caption font-medium text-muted">
-                    IMX / {capability.number}
+                    {tx("work/WorkCapabilitiesSection#imx", "IMX / ")}{capability.number}
                   </span>
                 </div>
               </article>
@@ -158,12 +158,11 @@ export default function WorkCapabilitiesSection() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted sm:text-base">
-            Different capabilities. One connected team. One outcome-focused
-            approach.
+            {tx("work/WorkCapabilitiesSection#different-capabilities-one-connected-tea", "Different capabilities. One connected team. One outcome-focused approach.")}
           </p>
 
           <span className="text-caption font-medium text-muted">
-            Technology · Design · Creative · Growth
+            {tx("work/WorkCapabilitiesSection#technology-design-creative-growth", "Technology · Design · Creative · Growth")}
           </span>
         </div>
       </div>

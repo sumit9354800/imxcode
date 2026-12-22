@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { teamMembers } from "@/data/team";
+import { tx } from "@/lib/content/store";
 
 const skillIcons = [Code2, Palette, Video, Layers3];
 
@@ -40,27 +41,26 @@ export default function TeamMemberSkillsSection() {
               <span className="h-px w-8 bg-line" />
 
               <p className="text-caption font-semibold text-muted">
-                Team Skills
+                {tx("team/TeamMemberSkillsSection#team-skills", "Team Skills")}
               </p>
             </div>
 
             <h2 className="type-title mt-5 max-w-4xl">
-              Different people.
+              {tx("team/TeamMemberSkillsSection#different-people", "Different people.")}
               <span className="block text-muted">
-                Different strengths.
+                {tx("team/TeamMemberSkillsSection#different-strengths", "Different strengths.")}
               </span>
             </h2>
           </div>
 
           <div>
             <p className="text-xs leading-5 text-muted sm:text-sm sm:leading-6">
-              Our team brings together engineering, design and creative
-              capabilities to turn ideas into complete digital experiences.
+              {tx("team/TeamMemberSkillsSection#our-team-brings-together-engineering-des", "Our team brings together engineering, design and creative capabilities to turn ideas into complete digital experiences.")}
             </p>
 
             <div className="mt-4 flex items-center gap-3 text-caption text-muted">
               <span className="h-px w-6 bg-line" />
-              {String(teamMembers.length).padStart(2, "0")} Team Members
+              {String(teamMembers.length).padStart(2, "0")}{tx("team/TeamMemberSkillsSection#team-members", " Team Members")}
             </div>
           </div>
         </div>
@@ -133,11 +133,11 @@ export default function TeamMemberSkillsSection() {
                 {/* Bottom */}
                 <div className="mt-5 flex items-center justify-between border-t border-line pt-3">
                   <span className="text-caption text-muted">
-                    {String(member.skills.length).padStart(2, "0")} Core Skills
+                    {String(member.skills.length).padStart(2, "0")}{tx("team/TeamMemberSkillsSection#core-skills", " Core Skills")}
                   </span>
 
                   <span className="text-caption text-muted transition-colors duration-300 group-hover:text-brand">
-                    View profile
+                    {tx("team/TeamMemberSkillsSection#view-profile", "View profile")}
                   </span>
                 </div>
               </Link>
@@ -148,13 +148,12 @@ export default function TeamMemberSkillsSection() {
         {/* Bottom */}
         <div className="mt-7 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-caption leading-5 text-muted sm:text-xs">
-            One team, multiple disciplines — bringing technology, design and
-            creative thinking together under one roof.
+            {tx("team/TeamMemberSkillsSection#one-team-multiple-disciplines-bringing-t", "One team, multiple disciplines — bringing technology, design and creative thinking together under one roof.")}
           </p>
 
           <div className="flex items-center gap-3 text-caption font-semibold text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-            IMX Digital Studio
+            {tx("team/TeamMemberSkillsSection#imx-digital-studio", "IMX Digital Studio")}
           </div>
         </div>
       </div>

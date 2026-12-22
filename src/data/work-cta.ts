@@ -1,4 +1,6 @@
-export const workCta = {
+import { editable } from "@/lib/content/store";
+
+export const workCta = editable("work-cta:workCta", {
   eyebrow: "Start something meaningful",
   title: "Have a project in mind?",
   description:
@@ -11,4 +13,4 @@ export const workCta = {
     label: "Explore services",
     href: "/services",
   },
-};
+});

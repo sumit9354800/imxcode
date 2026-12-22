@@ -2,6 +2,10 @@ import { MongoClient, type Db } from "mongodb";
 
 import type {
   CategoryDoc,
+  ContentDoc,
+  PostDoc,
+  TeamMemberDoc,
+  TestimonialDoc,
   CounterDoc,
   CustomerDoc,
   EnquiryDoc,
@@ -30,6 +34,10 @@ function collections(db: Db) {
     enquiries: db.collection<EnquiryDoc>("enquiries"),
     settings: db.collection<SettingsDoc>("settings"),
     siteImages: db.collection<SiteImageDoc>("site_images"),
+    content: db.collection<ContentDoc>("content"),
+    team: db.collection<TeamMemberDoc>("team_members"),
+    posts: db.collection<PostDoc>("posts"),
+    testimonials: db.collection<TestimonialDoc>("testimonials"),
     uploads: db.collection<UploadDoc>("uploads"),
     rateLimits: db.collection<RateLimitDoc>("rate_limits"),
     counters: db.collection<CounterDoc>("counters"),
@@ -74,7 +82,7 @@ export async function closeDb() {
 }
 
 /** The next number for a collection: 1, 2, 3 and so on, never reused */
-export async function nextId(db: Database, name: "projects" | "packages" | "customers" | "orders" | "enquiries") {
+export async function nextId(db: Database, name: "projects" | "packages" | "customers" | "orders" | "enquiries" | "testimonials") {
   const counter = await db.counters.findOneAndUpdate({ _id: name }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: "after" });
   return counter!.seq;
 }

@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type EcommerceType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const ecommerceTypes: EcommerceType[] = [
+export const ecommerceTypes: EcommerceType[] = editable("services/ecommerce-development/index:ecommerceTypes", [
   {
     number: "01",
     title: "Online Stores",
@@ -41,7 +43,7 @@ export const ecommerceTypes: EcommerceType[] = [
     description:
       "Distinctive storefronts built around a specific brand, audience and purchasing journey.",
   },
-];
+]);
 
 export type EcommerceCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type EcommerceCapability = {
   items: string[];
 };
 
-export const ecommerceCapabilities: EcommerceCapability[] = [
+export const ecommerceCapabilities: EcommerceCapability[] = editable("services/ecommerce-development/index:ecommerceCapabilities", [
   {
     number: "01",
     title: "Storefront Experience",
@@ -95,7 +97,7 @@ export const ecommerceCapabilities: EcommerceCapability[] = [
       "Third-party Integrations",
     ],
   },
-];
+]);
 
 export type EcommerceProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type EcommerceProcessStep = {
   description: string;
 };
 
-export const ecommerceProcess: EcommerceProcessStep[] = [
+export const ecommerceProcess: EcommerceProcessStep[] = editable("services/ecommerce-development/index:ecommerceProcess", [
   {
     number: "01",
     title: "Understand",
@@ -128,7 +130,7 @@ export const ecommerceProcess: EcommerceProcessStep[] = [
     description:
       "We test the complete purchasing journey, prepare the store for launch and identify opportunities for continued improvement.",
   },
-];
+]);
 
 export type EcommerceWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type EcommerceWorkProject = {
   image?: string;
 };
 
-export const ecommerceWorkProjects: EcommerceWorkProject[] = [];
+export const ecommerceWorkProjects: EcommerceWorkProject[] = editable("services/ecommerce-development/index:ecommerceWorkProjects", []);

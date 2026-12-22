@@ -1,5 +1,6 @@
 import { ecommerceProcess } from "@/data/services/ecommerce-development";
 import { ArrowDownRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function EcommerceProcess() {
   return (
@@ -12,20 +13,19 @@ export default function EcommerceProcess() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Our Process
+                {tx("services/ecommerce-development/EcommerceProcess#our-process", "Our Process")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              A commerce project needs more than development. We connect
-              strategy, experience and technology from the beginning.
+              {tx("services/ecommerce-development/EcommerceProcess#a-commerce-project-needs-more-than-devel", "A commerce project needs more than development. We connect strategy, experience and technology from the beginning.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            From product idea
+            {tx("services/ecommerce-development/EcommerceProcess#from-product-idea", "From product idea")}
             <br />
-            to <span className="text-muted">purchase.</span>
+            {tx("services/ecommerce-development/EcommerceProcess#to", "to ")}<span className="text-muted">{tx("services/ecommerce-development/EcommerceProcess#purchase", "purchase.")}</span>
           </h2>
         </div>
 
@@ -76,12 +76,11 @@ export default function EcommerceProcess() {
           <div className="grid min-h-[190px] items-center lg:grid-cols-[0.8fr_1.2fr]">
             <div className="border-b border-line px-7 py-7 lg:border-b-0 lg:border-r lg:px-10">
               <span className="text-caption text-muted">
-                The Commerce Journey
+                {tx("services/ecommerce-development/EcommerceProcess#the-commerce-journey", "The Commerce Journey")}
               </span>
 
               <p className="mt-3 max-w-sm text-sm leading-6 text-muted">
-                Every stage connects to the next — reducing friction between
-                discovering a product and completing the purchase.
+                {tx("services/ecommerce-development/EcommerceProcess#every-stage-connects-to-the-next-reducin", "Every stage connects to the next — reducing friction between discovering a product and completing the purchase.")}
               </p>
             </div>
 
@@ -121,12 +120,11 @@ export default function EcommerceProcess() {
         {/* Closing */}
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted sm:text-base">
-            We build with the full customer journey in mind — not just the
-            final checkout screen.
+            {tx("services/ecommerce-development/EcommerceProcess#we-build-with-the-full-customer-journey", "We build with the full customer journey in mind — not just the final checkout screen.")}
           </p>
 
           <span className="text-caption font-medium text-muted">
-            Strategy · Experience · Technology
+            {tx("services/ecommerce-development/EcommerceProcess#strategy-experience-technology", "Strategy · Experience · Technology")}
           </span>
         </div>
       </div>

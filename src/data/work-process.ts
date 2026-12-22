@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type WorkProcessStep = {
   number: string;
   title: string;
   description: string;
 };
 
-export const workProcessSteps: WorkProcessStep[] = [
+export const workProcessSteps: WorkProcessStep[] = editable("work-process:workProcessSteps", [
   {
     number: "01",
     title: "Discover",
@@ -35,4 +37,4 @@ export const workProcessSteps: WorkProcessStep[] = [
     description:
       "We test, optimize and deploy the final product, making sure everything is ready for real users.",
   },
-];
+]);

@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import {
   landingPageProcess,
 } from "@/data/services/landing-page-design";
+import { tx } from "@/lib/content/store";
 
 export default function LandingPageProcess() {
   return (
@@ -11,21 +12,19 @@ export default function LandingPageProcess() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Our process
+              {tx("services/landing-page-design/LandingPageProcess#our-process", "Our process")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              From the first idea
+              {tx("services/landing-page-design/LandingPageProcess#from-the-first-idea", "From the first idea")}
               <span className="block text-muted">
-                to the final click.
+                {tx("services/landing-page-design/LandingPageProcess#to-the-final-click", "to the final click.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            We keep the process focused around one thing: creating a landing
-            experience where the message is clear and the next action feels
-            natural.
+            {tx("services/landing-page-design/LandingPageProcess#we-keep-the-process-focused-around-one-t", "We keep the process focused around one thing: creating a landing experience where the message is clear and the next action feels natural.")}
           </p>
         </div>
 
@@ -43,7 +42,7 @@ export default function LandingPageProcess() {
                 </span>
 
                 <span className="text-xs text-muted lg:hidden">
-                  Step {index + 1}
+                  {tx("services/landing-page-design/LandingPageProcess#step", "Step ")}{index + 1}
                 </span>
               </div>
 
@@ -72,11 +71,11 @@ export default function LandingPageProcess() {
         {/* Bottom statement */}
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-xs text-muted">
-            04 stages
+            {tx("services/landing-page-design/LandingPageProcess#04-stages", "04 stages")}
           </span>
 
           <span className="text-sm font-medium text-muted">
-            Focused by design.
+            {tx("services/landing-page-design/LandingPageProcess#focused-by-design", "Focused by design.")}
           </span>
         </div>
       </div>

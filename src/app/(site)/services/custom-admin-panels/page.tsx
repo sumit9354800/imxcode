@@ -6,6 +6,7 @@ import AdminPanelCapabilities from "@/components/services/custom-admin-panels/Ad
 import AdminPanelProcess from "@/components/services/custom-admin-panels/AdminPanelProcess";
 import AdminPanelWork from "@/components/services/custom-admin-panels/AdminPanelWork";
 import AdminPanelFinalCta from "@/components/services/custom-admin-panels/AdminPanelFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Custom Admin Panel & Dashboard Development",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/custom-admin-panels",
 });
 
-export default function CustomAdminPanelsPage() {
+export default async function CustomAdminPanelsPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-custom-admin-panels-banner" title="Admin Panels" />

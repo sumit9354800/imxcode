@@ -1,4 +1,6 @@
-export const aboutWhoWeAre = {
+import { editable } from "@/lib/content/store";
+
+export const aboutWhoWeAre = editable("about-who-we-are:aboutWhoWeAre", {
   eyebrow: "Who we are",
   title: "We bring different disciplines into one digital team.",
   description:
@@ -25,4 +27,4 @@ export const aboutWhoWeAre = {
         "We use graphics, video and motion to give digital experiences a stronger visual presence.",
     },
   ],
-};
+});

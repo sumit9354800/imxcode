@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import ConfirmDelete from "@/components/admin/ConfirmDelete";
-import { Checkbox, keepValues, SaveBar, Section, useFocusFirstError } from "@/components/admin/FormParts";
+import { Checkbox, CheckList, keepValues, SaveBar, Section, useFocusFirstError } from "@/components/admin/FormParts";
 import ImageField from "@/components/admin/ImageField";
 import { Field, Input, Select, Textarea } from "@/components/ui/Input";
 import { serviceName, workServices } from "@/data/work-services";
@@ -12,7 +12,7 @@ import type { ProjectDoc, WithId } from "@/lib/db/schema";
 
 type Project = WithId<ProjectDoc>;
 
-export default function ProjectForm({ project }: { project?: Project }) {
+export default function ProjectForm({ project, team = [] }: { project?: Project; team?: { id: string; name: string; role: string }[] }) {
   const [state, action, pending] = useActionState(saveProject.bind(null, project?.id ?? null), {});
   const form = useFocusFirstError(state);
   const errors = state.errors ?? {};
@@ -63,6 +63,15 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <Field label="Description" htmlFor="description" {...bad("description")} className="sm:col-span-2">
           <Textarea {...aria("description")} defaultValue={project?.description} />
         </Field>
+      </Section>
+
+      <Section title="Built by">
+        <CheckList
+          name="teamIds"
+          options={team.map((member) => ({ value: member.id, label: member.name, note: member.role }))}
+          initial={project?.teamIds ?? []}
+          empty="Add your team under Team first."
+        />
       </Section>
 
       <Section title="Case study">

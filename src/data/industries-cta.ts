@@ -1,4 +1,6 @@
-export const industriesCta = {
+import { editable } from "@/lib/content/store";
+
+export const industriesCta = editable("industries-cta:industriesCta", {
   eyebrow: "Build for what's next",
   title: "Your industry. Your challenge. Our digital expertise.",
   description:
@@ -11,4 +13,4 @@ export const industriesCta = {
     label: "Explore services",
     href: "/services",
   },
-};
+});

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { webApplicationWorkProjects } from "@/data/services/web-application-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebApplicationWork() {
   const projects = webApplicationWorkProjects.slice(0, 3);
@@ -16,12 +17,12 @@ export default function WebApplicationWork() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Selected Work
+                {tx("services/web-application-development/WebApplicationWork#selected-work", "Selected Work")}
               </span>
             </div>
 
             <h2 className="type-title mt-6 max-w-3xl">
-              Digital products built for real-world use.
+              {tx("services/web-application-development/WebApplicationWork#digital-products-built-for-real-world-us", "Digital products built for real-world use.")}
             </h2>
           </div>
 
@@ -29,7 +30,7 @@ export default function WebApplicationWork() {
             href="/work"
             className="group inline-flex shrink-0 items-center gap-3 self-start border-b border-line pb-2 text-xs font-medium text-muted transition-colors hover:border-muted hover:text-brand lg:self-end"
           >
-            View all work
+            {tx("services/web-application-development/WebApplicationWork#view-all-work", "View all work")}
 
             <ArrowUpRight
               size={16}
@@ -116,7 +117,7 @@ export default function WebApplicationWork() {
                       href="/work"
                       className="group/link inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-brand"
                     >
-                      Explore project
+                      {tx("services/web-application-development/WebApplicationWork#explore-project", "Explore project")}
 
                       <ArrowUpRight
                         size={15}
@@ -141,27 +142,25 @@ export default function WebApplicationWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/web-application-development/WebApplicationWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our web application work
+                  {tx("services/web-application-development/WebApplicationWork#our-web-application-work", "Our web application work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/web-application-development/WebApplicationWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of web applications,
-                  platforms and digital products. Check back soon to explore
-                  the work.
+                  {tx("services/web-application-development/WebApplicationWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of web applications, platforms and digital products. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand rounded-full"
                 >
-                  Explore our work
+                  {tx("services/web-application-development/WebApplicationWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -176,12 +175,11 @@ export default function WebApplicationWork() {
         {/* Bottom statement */}
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-xs leading-5 text-muted sm:text-sm">
-            Every project starts with a different problem. The technology,
-            design and workflow are shaped around it.
+            {tx("services/web-application-development/WebApplicationWork#every-project-starts-with-a-different-pr", "Every project starts with a different problem. The technology, design and workflow are shaped around it.")}
           </p>
 
           <span className="text-caption text-muted">
-            IMX / Selected Work
+            {tx("services/web-application-development/WebApplicationWork#imx-selected-work", "IMX / Selected Work")}
           </span>
         </div>
       </div>

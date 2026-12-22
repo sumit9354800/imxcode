@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type TeamCultureItem = {
   number: string;
   title: string;
@@ -5,7 +7,7 @@ export type TeamCultureItem = {
   statement: string;
 };
 
-export const teamCultureItems: TeamCultureItem[] = [
+export const teamCultureItems: TeamCultureItem[] = editable("team-culture:teamCultureItems", [
   {
     number: "01",
     title: "Curiosity",
@@ -34,4 +36,4 @@ export const teamCultureItems: TeamCultureItem[] = [
       "We believe good communication and simple thinking lead to better creative and technical decisions.",
     statement: "Keep it clear.",
   },
-];
+]);

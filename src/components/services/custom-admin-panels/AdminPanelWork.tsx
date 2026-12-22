@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { adminPanelWorkProjects } from "@/data/services/custom-admin-panels";
+import { tx } from "@/lib/content/store";
 
 export default function AdminPanelWork() {
   const projects = adminPanelWorkProjects.slice(0, 3);
@@ -16,22 +17,21 @@ export default function AdminPanelWork() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Selected Work
+                {tx("services/custom-admin-panels/AdminPanelWork#selected-work", "Selected Work")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              Explore selected digital products and systems built around real
-              business requirements.
+              {tx("services/custom-admin-panels/AdminPanelWork#explore-selected-digital-products-and-sy", "Explore selected digital products and systems built around real business requirements.")}
             </p>
           </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="type-title max-w-4xl">
-              Systems designed
+              {tx("services/custom-admin-panels/AdminPanelWork#systems-designed", "Systems designed")}
               <br />
               <span className="text-muted">
-                to make work easier.
+                {tx("services/custom-admin-panels/AdminPanelWork#to-make-work-easier", "to make work easier.")}
               </span>
             </h2>
 
@@ -39,7 +39,7 @@ export default function AdminPanelWork() {
               href="/work"
               className="group hidden shrink-0 items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink sm:flex"
             >
-              View all work
+              {tx("services/custom-admin-panels/AdminPanelWork#view-all-work", "View all work")}
               <ArrowUpRight
                 size={15}
                 strokeWidth={1.5}
@@ -145,27 +145,25 @@ export default function AdminPanelWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/custom-admin-panels/AdminPanelWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our admin panel work
+                  {tx("services/custom-admin-panels/AdminPanelWork#our-admin-panel-work", "Our admin panel work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/custom-admin-panels/AdminPanelWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of custom admin
-                  panels and business systems. Check back soon to explore the
-                  work.
+                  {tx("services/custom-admin-panels/AdminPanelWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of custom admin panels and business systems. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand rounded-full"
                 >
-                  Explore our work
+                  {tx("services/custom-admin-panels/AdminPanelWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -183,7 +181,7 @@ export default function AdminPanelWork() {
             href="/work"
             className="group inline-flex items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink"
           >
-            View all work
+            {tx("services/custom-admin-panels/AdminPanelWork#view-all-work-2", "View all work")}
 
             <ArrowUpRight
               size={15}
@@ -196,8 +194,7 @@ export default function AdminPanelWork() {
         {/* Closing statement */}
         <div className="mt-14 border-t border-line pt-6">
           <p className="max-w-3xl text-xl font-medium leading-8 text-ink sm:text-2xl">
-            Good internal software disappears into the workflow — making
-            complex operations feel simple.
+            {tx("services/custom-admin-panels/AdminPanelWork#good-internal-software-disappears-into-t", "Good internal software disappears into the workflow — making complex operations feel simple.")}
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { teamIntro } from "@/data/team-intro";
+import { tx } from "@/lib/content/store";
 
 export default function TeamIntroSection() {
   return (
@@ -46,7 +47,7 @@ export default function TeamIntroSection() {
 
               {/* Section number */}
               <span className="hidden shrink-0 pb-1 text-caption font-medium text-muted lg:block">
-                04 / Team
+                {tx("team/TeamIntroSection#04-team", "04 / Team")}
               </span>
             </div>
 
@@ -113,7 +114,7 @@ export default function TeamIntroSection() {
                   <span className="h-1 w-1 rounded-full bg-muted opacity-40 transition-opacity duration-300 group-hover:opacity-100" />
 
                   <span className="text-caption text-muted transition-colors duration-300 group-hover:text-ink">
-                    Discipline
+                    {tx("team/TeamIntroSection#discipline", "Discipline")}
                   </span>
                 </div>
               </div>
@@ -124,19 +125,19 @@ export default function TeamIntroSection() {
         {/* Compact footer */}
         <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-caption text-muted">
-            Different skills. One shared direction.
+            {tx("team/TeamIntroSection#different-skills-one-shared-direction", "Different skills. One shared direction.")}
           </p>
 
           <div className="flex items-center gap-4">
             <span className="text-caption text-muted">
               {String(teamIntro.disciplines.length).padStart(2, "0")}{" "}
-              disciplines
+              {tx("team/TeamIntroSection#disciplines", "disciplines")}
             </span>
 
             <span className="hidden h-px w-6 bg-line sm:block" />
 
             <span className="hidden text-caption text-muted sm:block">
-              IMX Digital Studio
+              {tx("team/TeamIntroSection#imx-digital-studio", "IMX Digital Studio")}
             </span>
           </div>
         </div>

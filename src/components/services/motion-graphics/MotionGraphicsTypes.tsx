@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motionGraphicsTypes } from "@/data/services/motion-graphics";
+import { tx } from "@/lib/content/store";
 
 export default function MotionGraphicsTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,20 +19,19 @@ export default function MotionGraphicsTypes() {
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              What we animate
+              {tx("services/motion-graphics/MotionGraphicsTypes#what-we-animate", "What we animate")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Motion with a
+              {tx("services/motion-graphics/MotionGraphicsTypes#motion-with-a", "Motion with a")}
               <span className="block text-muted">
-                purpose.
+                {tx("services/motion-graphics/MotionGraphicsTypes#purpose", "purpose.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            From animated identities to product demonstrations, we create
-            motion around what the audience needs to understand, feel or do.
+            {tx("services/motion-graphics/MotionGraphicsTypes#from-animated-identities-to-product-demo", "From animated identities to product demonstrations, we create motion around what the audience needs to understand, feel or do.")}
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function MotionGraphicsTypes() {
           <div className="relative flex min-h-[360px] flex-col justify-between bg-surface p-7 sm:p-10 lg:min-h-[470px] lg:p-14">
             <div>
               <span className="text-xs font-medium text-muted">
-                Format {activeType.number}
+                {tx("services/motion-graphics/MotionGraphicsTypes#format", "Format ")}{activeType.number}
               </span>
 
               <h3 className="type-headline mt-5 max-w-xl">
@@ -99,9 +99,9 @@ export default function MotionGraphicsTypes() {
             {/* Motion visual */}
             <div className="mt-12">
               <div className="mb-3 flex items-center justify-between text-caption text-muted">
-                <span>Static</span>
-                <span>Movement</span>
-                <span>Impact</span>
+                <span>{tx("services/motion-graphics/MotionGraphicsTypes#static", "Static")}</span>
+                <span>{tx("services/motion-graphics/MotionGraphicsTypes#movement", "Movement")}</span>
+                <span>{tx("services/motion-graphics/MotionGraphicsTypes#impact", "Impact")}</span>
               </div>
 
               <div className="relative h-16 overflow-hidden rounded-field border border-line bg-bg">
@@ -117,11 +117,11 @@ export default function MotionGraphicsTypes() {
 
             <div className="mt-7 flex items-center justify-between">
               <span className="text-xs text-muted">
-                Purposeful movement
+                {tx("services/motion-graphics/MotionGraphicsTypes#purposeful-movement", "Purposeful movement")}
               </span>
 
               <span className="text-xs font-medium text-muted">
-                IMX Motion
+                {tx("services/motion-graphics/MotionGraphicsTypes#imx-motion", "IMX Motion")}
               </span>
             </div>
           </div>

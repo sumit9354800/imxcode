@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function ServicesFinalCta() {
   return (
@@ -20,23 +21,21 @@ export default function ServicesFinalCta() {
           <span className="h-px w-8 bg-line" />
 
           <span className="text-caption font-semibold">
-            Start a Project
+            {tx("services/ServicesFinalCta#start-a-project", "Start a Project")}
           </span>
         </div>
 
         {/* Content */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-20">
           <h2 className="type-title max-w-4xl">
-            Have a project in mind?
+            {tx("services/ServicesFinalCta#have-a-project-in-mind", "Have a project in mind?")}
             <br />
-            Let&apos;s build it.
+            {tx("services/ServicesFinalCta#let-s-build-it", "Let's build it.")}
           </h2>
 
           <div>
             <p className="max-w-md text-sm leading-6 text-ink sm:text-base sm:leading-7">
-              Tell us what you&apos;re building, what you&apos;re trying to
-              achieve and where you need help. We&apos;ll figure out the right
-              approach together.
+              {tx("services/ServicesFinalCta#tell-us-what-you-re-building-what-you-re", "Tell us what you're building, what you're trying to achieve and where you need help. We'll figure out the right approach together.")}
             </p>
 
             <div className="mt-7">
@@ -44,7 +43,7 @@ export default function ServicesFinalCta() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 bg-ink px-5 py-3.5 text-sm font-medium text-bg transition-transform duration-300 hover:-translate-y-1 rounded-full"
               >
-                Start a conversation
+                {tx("services/ServicesFinalCta#start-a-conversation", "Start a conversation")}
 
                 <ArrowUpRight
                   size={17}
@@ -59,11 +58,11 @@ export default function ServicesFinalCta() {
         {/* Bottom Meta */}
         <div className="mt-16 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption font-medium text-muted">
-            Technology · Design · Creative
+            {tx("services/ServicesFinalCta#technology-design-creative", "Technology · Design · Creative")}
           </span>
 
           <span className="text-caption font-medium text-muted">
-            IMX / Services
+            {tx("services/ServicesFinalCta#imx-services", "IMX / Services")}
           </span>
         </div>
       </div>

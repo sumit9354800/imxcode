@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Asterisk, MoveUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { tx } from "@/lib/content/store";
 
 export default function BrandingHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -398,7 +399,7 @@ export default function BrandingHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <span className="text-caption font-medium text-muted sm:text-xs">
-              IMX / Branding Studio
+              {tx("services/branding/BrandingHero#imx-branding-studio", "IMX / Branding Studio")}
             </span>
           </div>
 
@@ -408,7 +409,7 @@ export default function BrandingHero() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-muted" />
             </span>
             <span className="text-caption text-muted">
-              Strategy · Identity · Design
+              {tx("services/branding/BrandingHero#strategy-identity-design", "Strategy · Identity · Design")}
             </span>
           </div>
         </div>
@@ -420,26 +421,24 @@ export default function BrandingHero() {
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3.5 py-2">
               <Asterisk size={14} className="text-ink" />
               <span className="text-caption font-medium text-muted">
-                Brands with a point of view
+                {tx("services/branding/BrandingHero#brands-with-a-point-of-view", "Brands with a point of view")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              Make your
+              {tx("services/branding/BrandingHero#make-your", "Make your")}
               <br />
-              brand{" "}
+              {tx("services/branding/BrandingHero#brand", "brand")}{" "}
               <span className="relative inline-block text-muted">
-                impossible
+                {tx("services/branding/BrandingHero#impossible", "impossible")}
                 <span className="absolute -bottom-1 left-1 h-[3px] w-[42%] bg-ink sm:bottom-0" />
               </span>
               <br />
-              to ignore<span className="text-muted">.</span>
+              {tx("services/branding/BrandingHero#to-ignore", "to ignore")}<span className="text-muted">.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8 lg:text-lg">
-              We turn your vision into a distinctive brand identity — from
-              strategy and visual language to the details people recognize,
-              remember and trust.
+              {tx("services/branding/BrandingHero#we-turn-your-vision-into-a-distinctive-b", "We turn your vision into a distinctive brand identity — from strategy and visual language to the details people recognize, remember and trust.")}
             </p>
 
             {/* Actions */}
@@ -448,7 +447,7 @@ export default function BrandingHero() {
                 href="#branding-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3 text-sm font-medium text-on-brand transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-on-brand"
               >
-                Explore our branding
+                {tx("services/branding/BrandingHero#explore-our-branding", "Explore our branding")}
                 <ArrowDown
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-y-1"
@@ -459,7 +458,7 @@ export default function BrandingHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg hover:text-on-brand"
               >
-                Start a project
+                {tx("services/branding/BrandingHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -506,12 +505,12 @@ export default function BrandingHero() {
               <div className="absolute left-4 top-4 z-10 flex items-center gap-2 sm:left-6 sm:top-6">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 <span className="text-caption text-muted">
-                  Identity system / 001
+                  {tx("services/branding/BrandingHero#identity-system-001", "Identity system / 001")}
                 </span>
               </div>
 
               <div className="absolute right-4 top-4 z-10 text-caption text-muted sm:right-6 sm:top-6">
-                IMX—BS
+                {tx("services/branding/BrandingHero#imx-bs", "IMX—BS")}
               </div>
 
               {/* Floating brand card */}
@@ -522,10 +521,10 @@ export default function BrandingHero() {
                   </div>
                   <div>
                     <p className="text-caption font-medium text-ink sm:text-xs">
-                      Visual identity
+                      {tx("services/branding/BrandingHero#visual-identity", "Visual identity")}
                     </p>
                     <p className="mt-1 text-caption text-muted">
-                      Distinct by design
+                      {tx("services/branding/BrandingHero#distinct-by-design", "Distinct by design")}
                     </p>
                   </div>
                 </div>
@@ -534,7 +533,7 @@ export default function BrandingHero() {
               {/* Floating palette card */}
               <div className="absolute right-[5%] top-[42%] z-10 animate-[brandFloat_7s_ease-in-out_infinite] rounded-field border border-line bg-surface p-3 backdrop-blur-md [animation-delay:-2s] sm:right-[6%] sm:p-4 motion-reduce:animate-none">
                 <p className="mb-2.5 text-caption text-muted">
-                  Brand palette
+                  {tx("services/branding/BrandingHero#brand-palette", "Brand palette")}
                 </p>
                 <div className="flex gap-1.5">
                   <span className="h-5 w-5 rounded-full border border-on-brand/30 bg-brand" />
@@ -548,16 +547,16 @@ export default function BrandingHero() {
               <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between border-t border-line pt-4 sm:bottom-6 sm:left-6 sm:right-6 sm:pt-5">
                 <div>
                   <p className="text-caption text-muted">
-                    Brand direction
+                    {tx("services/branding/BrandingHero#brand-direction", "Brand direction")}
                   </p>
                   <p className="mt-1 text-sm font-medium sm:text-base">
-                    Built to be remembered.
+                    {tx("services/branding/BrandingHero#built-to-be-remembered", "Built to be remembered.")}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2 text-muted">
                   <span className="hidden text-caption sm:block">
-                    Explore identity
+                    {tx("services/branding/BrandingHero#explore-identity", "Explore identity")}
                   </span>
                   <MoveUpRight size={17} />
                 </div>
@@ -575,12 +574,12 @@ export default function BrandingHero() {
             {/* Below visual metadata */}
             <div className="mt-4 flex items-center justify-between gap-4 px-1">
               <p className="text-caption text-muted">
-                Strategy meets expression
+                {tx("services/branding/BrandingHero#strategy-meets-expression", "Strategy meets expression")}
               </p>
               <div className="flex items-center gap-2">
                 <span className="h-px w-6 bg-line" />
                 <span className="text-caption text-muted">
-                  Designed with intent
+                  {tx("services/branding/BrandingHero#designed-with-intent", "Designed with intent")}
                 </span>
               </div>
             </div>
@@ -590,13 +589,13 @@ export default function BrandingHero() {
         {/* Bottom strip */}
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
           <p className="text-caption text-muted">
-            Brand strategy / Visual identity / Brand systems
+            {tx("services/branding/BrandingHero#brand-strategy-visual-identity-brand-sys", "Brand strategy / Visual identity / Brand systems")}
           </p>
           <Link
             href="/contact"
             className="group inline-flex w-fit items-center gap-2 text-xs text-muted transition hover:text-brand"
           >
-            Have a brand in mind?
+            {tx("services/branding/BrandingHero#have-a-brand-in-mind", "Have a brand in mind?")}
             <ArrowUpRight
               size={14}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

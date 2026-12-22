@@ -6,6 +6,7 @@ import GraphicDesignCapabilities from "@/components/services/graphic-design/Grap
 import GraphicDesignProcess from "@/components/services/graphic-design/GraphicDesignProcess";
 import GraphicDesignWork from "@/components/services/graphic-design/GraphicDesignWork";
 import GraphicDesignFinalCta from "@/components/services/graphic-design/GraphicDesignFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Graphic Design Services",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/graphic-design",
 });
 
-export default function GraphicDesignPage() {
+export default async function GraphicDesignPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-graphic-design-banner" title="Graphic Design" />

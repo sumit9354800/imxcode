@@ -6,6 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { editable } from "@/lib/content/store";
+
 export type HomeServiceGroup = {
   number: string;
   title: string;
@@ -15,7 +17,7 @@ export type HomeServiceGroup = {
   icon: LucideIcon;
 };
 
-export const homeServiceGroups: HomeServiceGroup[] = [
+export const homeServiceGroups: HomeServiceGroup[] = editable("home-services:homeServiceGroups", [
   {
     number: "01",
     title: "Technology",
@@ -68,4 +70,4 @@ export const homeServiceGroups: HomeServiceGroup[] = [
     href: "/services/website-maintenance",
     icon: Wrench,
   },
-];
+]);

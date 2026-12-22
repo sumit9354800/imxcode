@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { videoEditingTypes } from "@/data/services/video-editing";
+import { tx } from "@/lib/content/store";
 
 export default function VideoEditingTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,20 +19,19 @@ export default function VideoEditingTypes() {
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              What we edit
+              {tx("services/video-editing/VideoEditingTypes#what-we-edit", "What we edit")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Every format has a
+              {tx("services/video-editing/VideoEditingTypes#every-format-has-a", "Every format has a")}
               <span className="block text-muted">
-                different story to tell.
+                {tx("services/video-editing/VideoEditingTypes#different-story-to-tell", "different story to tell.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            From short-form social content to long-form brand films, we shape
-            the edit around the audience, message and platform.
+            {tx("services/video-editing/VideoEditingTypes#from-short-form-social-content-to-long-f", "From short-form social content to long-form brand films, we shape the edit around the audience, message and platform.")}
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function VideoEditingTypes() {
           <div className="relative flex min-h-[360px] flex-col justify-between bg-surface p-7 sm:p-10 lg:min-h-[470px] lg:p-14">
             <div>
               <span className="text-xs font-medium text-muted">
-                Format {activeType.number}
+                {tx("services/video-editing/VideoEditingTypes#format", "Format ")}{activeType.number}
               </span>
 
               <h3 className="type-headline mt-5 max-w-xl">
@@ -99,9 +99,9 @@ export default function VideoEditingTypes() {
             {/* Visual timeline */}
             <div className="mt-12">
               <div className="mb-3 flex items-center justify-between text-caption text-muted">
-                <span>Opening</span>
-                <span>Story</span>
-                <span>Final frame</span>
+                <span>{tx("services/video-editing/VideoEditingTypes#opening", "Opening")}</span>
+                <span>{tx("services/video-editing/VideoEditingTypes#story", "Story")}</span>
+                <span>{tx("services/video-editing/VideoEditingTypes#final-frame", "Final frame")}</span>
               </div>
 
               <div className="relative h-12 overflow-hidden rounded-field border border-line bg-bg">
@@ -118,11 +118,11 @@ export default function VideoEditingTypes() {
 
             <div className="mt-7 flex items-center justify-between">
               <span className="text-xs text-muted">
-                Story first
+                {tx("services/video-editing/VideoEditingTypes#story-first", "Story first")}
               </span>
 
               <span className="text-xs font-medium text-muted">
-                IMX Editing
+                {tx("services/video-editing/VideoEditingTypes#imx-editing", "IMX Editing")}
               </span>
             </div>
           </div>

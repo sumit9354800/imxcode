@@ -2,6 +2,7 @@ import PhotoSection from "@/components/images/PhotoSection";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { workCta } from "@/data/work-cta";
+import { tx } from "@/lib/content/store";
 
 export default function WorkFinalCta() {
   return (
@@ -61,7 +62,7 @@ export default function WorkFinalCta() {
           </div>
 
           <span className="text-caption text-muted">
-            IMX / 010
+            {tx("work/WorkFinalCta#imx-010", "IMX / 010")}
           </span>
         </div>
 
@@ -78,7 +79,7 @@ export default function WorkFinalCta() {
                 <span className="h-px w-12 bg-line" />
 
                 <span className="text-caption text-muted">
-                  Start something meaningful
+                  {tx("work/WorkFinalCta#start-something-meaningful", "Start something meaningful")}
                 </span>
               </div>
 
@@ -145,11 +146,11 @@ export default function WorkFinalCta() {
 
               <div className="mt-12 border-l border-line pl-5">
                 <p className="text-caption text-muted">
-                  What comes next
+                  {tx("work/WorkFinalCta#what-comes-next", "What comes next")}
                 </p>
 
                 <p className="mt-2 text-xs leading-6 text-muted">
-                  Strategy → Design → Technology → Launch
+                  {tx("work/WorkFinalCta#strategy-design-technology-launch", "Strategy → Design → Technology → Launch")}
                 </p>
               </div>
             </div>
@@ -186,7 +187,7 @@ export default function WorkFinalCta() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption text-muted">
-                IMX Digital Studio
+                {tx("work/WorkFinalCta#imx-digital-studio", "IMX Digital Studio")}
               </span>
             </div>
           </div>
@@ -202,7 +203,7 @@ export default function WorkFinalCta() {
         className="absolute bottom-24 right-5 hidden flex-col items-center gap-3 lg:flex xl:right-8"
       >
         <span className="text-caption text-muted [writing-mode:vertical-rl]">
-          Digital experiences
+          {tx("work/WorkFinalCta#digital-experiences", "Digital experiences")}
         </span>
 
         <span className="h-16 w-px bg-gradient-to-b from-line to-transparent" />

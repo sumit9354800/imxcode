@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { websiteTypes } from "@/data/services/website-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteDevelopmentTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -64,19 +65,19 @@ export default function WebsiteDevelopmentTypes() {
               </span>
 
               <span className="text-caption font-semibold text-muted">
-                What We Build
+                {tx("services/website-development/WebsiteDevelopmentTypes#what-we-build", "What We Build")}
               </span>
             </div>
 
             <div className="mt-5 hidden items-center gap-3 lg:flex">
               <span className="text-caption text-muted">
-                Website Systems
+                {tx("services/website-development/WebsiteDevelopmentTypes#website-systems", "Website Systems")}
               </span>
 
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption text-muted">
-                {String(websiteTypes.length).padStart(2, "0")} Types
+                {String(websiteTypes.length).padStart(2, "0")}{tx("services/website-development/WebsiteDevelopmentTypes#types", " Types")}
               </span>
             </div>
           </div>
@@ -85,16 +86,15 @@ export default function WebsiteDevelopmentTypes() {
 
           <div>
             <h2 className="type-title max-w-[920px]">
-              A website built
+              {tx("services/website-development/WebsiteDevelopmentTypes#a-website-built", "A website built")}
               <br />
-              around your
+              {tx("services/website-development/WebsiteDevelopmentTypes#around-your", "around your")}
               <br />
-              <span className="text-muted">business.</span>
+              <span className="text-muted">{tx("services/website-development/WebsiteDevelopmentTypes#business", "business.")}</span>
             </h2>
 
            <p className="mt-5 max-w-[680px] text-sm leading-6 text-muted sm:text-base sm:leading-7">
-  From business websites to custom digital experiences, we build
-  around your audience, goals and content.
+  {tx("services/website-development/WebsiteDevelopmentTypes#from-business-websites-to-custom-digital", "From business websites to custom digital experiences, we build around your audience, goals and content.")}
 </p>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function WebsiteDevelopmentTypes() {
                             onClick={(event) => event.stopPropagation()}
                             className="group inline-flex w-fit items-center gap-2 border-b border-line pb-1 text-caption font-semibold text-ink transition-colors duration-300 hover:border-muted hover:text-brand"
                           >
-                            Discuss this type
+                            {tx("services/website-development/WebsiteDevelopmentTypes#discuss-this-type", "Discuss this type")}
 
                             <ArrowUpRight
                               size={13}
@@ -280,7 +280,7 @@ export default function WebsiteDevelopmentTypes() {
             />
 
             <span className="text-caption text-muted">
-              {activeService.title} selected
+              {activeService.title}{tx("services/website-development/WebsiteDevelopmentTypes#selected", " selected")}
             </span>
           </div>
 

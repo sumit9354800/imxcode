@@ -1,4 +1,5 @@
 import { workProcessSteps } from "@/data/work-process";
+import { tx } from "@/lib/content/store";
 
 export default function WorkProcessSection() {
   return (
@@ -51,7 +52,7 @@ export default function WorkProcessSection() {
             <span className="mt-2 h-px w-8 shrink-0 bg-line" />
 
             <p className="text-caption font-medium text-muted">
-              How we build
+              {tx("work/WorkProcessSection#how-we-build", "How we build")}
             </p>
           </div>
 
@@ -59,13 +60,12 @@ export default function WorkProcessSection() {
 
           <div>
             <h2 className="type-title max-w-5xl">
-              From idea
-              <span className="block text-muted">to impact.</span>
+              {tx("work/WorkProcessSection#from-idea", "From idea")}
+              <span className="block text-muted">{tx("work/WorkProcessSection#to-impact", "to impact.")}</span>
             </h2>
 
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              Every project follows a connected process that brings strategy,
-              design, technology and execution together.
+              {tx("work/WorkProcessSection#every-project-follows-a-connected-proces", "Every project follows a connected process that brings strategy, design, technology and execution together.")}
             </p>
           </div>
         </div>
@@ -131,15 +131,14 @@ export default function WorkProcessSection() {
 
         <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-xs leading-6 text-muted sm:text-sm">
-            Clear thinking. Thoughtful design. Solid technology. Every stage
-            works together.
+            {tx("work/WorkProcessSection#clear-thinking-thoughtful-design-solid-t", "Clear thinking. Thoughtful design. Solid technology. Every stage works together.")}
           </p>
 
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption font-medium text-muted">
-              Strategy · Design · Technology
+              {tx("work/WorkProcessSection#strategy-design-technology", "Strategy · Design · Technology")}
             </span>
           </div>
         </div>

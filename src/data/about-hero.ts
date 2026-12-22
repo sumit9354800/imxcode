@@ -1,4 +1,6 @@
-export const aboutHero = {
+import { editable } from "@/lib/content/store";
+
+export const aboutHero = editable("about-hero:aboutHero", {
   eyebrow: "About IMX",
   title: "A digital team built around ideas.",
   description:
@@ -11,4 +13,4 @@ export const aboutHero = {
     label: "Meet the team",
     href: "/team",
   },
-};
+});

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { brandingCapabilities } from "@/data/services/branding";
+import { tx } from "@/lib/content/store";
 
 export default function BrandingCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -15,21 +16,19 @@ export default function BrandingCapabilities() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Brand system
+              {tx("services/branding/BrandingCapabilities#brand-system", "Brand system")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              More than a logo.
+              {tx("services/branding/BrandingCapabilities#more-than-a-logo", "More than a logo.")}
               <span className="block text-muted">
-                A complete identity.
+                {tx("services/branding/BrandingCapabilities#a-complete-identity", "A complete identity.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            A strong brand needs more than one visual asset. We build the
-            strategic and visual pieces that make an identity recognizable,
-            useful and consistent.
+            {tx("services/branding/BrandingCapabilities#a-strong-brand-needs-more-than-one-visua", "A strong brand needs more than one visual asset. We build the strategic and visual pieces that make an identity recognizable, useful and consistent.")}
           </p>
         </div>
 
@@ -78,7 +77,7 @@ export default function BrandingCapabilities() {
             <div>
               <div className="flex items-center gap-3 text-xs text-muted">
                 <span className="h-px w-7 bg-line" />
-                Capability {activeCapability.number}
+                {tx("services/branding/BrandingCapabilities#capability", "Capability ")}{activeCapability.number}
               </div>
 
               <h3 className="type-headline mt-5">
@@ -92,7 +91,7 @@ export default function BrandingCapabilities() {
 
             <div className="lg:border-l lg:border-line lg:pl-12">
               <p className="text-xs font-medium text-muted">
-                Included
+                {tx("services/branding/BrandingCapabilities#included", "Included")}
               </p>
 
               <div className="mt-5">
@@ -118,12 +117,11 @@ export default function BrandingCapabilities() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Every element should reinforce the same idea, from the first
-            impression to the smallest brand detail.
+            {tx("services/branding/BrandingCapabilities#every-element-should-reinforce-the-same", "Every element should reinforce the same idea, from the first impression to the smallest brand detail.")}
           </p>
 
           <span className="text-xs text-muted">
-            Strategy × Identity × Consistency
+            {tx("services/branding/BrandingCapabilities#strategy-identity-consistency", "Strategy × Identity × Consistency")}
           </span>
         </div>
       </div>

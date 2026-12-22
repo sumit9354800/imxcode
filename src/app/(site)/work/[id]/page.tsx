@@ -10,9 +10,13 @@ import SmartImage from "@/components/images/SmartImage";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { getProjects } from "@/lib/db/queries";
+import { teamMembers } from "@/data/team";
 import { projectSeo, siteDomain } from "@/lib/project-seo";
 import { absoluteUrl, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { PROJECT_GALLERY_SLOTS, projectGallerySlots } from "@/lib/images";
+import { tx } from "@/lib/content/store";
+import { ensureContent } from "@/lib/content/server";
+
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -38,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
+  await ensureContent();
   const { projects, project } = await findProject(params);
   if (!project) notFound();
 
@@ -65,6 +70,7 @@ export default async function ProjectPage({ params }: Props) {
     ["Role", project.role],
     ["Year", project.year],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
+  const builtBy = (project.teamIds ?? []).map((id) => teamMembers.find((member) => member.id === id)).filter((member) => member !== undefined);
 
   return (
     <main className="bg-bg pb-24 text-ink lg:pb-0">
@@ -98,7 +104,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-4 sm:px-8 lg:px-12 lg:pt-12">
         <nav aria-label="Breadcrumb" className="text-xs text-muted">
           <Link href="/work" className="inline-flex min-h-9 items-center font-medium text-brand">
-            Work
+            {tx("pages/work/[id]/page#work", "Work")}
           </Link>
           <span aria-hidden="true"> / </span>
           {project.category || project.service}
@@ -116,16 +122,15 @@ export default async function ProjectPage({ params }: Props) {
           <div className="space-y-10">
             {isClient && (
               <section>
-                <h2 className="type-headline">About the {project.client} website</h2>
+                <h2 className="type-headline">{tx("pages/work/[id]/page#about-the", "About the ")}{project.client}{tx("pages/work/[id]/page#website", " website")}</h2>
                 <p className="mt-2 text-base text-muted">
-                  {SITE_NAME} built this website for {project.client}
+                  {SITE_NAME}{tx("pages/work/[id]/page#built-this-website-for", " built this website for ")}{project.client}
                   {project.year && ` in ${project.year}`}
-                  {project.technologies.length > 0 && `, using ${new Intl.ListFormat("en-IN").format(project.technologies.slice(0, 4))}`}. This page
-                  is our case study of the work.
+                  {project.technologies.length > 0 && `, using ${new Intl.ListFormat("en-IN").format(project.technologies.slice(0, 4))}`}{tx("pages/work/[id]/page#this-page-is-our-case-study-of-the-work", ". This page is our case study of the work.")}
                   {domain && (
                     <>
                       {" "}
-                      For {project.client}&apos;s own services and contact details, visit the official website,{" "}
+                      {tx("pages/work/[id]/page#for", "For ")}{project.client}{tx("pages/work/[id]/page#s-own-services-and-contact-details-visit", "'s own services and contact details, visit the official website,")}{" "}
                       <a href={project.liveUrl} target="_blank" rel="noopener" className="font-semibold text-brand">
                         {domain}
                       </a>
@@ -137,19 +142,19 @@ export default async function ProjectPage({ params }: Props) {
             )}
             {project.challenges && (
               <section>
-                <h2 className="type-headline">Challenge</h2>
+                <h2 className="type-headline">{tx("pages/work/[id]/page#challenge", "Challenge")}</h2>
                 <p className="mt-2 text-base text-muted">{project.challenges}</p>
               </section>
             )}
             {project.solution && (
               <section>
-                <h2 className="type-headline">Solution</h2>
+                <h2 className="type-headline">{tx("pages/work/[id]/page#solution", "Solution")}</h2>
                 <p className="mt-2 text-base text-muted">{project.solution}</p>
               </section>
             )}
             {project.features.length > 0 && (
               <section>
-                <h2 className="type-headline">Features</h2>
+                <h2 className="type-headline">{tx("pages/work/[id]/page#features", "Features")}</h2>
                 <ul className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                   {project.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5 text-sm text-ink">
@@ -170,6 +175,21 @@ export default async function ProjectPage({ params }: Props) {
                   <dd className="text-right font-medium">{value}</dd>
                 </div>
               ))}
+              {builtBy.length > 0 && (
+                <div className="flex justify-between gap-6 py-3 text-sm">
+                  <dt className="text-muted">{tx("pages/work/[id]/page#built-by", "Built by")}</dt>
+                  <dd className="text-right font-medium">
+                    {builtBy.map((member, index) => (
+                      <span key={member.id}>
+                        {index > 0 && ", "}
+                        <Link href={`/team/${member.id}`} className="underline-offset-4 hover:text-brand hover:underline">
+                          {member.name}
+                        </Link>
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
             {project.technologies.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
@@ -181,16 +201,16 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             )}
             <div className="mt-5 hidden flex-col gap-2 lg:flex">
-              <ButtonLink href="/contact">Start a project</ButtonLink>
+              <ButtonLink href="/contact">{tx("pages/work/[id]/page#start-a-project", "Start a project")}</ButtonLink>
               {project.liveUrl && (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "secondary" })}>
-                  Live website <ExternalLink size={15} aria-hidden="true" />
+                  {tx("pages/work/[id]/page#live-website", "Live website ")}<ExternalLink size={15} aria-hidden="true" />
                 </a>
               )}
             </div>
             {project.githubUrl && project.githubUrl !== "#" && (
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand">
-                <Github size={16} aria-hidden="true" /> View on GitHub
+                <Github size={16} aria-hidden="true" />{tx("pages/work/[id]/page#view-on-github", " View on GitHub")}
               </a>
             )}
           </aside>
@@ -198,7 +218,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {related.length > 0 && (
           <section className="mt-16">
-            <h2 className="type-title">More projects</h2>
+            <h2 className="type-title">{tx("pages/work/[id]/page#more-projects", "More projects")}</h2>
             <ul className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:px-0">
               {related.map((item) => (
                 <li key={item.id} className="w-[74vw] max-w-[320px] shrink-0 snap-start lg:w-auto lg:max-w-none">
@@ -218,11 +238,11 @@ export default async function ProjectPage({ params }: Props) {
       <div className="chrome fixed inset-x-0 bottom-[var(--tabbar-space)] z-[60] mx-auto flex w-[92%] max-w-[440px] gap-2 rounded-full border border-line bg-bg/90 p-1.5 shadow-soft backdrop-blur-xl lg:hidden">
         {project.liveUrl && (
           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "ghost" }, "flex-1 px-3")}>
-            Live website
+            {tx("pages/work/[id]/page#live-website-2", "Live website")}
           </a>
         )}
         <ButtonLink href="/contact" className="flex-1 px-3">
-          Start a project
+          {tx("pages/work/[id]/page#start-a-project-2", "Start a project")}
         </ButtonLink>
       </div>
     </main>

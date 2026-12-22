@@ -20,6 +20,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 const metrics = [
   {
@@ -116,13 +117,13 @@ export default function WebApplicationHero() {
             <span className="h-px w-9 bg-line" />
 
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              Custom Web Applications
+              {tx("services/web-application-development/WebApplicationHero#custom-web-applications", "Custom Web Applications")}
             </span>
           </div>
 
           <div className="hidden items-center gap-2 text-caption text-muted sm:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-            Engineered for your workflow
+            {tx("services/web-application-development/WebApplicationHero#engineered-for-your-workflow", "Engineered for your workflow")}
           </div>
         </div>
 
@@ -134,22 +135,20 @@ export default function WebApplicationHero() {
               <Command size={13} className="text-ink" />
 
               <span className="text-caption text-muted">
-                Your business. Your platform.
+                {tx("services/web-application-development/WebApplicationHero#your-business-your-platform", "Your business. Your platform.")}
               </span>
             </div>
 
             <h1 className="type-large-title">
-              Software built
-              <span className="block">around your</span>
+              {tx("services/web-application-development/WebApplicationHero#software-built", "Software built")}
+              <span className="block">{tx("services/web-application-development/WebApplicationHero#around-your", "around your")}</span>
               <span className="mt-2 block text-muted">
-                business.
+                {tx("services/web-application-development/WebApplicationHero#business", "business.")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-              We build custom web applications that turn complex processes,
-              data and workflows into intuitive digital experiences your team
-              and customers can actually use.
+              {tx("services/web-application-development/WebApplicationHero#we-build-custom-web-applications-that-tu", "We build custom web applications that turn complex processes, data and workflows into intuitive digital experiences your team and customers can actually use.")}
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -157,7 +156,7 @@ export default function WebApplicationHero() {
                 href="#application-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
               >
-                Explore applications
+                {tx("services/web-application-development/WebApplicationHero#explore-applications", "Explore applications")}
 
                 <ArrowDown
                   size={16}
@@ -169,7 +168,7 @@ export default function WebApplicationHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
               >
-                Discuss your project
+                {tx("services/web-application-development/WebApplicationHero#discuss-your-project", "Discuss your project")}
 
                 <ArrowUpRight
                   size={16}
@@ -237,12 +236,12 @@ export default function WebApplicationHero() {
 
               <div>
                 <p className="text-caption font-medium text-ink">
-                  Workflow engine
+                  {tx("services/web-application-development/WebApplicationHero#workflow-engine", "Workflow engine")}
                 </p>
 
                 <p className="mt-1 flex items-center gap-1.5 text-caption text-muted">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-                  All systems operational
+                  {tx("services/web-application-development/WebApplicationHero#all-systems-operational", "All systems operational")}
                 </p>
               </div>
             </div>
@@ -264,13 +263,13 @@ export default function WebApplicationHero() {
                   />
 
                   <span className="truncate text-caption text-muted">
-                    app.yourbusiness.com
+                    {tx("services/web-application-development/WebApplicationHero#app-yourbusiness-com", "app.yourbusiness.com")}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <span className="hidden text-caption text-muted sm:block">
-                    Live preview
+                    {tx("services/web-application-development/WebApplicationHero#live-preview", "Live preview")}
                   </span>
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 </div>
@@ -285,10 +284,10 @@ export default function WebApplicationHero() {
 
                   <div className="min-w-0">
                     <p className="truncate text-caption font-semibold text-ink sm:text-xs">
-                      Workspace overview
+                      {tx("services/web-application-development/WebApplicationHero#workspace-overview", "Workspace overview")}
                     </p>
                     <p className="mt-1 text-caption text-muted">
-                      Monday, 09:41 AM
+                      {tx("services/web-application-development/WebApplicationHero#monday-09-41-am", "Monday, 09:41 AM")}
                     </p>
                   </div>
                 </div>
@@ -303,7 +302,7 @@ export default function WebApplicationHero() {
                   </button>
 
                   <div className="flex h-8 w-8 items-center justify-center border border-line bg-surface text-caption font-semibold text-ink rounded-field">
-                    IM
+                    {tx("services/web-application-development/WebApplicationHero#im", "IM")}
                   </div>
                 </div>
               </div>
@@ -314,7 +313,7 @@ export default function WebApplicationHero() {
                 <aside className="border-r border-line bg-surface p-2 sm:p-3">
                   <div className="mb-4 hidden items-center justify-between px-2 sm:flex">
                     <span className="text-caption text-muted">
-                      Workspace
+                      {tx("services/web-application-development/WebApplicationHero#workspace", "Workspace")}
                     </span>
 
                     <Settings2 size={11} className="text-muted" />
@@ -350,13 +349,13 @@ export default function WebApplicationHero() {
 
                   <div className="mt-6 hidden border-t border-line pt-4 sm:block">
                     <p className="px-2 text-caption text-muted">
-                      System status
+                      {tx("services/web-application-development/WebApplicationHero#system-status", "System status")}
                     </p>
 
                     <div className="mt-3 flex items-center gap-2 px-2">
                       <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                       <span className="text-caption text-muted">
-                        Connected
+                        {tx("services/web-application-development/WebApplicationHero#connected", "Connected")}
                       </span>
                     </div>
                   </div>
@@ -367,16 +366,16 @@ export default function WebApplicationHero() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-sm font-semibold text-ink sm:text-base">
-                        Business analytics
+                        {tx("services/web-application-development/WebApplicationHero#business-analytics", "Business analytics")}
                       </p>
 
                       <p className="mt-1 text-caption leading-4 text-muted">
-                        Monitor your business performance in one place.
+                        {tx("services/web-application-development/WebApplicationHero#monitor-your-business-performance-in-one", "Monitor your business performance in one place.")}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-1.5 border border-line px-2 py-1.5 text-caption text-muted rounded-full">
-                      Last 30 days
+                      {tx("services/web-application-development/WebApplicationHero#last-30-days", "Last 30 days")}
                       <ChevronRight size={10} />
                     </div>
                   </div>
@@ -420,14 +419,14 @@ export default function WebApplicationHero() {
                         </p>
 
                         <p className="mt-1 text-caption text-muted">
-                          Performance overview
+                          {tx("services/web-application-development/WebApplicationHero#performance-overview", "Performance overview")}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                         <span className="text-caption text-muted">
-                          Current period
+                          {tx("services/web-application-development/WebApplicationHero#current-period", "Current period")}
                         </span>
                       </div>
                     </div>
@@ -466,11 +465,11 @@ export default function WebApplicationHero() {
                     </div>
 
                     <div className="mt-2 flex justify-between text-caption text-muted">
-                      <span>01 JUN</span>
-                      <span>08 JUN</span>
-                      <span>15 JUN</span>
-                      <span>22 JUN</span>
-                      <span>30 JUN</span>
+                      <span>{tx("services/web-application-development/WebApplicationHero#01-jun", "01 JUN")}</span>
+                      <span>{tx("services/web-application-development/WebApplicationHero#08-jun", "08 JUN")}</span>
+                      <span>{tx("services/web-application-development/WebApplicationHero#15-jun", "15 JUN")}</span>
+                      <span>{tx("services/web-application-development/WebApplicationHero#22-jun", "22 JUN")}</span>
+                      <span>{tx("services/web-application-development/WebApplicationHero#30-jun", "30 JUN")}</span>
                     </div>
                   </div>
 
@@ -478,11 +477,11 @@ export default function WebApplicationHero() {
                   <div className="mt-3 border border-line">
                     <div className="flex items-center justify-between border-b border-line px-3 py-2.5">
                       <span className="text-caption font-medium text-ink">
-                        Recent activity
+                        {tx("services/web-application-development/WebApplicationHero#recent-activity", "Recent activity")}
                       </span>
 
                       <span className="text-caption text-muted">
-                        View all
+                        {tx("services/web-application-development/WebApplicationHero#view-all", "View all")}
                       </span>
                     </div>
 
@@ -535,12 +534,12 @@ export default function WebApplicationHero() {
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   <span className="text-caption text-muted">
-                    Application systems connected
+                    {tx("services/web-application-development/WebApplicationHero#application-systems-connected", "Application systems connected")}
                   </span>
                 </div>
 
                 <span className="text-caption text-muted">
-                  BUILD / DEPLOY / SCALE
+                  {tx("services/web-application-development/WebApplicationHero#build-deploy-scale", "BUILD / DEPLOY / SCALE")}
                 </span>
               </div>
             </div>
@@ -554,11 +553,11 @@ export default function WebApplicationHero() {
 
                 <div>
                   <p className="text-caption font-medium text-ink">
-                    Connected workflows
+                    {tx("services/web-application-development/WebApplicationHero#connected-workflows", "Connected workflows")}
                   </p>
 
                   <p className="mt-1 text-caption text-muted">
-                    One seamless system
+                    {tx("services/web-application-development/WebApplicationHero#one-seamless-system", "One seamless system")}
                   </p>
                 </div>
               </div>
@@ -571,10 +570,10 @@ export default function WebApplicationHero() {
 
                 <div>
                   <p className="text-caption font-medium text-ink">
-                    Secure by design
+                    {tx("services/web-application-development/WebApplicationHero#secure-by-design", "Secure by design")}
                   </p>
                   <p className="mt-1 text-caption text-muted">
-                    Access controlled
+                    {tx("services/web-application-development/WebApplicationHero#access-controlled", "Access controlled")}
                   </p>
                 </div>
               </div>
@@ -631,14 +630,14 @@ export default function WebApplicationHero() {
         {/* Bottom metadata */}
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption text-muted">
-            Custom software · Digital workflows · Business systems
+            {tx("services/web-application-development/WebApplicationHero#custom-software-digital-workflows-busine", "Custom software · Digital workflows · Business systems")}
           </span>
 
           <Link
             href="#application-types"
             className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand"
           >
-            Explore what is possible
+            {tx("services/web-application-development/WebApplicationHero#explore-what-is-possible", "Explore what is possible")}
 
             <ArrowDown
               size={13}

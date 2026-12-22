@@ -5,6 +5,7 @@ import type { ImageKey } from "@/lib/images";
 import { useState } from "react";
 import { testimonials } from "@/data/testimonials";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function TestimonialsSection() {
   const [active, setActive] = useState(0);
@@ -58,12 +59,12 @@ export default function TestimonialsSection() {
                 </span>
 
                 <p className="text-caption font-medium text-muted">
-                  Client perspective
+                  {tx("home/TestimonialsSection#client-perspective", "Client perspective")}
                 </p>
               </div>
 
               <p className="mt-3 max-w-[220px] text-caption leading-5 text-muted">
-                Real perspectives from the people and teams we have built with.
+                {tx("home/TestimonialsSection#real-perspectives-from-the-people-and-te", "Real perspectives from the people and teams we have built with.")}
               </p>
             </div>
           </div>
@@ -74,21 +75,20 @@ export default function TestimonialsSection() {
               <h2
                 className="type-title max-w-5xl"
               >
-                Built together.
+                {tx("home/TestimonialsSection#built-together", "Built together.")}
                 <span className="block text-muted">
-                  Remembered longer.
+                  {tx("home/TestimonialsSection#remembered-longer", "Remembered longer.")}
                 </span>
               </h2>
 
               <span className="hidden shrink-0 pb-1 text-caption text-muted lg:block">
-                IMX / TRUST / 001
+                {tx("home/TestimonialsSection#imx-trust-001", "IMX / TRUST / 001")}
               </span>
             </div>
 
             <div className="mt-6 flex items-center justify-between gap-5">
               <p className="max-w-xl text-sm leading-6 text-muted sm:text-sm">
-                Every project is a collaboration. The result is measured not
-                only by what we build, but by how it feels to work together.
+                {tx("home/TestimonialsSection#every-project-is-a-collaboration-the-res", "Every project is a collaboration. The result is measured not only by what we build, but by how it feels to work together.")}
               </p>
 
               {/* Controls */}
@@ -207,7 +207,7 @@ export default function TestimonialsSection() {
 
                   {/* Core label */}
                   <span className="absolute left-8 top-12 text-caption text-muted">
-                    Client signal
+                    {tx("home/TestimonialsSection#client-signal", "Client signal")}
                   </span>
 
                   <span className="absolute bottom-12 right-8 text-caption text-muted">
@@ -222,7 +222,7 @@ export default function TestimonialsSection() {
                 className="absolute left-[8%] top-[15%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md sm:left-[10%]"
               >
                 <span className="text-caption text-muted">
-                  Perspective / Real
+                  {tx("home/TestimonialsSection#perspective-real", "Perspective / Real")}
                 </span>
               </div>
 
@@ -230,7 +230,7 @@ export default function TestimonialsSection() {
                 className="absolute bottom-[13%] right-[4%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md"
               >
                 <span className="text-caption text-muted">
-                  Trust / Signal
+                  {tx("home/TestimonialsSection#trust-signal", "Trust / Signal")}
                 </span>
               </div>
             </div>
@@ -271,7 +271,7 @@ export default function TestimonialsSection() {
                 <div className="relative mt-12 flex items-end justify-between gap-6 border-t border-line pt-6">
                   <div className="flex items-center gap-3">
                     <div className="relative h-12 w-12 shrink-0">
-                      <SmartImage slot={`testimonial${Number(current.number)}` as ImageKey} fill alt="" reveal={false} sizes="48px" className="rounded-full" />
+                      <SmartImage {...(current.image ? { src: current.image } : { slot: `testimonial${Number(current.number)}` as ImageKey })} fill alt="" reveal={false} sizes="48px" className="rounded-full" />
                     </div>
                     <div>
                     <p className="text-sm font-medium text-ink">
@@ -286,11 +286,11 @@ export default function TestimonialsSection() {
 
                   <div className="hidden text-right sm:block">
                     <p className="text-caption text-muted">
-                      Client perspective
+                      {tx("home/TestimonialsSection#client-perspective-2", "Client perspective")}
                     </p>
 
                     <p className="mt-1 text-caption text-muted">
-                      IMX / VERIFIED
+                      {tx("home/TestimonialsSection#imx-verified", "IMX / VERIFIED")}
                     </p>
                   </div>
                 </div>
@@ -321,11 +321,11 @@ export default function TestimonialsSection() {
               {/* Mini previous / next indicators */}
               <div className="mt-5 flex items-center justify-between px-1">
                 <p className="text-caption text-muted">
-                  Client feedback / {String(active + 1).padStart(2, "0")}
+                  {tx("home/TestimonialsSection#client-feedback", "Client feedback / ")}{String(active + 1).padStart(2, "0")}
                 </p>
 
                 <p className="text-caption text-muted">
-                  {String(testimonials.length).padStart(2, "0")} perspectives
+                  {String(testimonials.length).padStart(2, "0")}{tx("home/TestimonialsSection#perspectives", " perspectives")}
                 </p>
               </div>
             </div>
@@ -341,12 +341,12 @@ export default function TestimonialsSection() {
             <span className="h-px w-8 bg-line" />
 
             <p className="text-caption text-muted">
-              Digital experiences made with intent
+              {tx("home/TestimonialsSection#digital-experiences-made-with-intent", "Digital experiences made with intent")}
             </p>
           </div>
 
           <span className="text-caption text-muted">
-            TRUST / {String(testimonials.length).padStart(2, "0")}
+            {tx("home/TestimonialsSection#trust", "TRUST / ")}{String(testimonials.length).padStart(2, "0")}
           </span>
         </div>
       </div>

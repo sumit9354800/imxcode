@@ -13,6 +13,7 @@ import {
   Check,
   Sparkles,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function SeoHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -424,7 +425,7 @@ export default function SeoHero() {
             </span>
 
             <span className="text-caption font-semibold text-ink sm:text-xs">
-              Search Engine Optimization
+              {tx("services/seo/SeoHero#search-engine-optimization", "Search Engine Optimization")}
             </span>
 
             <Sparkles size={13} className="text-ink" />
@@ -432,18 +433,16 @@ export default function SeoHero() {
 
           {/* Heading */}
           <h1 className="type-large-title max-w-3xl">
-            Be visible.
-            <span className="block">Be relevant.</span>
+            {tx("services/seo/SeoHero#be-visible", "Be visible.")}
+            <span className="block">{tx("services/seo/SeoHero#be-relevant", "Be relevant.")}</span>
             <span className="mt-2 block text-muted">
-              Be discovered.
+              {tx("services/seo/SeoHero#be-discovered", "Be discovered.")}
             </span>
           </h1>
 
           {/* Description */}
           <p className="mt-7 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            We build smarter SEO foundations that help your business reach
-            the right audience, improve search visibility and turn organic
-            discovery into meaningful opportunities.
+            {tx("services/seo/SeoHero#we-build-smarter-seo-foundations-that-he", "We build smarter SEO foundations that help your business reach the right audience, improve search visibility and turn organic discovery into meaningful opportunities.")}
           </p>
 
           {/* CTAs */}
@@ -452,7 +451,7 @@ export default function SeoHero() {
               href="#seo-types"
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-300 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
-              Explore SEO services
+              {tx("services/seo/SeoHero#explore-seo-services", "Explore SEO services")}
               <ArrowDown
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-y-1"
@@ -463,7 +462,7 @@ export default function SeoHero() {
               href="/contact"
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              Start a project
+              {tx("services/seo/SeoHero#start-a-project", "Start a project")}
               <ArrowUpRight
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -475,17 +474,17 @@ export default function SeoHero() {
           <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
             <span className="inline-flex items-center gap-2">
               <Check size={14} className="text-ink" />
-              Search-focused strategy
+              {tx("services/seo/SeoHero#search-focused-strategy", "Search-focused strategy")}
             </span>
 
             <span className="inline-flex items-center gap-2">
               <Check size={14} className="text-ink" />
-              Technical foundations
+              {tx("services/seo/SeoHero#technical-foundations", "Technical foundations")}
             </span>
 
             <span className="inline-flex items-center gap-2">
               <Check size={14} className="text-ink" />
-              Sustainable growth
+              {tx("services/seo/SeoHero#sustainable-growth", "Sustainable growth")}
             </span>
           </div>
 
@@ -542,12 +541,12 @@ export default function SeoHero() {
                 <Search size={12} className="text-ink" />
 
                 <span className="text-caption text-ink">
-                  Organic search
+                  {tx("services/seo/SeoHero#organic-search", "Organic search")}
                 </span>
               </div>
 
               <span className="text-caption text-muted">
-                SEO / 001
+                {tx("services/seo/SeoHero#seo-001", "SEO / 001")}
               </span>
             </div>
 
@@ -555,7 +554,7 @@ export default function SeoHero() {
             <div className="absolute right-3 top-[19%] w-[132px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:right-6 sm:w-[160px] sm:p-4 motion-safe:animate-[seoFloat_6s_ease-in-out_infinite]">
               <div className="flex items-center justify-between">
                 <span className="text-caption text-muted">
-                  Visibility
+                  {tx("services/seo/SeoHero#visibility", "Visibility")}
                 </span>
 
                 <TrendingUp size={13} className="text-ink" />
@@ -576,7 +575,7 @@ export default function SeoHero() {
               </div>
 
               <p className="mt-2 text-caption text-muted">
-                Organic discovery
+                {tx("services/seo/SeoHero#organic-discovery", "Organic discovery")}
               </p>
             </div>
 
@@ -589,22 +588,22 @@ export default function SeoHero() {
 
                 <div>
                   <p className="text-caption font-semibold text-ink sm:text-xs">
-                    Search intent
+                    {tx("services/seo/SeoHero#search-intent", "Search intent")}
                   </p>
 
                   <p className="mt-1 text-caption text-muted">
-                    Relevant discovery
+                    {tx("services/seo/SeoHero#relevant-discovery", "Relevant discovery")}
                   </p>
                 </div>
               </div>
 
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <span className="rounded-full border border-line px-2 py-1 text-caption text-muted">
-                  Keywords
+                  {tx("services/seo/SeoHero#keywords", "Keywords")}
                 </span>
 
                 <span className="rounded-full border border-line bg-bg px-2 py-1 text-caption text-muted">
-                  Intent
+                  {tx("services/seo/SeoHero#intent", "Intent")}
                 </span>
               </div>
             </div>
@@ -613,7 +612,7 @@ export default function SeoHero() {
             <div className="absolute right-3 top-[46%] hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 shadow-soft backdrop-blur-md sm:flex">
               <MousePointer2 size={13} className="text-ink" />
               <span className="text-caption text-muted">
-                Search to discovery
+                {tx("services/seo/SeoHero#search-to-discovery", "Search to discovery")}
               </span>
             </div>
 
@@ -621,12 +620,12 @@ export default function SeoHero() {
             <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line bg-surface px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
               <div>
                 <p className="text-caption text-muted">
-                  The SEO journey
+                  {tx("services/seo/SeoHero#the-seo-journey", "The SEO journey")}
                 </p>
 
                 <p className="mt-1.5 text-sm font-semibold text-ink sm:text-base">
-                  Search <span className="text-muted">→</span> Visibility{" "}
-                  <span className="text-muted">→</span> Growth
+                  {tx("services/seo/SeoHero#search", "Search ")}<span className="text-muted">→</span>{tx("services/seo/SeoHero#visibility-2", " Visibility")}{" "}
+                  <span className="text-muted">→</span>{tx("services/seo/SeoHero#growth", " Growth")}
                 </p>
               </div>
 

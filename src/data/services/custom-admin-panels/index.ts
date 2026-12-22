@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type AdminPanelType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const adminPanelTypes: AdminPanelType[] = [
+export const adminPanelTypes: AdminPanelType[] = editable("services/custom-admin-panels/index:adminPanelTypes", [
   {
     number: "01",
     title: "Business Admin Panels",
@@ -41,7 +43,7 @@ export const adminPanelTypes: AdminPanelType[] = [
     description:
       "Purpose-built admin systems for unique workflows that standard tools cannot handle effectively.",
   },
-];
+]);
 
 export type AdminPanelCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type AdminPanelCapability = {
   items: string[];
 };
 
-export const adminPanelCapabilities: AdminPanelCapability[] = [
+export const adminPanelCapabilities: AdminPanelCapability[] = editable("services/custom-admin-panels/index:adminPanelCapabilities", [
   {
     number: "01",
     title: "Dashboard Architecture",
@@ -95,7 +97,7 @@ export const adminPanelCapabilities: AdminPanelCapability[] = [
       "Export & Data Tools",
     ],
   },
-];
+]);
 
 export type AdminPanelProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type AdminPanelProcessStep = {
   description: string;
 };
 
-export const adminPanelProcess: AdminPanelProcessStep[] = [
+export const adminPanelProcess: AdminPanelProcessStep[] = editable("services/custom-admin-panels/index:adminPanelProcess", [
   {
     number: "01",
     title: "Map",
@@ -128,7 +130,7 @@ export const adminPanelProcess: AdminPanelProcessStep[] = [
     description:
       "We test real workflows, simplify repetitive actions and prepare the panel for everyday use.",
   },
-];
+]);
 
 export type AdminPanelWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type AdminPanelWorkProject = {
   image?: string;
 };
 
-export const adminPanelWorkProjects: AdminPanelWorkProject[] = [];
+export const adminPanelWorkProjects: AdminPanelWorkProject[] = editable("services/custom-admin-panels/index:adminPanelWorkProjects", []);

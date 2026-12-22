@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type PricingProcessItem = {
   number: string;
   title: string;
@@ -5,7 +7,7 @@ export type PricingProcessItem = {
   focus: string;
 };
 
-export const pricingProcess = {
+export const pricingProcess = editable("pricing-process:pricingProcess", {
   eyebrow: "How pricing works",
   title: "Clear scope. Clear direction. Clear investment.",
   description:
@@ -40,4 +42,4 @@ export const pricingProcess = {
       focus: "Execution",
     },
   ],
-};
+});

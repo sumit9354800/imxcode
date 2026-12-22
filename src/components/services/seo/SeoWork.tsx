@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { seoWorkProjects } from "@/data/services/seo";
+import { tx } from "@/lib/content/store";
 
 export default function SeoWork() {
   const projects = seoWorkProjects.slice(0, 3);
@@ -12,13 +13,13 @@ export default function SeoWork() {
         <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/seo/SeoWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Work built for
+              {tx("services/seo/SeoWork#work-built-for", "Work built for")}
               <span className="block text-muted">
-                real results.
+                {tx("services/seo/SeoWork#real-results", "real results.")}
               </span>
             </h2>
           </div>
@@ -27,7 +28,7 @@ export default function SeoWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand"
           >
-            View all work
+            {tx("services/seo/SeoWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -112,26 +113,25 @@ export default function SeoWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/seo/SeoWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our SEO work
+                  {tx("services/seo/SeoWork#our-seo-work", "Our SEO work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/seo/SeoWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of SEO and search
-                  growth projects. Check back soon to explore the work.
+                  {tx("services/seo/SeoWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of SEO and search growth projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/seo/SeoWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -146,8 +146,7 @@ export default function SeoWork() {
         {/* Bottom statement */}
         <div className="mt-12 border-t border-line pt-6">
           <p className="max-w-2xl text-sm leading-6 text-muted">
-            Every digital experience we build is designed with visibility,
-            performance and the people using it in mind.
+            {tx("services/seo/SeoWork#every-digital-experience-we-build-is-des", "Every digital experience we build is designed with visibility, performance and the people using it in mind.")}
           </p>
         </div>
       </div>

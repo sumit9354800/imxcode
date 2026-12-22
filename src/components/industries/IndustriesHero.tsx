@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { industriesHero } from "@/data/industries-hero";
 import { useEffect, useState } from "react";
+import { tx } from "@/lib/content/store";
 
 const industryCards = [
   {
@@ -93,7 +94,7 @@ export default function IndustriesHero() {
               <span className="h-px w-10 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Industries We Transform
+                {tx("industries/IndustriesHero#industries-we-transform", "Industries We Transform")}
               </span>
             </div>
 
@@ -143,21 +144,21 @@ export default function IndustriesHero() {
               <div>
                 <p className="text-xl font-medium text-ink">04</p>
                 <p className="mt-1 text-caption text-muted">
-                  Core Industries
+                  {tx("industries/IndustriesHero#core-industries", "Core Industries")}
                 </p>
               </div>
 
               <div>
                 <p className="text-xl font-medium text-ink">360°</p>
                 <p className="mt-1 text-caption text-muted">
-                  Digital Solutions
+                  {tx("industries/IndustriesHero#digital-solutions", "Digital Solutions")}
                 </p>
               </div>
 
               <div>
-                <p className="text-xl font-medium text-ink">IMX</p>
+                <p className="text-xl font-medium text-ink">{tx("industries/IndustriesHero#imx", "IMX")}</p>
                 <p className="mt-1 text-caption text-muted">
-                  Digital Studio
+                  {tx("industries/IndustriesHero#digital-studio", "Digital Studio")}
                 </p>
               </div>
             </div>
@@ -255,11 +256,11 @@ export default function IndustriesHero() {
                 {/* Core label */}
                 <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
                   <p className="text-caption font-semibold text-muted">
-                    IMX DIGITAL
+                    {tx("industries/IndustriesHero#imx-digital", "IMX DIGITAL")}
                   </p>
 
                   <p className="mt-1 text-caption text-muted">
-                    Connected Ecosystem
+                    {tx("industries/IndustriesHero#connected-ecosystem", "Connected Ecosystem")}
                   </p>
                 </div>
               </div>
@@ -309,7 +310,7 @@ export default function IndustriesHero() {
                         <span className="h-1 w-1 rounded-full bg-muted" />
                         <span className="h-px w-8 bg-line" />
                         <span className="text-caption text-muted">
-                          Active
+                          {tx("industries/IndustriesHero#active", "Active")}
                         </span>
                       </div>
 
@@ -338,19 +339,19 @@ export default function IndustriesHero() {
 
               <div className="absolute left-[8%] top-[13%] hidden sm:block">
                 <p className="text-caption text-muted">
-                  INDUSTRY / 001
+                  {tx("industries/IndustriesHero#industry-001", "INDUSTRY / 001")}
                 </p>
               </div>
 
               <div className="absolute bottom-[10%] right-[7%] hidden sm:block text-right">
                 <p className="text-caption text-muted">
-                  SYSTEM / ONLINE
+                  {tx("industries/IndustriesHero#system-online", "SYSTEM / ONLINE")}
                 </p>
 
                 <div className="mt-2 flex items-center justify-end gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   <span className="text-caption text-muted">
-                    Connected
+                    {tx("industries/IndustriesHero#connected", "Connected")}
                   </span>
                 </div>
               </div>

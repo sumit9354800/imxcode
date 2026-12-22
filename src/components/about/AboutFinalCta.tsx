@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { aboutCta } from "@/data/about-cta";
+import { tx } from "@/lib/content/store";
 
 export default function AboutFinalCta() {
   return (
@@ -55,7 +56,7 @@ export default function AboutFinalCta() {
           </div>
 
           <span className="text-caption text-muted">
-            IMX / 01
+            {tx("about/AboutFinalCta#imx-01", "IMX / 01")}
           </span>
         </div>
 
@@ -72,7 +73,7 @@ export default function AboutFinalCta() {
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-muted">
-                  Start something meaningful
+                  {tx("about/AboutFinalCta#start-something-meaningful", "Start something meaningful")}
                 </span>
               </div>
 
@@ -130,12 +131,12 @@ export default function AboutFinalCta() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption font-semibold text-muted">
-              Technology · Design · Creative
+              {tx("about/AboutFinalCta#technology-design-creative", "Technology · Design · Creative")}
             </span>
           </div>
 
           <span className="text-caption font-semibold text-muted">
-            Built by IMX
+            {tx("about/AboutFinalCta#built-by-imx", "Built by IMX")}
           </span>
         </div>
       </div>

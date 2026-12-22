@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { tx } from "@/lib/content/store";
 
 // three.js is large, so it is only downloaded where it is shown
 const Scene3D = dynamic(() => import("./Scene3D"), { ssr: false });
@@ -27,7 +28,7 @@ export default function Hero3D() {
         <>
           <Scene3D />
           <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-muted">
-            Move your cursor to tilt the layers
+            {tx("resources/Hero3D#move-your-cursor-to-tilt-the-layers", "Move your cursor to tilt the layers")}
           </p>
         </>
       )}

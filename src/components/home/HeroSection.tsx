@@ -1,6 +1,7 @@
 import { Mark } from "@/components/app/Logo";
 import Link from "next/link";
 import PhotoSection from "@/components/images/PhotoSection";
+import { tx } from "@/lib/content/store";
 
 const capabilities = [
   "Web Development",
@@ -30,12 +31,12 @@ export default function HeroSection() {
             <span className="h-px w-10 bg-line" />
 
             <p className="text-caption font-medium text-muted sm:text-xs">
-              Digital Studio · Technology · Creative
+              {tx("home/HeroSection#digital-studio-technology-creative", "Digital Studio · Technology · Creative")}
             </p>
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX / 001
+            {tx("home/HeroSection#imx-001", "IMX / 001")}
           </span>
         </div>
 
@@ -50,24 +51,22 @@ export default function HeroSection() {
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption text-muted">
-                Built for ambitious brands
+                {tx("home/HeroSection#built-for-ambitious-brands", "Built for ambitious brands")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-[850px]">
-              <span className="block">We build</span>
+              <span className="block">{tx("home/HeroSection#we-build", "We build")}</span>
 
               <span className="relative block text-muted">
-                digital
+                {tx("home/HeroSection#digital", "digital")}
               </span>
 
-              <span className="block">experiences.</span>
+              <span className="block">{tx("home/HeroSection#experiences", "experiences.")}</span>
             </h1>
 
             <p className="mt-9 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              IMX is a digital studio combining technology, design and creative
-              expertise to build premium digital experiences for ambitious
-              businesses and organizations worldwide.
+              {tx("home/HeroSection#imx-is-a-digital-studio-combining-techno", "IMX is a digital studio combining technology, design and creative expertise to build premium digital experiences for ambitious businesses and organizations worldwide.")}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -75,7 +74,7 @@ export default function HeroSection() {
                 href="/contact"
                 className="group inline-flex h-13 items-center gap-4 rounded-full bg-brand px-6 text-sm font-medium !text-on-brand transition-all duration-300 hover:bg-ink hover:!text-bg"
               >
-                <span className="">Start a project</span>
+                <span className="">{tx("home/HeroSection#start-a-project", "Start a project")}</span>
 
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   →
@@ -86,7 +85,7 @@ export default function HeroSection() {
                 href="/work"
                 className="inline-flex h-13 items-center rounded-full border border-line bg-surface px-6 text-sm font-medium !text-ink transition-all duration-300 hover:border-muted hover:bg-brand hover:!text-on-brand"
               >
-                Explore our work
+                {tx("home/HeroSection#explore-our-work", "Explore our work")}
               </Link>
             </div>
           </div>
@@ -179,11 +178,11 @@ export default function HeroSection() {
                   <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between">
                     <div>
                       <p className="text-caption text-muted">
-                        Digital Studio
+                        {tx("home/HeroSection#digital-studio", "Digital Studio")}
                       </p>
 
                       <p className="mt-1 text-caption text-muted">
-                        Technology / Design
+                        {tx("home/HeroSection#technology-design", "Technology / Design")}
                       </p>
                     </div>
 
@@ -228,29 +227,29 @@ export default function HeroSection() {
                 </div>
 
                 <p className="text-caption font-medium text-ink">
-                  Strategy
+                  {tx("home/HeroSection#strategy", "Strategy")}
                 </p>
 
                 <div className="mt-4 h-px w-full bg-line" />
 
                 <p className="mt-3 text-caption leading-5 text-muted">
-                  Ideas into digital systems.
+                  {tx("home/HeroSection#ideas-into-digital-systems", "Ideas into digital systems.")}
                 </p>
               </div>
 
               <div className="absolute bottom-[62px] right-[-18px] w-[135px] rounded-card border border-line bg-surface p-4 shadow-soft">
                 <div className="flex items-center justify-between">
                   <span className="text-caption text-muted">
-                    Build
+                    {tx("home/HeroSection#build", "Build")}
                   </span>
 
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 </div>
 
                 <p className="mt-5 text-lg font-medium !text-ink">
-                  Digital
+                  {tx("home/HeroSection#digital-2", "Digital")}
                   <br />
-                  systems.
+                  {tx("home/HeroSection#systems", "systems.")}
                 </p>
 
                 <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-line">
@@ -261,13 +260,13 @@ export default function HeroSection() {
               {/* Floating labels */}
               <div className="absolute right-[55px] top-[35px] rounded-full border border-line bg-surface px-4 py-2 backdrop-blur-md">
                 <span className="text-caption text-muted">
-                  Creative
+                  {tx("home/HeroSection#creative", "Creative")}
                 </span>
               </div>
 
               <div className="absolute bottom-[55px] left-[65px] rounded-full border border-line bg-surface px-4 py-2 backdrop-blur-md">
                 <span className="text-caption text-muted">
-                  Technology
+                  {tx("home/HeroSection#technology", "Technology")}
                 </span>
               </div>
 

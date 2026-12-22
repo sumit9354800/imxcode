@@ -13,6 +13,7 @@ import {
   MousePointer2,
   Sparkles,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 const typeIcons = [
   Layout,
@@ -42,20 +43,19 @@ export default function UiUxTypes() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                What We Design
+                {tx("services/ui-ux-design/UiUxTypes#what-we-design", "What We Design")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              From a focused interface to an entire product experience, we
-              design around the people who will actually use it.
+              {tx("services/ui-ux-design/UiUxTypes#from-a-focused-interface-to-an-entire-pr", "From a focused interface to an entire product experience, we design around the people who will actually use it.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            Every interface has
+            {tx("services/ui-ux-design/UiUxTypes#every-interface-has", "Every interface has")}
             <br />
-            <span className="text-muted">a job to do.</span>
+            <span className="text-muted">{tx("services/ui-ux-design/UiUxTypes#a-job-to-do", "a job to do.")}</span>
           </h2>
         </div>
 
@@ -125,7 +125,7 @@ export default function UiUxTypes() {
               {/* Content */}
               <div className="mt-12">
                 <span className="text-caption font-medium text-muted">
-                  Design / {activeType.number}
+                  {tx("services/ui-ux-design/UiUxTypes#design", "Design / ")}{activeType.number}
                 </span>
 
                 <h3 className="type-headline mt-5 max-w-xl">
@@ -172,11 +172,11 @@ export default function UiUxTypes() {
               {/* Bottom */}
               <div className="mt-7 flex items-center justify-between border-t border-line pt-5">
                 <span className="text-caption text-muted">
-                  User · Interface · Interaction
+                  {tx("services/ui-ux-design/UiUxTypes#user-interface-interaction", "User · Interface · Interaction")}
                 </span>
 
                 <span className="text-caption text-muted">
-                  IMX Design
+                  {tx("services/ui-ux-design/UiUxTypes#imx-design", "IMX Design")}
                 </span>
               </div>
             </div>
@@ -186,8 +186,7 @@ export default function UiUxTypes() {
         {/* Statement */}
         <div className="mt-14 flex justify-end">
           <p className="max-w-2xl border-l-2 border-line pl-5 text-lg font-medium leading-7 sm:text-xl sm:leading-8">
-            Good design is not decoration around functionality. It is the
-            structure that makes functionality understandable.
+            {tx("services/ui-ux-design/UiUxTypes#good-design-is-not-decoration-around-fun", "Good design is not decoration around functionality. It is the structure that makes functionality understandable.")}
           </p>
         </div>
       </div>

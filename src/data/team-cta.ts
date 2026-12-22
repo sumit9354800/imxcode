@@ -1,4 +1,6 @@
-export const teamCta = {
+import { editable } from "@/lib/content/store";
+
+export const teamCta = editable("team-cta:teamCta", {
   eyebrow: "Let's build together",
   title: "Have an idea worth building?",
   description:
@@ -11,4 +13,4 @@ export const teamCta = {
     label: "Explore our work",
     href: "/work",
   },
-};
+});

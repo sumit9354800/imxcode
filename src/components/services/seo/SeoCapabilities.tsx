@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { seoCapabilities } from "@/data/services/seo";
+import { tx } from "@/lib/content/store";
 
 export default function SeoCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -15,21 +16,19 @@ export default function SeoCapabilities() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              SEO capabilities
+              {tx("services/seo/SeoCapabilities#seo-capabilities", "SEO capabilities")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Build the foundation.
+              {tx("services/seo/SeoCapabilities#build-the-foundation", "Build the foundation.")}
               <span className="block text-muted">
-                Earn the visibility.
+                {tx("services/seo/SeoCapabilities#earn-the-visibility", "Earn the visibility.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Sustainable search visibility comes from many connected signals.
-            We work across the technical, content and structural layers that
-            make your website easier to discover and understand.
+            {tx("services/seo/SeoCapabilities#sustainable-search-visibility-comes-from", "Sustainable search visibility comes from many connected signals. We work across the technical, content and structural layers that make your website easier to discover and understand.")}
           </p>
         </div>
 
@@ -78,7 +77,7 @@ export default function SeoCapabilities() {
             <div>
               <div className="flex items-center gap-3 text-xs text-muted">
                 <span className="h-px w-7 bg-line" />
-                Capability {activeCapability.number}
+                {tx("services/seo/SeoCapabilities#capability", "Capability ")}{activeCapability.number}
               </div>
 
               <h3 className="type-headline mt-5">
@@ -92,7 +91,7 @@ export default function SeoCapabilities() {
 
             <div className="lg:border-l lg:border-line lg:pl-12">
               <p className="text-xs font-medium text-muted">
-                Included
+                {tx("services/seo/SeoCapabilities#included", "Included")}
               </p>
 
               <div className="mt-5">
@@ -118,12 +117,11 @@ export default function SeoCapabilities() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            SEO works best when technical quality, useful content and a strong
-            user experience move in the same direction.
+            {tx("services/seo/SeoCapabilities#seo-works-best-when-technical-quality-us", "SEO works best when technical quality, useful content and a strong user experience move in the same direction.")}
           </p>
 
           <span className="text-xs text-muted">
-            Technical × Content × Growth
+            {tx("services/seo/SeoCapabilities#technical-content-growth", "Technical × Content × Growth")}
           </span>
         </div>
       </div>

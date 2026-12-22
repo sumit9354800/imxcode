@@ -16,6 +16,7 @@ import {
   Check,
   MoveUpRight,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 const components = [
   { name: "Typography", icon: Type },
@@ -285,25 +286,22 @@ export default function UiUxHero() {
             <span className="h-px w-9 bg-line" />
 
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              UI/UX Design Studio
+              {tx("services/ui-ux-design/UiUxHero#ui-ux-design-studio", "UI/UX Design Studio")}
             </span>
 
             <Sparkles size={14} className="text-ink" />
           </div>
 
           <h1 className="type-large-title">
-            Design that
-            <span className="block">feels right.</span>
+            {tx("services/ui-ux-design/UiUxHero#design-that", "Design that")}
+            <span className="block">{tx("services/ui-ux-design/UiUxHero#feels-right", "feels right.")}</span>
             <span className="mt-2 block text-muted">
-              Works better.
+              {tx("services/ui-ux-design/UiUxHero#works-better", "Works better.")}
             </span>
           </h1>
 
           <p className="mt-8 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-            We turn complex ideas into clear, intuitive digital experiences.
-            From first wireframe to polished interface, every detail is
-            designed to make your product easier to understand and better
-            to use.
+            {tx("services/ui-ux-design/UiUxHero#we-turn-complex-ideas-into-clear-intuiti", "We turn complex ideas into clear, intuitive digital experiences. From first wireframe to polished interface, every detail is designed to make your product easier to understand and better to use.")}
           </p>
 
           {/* CTA */}
@@ -312,7 +310,7 @@ export default function UiUxHero() {
               href="#ui-ux-types"
               className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
             >
-              Explore our design services
+              {tx("services/ui-ux-design/UiUxHero#explore-our-design-services", "Explore our design services")}
               <ArrowDown
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-y-1"
@@ -323,7 +321,7 @@ export default function UiUxHero() {
               href="/contact"
               className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
             >
-              Start a project
+              {tx("services/ui-ux-design/UiUxHero#start-a-project", "Start a project")}
               <ArrowUpRight
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -394,13 +392,13 @@ export default function UiUxHero() {
               </div>
 
               <span className="text-caption text-muted">
-                IMX / Experience Lab
+                {tx("services/ui-ux-design/UiUxHero#imx-experience-lab", "IMX / Experience Lab")}
               </span>
 
               <div className="flex items-center gap-2 text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 <span className="text-caption">
-                  Live preview
+                  {tx("services/ui-ux-design/UiUxHero#live-preview", "Live preview")}
                 </span>
               </div>
             </div>
@@ -414,12 +412,12 @@ export default function UiUxHero() {
                   </div>
 
                   <span className="hidden text-caption font-semibold text-ink sm:block">
-                    Design system
+                    {tx("services/ui-ux-design/UiUxHero#design-system", "Design system")}
                   </span>
                 </div>
 
                 <p className="mb-3 px-1.5 text-caption text-muted">
-                  Components
+                  {tx("services/ui-ux-design/UiUxHero#components", "Components")}
                 </p>
 
                 <div className="space-y-1">
@@ -455,7 +453,7 @@ export default function UiUxHero() {
 
                 <div className="mt-6 border-t border-line pt-4">
                   <p className="mb-4 text-caption text-muted">
-                    Color palette
+                    {tx("services/ui-ux-design/UiUxHero#color-palette", "Color palette")}
                   </p>
 
                   <div className="flex flex-wrap gap-1.5">
@@ -476,7 +474,7 @@ export default function UiUxHero() {
                   <div className="flex items-center gap-2 text-muted">
                     <Type size={12} />
                     <span className="text-caption">
-                      Typography
+                      {tx("services/ui-ux-design/UiUxHero#typography", "Typography")}
                     </span>
                   </div>
 
@@ -493,11 +491,11 @@ export default function UiUxHero() {
                 <div className="flex items-center justify-between border-b border-line px-3 py-3 sm:px-5">
                   <div>
                     <p className="text-caption text-muted">
-                      Canvas / 01
+                      {tx("services/ui-ux-design/UiUxHero#canvas-01", "Canvas / 01")}
                     </p>
 
                     <p className="mt-1 text-caption font-medium text-ink sm:text-xs">
-                      Interface playground
+                      {tx("services/ui-ux-design/UiUxHero#interface-playground", "Interface playground")}
                     </p>
                   </div>
 
@@ -564,30 +562,29 @@ export default function UiUxHero() {
                       <div className="relative">
                         <span className="inline-flex items-center gap-1.5 text-caption text-muted">
                           <span className="h-1 w-1 rounded-full bg-muted" />
-                          {activeComponent} / Preview
+                          {activeComponent}{tx("services/ui-ux-design/UiUxHero#preview", " / Preview")}
                         </span>
 
                         <p className="type-headline mt-3 max-w-[230px] text-ink">
-                          Less noise.
+                          {tx("services/ui-ux-design/UiUxHero#less-noise", "Less noise.")}
                           <span className="block text-muted">
-                            More meaning.
+                            {tx("services/ui-ux-design/UiUxHero#more-meaning", "More meaning.")}
                           </span>
                         </p>
 
                         <p className="mt-3 max-w-[220px] text-caption leading-4 text-muted sm:leading-5">
-                          A thoughtful digital experience built around what
-                          people need.
+                          {tx("services/ui-ux-design/UiUxHero#a-thoughtful-digital-experience-built-ar", "A thoughtful digital experience built around what people need.")}
                         </p>
 
                         <div className="mt-4 flex items-center gap-2">
                           <span className="inline-flex items-center gap-2 bg-bg px-3 py-2 text-caption font-medium text-ink rounded-full">
-                            Explore
+                            {tx("services/ui-ux-design/UiUxHero#explore", "Explore")}
                             <MoveUpRight size={10} />
                           </span>
 
                           <span className="inline-flex items-center gap-1.5 border border-line px-2.5 py-2 text-caption text-muted rounded-full">
                             <Eye size={10} />
-                            Preview
+                            {tx("services/ui-ux-design/UiUxHero#preview-2", "Preview")}
                           </span>
                         </div>
                       </div>
@@ -600,14 +597,14 @@ export default function UiUxHero() {
                           </span>
 
                           <span className="text-caption text-muted">
-                            Active state
+                            {tx("services/ui-ux-design/UiUxHero#active-state", "Active state")}
                           </span>
                         </div>
 
                         {activeComponent === "Typography" && (
                           <div className="space-y-2">
                             <div className="text-lg font-semibold">
-                              Aa Bb Cc
+                              {tx("services/ui-ux-design/UiUxHero#aa-bb-cc", "Aa Bb Cc")}
                             </div>
                             <div className="h-1.5 w-4/5 bg-line" />
                             <div className="h-1.5 w-3/5 bg-line" />
@@ -617,10 +614,10 @@ export default function UiUxHero() {
                         {activeComponent === "Buttons" && (
                           <div className="flex flex-wrap gap-2">
                             <span className="bg-surface px-3 py-2 text-caption rounded-full">
-                              Primary action
+                              {tx("services/ui-ux-design/UiUxHero#primary-action", "Primary action")}
                             </span>
                             <span className="border border-line px-3 py-2 text-caption text-muted rounded-full">
-                              Secondary
+                              {tx("services/ui-ux-design/UiUxHero#secondary", "Secondary")}
                             </span>
                           </div>
                         )}
@@ -628,7 +625,7 @@ export default function UiUxHero() {
                         {activeComponent === "Inputs" && (
                           <div className="space-y-2">
                             <div className="border border-line px-3 py-2 text-caption text-muted rounded-full">
-                              Your email address
+                              {tx("services/ui-ux-design/UiUxHero#your-email-address", "Your email address")}
                             </div>
                             <div className="h-1 w-20 bg-ink" />
                           </div>
@@ -686,13 +683,13 @@ export default function UiUxHero() {
                     {/* Preview footer */}
                     <div className="flex items-center justify-between border-t border-line px-3 py-2.5 sm:px-4">
                       <span className="text-caption text-muted">
-                        Crafted by IMX
+                        {tx("services/ui-ux-design/UiUxHero#crafted-by-imx", "Crafted by IMX")}
                       </span>
 
                       <div className="flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                         <span className="text-caption text-muted">
-                          Design system ready
+                          {tx("services/ui-ux-design/UiUxHero#design-system-ready", "Design system ready")}
                         </span>
                       </div>
                     </div>
@@ -706,10 +703,10 @@ export default function UiUxHero() {
                       </div>
                       <div>
                         <p className="text-caption font-medium text-ink">
-                          Intentional details
+                          {tx("services/ui-ux-design/UiUxHero#intentional-details", "Intentional details")}
                         </p>
                         <p className="mt-1 text-caption text-muted">
-                          Every pixel has a purpose
+                          {tx("services/ui-ux-design/UiUxHero#every-pixel-has-a-purpose", "Every pixel has a purpose")}
                         </p>
                       </div>
                     </div>
@@ -723,10 +720,10 @@ export default function UiUxHero() {
                       </span>
                       <div>
                         <p className="text-caption font-medium text-ink">
-                          System aligned
+                          {tx("services/ui-ux-design/UiUxHero#system-aligned", "System aligned")}
                         </p>
                         <p className="mt-1 text-caption text-muted">
-                          Consistent by design
+                          {tx("services/ui-ux-design/UiUxHero#consistent-by-design", "Consistent by design")}
                         </p>
                       </div>
                     </div>
@@ -739,12 +736,12 @@ export default function UiUxHero() {
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   <span className="text-caption text-muted">
-                    Design in progress
+                    {tx("services/ui-ux-design/UiUxHero#design-in-progress", "Design in progress")}
                   </span>
                 </div>
 
                 <span className="text-caption text-muted">
-                  IMX / UX-001
+                  {tx("services/ui-ux-design/UiUxHero#imx-ux-001", "IMX / UX-001")}
                 </span>
               </div>
             </div>
@@ -766,11 +763,11 @@ export default function UiUxHero() {
       {/* Bottom metadata */}
       <div className="relative mx-auto flex max-w-[1600px] flex-col gap-3 border-t border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12 xl:px-16">
         <p className="text-caption text-muted">
-          UX Research · UI Design · Prototyping · Design Systems
+          {tx("services/ui-ux-design/UiUxHero#ux-research-ui-design-prototyping-design", "UX Research · UI Design · Prototyping · Design Systems")}
         </p>
 
         <p className="text-caption text-muted">
-          IMX Digital Studio / Design with intention
+          {tx("services/ui-ux-design/UiUxHero#imx-digital-studio-design-with-intention", "IMX Digital Studio / Design with intention")}
         </p>
       </div>
 

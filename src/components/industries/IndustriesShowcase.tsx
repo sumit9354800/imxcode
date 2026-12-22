@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { industriesShowcase } from "@/data/industries-showcase";
+import { tx } from "@/lib/content/store";
 
 const icons = {
   education: GraduationCap,
@@ -91,11 +92,11 @@ export default function IndustriesShowcase() {
 
             <div>
               <p className="text-caption font-semibold text-muted">
-                Industries
+                {tx("industries/IndustriesShowcase#industries", "Industries")}
               </p>
 
               <p className="mt-4 max-w-[220px] text-xs leading-6 text-muted">
-                Digital systems shaped around the way your industry operates.
+                {tx("industries/IndustriesShowcase#digital-systems-shaped-around-the-way-yo", "Digital systems shaped around the way your industry operates.")}
               </p>
             </div>
           </div>
@@ -104,15 +105,14 @@ export default function IndustriesShowcase() {
 
           <div>
             <h2 className="type-title max-w-5xl">
-              Different industries.
+              {tx("industries/IndustriesShowcase#different-industries", "Different industries.")}
               <span className="block text-muted">
-                Different digital needs.
+                {tx("industries/IndustriesShowcase#different-digital-needs", "Different digital needs.")}
               </span>
             </h2>
 
             <p className="mt-7 max-w-2xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-              We adapt technology, design and creative execution around the
-              specific challenges of the business we are building for.
+              {tx("industries/IndustriesShowcase#we-adapt-technology-design-and-creative", "We adapt technology, design and creative execution around the specific challenges of the business we are building for.")}
             </p>
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function IndustriesShowcase() {
 
                 <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                   <span className="text-caption font-semibold text-muted">
-                    Select industry
+                    {tx("industries/IndustriesShowcase#select-industry", "Select industry")}
                   </span>
 
                   <span className="text-caption text-muted">
@@ -270,7 +270,7 @@ export default function IndustriesShowcase() {
                         <span className="h-px w-8 bg-line" />
 
                         <span className="text-caption text-muted">
-                          {activeIndustry.number} / Industry
+                          {activeIndustry.number}{tx("industries/IndustriesShowcase#industry", " / Industry")}
                         </span>
                       </div>
 
@@ -318,7 +318,7 @@ export default function IndustriesShowcase() {
                       <div className="border-b border-line py-7 sm:border-b-0 sm:border-r sm:pr-10">
                         <div className="flex items-center justify-between">
                           <span className="text-caption font-semibold text-muted">
-                            Common challenges
+                            {tx("industries/IndustriesShowcase#common-challenges", "Common challenges")}
                           </span>
 
                           <span className="text-caption text-muted">
@@ -349,7 +349,7 @@ export default function IndustriesShowcase() {
                       <div className="py-7 sm:pl-10">
                         <div className="flex items-center justify-between">
                           <span className="text-caption font-semibold text-muted">
-                            What we build
+                            {tx("industries/IndustriesShowcase#what-we-build", "What we build")}
                           </span>
 
                           <span className="text-caption text-muted">
@@ -395,10 +395,10 @@ export default function IndustriesShowcase() {
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
 
             <p className="max-w-3xl text-xl font-medium sm:text-2xl lg:text-3xl">
-              Your industry shapes the problem.
+              {tx("industries/IndustriesShowcase#your-industry-shapes-the-problem", "Your industry shapes the problem.")}
               <span className="text-muted">
                 {" "}
-                Our job is to build the right digital solution.
+                {tx("industries/IndustriesShowcase#our-job-is-to-build-the-right-digital-so", "Our job is to build the right digital solution.")}
               </span>
             </p>
           </div>
@@ -407,7 +407,7 @@ export default function IndustriesShowcase() {
             <span className="h-px w-8 bg-line" />
 
             <span className="text-caption font-semibold text-muted">
-              Technology · Design · Creative
+              {tx("industries/IndustriesShowcase#technology-design-creative", "Technology · Design · Creative")}
             </span>
           </div>
         </div>
@@ -418,11 +418,11 @@ export default function IndustriesShowcase() {
 
         <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
           <span className="text-caption text-muted">
-            IMX / Industry System
+            {tx("industries/IndustriesShowcase#imx-industry-system", "IMX / Industry System")}
           </span>
 
           <span className="text-caption text-muted">
-            Built around context
+            {tx("industries/IndustriesShowcase#built-around-context", "Built around context")}
           </span>
         </div>
       </div>

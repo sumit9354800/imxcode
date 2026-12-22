@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function LandingPageFinalCta() {
   return (
@@ -8,19 +9,18 @@ export default function LandingPageFinalCta() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <span className="text-xs font-medium text-ink">
-              Ready to convert?
+              {tx("services/landing-page-design/LandingPageFinalCta#ready-to-convert", "Ready to convert?")}
             </span>
 
             <h2 className="type-title mt-4">
-              Give your next campaign
+              {tx("services/landing-page-design/LandingPageFinalCta#give-your-next-campaign", "Give your next campaign")}
               <span className="block text-ink">
-                a page worth clicking.
+                {tx("services/landing-page-design/LandingPageFinalCta#a-page-worth-clicking", "a page worth clicking.")}
               </span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-6 text-ink sm:text-base">
-              Tell us what you are launching, who you want to reach and what
-              action matters most. We will shape the experience around it.
+              {tx("services/landing-page-design/LandingPageFinalCta#tell-us-what-you-are-launching-who-you-w", "Tell us what you are launching, who you want to reach and what action matters most. We will shape the experience around it.")}
             </p>
           </div>
 
@@ -28,7 +28,7 @@ export default function LandingPageFinalCta() {
             href="/contact"
             className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-bg transition hover:bg-ink hover:text-bg"
           >
-            Start a project
+            {tx("services/landing-page-design/LandingPageFinalCta#start-a-project", "Start a project")}
             <ArrowUpRight
               size={17}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

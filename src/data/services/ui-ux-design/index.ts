@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type UiUxType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const uiUxTypes: UiUxType[] = [
+export const uiUxTypes: UiUxType[] = editable("services/ui-ux-design/index:uiUxTypes", [
   {
     number: "01",
     title: "Web Interfaces",
@@ -41,7 +43,7 @@ export const uiUxTypes: UiUxType[] = [
     description:
       "Experience refinement focused on removing friction, improving usability and making existing products easier to use.",
   },
-];
+]);
 
 export type UiUxCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type UiUxCapability = {
   items: string[];
 };
 
-export const uiUxCapabilities: UiUxCapability[] = [
+export const uiUxCapabilities: UiUxCapability[] = editable("services/ui-ux-design/index:uiUxCapabilities", [
   {
     number: "01",
     title: "UX Strategy",
@@ -95,7 +97,7 @@ export const uiUxCapabilities: UiUxCapability[] = [
       "Design Iteration",
     ],
   },
-];
+]);
 
 export type UiUxProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type UiUxProcessStep = {
   description: string;
 };
 
-export const uiUxProcess: UiUxProcessStep[] = [
+export const uiUxProcess: UiUxProcessStep[] = editable("services/ui-ux-design/index:uiUxProcess", [
   {
     number: "01",
     title: "Discover",
@@ -128,7 +130,7 @@ export const uiUxProcess: UiUxProcessStep[] = [
     description:
       "We prototype, review and refine the experience before handing a clear design system into development.",
   },
-];
+]);
 
 export type UiUxWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type UiUxWorkProject = {
   image?: string;
 };
 
-export const uiUxWorkProjects: UiUxWorkProject[] = [];
+export const uiUxWorkProjects: UiUxWorkProject[] = editable("services/ui-ux-design/index:uiUxWorkProjects", []);

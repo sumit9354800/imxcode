@@ -6,11 +6,13 @@ import { Badge } from "@/components/ui/Badge";
 import { getProjects } from "@/lib/db/queries";
 import { readImageFolder } from "@/lib/image-files";
 import { images, projectGallerySlots, type ImageSlot } from "@/lib/images";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata: Metadata = { title: "Image slots", robots: { index: false } };
 
 /** Development only: which pictures are in place and which are missing */
 export default async function ImageSlotsPage() {
+  await ensureContent();
   if (process.env.NODE_ENV !== "development") notFound();
 
   const files = readImageFolder();

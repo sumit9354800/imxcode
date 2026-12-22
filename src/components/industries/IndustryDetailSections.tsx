@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
 
 import { industryDetails } from "@/data/industry-details";
+import { tx } from "@/lib/content/store";
 
 export default function IndustryDetailSections() {
   const [activeId, setActiveId] = useState(industryDetails[0].id);
@@ -69,7 +70,7 @@ export default function IndustryDetailSections() {
         {/* Giant background word */}
 
         <div className="absolute -bottom-10 -left-3 select-none text-4xl font-semibold text-line">
-          DETAIL
+          {tx("industries/IndustryDetailSections#detail", "DETAIL")}
         </div>
 
         <div className="absolute bottom-0 left-[7%] top-0 hidden w-px bg-line lg:block" />
@@ -91,20 +92,19 @@ export default function IndustryDetailSections() {
 
             <div>
               <p className="text-caption font-semibold text-muted">
-                Industry Detail
+                {tx("industries/IndustryDetailSections#industry-detail", "Industry Detail")}
               </p>
 
               <p className="mt-4 max-w-[230px] text-xs leading-6 text-muted">
-                Explore the specific problems, solutions and opportunities
-                within each industry.
+                {tx("industries/IndustryDetailSections#explore-the-specific-problems-solutions", "Explore the specific problems, solutions and opportunities within each industry.")}
               </p>
             </div>
           </div>
 
           <div>
             <h2 className="type-title max-w-5xl">
-              Solutions shaped around
-              <span className="block text-muted">real business needs.</span>
+              {tx("industries/IndustryDetailSections#solutions-shaped-around", "Solutions shaped around")}
+              <span className="block text-muted">{tx("industries/IndustryDetailSections#real-business-needs", "real business needs.")}</span>
             </h2>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function IndustryDetailSections() {
             <div className="relative flex items-end lg:pb-1">
               <div>
                 <span className="text-caption font-semibold text-muted">
-                  Context
+                  {tx("industries/IndustryDetailSections#context", "Context")}
                 </span>
 
                 <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
@@ -251,7 +251,7 @@ export default function IndustryDetailSections() {
                 </div>
 
                 <span className="hidden text-caption text-muted sm:block">
-                  Friction
+                  {tx("industries/IndustryDetailSections#friction", "Friction")}
                 </span>
               </div>
 
@@ -292,7 +292,7 @@ export default function IndustryDetailSections() {
                 </div>
 
                 <span className="hidden text-caption text-muted sm:block">
-                  Response
+                  {tx("industries/IndustryDetailSections#response", "Response")}
                 </span>
               </div>
 
@@ -333,12 +333,12 @@ export default function IndustryDetailSections() {
 
               <div className="border-b border-line p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-14">
                 <span className="text-caption font-semibold text-muted">
-                  Typical use cases
+                  {tx("industries/IndustryDetailSections#typical-use-cases", "Typical use cases")}
                 </span>
 
                 <h4 className="type-headline mt-5 max-w-sm">
-                  Built for businesses
-                  <span className="block text-muted">like yours.</span>
+                  {tx("industries/IndustryDetailSections#built-for-businesses", "Built for businesses")}
+                  <span className="block text-muted">{tx("industries/IndustryDetailSections#like-yours", "like yours.")}</span>
                 </h4>
 
                 <div className="mt-10 flex items-center gap-3">
@@ -383,7 +383,7 @@ export default function IndustryDetailSections() {
         <div className="mt-12 grid gap-8 border-t border-line pt-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-4xl">
             <span className="text-caption font-semibold text-muted">
-              The takeaway
+              {tx("industries/IndustryDetailSections#the-takeaway", "The takeaway")}
             </span>
 
             <p className="mt-5 text-2xl font-medium sm:text-3xl lg:text-4xl">
@@ -395,7 +395,7 @@ export default function IndustryDetailSections() {
             href="/contact"
             className="group flex w-fit items-center gap-4 border-b border-line pb-2 text-xs font-medium transition-colors duration-300 hover:border-muted hover:text-brand"
           >
-            Discuss your project
+            {tx("industries/IndustryDetailSections#discuss-your-project", "Discuss your project")}
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-bg transition-all duration-300 group-hover:bg-ink">
               <ArrowUpRight
                 size={13}
@@ -410,11 +410,11 @@ export default function IndustryDetailSections() {
 
         <div className="mt-9 flex items-center justify-between border-t border-line pt-4">
           <span className="text-caption text-muted">
-            IMX / Industry Detail System
+            {tx("industries/IndustryDetailSections#imx-industry-detail-system", "IMX / Industry Detail System")}
           </span>
 
           <span className="text-caption text-muted">
-            Context · Strategy · Execution
+            {tx("industries/IndustryDetailSections#context-strategy-execution", "Context · Strategy · Execution")}
           </span>
         </div>
       </div>

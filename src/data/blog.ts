@@ -1,3 +1,5 @@
+import { fromDatabase } from "../lib/content/store";
+
 export type BlogCategory =
   | "Web Development"
   | "UI/UX"
@@ -17,9 +19,11 @@ export type BlogPost = {
   image: string;
   slug: string;
   featured?: boolean;
+  /** Team member who wrote it, set in Admin › Blog */
+  authorId?: string;
 };
 
-export const blogPosts: BlogPost[] = [
+export const blogPosts: BlogPost[] = fromDatabase("blogPosts", [
   {
     id: "modern-business-website",
     title: "What Makes a Modern Business Website Actually Work?",
@@ -103,4 +107,4 @@ export const blogPosts: BlogPost[] = [
     featured: true,
     published: true,
   },
-];
+]);

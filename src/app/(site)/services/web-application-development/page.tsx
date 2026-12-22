@@ -5,6 +5,7 @@ import WebApplicationTypes from "@/components/services/web-application-developme
 import WebApplicationCapabilities from "@/components/services/web-application-development/WebApplicationCapabilities";
 import WebApplicationProcess from "@/components/services/web-application-development/WebApplicationProcess";
 import WebApplicationWork from "@/components/services/web-application-development/WebApplicationWork";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Web Application Development Services",
@@ -12,7 +13,8 @@ export const metadata = pageMetadata({
   path: "/services/web-application-development",
 });
 
-export default function WebApplicationDevelopmentPage() {
+export default async function WebApplicationDevelopmentPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-web-application-development-banner" title="Web Applications" />

@@ -66,3 +66,29 @@ export function keepValues(action: (form: FormData) => void) {
     startTransition(() => action(data));
   };
 }
+
+/** Tick several from a list, posted as repeated `name` values */
+export function CheckList({
+  name,
+  options,
+  initial,
+  empty,
+}: {
+  name: string;
+  options: { value: string | number; label: string; note?: string }[];
+  initial: (string | number)[];
+  empty: string;
+}) {
+  if (!options.length) return <p className="text-sm text-muted sm:col-span-2">{empty}</p>;
+  return (
+    <div className="grid gap-1.5 sm:col-span-2 sm:grid-cols-2">
+      {options.map((option) => (
+        <label key={option.value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-field border border-line bg-bg px-3 py-2 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
+          <input type="checkbox" name={name} value={option.value} defaultChecked={initial.includes(option.value)} className="h-5 w-5 shrink-0 accent-brand" />
+          <span className="min-w-0 flex-1 truncate font-medium">{option.label}</span>
+          {option.note && <span className="shrink-0 text-xs text-muted">{option.note}</span>}
+        </label>
+      ))}
+    </div>
+  );
+}

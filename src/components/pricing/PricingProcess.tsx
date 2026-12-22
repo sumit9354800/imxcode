@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { teamCultureItems } from "@/data/team-culture";
+import { tx } from "@/lib/content/store";
 
 export default function TeamCultureSection() {
   return (
@@ -27,13 +28,13 @@ export default function TeamCultureSection() {
               <span className="h-px w-8 bg-line" />
 
               <p className="text-caption font-semibold text-muted">
-                Team Culture / Philosophy
+                {tx("pricing/PricingProcess#team-culture-philosophy", "Team Culture / Philosophy")}
               </p>
             </div>
 
             <div className="mt-4 flex items-end gap-3">
               <span className="text-caption font-semibold text-muted">
-                {String(teamCultureItems.length).padStart(2, "0")} Principles
+                {String(teamCultureItems.length).padStart(2, "0")}{tx("pricing/PricingProcess#principles", " Principles")}
               </span>
 
               <span className="h-px w-8 bg-line" />
@@ -42,13 +43,12 @@ export default function TeamCultureSection() {
 
           <div>
             <h2 className="type-title max-w-4xl">
-              How we think.
-              <span className="text-muted"> How we build.</span>
+              {tx("pricing/PricingProcess#how-we-think", "How we think.")}
+              <span className="text-muted">{tx("pricing/PricingProcess#how-we-build", " How we build.")}</span>
             </h2>
 
             <p className="mt-5 max-w-2xl text-xs leading-6 text-muted sm:text-sm">
-              Our culture shapes how we communicate, collaborate and turn
-              different perspectives into better digital work.
+              {tx("pricing/PricingProcess#our-culture-shapes-how-we-communicate-co", "Our culture shapes how we communicate, collaborate and turn different perspectives into better digital work.")}
             </p>
           </div>
         </div>
@@ -109,13 +109,12 @@ export default function TeamCultureSection() {
         {/* Bottom */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-caption leading-5 text-muted sm:text-xs">
-            Different perspectives make better work. We give people room to
-            think, experiment and contribute.
+            {tx("pricing/PricingProcess#different-perspectives-make-better-work", "Different perspectives make better work. We give people room to think, experiment and contribute.")}
           </p>
 
           <div className="flex shrink-0 items-center gap-3 text-caption font-semibold text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-            IMX Digital Studio
+            {tx("pricing/PricingProcess#imx-digital-studio", "IMX Digital Studio")}
           </div>
         </div>
       </div>

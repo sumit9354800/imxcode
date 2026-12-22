@@ -8,6 +8,7 @@ import { ArrowUpRight, ExternalLink, Eye, Github } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { WorkProject } from "@/data/work";
 import { inTab, workTabs, type WorkTab } from "@/data/work-services";
+import { tx } from "@/lib/content/store";
 
 type ProjectGroupProps = {
   title: string;
@@ -78,7 +79,7 @@ function ProjectCard({
             className="group/link inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 md:py-2.5 text-caption font-medium text-on-brand transition-colors duration-300 hover:bg-brand"
           >
             <span>
-              Live<span className="hidden md:inline"> Website</span>
+              {tx("work/FeaturedWork#live", "Live")}<span className="hidden md:inline">{tx("work/FeaturedWork#website", " Website")}</span>
             </span>
             <ExternalLink
               size={12}
@@ -94,7 +95,7 @@ function ProjectCard({
               rel="noopener noreferrer"
               className="group/github hidden shrink-0 items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 py-2.5 text-caption font-medium text-ink transition-colors duration-300 hover:border-muted hover:text-brand md:inline-flex"
             >
-              GitHub
+              {tx("work/FeaturedWork#github", "GitHub")}
               <Github
                 size={12}
                 className="transition-transform duration-300 group-hover/github:scale-110"
@@ -109,14 +110,14 @@ function ProjectCard({
             className="relative ml-auto inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-xs font-medium text-ink transition after:absolute after:-inset-1 active:scale-95 md:ml-0 md:h-11 md:w-auto md:border-0 md:px-2 md:after:hidden"
           >
             <Eye size={15} aria-hidden="true" className="md:hidden" />
-            <span className="hidden md:inline">Quick view</span>
+            <span className="hidden md:inline">{tx("work/FeaturedWork#quick-view", "Quick view")}</span>
           </button>
 
           <Link
             href={`/work/${project.id}`}
             className="group/detail ml-auto hidden md:inline-flex shrink-0 items-center gap-1 text-caption font-medium text-muted transition-colors duration-300 hover:text-brand"
           >
-            View
+            {tx("work/FeaturedWork#view", "View")}
             <ArrowUpRight
               size={12}
               className="transition-transform duration-300 group-hover/detail:-translate-y-0.5 group-hover/detail:translate-x-0.5"
@@ -184,11 +185,10 @@ function EmptyState({ service }: { service: WorkTab }) {
         {service}
       </p>
       <h3 className="type-headline relative mt-3">
-        Projects coming soon.
+        {tx("work/FeaturedWork#projects-coming-soon", "Projects coming soon.")}
       </h3>
       <p className="relative mt-2 max-w-md text-xs leading-6 text-muted">
-        We are preparing selected work for this service. New projects will
-        appear here soon.
+        {tx("work/FeaturedWork#we-are-preparing-selected-work-for-this", "We are preparing selected work for this service. New projects will appear here soon.")}
       </p>
     </div>
   );
@@ -247,17 +247,16 @@ export default function FeaturedWork({
           <div className="flex items-start gap-3">
             <span className="mt-2 h-px w-8 shrink-0 bg-line" />
             <p className="text-caption font-medium text-ink">
-              Featured Work
+              {tx("work/FeaturedWork#featured-work", "Featured Work")}
             </p>
           </div>
           <div>
             <h2 className="type-title max-w-5xl">
-              Selected projects.
-              <span className="block text-muted">Built with intent.</span>
+              {tx("work/FeaturedWork#selected-projects", "Selected projects.")}
+              <span className="block text-muted">{tx("work/FeaturedWork#built-with-intent", "Built with intent.")}</span>
             </h2>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              A selection of client collaborations and independent digital
-              experiences built across different industries and disciplines.
+              {tx("work/FeaturedWork#a-selection-of-client-collaborations-and", "A selection of client collaborations and independent digital experiences built across different industries and disciplines.")}
             </p>
           </div>
         </div>
@@ -336,15 +335,15 @@ export default function FeaturedWork({
             {projects.length}{" "}
             {projects.length === 1 ? "Selected Project" : "Selected Projects"}
             <span className="mx-2 text-muted">/</span>
-            {clientProjects.length} Client
+            {clientProjects.length}{tx("work/FeaturedWork#client", " Client")}
             <span className="mx-1 text-muted">·</span>
-            {independentProjects.length} Independent
+            {independentProjects.length}{tx("work/FeaturedWork#independent", " Independent")}
           </p>
           <Link
             href="/work"
             className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-line px-4 py-2.5 text-caption font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-brand hover:text-on-brand"
           >
-            View all work
+            {tx("work/FeaturedWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={13}
               className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

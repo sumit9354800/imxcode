@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { homeServiceGroups } from "@/data/home-services";
+import { tx } from "@/lib/content/store";
 
 export default function ServicesSection() {
   return (
@@ -36,12 +37,11 @@ export default function ServicesSection() {
 
               <div>
                 <p className="text-caption font-medium text-muted">
-                  What we do
+                  {tx("home/ServicesSection#what-we-do", "What we do")}
                 </p>
 
                 <p className="mt-3 max-w-[210px] text-caption leading-5 text-muted">
-                  Strategy, technology and creative expertise working as one
-                  digital system.
+                  {tx("home/ServicesSection#strategy-technology-and-creative-experti", "Strategy, technology and creative expertise working as one digital system.")}
                 </p>
               </div>
             </div>
@@ -55,7 +55,7 @@ export default function ServicesSection() {
                 </span>
 
                 <span className="text-caption text-muted">
-                  SYSTEM / ACTIVE
+                  {tx("home/ServicesSection#system-active", "SYSTEM / ACTIVE")}
                 </span>
               </div>
 
@@ -71,9 +71,9 @@ export default function ServicesSection() {
               <h2
                 className="type-title max-w-4xl"
               >
-                Digital capabilities
+                {tx("home/ServicesSection#digital-capabilities", "Digital capabilities")}
                 <span className="block text-muted">
-                  built to move brands.
+                  {tx("home/ServicesSection#built-to-move-brands", "built to move brands.")}
                 </span>
               </h2>
 
@@ -84,12 +84,11 @@ export default function ServicesSection() {
 
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-xl text-sm leading-6 text-muted sm:text-sm sm:leading-6">
-                Technology, design and creative expertise working together to
-                turn ideas into useful, polished digital experiences.
+                {tx("home/ServicesSection#technology-design-and-creative-expertise", "Technology, design and creative expertise working together to turn ideas into useful, polished digital experiences.")}
               </p>
 
               <span className="text-caption text-muted lg:hidden">
-                IMX / SERVICES / 001
+                {tx("home/ServicesSection#imx-services-001", "IMX / SERVICES / 001")}
               </span>
             </div>
           </div>
@@ -241,7 +240,7 @@ export default function ServicesSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <p className="text-caption text-muted">
-              One studio. Multiple capabilities.
+              {tx("home/ServicesSection#one-studio-multiple-capabilities", "One studio. Multiple capabilities.")}
             </p>
           </div>
 
@@ -249,7 +248,7 @@ export default function ServicesSection() {
             href="/services"
             className="group inline-flex w-fit items-center gap-3 rounded-full border border-line px-5 py-2.5 text-caption font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-brand hover:text-on-brand hover:shadow-soft"
           >
-            <span>Explore all services</span>
+            <span>{tx("home/ServicesSection#explore-all-services", "Explore all services")}</span>
 
             <span
               aria-hidden="true"

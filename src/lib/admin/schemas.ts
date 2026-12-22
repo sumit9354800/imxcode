@@ -15,7 +15,7 @@ const checkbox = z.literal("on").optional().transform(Boolean);
 const rupees = z.coerce.number({ error: "Enter a price in rupees" }).int("Use whole rupees").min(0, "The price can't be negative").max(100_000_000, "That price is too high");
 
 // Only pictures this site can show: its own uploads, its public folder, or Cloudinary
-const picture = z.string().regex(/^(\/(uploads|images|creative|team)\/[\w./-]+|https:\/\/res\.cloudinary\.com\/\S+)$/, "Upload the picture again").refine((v) => !v.includes(".."), "Upload the picture again");
+const picture = z.string().regex(/^(\/(uploads|images|creative|team|blog)\/[\w./-]+|https:\/\/res\.cloudinary\.com\/\S+)$/, "Upload the picture again").refine((v) => !v.includes(".."), "Upload the picture again");
 
 export const projectSchema = z.object({
   title: required(160, "Give the project a name"),
@@ -107,3 +107,69 @@ export function formErrors(error: z.ZodError): FormState {
   for (const issue of error.issues) errors[String(issue.path[0] ?? "form")] ??= issue.message;
   return { message: "Check the highlighted fields.", errors };
 }
+
+/* ----------------------- Team, Blog, Testimonials ----------------------- */
+
+/** One picture from ImageField (it posts a JSON list), or none */
+const onePicture = z
+  .string()
+  .default("[]")
+  .transform((value, ctx) => {
+    try {
+      return JSON.parse(value) as unknown;
+    } catch {
+      ctx.addIssue({ code: "custom", message: "Upload the picture again" });
+      return z.NEVER;
+    }
+  })
+  .pipe(z.array(picture).max(1, "Use one picture"))
+  .transform((list) => list[0] ?? "");
+
+const address = z
+  .string()
+  .trim()
+  .max(80, "Keep this under 80 characters")
+  .default("");
+
+export const memberSchema = z.object({
+  photo: onePicture,
+  name: required(80, "Add a name"),
+  slug: address,
+  role: required(100, "Add a role, for example UI/UX Designer"),
+  shortBio: required(300, "Add one line about them"),
+  bio: text(3000),
+  location: text(80),
+  experience: text(80),
+  skills: lines,
+  tools: lines,
+  linkedin: link,
+  github: link,
+  behance: link,
+  dribbble: link,
+  instagram: link,
+  website: link,
+  published: checkbox,
+});
+
+export const postSchema = z.object({
+  cover: onePicture,
+  title: required(160, "Give the article a title"),
+  slug: address,
+  category: z.enum(["Web Development", "UI/UX", "Business", "SEO", "Technology", "Creative"], "Choose a category"),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date"),
+  readTime: text(30),
+  authorId: text(80),
+  excerpt: required(400, "Add a short summary for the article card"),
+  body: required(60000, "Write the article"),
+  featured: checkbox,
+  published: checkbox,
+});
+
+export const testimonialSchema = z.object({
+  photo: onePicture,
+  quote: required(800, "Add what they said"),
+  name: required(80, "Add their name"),
+  role: text(80),
+  company: text(80),
+  published: checkbox,
+});

@@ -1,28 +1,30 @@
 "use client";
 
 import SmartImage from "@/components/images/SmartImage";
-import { blogImageKey } from "@/lib/images";
+import { blogCover } from "@/lib/images";
 import Link from "next/link";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { blogPosts } from "@/data/blog";
-import { featuredBlogPost } from "@/data/blog-featured";
+import { getFeaturedBlogPost } from "@/data/blog-featured";
 import { blogCategories } from "@/data/blog-categories";
+import { tx } from "@/lib/content/store";
 
 export default function BlogLatest() {
   const [activeCategory, setActiveCategory] =
     useState<(typeof blogCategories)[number]>("All");
 
+  const featuredBlogPost = getFeaturedBlogPost();
   const filteredPosts = useMemo(() => {
     if (activeCategory === "All") {
-      return blogPosts.filter((post) => post.id !== featuredBlogPost.id);
+      return blogPosts.filter((post) => post.id !== featuredBlogPost?.id);
     }
 
     return blogPosts.filter(
-      (post) => post.category === activeCategory && post.id !== featuredBlogPost.id,
+      (post) => post.category === activeCategory && post.id !== featuredBlogPost?.id,
     );
-  }, [activeCategory]);
+  }, [activeCategory, featuredBlogPost]);
 
   return (
     <section className="bg-bg px-6 py-20 md:px-10 lg:px-16 lg:py-28">
@@ -30,17 +32,16 @@ export default function BlogLatest() {
         {/* Header */}
         <div className="mb-10">
           <p className="mb-4 text-xs font-semibold text-muted">
-            Latest Articles
+            {tx("blog/BlogLatest#latest-articles", "Latest Articles")}
           </p>
 
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <h2 className="type-title max-w-2xl text-ink">
-              Ideas worth exploring.
+              {tx("blog/BlogLatest#ideas-worth-exploring", "Ideas worth exploring.")}
             </h2>
 
             <p className="max-w-md text-sm leading-6 text-muted">
-              Practical thoughts on technology, design, business and building
-              better digital experiences.
+              {tx("blog/BlogLatest#practical-thoughts-on-technology-design", "Practical thoughts on technology, design, business and building better digital experiences.")}
             </p>
           </div>
         </div>
@@ -81,7 +82,7 @@ export default function BlogLatest() {
               >
                 {/* Image / Visual */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-bg">
-                  <SmartImage slot={blogImageKey[post.id]} alt={post.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, 33vw" />
+                  <SmartImage {...blogCover(post)} alt={post.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, 33vw" />
                   <span className="absolute left-5 top-5 bg-surface px-3 py-1.5 text-caption font-semibold text-ink rounded-full">
                     {post.category}
                   </span>
@@ -110,7 +111,7 @@ export default function BlogLatest() {
                     href={`/blog/${post.slug}`}
                     className="mt-7 flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-brand"
                   >
-                    Read article
+                    {tx("blog/BlogLatest#read-article", "Read article")}
                     <ArrowUpRight size={16} />
                   </Link>
                 </div>
@@ -120,7 +121,7 @@ export default function BlogLatest() {
         ) : (
           <div className="border border-line bg-surface px-6 py-16 text-center rounded-card">
             <p className="text-sm text-muted">
-              More articles in this category are coming soon.
+              {tx("blog/BlogLatest#more-articles-in-this-category-are-comin", "More articles in this category are coming soon.")}
             </p>
           </div>
         )}

@@ -1,5 +1,6 @@
 import { uiUxProcess } from "@/data/services/ui-ux-design";
 import { ArrowRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function UiUxProcess() {
   return (
@@ -12,20 +13,19 @@ export default function UiUxProcess() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Design Process
+                {tx("services/ui-ux-design/UiUxProcess#design-process", "Design Process")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              We move from understanding the problem to validating the
-              experience before it reaches development.
+              {tx("services/ui-ux-design/UiUxProcess#we-move-from-understanding-the-problem-t", "We move from understanding the problem to validating the experience before it reaches development.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            Think first.
+            {tx("services/ui-ux-design/UiUxProcess#think-first", "Think first.")}
             <br />
-            <span className="text-muted">Design with purpose.</span>
+            <span className="text-muted">{tx("services/ui-ux-design/UiUxProcess#design-with-purpose", "Design with purpose.")}</span>
           </h2>
         </div>
 
@@ -81,12 +81,11 @@ export default function UiUxProcess() {
           <div className="grid lg:grid-cols-[0.75fr_1.25fr]">
             <div className="border-b border-line px-7 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
               <span className="text-caption text-muted">
-                Design Loop
+                {tx("services/ui-ux-design/UiUxProcess#design-loop", "Design Loop")}
               </span>
 
               <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-                Strong design is rarely the first idea. We use feedback and
-                iteration to make the experience clearer with every pass.
+                {tx("services/ui-ux-design/UiUxProcess#strong-design-is-rarely-the-first-idea-w", "Strong design is rarely the first idea. We use feedback and iteration to make the experience clearer with every pass.")}
               </p>
             </div>
 
@@ -124,12 +123,11 @@ export default function UiUxProcess() {
         {/* Closing */}
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-6 text-muted sm:text-base">
-            Every design decision should make the product easier to understand,
-            easier to use and easier to build.
+            {tx("services/ui-ux-design/UiUxProcess#every-design-decision-should-make-the-pr", "Every design decision should make the product easier to understand, easier to use and easier to build.")}
           </p>
 
           <span className="text-caption font-medium text-muted">
-            Discover · Structure · Design · Validate
+            {tx("services/ui-ux-design/UiUxProcess#discover-structure-design-validate", "Discover · Structure · Design · Validate")}
           </span>
         </div>
       </div>

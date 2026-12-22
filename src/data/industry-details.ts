@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type IndustryDetail = {
   id: string;
   tabLabel: string;
@@ -11,7 +13,7 @@ export type IndustryDetail = {
   useCases: string[];
   statement: string;
 };
-export const industryDetails: IndustryDetail[] = [
+export const industryDetails: IndustryDetail[] = editable("industry-details:industryDetails", [
   {
     id: "education",
     tabLabel: "LEARN",
@@ -305,4 +307,4 @@ export const industryDetails: IndustryDetail[] = [
     statement:
       "Your expertise deserves a digital experience that communicates its value clearly.",
   },
-];
+]);

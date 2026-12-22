@@ -3,6 +3,7 @@ import { PageBanner } from "@/components/images/ImageSections";
 import BlogHero from "@/components/blog/BlogHero";
 import BlogFeatured from "@/components/blog/BlogFeatured";
 import BlogLatest from "@/components/blog/BlogLatest";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Blog: Websites, SEO, UX & Branding",
@@ -10,7 +11,8 @@ export const metadata = pageMetadata({
   path: "/blog",
 });
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="bannerBlog" title="Blog" />

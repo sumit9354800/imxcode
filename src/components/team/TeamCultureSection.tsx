@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { teamCultureItems } from "@/data/team-culture";
+import { tx } from "@/lib/content/store";
 
 export default function TeamCultureSection() {
   return (
@@ -31,27 +32,26 @@ export default function TeamCultureSection() {
                 <span className="h-px w-8 bg-line" />
 
                 <p className="text-caption font-semibold text-muted">
-                  Team Culture / Philosophy
+                  {tx("team/TeamCultureSection#team-culture-philosophy", "Team Culture / Philosophy")}
                 </p>
               </div>
 
               <h2 className="type-title mt-6 max-w-5xl">
-                How we think
+                {tx("team/TeamCultureSection#how-we-think", "How we think")}
                 <span className="block text-muted">
-                  shapes how we build.
+                  {tx("team/TeamCultureSection#shapes-how-we-build", "shapes how we build.")}
                 </span>
               </h2>
             </div>
 
             <div className="max-w-sm">
               <p className="text-xs leading-6 text-muted sm:text-sm">
-                Culture is not something separate from the work. It shows up
-                in how we question, create, communicate and make decisions.
+                {tx("team/TeamCultureSection#culture-is-not-something-separate-from-t", "Culture is not something separate from the work. It shows up in how we question, create, communicate and make decisions.")}
               </p>
 
               <div className="mt-5 flex items-center gap-3 text-caption font-semibold text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-                {String(teamCultureItems.length).padStart(2, "0")} Principles
+                {String(teamCultureItems.length).padStart(2, "0")}{tx("team/TeamCultureSection#principles", " Principles")}
               </div>
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function TeamCultureSection() {
                 {/* Title */}
                 <div>
                   <p className="mb-2 text-caption font-semibold text-muted">
-                    Principle {String(index + 1).padStart(2, "0")}
+                    {tx("team/TeamCultureSection#principle", "Principle ")}{String(index + 1).padStart(2, "0")}
                   </p>
 
                   <h3 className="type-headline transition-colors duration-300">
@@ -131,14 +131,13 @@ export default function TeamCultureSection() {
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
 
             <p className="max-w-2xl text-sm leading-6 text-muted sm:text-base">
-              Different perspectives make better work. We give people room to
-              think, experiment and contribute.
+              {tx("team/TeamCultureSection#different-perspectives-make-better-work", "Different perspectives make better work. We give people room to think, experiment and contribute.")}
             </p>
           </div>
 
           <div className="flex items-center gap-3 text-caption font-semibold text-muted">
             <span className="h-px w-8 bg-line" />
-            IMX Digital Studio
+            {tx("team/TeamCultureSection#imx-digital-studio", "IMX Digital Studio")}
           </div>
         </div>
       </div>

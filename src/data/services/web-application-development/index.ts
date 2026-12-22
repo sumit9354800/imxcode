@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type WebApplicationType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const webApplicationTypes: WebApplicationType[] = [
+export const webApplicationTypes: WebApplicationType[] = editable("services/web-application-development/index:webApplicationTypes", [
   {
     number: "01",
     title: "Business Applications",
@@ -41,7 +43,7 @@ export const webApplicationTypes: WebApplicationType[] = [
     description:
       "Applications built around unique processes when an off-the-shelf tool is not enough.",
   },
-];
+]);
 
 export type WebApplicationCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type WebApplicationCapability = {
   items: string[];
 };
 
-export const webApplicationCapabilities: WebApplicationCapability[] = [
+export const webApplicationCapabilities: WebApplicationCapability[] = editable("services/web-application-development/index:webApplicationCapabilities", [
   {
     number: "01",
     title: "Application Architecture",
@@ -95,7 +97,7 @@ export const webApplicationCapabilities: WebApplicationCapability[] = [
       "Production Readiness",
     ],
   },
-];
+]);
 
 export type WebApplicationProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type WebApplicationProcessStep = {
   description: string;
 };
 
-export const webApplicationProcess: WebApplicationProcessStep[] = [
+export const webApplicationProcess: WebApplicationProcessStep[] = editable("services/web-application-development/index:webApplicationProcess", [
   {
     number: "01",
     title: "Understand",
@@ -128,7 +130,7 @@ export const webApplicationProcess: WebApplicationProcessStep[] = [
     description:
       "We test critical workflows, refine the experience and prepare the application for production.",
   },
-];
+]);
 
 export type WebApplicationWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type WebApplicationWorkProject = {
   image?: string;
 };
 
-export const webApplicationWorkProjects: WebApplicationWorkProject[] = [];
+export const webApplicationWorkProjects: WebApplicationWorkProject[] = editable("services/web-application-development/index:webApplicationWorkProjects", []);

@@ -34,6 +34,8 @@ export type ProjectDoc = {
   seoDescription: string;
   /** Older addresses that forward to this project */
   previousSlugs: string[];
+  /** Team members who worked on it (their page addresses) */
+  teamIds?: string[];
   featured: boolean;
   status: "draft" | "published";
   sortOrder: number;
@@ -98,6 +100,63 @@ export type EnquiryDoc = Contact & {
 export type SettingsDoc = { _id: string } & Partial<SiteSettings>;
 
 /** Pictures chosen in the admin. `_id` is the slot path from src/lib/images.ts */
+/** Admin › Team. _id is the page address, /team/<_id> */
+export type TeamMemberDoc = {
+  _id: string;
+  name: string;
+  role: string;
+  shortBio: string;
+  bio: string;
+  /** /uploads/… or the picture from the code */
+  image: string;
+  location: string;
+  experience: string;
+  skills: { name: string; level: string }[];
+  tools: string[];
+  socials: { linkedin: string; github: string; behance: string; instagram: string; dribbble: string; website: string };
+  /** Portfolio pieces written in the code, shown when no project is linked yet */
+  extraProjects: { title: string; category: string; description: string; image: string; href: string }[];
+  published: boolean;
+  sortOrder: number;
+  updatedAt: Date;
+};
+
+/** Admin › Blog. _id never changes, so pictures set under Admin › Images stay attached */
+export type PostDoc = {
+  _id: string;
+  /** The article's address, /blog/<slug> */
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  /** yyyy-mm-dd */
+  date: string;
+  readTime: string;
+  image: string;
+  authorId: string;
+  sections: { heading: string; paragraphs: string[] }[];
+  featured: boolean;
+  published: boolean;
+  previousSlugs: string[];
+  updatedAt: Date;
+};
+
+/** Admin › Testimonials */
+export type TestimonialDoc = {
+  _id: number;
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  image: string;
+  published: boolean;
+  sortOrder: number;
+  updatedAt: Date;
+};
+
+/** Admin › Pages: a saved change to a piece of the site's text, by key */
+export type ContentDoc = { _id: string; value: unknown; updatedAt: Date };
+
 export type SiteImageDoc = { _id: string; url: string; updatedAt: Date };
 
 /** The picture files themselves. `_id` is the file name */

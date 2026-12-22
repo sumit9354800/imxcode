@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type LandingPageType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const landingPageTypes: LandingPageType[] = [
+export const landingPageTypes: LandingPageType[] = editable("services/landing-page-design/index:landingPageTypes", [
   {
     number: "01",
     title: "Campaign Landing Pages",
@@ -41,7 +43,7 @@ export const landingPageTypes: LandingPageType[] = [
     description:
       "Custom landing pages engineered around a specific audience, message and conversion goal.",
   },
-];
+]);
 
 export type LandingPageCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type LandingPageCapability = {
   items: string[];
 };
 
-export const landingPageCapabilities: LandingPageCapability[] = [
+export const landingPageCapabilities: LandingPageCapability[] = editable("services/landing-page-design/index:landingPageCapabilities", [
   {
     number: "01",
     title: "Messaging & Structure",
@@ -95,7 +97,7 @@ export const landingPageCapabilities: LandingPageCapability[] = [
       "SEO Foundations",
     ],
   },
-];
+]);
 
 export type LandingPageProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type LandingPageProcessStep = {
   description: string;
 };
 
-export const landingPageProcess: LandingPageProcessStep[] = [
+export const landingPageProcess: LandingPageProcessStep[] = editable("services/landing-page-design/index:landingPageProcess", [
   {
     number: "01",
     title: "Define",
@@ -128,7 +130,7 @@ export const landingPageProcess: LandingPageProcessStep[] = [
     description:
       "We optimize the final experience for performance, connect tracking and prepare it for real campaign traffic.",
   },
-];
+]);
 
 export type LandingPageWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type LandingPageWorkProject = {
   image?: string;
 };
 
-export const landingPageWorkProjects: LandingPageWorkProject[] = [];
+export const landingPageWorkProjects: LandingPageWorkProject[] = editable("services/landing-page-design/index:landingPageWorkProjects", []);

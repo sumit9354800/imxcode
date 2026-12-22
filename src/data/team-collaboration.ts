@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type TeamCollaborationItem = {
   number: string;
   title: string;
@@ -5,7 +7,7 @@ export type TeamCollaborationItem = {
   focus: string;
 };
 
-export const teamCollaborationItems: TeamCollaborationItem[] = [
+export const teamCollaborationItems: TeamCollaborationItem[] = editable("team-collaboration:teamCollaborationItems", [
   {
     number: "01",
     title: "One Team",
@@ -34,4 +36,4 @@ export const teamCollaborationItems: TeamCollaborationItem[] = [
       "The team adapts around the project, bringing the right combination of skills whenever the work demands it.",
     focus: "Adaptability",
   },
-];
+]);

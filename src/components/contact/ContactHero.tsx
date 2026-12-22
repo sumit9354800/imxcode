@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function ContactHero() {
   return (
@@ -58,12 +59,12 @@ export default function ContactHero() {
             <span className="h-px w-8 bg-line" />
 
             <span className="text-caption font-semibold text-muted">
-              Contact IMX
+              {tx("contact/ContactHero#contact-imx", "Contact IMX")}
             </span>
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX / Let&apos;s Talk
+            {tx("contact/ContactHero#imx-let-s-talk", "IMX / Let's Talk")}
           </span>
         </div>
 
@@ -80,28 +81,26 @@ export default function ContactHero() {
           <div className="relative z-20 max-w-3xl">
             <div className="mb-6 flex items-center gap-3">
               <span className="flex h-6 items-center rounded-full border border-line bg-bg px-3 text-caption font-medium text-muted">
-                Open for new projects
+                {tx("contact/ContactHero#open-for-new-projects", "Open for new projects")}
               </span>
 
               <span className="text-caption text-muted">
-                01 / Contact
+                {tx("contact/ContactHero#01-contact", "01 / Contact")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-5xl">
-              Let&apos;s build
+              {tx("contact/ContactHero#let-s-build", "Let's build")}
               <br />
-              something
+              {tx("contact/ContactHero#something", "something")}
               <br />
               <span className="text-muted">
-                worth building.
+                {tx("contact/ContactHero#worth-building", "worth building.")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-              Have a website, application, brand or digital idea in mind?
-              Tell us what you&apos;re working on. We&apos;ll help you figure
-              out the right way forward.
+              {tx("contact/ContactHero#have-a-website-application-brand-or-digi", "Have a website, application, brand or digital idea in mind? Tell us what you're working on. We'll help you figure out the right way forward.")}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -109,7 +108,7 @@ export default function ContactHero() {
                 href="#project-form"
                 className="group inline-flex items-center gap-3 bg-brand px-5 py-3.5 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand hover:shadow-soft rounded-full"
               >
-                Start a conversation
+                {tx("contact/ContactHero#start-a-conversation", "Start a conversation")}
 
                 <ArrowUpRight
                   size={17}
@@ -122,7 +121,7 @@ export default function ContactHero() {
                 href="#contact-details"
                 className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted transition-colors duration-300 hover:text-ink"
               >
-                Other ways to reach us
+                {tx("contact/ContactHero#other-ways-to-reach-us", "Other ways to reach us")}
 
                 <ArrowDown
                   size={15}
@@ -292,25 +291,25 @@ export default function ContactHero() {
 
                 <div className="absolute left-[0%] top-[20%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md">
                   <span className="text-caption text-muted">
-                    Your idea
+                    {tx("contact/ContactHero#your-idea", "Your idea")}
                   </span>
                 </div>
 
                 <div className="absolute right-[-2%] top-[10%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md">
                   <span className="text-caption text-muted">
-                    Brief
+                    {tx("contact/ContactHero#brief", "Brief")}
                   </span>
                 </div>
 
                 <div className="absolute bottom-[18%] left-[-4%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md">
                   <span className="text-caption text-muted">
-                    Connect
+                    {tx("contact/ContactHero#connect", "Connect")}
                   </span>
                 </div>
 
                 <div className="absolute bottom-[8%] right-[0%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md">
                   <span className="text-caption text-muted">
-                    Build
+                    {tx("contact/ContactHero#build", "Build")}
                   </span>
                 </div>
 
@@ -320,21 +319,21 @@ export default function ContactHero() {
 
                 <div className="absolute left-[14%] top-[48%]">
                   <p className="text-caption text-muted">
-                    Connection
+                    {tx("contact/ContactHero#connection", "Connection")}
                   </p>
 
                   <p className="mt-1 text-caption font-medium text-muted">
-                    READY
+                    {tx("contact/ContactHero#ready", "READY")}
                   </p>
                 </div>
 
                 <div className="absolute right-[12%] bottom-[37%] text-right">
                   <p className="text-caption text-muted">
-                    Signal
+                    {tx("contact/ContactHero#signal", "Signal")}
                   </p>
 
                   <p className="mt-1 text-caption font-medium text-muted">
-                    ACTIVE
+                    {tx("contact/ContactHero#active", "ACTIVE")}
                   </p>
                 </div>
               </div>
@@ -348,11 +347,11 @@ export default function ContactHero() {
               <div className="flex items-center justify-between border-t border-line pt-4">
                 <div>
                   <p className="text-caption text-muted">
-                    Contact system
+                    {tx("contact/ContactHero#contact-system", "Contact system")}
                   </p>
 
                   <p className="mt-1 text-caption text-muted">
-                    Idea → Connection → Build
+                    {tx("contact/ContactHero#idea-connection-build", "Idea → Connection → Build")}
                   </p>
                 </div>
 
@@ -360,7 +359,7 @@ export default function ContactHero() {
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted" />
 
                   <span className="text-caption text-muted">
-                    Online
+                    {tx("contact/ContactHero#online", "Online")}
                   </span>
                 </div>
               </div>
@@ -407,13 +406,13 @@ export default function ContactHero() {
 
               <div className="absolute left-[-10px] top-[35px] rounded-full border border-line bg-bg px-2.5 py-1.5">
                 <span className="text-caption text-muted">
-                  Brief
+                  {tx("contact/ContactHero#brief-2", "Brief")}
                 </span>
               </div>
 
               <div className="absolute right-[-5px] bottom-[35px] rounded-full border border-line bg-bg px-2.5 py-1.5">
                 <span className="text-caption text-muted">
-                  Build
+                  {tx("contact/ContactHero#build-2", "Build")}
                 </span>
               </div>
             </div>
@@ -426,11 +425,11 @@ export default function ContactHero() {
 
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption text-muted">
-            Technology · Design · Creative
+            {tx("contact/ContactHero#technology-design-creative", "Technology · Design · Creative")}
           </span>
 
           <span className="text-caption text-muted">
-            New projects · Collaborations · Enquiries
+            {tx("contact/ContactHero#new-projects-collaborations-enquiries", "New projects · Collaborations · Enquiries")}
           </span>
         </div>
       </div>

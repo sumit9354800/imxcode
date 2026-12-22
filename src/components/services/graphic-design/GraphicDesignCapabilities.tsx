@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { graphicDesignCapabilities } from "@/data/services/graphic-design";
+import { tx } from "@/lib/content/store";
 
 export default function GraphicDesignCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -15,21 +16,19 @@ export default function GraphicDesignCapabilities() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Design capabilities
+              {tx("services/graphic-design/GraphicDesignCapabilities#design-capabilities", "Design capabilities")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Design with purpose.
+              {tx("services/graphic-design/GraphicDesignCapabilities#design-with-purpose", "Design with purpose.")}
               <span className="block text-muted">
-                Not decoration.
+                {tx("services/graphic-design/GraphicDesignCapabilities#not-decoration", "Not decoration.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Every graphic should communicate something. We combine creative
-            direction, composition and brand consistency to make visual
-            communication work harder.
+            {tx("services/graphic-design/GraphicDesignCapabilities#every-graphic-should-communicate-somethi", "Every graphic should communicate something. We combine creative direction, composition and brand consistency to make visual communication work harder.")}
           </p>
         </div>
 
@@ -78,7 +77,7 @@ export default function GraphicDesignCapabilities() {
             <div>
               <div className="flex items-center gap-3 text-xs text-muted">
                 <span className="h-px w-7 bg-line" />
-                Capability {activeCapability.number}
+                {tx("services/graphic-design/GraphicDesignCapabilities#capability", "Capability ")}{activeCapability.number}
               </div>
 
               <h3 className="type-headline mt-5">
@@ -92,7 +91,7 @@ export default function GraphicDesignCapabilities() {
 
             <div className="lg:border-l lg:border-line lg:pl-12">
               <p className="text-xs font-medium text-muted">
-                Included
+                {tx("services/graphic-design/GraphicDesignCapabilities#included", "Included")}
               </p>
 
               <div className="mt-5">
@@ -118,12 +117,11 @@ export default function GraphicDesignCapabilities() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Strong graphic design makes information easier to notice,
-            understand and remember.
+            {tx("services/graphic-design/GraphicDesignCapabilities#strong-graphic-design-makes-information", "Strong graphic design makes information easier to notice, understand and remember.")}
           </p>
 
           <span className="text-xs text-muted">
-            Concept × Composition × Communication
+            {tx("services/graphic-design/GraphicDesignCapabilities#concept-composition-communication", "Concept × Composition × Communication")}
           </span>
         </div>
       </div>

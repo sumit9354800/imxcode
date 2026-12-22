@@ -1,9 +1,11 @@
+import { editable } from "@/lib/content/store";
+
 export type IndustrySelectedWorkItem = {
   title: string;
   industry: string;
 };
 
-export const industrySelectedWork: IndustrySelectedWorkItem[] = [
+export const industrySelectedWork: IndustrySelectedWorkItem[] = editable("industry-selected-work:industrySelectedWork", [
   {
     title: "FOSTIIMA Business School Website",
     industry: "Education",
@@ -36,4 +38,4 @@ export const industrySelectedWork: IndustrySelectedWorkItem[] = [
     title: "FreshCart Organics Web Application",
     industry: "E-commerce",
   },
-];
+]);

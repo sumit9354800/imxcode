@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import PageHeader from "@/components/admin/PageHeader";
 import ProjectForm from "@/components/admin/ProjectForm";
 import { buttonClass } from "@/components/ui/Button";
-import { adminRead } from "@/lib/admin/data";
+import { adminRead, listMemberChoices } from "@/lib/admin/data";
 import { withId } from "@/lib/db/schema";
 
 export default async function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
@@ -21,7 +21,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
           </a>
         )}
       </PageHeader>
-      <ProjectForm project={project} />
+      <ProjectForm project={project} team={await listMemberChoices()} />
     </>
   );
 }

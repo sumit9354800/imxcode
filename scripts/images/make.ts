@@ -64,7 +64,7 @@ async function make(picture: Picture, key: string) {
 
     const { code, message = `error ${response.status}` } = body.error ?? {};
     if (response.status === 401) throw new StopError("OpenAI did not accept OPENAI_API_KEY. Copy the key again into .env.local.");
-    if (code === "insufficient_quota" || code === "billing_hard_limit_reached") throw new StopError("The OpenAI account has no balance left. Add credit under Billing at platform.openai.com.");
+    if (response.status === 402 || /quota|billing|credits/i.test(`${code} ${message}`)) throw new StopError("The OpenAI account has no balance left. Add credit under Billing at platform.openai.com.");
     if (response.status === 403 || response.status === 404) throw new StopError(`OpenAI does not allow this model for your account yet: ${message}`);
     if (response.status === 429 || response.status >= 500) {
       if (attempt >= 4) throw new StopError(`OpenAI is busy. Try again in a few minutes. (${message})`);

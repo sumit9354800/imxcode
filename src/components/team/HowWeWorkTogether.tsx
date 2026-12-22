@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { teamCollaborationItems } from "@/data/team-collaboration";
+import { tx } from "@/lib/content/store";
 
 export default function HowWeWorkTogether() {
   return (
@@ -31,7 +32,7 @@ export default function HowWeWorkTogether() {
               <span className="h-px w-8 bg-line" />
 
               <p className="text-caption font-semibold text-muted">
-                How We Work Together
+                {tx("team/HowWeWorkTogether#how-we-work-together", "How We Work Together")}
               </p>
             </div>
 
@@ -41,7 +42,7 @@ export default function HowWeWorkTogether() {
               </span>
 
               <span className="mb-1 text-caption font-semibold text-muted">
-                Collaboration principles
+                {tx("team/HowWeWorkTogether#collaboration-principles", "Collaboration principles")}
               </span>
             </div>
           </div>
@@ -49,15 +50,14 @@ export default function HowWeWorkTogether() {
           {/* Main heading */}
           <div>
             <h2 className="type-title max-w-5xl">
-              Different minds.
+              {tx("team/HowWeWorkTogether#different-minds", "Different minds.")}
               <span className="block text-muted">
-                One direction.
+                {tx("team/HowWeWorkTogether#one-direction", "One direction.")}
               </span>
             </h2>
 
             <p className="mt-7 max-w-2xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              Great digital work happens when technology, design and creative
-              thinking move together — not separately.
+              {tx("team/HowWeWorkTogether#great-digital-work-happens-when-technolo", "Great digital work happens when technology, design and creative thinking move together — not separately.")}
             </p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function HowWeWorkTogether() {
                   <span className="h-px w-8 bg-line transition-all duration-500 group-hover:w-14 group-hover:bg-ink" />
 
                   <span className="text-caption font-semibold text-muted">
-                    IMX Method
+                    {tx("team/HowWeWorkTogether#imx-method", "IMX Method")}
                   </span>
                 </div>
 
@@ -139,14 +139,13 @@ export default function HowWeWorkTogether() {
             <span className="h-2 w-2 rounded-full bg-muted" />
 
             <p className="max-w-2xl text-xs leading-6 text-muted sm:text-sm">
-              The strongest ideas emerge when the right people challenge,
-              shape and build them together.
+              {tx("team/HowWeWorkTogether#the-strongest-ideas-emerge-when-the-righ", "The strongest ideas emerge when the right people challenge, shape and build them together.")}
             </p>
           </div>
 
           <div className="flex items-center gap-3 text-caption font-semibold text-muted">
             <span className="h-px w-6 bg-line" />
-            IMX Digital Studio
+            {tx("team/HowWeWorkTogether#imx-digital-studio", "IMX Digital Studio")}
           </div>
         </div>
       </div>

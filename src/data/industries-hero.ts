@@ -1,4 +1,6 @@
-export const industriesHero = {
+import { editable } from "@/lib/content/store";
+
+export const industriesHero = editable("industries-hero:industriesHero", {
   eyebrow: "Industries",
   title: "Digital experiences built around your industry.",
   description:
@@ -11,4 +13,4 @@ export const industriesHero = {
     label: "Start a project",
     href: "/contact",
   },
-};
+});

@@ -13,7 +13,7 @@ import { serviceName } from "@/data/work-services";
 import { getDb, type Database } from "./client";
 
 /** A project as the public pages use it, whichever source it came from */
-export type SiteProject = WorkProject & { images: string[] };
+export type SiteProject = WorkProject & { images: string[]; teamIds?: string[] };
 
 const staticProjects = (): SiteProject[] =>
   workProjects
@@ -64,6 +64,7 @@ export const getProjects = cache((): Promise<SiteProject[]> =>
           featured: project.featured,
           published: true,
           order: project.sortOrder,
+          teamIds: project.teamIds ?? [],
         }));
     },
     staticProjects,

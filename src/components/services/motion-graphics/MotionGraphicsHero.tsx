@@ -12,6 +12,7 @@ import {
   Layers3,
   CirclePlay,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function MotionGraphicsHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -300,16 +301,16 @@ export default function MotionGraphicsHero() {
             <span className="h-px w-8 bg-line" />
 
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              Motion Graphics
+              {tx("services/motion-graphics/MotionGraphicsHero#motion-graphics", "Motion Graphics")}
             </span>
           </div>
 
           <div className="hidden items-center gap-2 text-caption text-muted sm:flex">
-            <span>Movement</span>
+            <span>{tx("services/motion-graphics/MotionGraphicsHero#movement", "Movement")}</span>
             <span className="text-muted">/</span>
-            <span>Rhythm</span>
+            <span>{tx("services/motion-graphics/MotionGraphicsHero#rhythm", "Rhythm")}</span>
             <span className="text-muted">/</span>
-            <span>Impact</span>
+            <span>{tx("services/motion-graphics/MotionGraphicsHero#impact", "Impact")}</span>
           </div>
 
           <div className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted sm:hidden">
@@ -324,15 +325,15 @@ export default function MotionGraphicsHero() {
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
               <span className="text-caption text-muted">
-                Ideas in motion
+                {tx("services/motion-graphics/MotionGraphicsHero#ideas-in-motion", "Ideas in motion")}
               </span>
             </div>
 
             <h1 className="type-large-title">
-              Make your
-              <span className="block">ideas</span>
+              {tx("services/motion-graphics/MotionGraphicsHero#make-your", "Make your")}
+              <span className="block">{tx("services/motion-graphics/MotionGraphicsHero#ideas", "ideas")}</span>
               <span className="relative mt-2 inline-block text-muted">
-                move
+                {tx("services/motion-graphics/MotionGraphicsHero#move", "move")}
                 <span
                   aria-hidden="true"
                   className="absolute -right-5 top-0 text-2xl font-normal text-muted sm:-right-7 sm:text-4xl"
@@ -348,9 +349,7 @@ export default function MotionGraphicsHero() {
             </h1>
 
             <p className="mt-7 max-w-lg text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              We transform static visuals into dynamic stories with motion
-              graphics that explain ideas, build emotion and make your brand
-              impossible to ignore.
+              {tx("services/motion-graphics/MotionGraphicsHero#we-transform-static-visuals-into-dynamic", "We transform static visuals into dynamic stories with motion graphics that explain ideas, build emotion and make your brand impossible to ignore.")}
             </p>
 
             {/* CTAs */}
@@ -359,7 +358,7 @@ export default function MotionGraphicsHero() {
                 href="#motion-graphics-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-300 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
-                Explore motion services
+                {tx("services/motion-graphics/MotionGraphicsHero#explore-motion-services", "Explore motion services")}
                 <ArrowDown
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-y-1"
@@ -370,7 +369,7 @@ export default function MotionGraphicsHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                Start a project
+                {tx("services/motion-graphics/MotionGraphicsHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -382,17 +381,17 @@ export default function MotionGraphicsHero() {
             <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-muted" />
-                Story-driven
+                {tx("services/motion-graphics/MotionGraphicsHero#story-driven", "Story-driven")}
               </span>
 
               <span className="inline-flex items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-muted" />
-                Visually striking
+                {tx("services/motion-graphics/MotionGraphicsHero#visually-striking", "Visually striking")}
               </span>
 
               <span className="inline-flex items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-muted" />
-                Brand-focused
+                {tx("services/motion-graphics/MotionGraphicsHero#brand-focused", "Brand-focused")}
               </span>
             </div>
           </div>
@@ -418,12 +417,12 @@ export default function MotionGraphicsHero() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   <span className="text-caption text-ink">
-                    Visual playground
+                    {tx("services/motion-graphics/MotionGraphicsHero#visual-playground", "Visual playground")}
                   </span>
                 </div>
 
                 <span className="text-caption text-muted">
-                  FRAME_001
+                  {tx("services/motion-graphics/MotionGraphicsHero#frame-001", "FRAME_001")}
                 </span>
               </div>
 
@@ -431,7 +430,7 @@ export default function MotionGraphicsHero() {
               <div className="absolute left-3 top-[22%] w-[132px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-xl sm:left-6 sm:w-[158px] sm:p-4 motion-safe:animate-[motionFloat_6s_ease-in-out_infinite]">
                 <div className="flex items-center justify-between">
                   <span className="text-caption text-muted">
-                    Timeline
+                    {tx("services/motion-graphics/MotionGraphicsHero#timeline", "Timeline")}
                   </span>
                   <Layers3 size={13} className="text-ink" />
                 </div>
@@ -458,10 +457,10 @@ export default function MotionGraphicsHero() {
 
                 <div>
                   <p className="text-caption font-semibold text-ink sm:text-xs">
-                    Frame in motion
+                    {tx("services/motion-graphics/MotionGraphicsHero#frame-in-motion", "Frame in motion")}
                   </p>
                   <p className="mt-1 text-caption text-muted">
-                    Design to animation
+                    {tx("services/motion-graphics/MotionGraphicsHero#design-to-animation", "Design to animation")}
                   </p>
                 </div>
               </div>
@@ -471,26 +470,26 @@ export default function MotionGraphicsHero() {
                 <div className="flex items-center gap-2">
                   <CirclePlay size={13} className="text-ink" />
                   <span className="text-caption text-ink">
-                    Frame by frame
+                    {tx("services/motion-graphics/MotionGraphicsHero#frame-by-frame", "Frame by frame")}
                   </span>
                 </div>
               </div>
 
               {/* Corner index */}
               <div className="absolute bottom-[23%] right-4 text-caption text-muted sm:right-6">
-                01 — 24 FPS
+                {tx("services/motion-graphics/MotionGraphicsHero#01-24-fps", "01 — 24 FPS")}
               </div>
 
               {/* Bottom footer */}
               <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line bg-surface px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
                 <div>
                   <p className="text-caption text-muted">
-                    The creative process
+                    {tx("services/motion-graphics/MotionGraphicsHero#the-creative-process", "The creative process")}
                   </p>
 
                   <p className="mt-1.5 text-sm font-medium text-ink sm:text-base">
-                    Design <span className="text-muted">→</span> Animate{" "}
-                    <span className="text-muted">→</span> Deliver
+                    {tx("services/motion-graphics/MotionGraphicsHero#design", "Design ")}<span className="text-muted">→</span>{tx("services/motion-graphics/MotionGraphicsHero#animate", " Animate")}{" "}
+                    <span className="text-muted">→</span>{tx("services/motion-graphics/MotionGraphicsHero#deliver", " Deliver")}
                   </p>
                 </div>
 
@@ -511,14 +510,14 @@ export default function MotionGraphicsHero() {
         {/* Bottom strip */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
           <span className="text-caption text-muted sm:text-xs">
-            IMX Digital Studio
+            {tx("services/motion-graphics/MotionGraphicsHero#imx-digital-studio", "IMX Digital Studio")}
           </span>
 
           <a
             href="#motion-graphics-types"
             className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand sm:text-xs"
           >
-            Discover what’s possible
+            {tx("services/motion-graphics/MotionGraphicsHero#discover-what-s-possible", "Discover what’s possible")}
             <ArrowDown
               size={14}
               className="transition-transform group-hover:translate-y-1"

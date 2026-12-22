@@ -9,6 +9,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 function trackLead(formName: string) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -144,16 +145,16 @@ export default function ContactFormSection() {
               <CheckCircle2 className="mx-auto mt-5 h-7 w-7 text-ink" strokeWidth={1.5} aria-hidden="true" />
 
               <p className="mt-7 text-caption text-muted">
-                Transmission received
+                {tx("home/ContactFormSection#transmission-received", "Transmission received")}
               </p>
 
               <h2 className="type-title mt-4">
-                Thanks for
-                <span className="block text-muted">reaching out.</span>
+                {tx("home/ContactFormSection#thanks-for", "Thanks for")}
+                <span className="block text-muted">{tx("home/ContactFormSection#reaching-out", "reaching out.")}</span>
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-muted sm:text-base">
-                We have received your enquiry and will get back to you soon.
+                {tx("home/ContactFormSection#we-have-received-your-enquiry-and-will-g", "We have received your enquiry and will get back to you soon.")}
               </p>
 
               <button
@@ -165,7 +166,7 @@ export default function ContactFormSection() {
                 }}
                 className="mt-8 inline-flex h-11 items-center gap-3 rounded-full bg-brand px-5 text-sm font-medium !text-on-brand transition-all duration-300 hover:bg-ink"
               >
-                Send another enquiry
+                {tx("home/ContactFormSection#send-another-enquiry", "Send another enquiry")}
                 <ArrowUpRight size={15} />
               </button>
             </div>
@@ -204,12 +205,12 @@ export default function ContactFormSection() {
             <span className="h-px w-8 bg-line" />
 
             <span className="text-caption font-medium text-muted">
-              Start a project
+              {tx("home/ContactFormSection#start-a-project", "Start a project")}
             </span>
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX / CONTACT / 001
+            {tx("home/ContactFormSection#imx-contact-001", "IMX / CONTACT / 001")}
           </span>
         </div>
 
@@ -226,14 +227,13 @@ export default function ContactFormSection() {
             <h2
               className="type-title max-w-xl"
             >
-              Let&apos;s build
-              <span className="block text-muted">something</span>
-              great.
+              {tx("home/ContactFormSection#let-s-build", "Let's build")}
+              <span className="block text-muted">{tx("home/ContactFormSection#something", "something")}</span>
+              {tx("home/ContactFormSection#great", "great.")}
             </h2>
 
             <p className="mt-7 max-w-lg text-sm leading-7 text-muted sm:text-base sm:leading-8">
-              Tell us what you are building, what you need help with, or simply
-              share your idea. We&apos;ll take it from there.
+              {tx("home/ContactFormSection#tell-us-what-you-are-building-what-you-n", "Tell us what you are building, what you need help with, or simply share your idea. We'll take it from there.")}
             </p>
 
             {/* =================================================
@@ -254,11 +254,11 @@ export default function ContactFormSection() {
                   {/* Header */}
                   <div className="flex items-center justify-between">
                     <span className="text-caption text-muted">
-                      Contact / Direct
+                      {tx("home/ContactFormSection#contact-direct", "Contact / Direct")}
                     </span>
 
                     <span className="text-caption text-muted">
-                      IMX / 001
+                      {tx("home/ContactFormSection#imx-001", "IMX / 001")}
                     </span>
                   </div>
 
@@ -271,7 +271,7 @@ export default function ContactFormSection() {
                     >
                       <div>
                         <span className="text-caption text-muted">
-                          Email
+                          {tx("home/ContactFormSection#email", "Email")}
                         </span>
 
                         <p className="mt-1 text-sm font-medium text-ink">
@@ -293,7 +293,7 @@ export default function ContactFormSection() {
                     >
                       <div>
                         <span className="text-caption text-muted">
-                          Phone
+                          {tx("home/ContactFormSection#phone", "Phone")}
                         </span>
 
                         <p className="mt-1 text-sm font-medium text-ink">
@@ -312,11 +312,11 @@ export default function ContactFormSection() {
                   {/* Footer */}
                   <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
                     <span className="text-caption text-muted">
-                      Direct communication
+                      {tx("home/ContactFormSection#direct-communication", "Direct communication")}
                     </span>
 
                     <span className="text-caption text-muted">
-                      Available
+                      {tx("home/ContactFormSection#available", "Available")}
                     </span>
                   </div>
                 </div>
@@ -326,16 +326,16 @@ export default function ContactFormSection() {
             <div className="mt-8 grid grid-cols-2 gap-2 sm:hidden">
               <div className="rounded-field border border-line bg-surface p-3">
                 <p className="text-caption text-muted">
-                  Process
+                  {tx("home/ContactFormSection#process", "Process")}
                 </p>
-                <p className="mt-2 text-xs font-medium">Strategy → Build</p>
+                <p className="mt-2 text-xs font-medium">{tx("home/ContactFormSection#strategy-build", "Strategy → Build")}</p>
               </div>
 
               <div className="rounded-field border border-line bg-surface p-3">
                 <p className="text-caption text-muted">
-                  Response
+                  {tx("home/ContactFormSection#response", "Response")}
                 </p>
-                <p className="mt-2 text-xs font-medium">Project review</p>
+                <p className="mt-2 text-xs font-medium">{tx("home/ContactFormSection#project-review", "Project review")}</p>
               </div>
             </div>
           </div>
@@ -355,11 +355,11 @@ export default function ContactFormSection() {
             <div className="mb-7 flex items-center justify-between border-b border-line pb-5">
               <div>
                 <p className="text-caption text-muted">
-                  Project intake
+                  {tx("home/ContactFormSection#project-intake", "Project intake")}
                 </p>
 
                 <p className="mt-1 text-xs text-muted">
-                  Tell us about your project.
+                  {tx("home/ContactFormSection#tell-us-about-your-project", "Tell us about your project.")}
                 </p>
               </div>
 
@@ -367,7 +367,7 @@ export default function ContactFormSection() {
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-muted">
-                  Secure
+                  {tx("home/ContactFormSection#secure", "Secure")}
                 </span>
               </div>
             </div>
@@ -380,7 +380,7 @@ export default function ContactFormSection() {
                   htmlFor="name"
                   className="mb-2 block text-caption font-medium text-muted"
                 >
-                  Name
+                  {tx("home/ContactFormSection#name", "Name")}
                 </label>
 
                 <input
@@ -405,7 +405,7 @@ export default function ContactFormSection() {
                   htmlFor="email"
                   className="mb-2 block text-caption font-medium text-muted"
                 >
-                  Email
+                  {tx("home/ContactFormSection#email-2", "Email")}
                 </label>
 
                 <input
@@ -434,7 +434,7 @@ export default function ContactFormSection() {
                   htmlFor="phone"
                   className="mb-2 block text-caption font-medium text-muted"
                 >
-                  Phone
+                  {tx("home/ContactFormSection#phone-2", "Phone")}
                 </label>
 
                 <input
@@ -459,7 +459,7 @@ export default function ContactFormSection() {
                   htmlFor="service"
                   className="mb-2 block text-caption font-medium text-muted"
                 >
-                  Service
+                  {tx("home/ContactFormSection#service", "Service")}
                 </label>
 
                 <select
@@ -474,22 +474,22 @@ export default function ContactFormSection() {
                   }
                   className="h-12 w-full rounded-field border border-line bg-bg px-4 text-sm text-ink outline-none transition-all duration-300 focus:border-brand focus:bg-bg focus:shadow-soft"
                 >
-                  <option value="">Select a service</option>
-                  <option value="Web Development">Web Development</option>
-                  <option value="Web Applications">Web Applications</option>
-                  <option value="E-commerce">E-commerce</option>
-                  <option value="UI/UX Design">UI/UX Design</option>
-                  <option value="Branding">Branding</option>
-                  <option value="Graphic Design">Graphic Design</option>
-                  <option value="Video Editing">Video Editing</option>
-                  <option value="Motion Graphics">Motion Graphics</option>
+                  <option value="">{tx("home/ContactFormSection#select-a-service", "Select a service")}</option>
+                  <option value="Web Development">{tx("home/ContactFormSection#web-development", "Web Development")}</option>
+                  <option value="Web Applications">{tx("home/ContactFormSection#web-applications", "Web Applications")}</option>
+                  <option value="E-commerce">{tx("home/ContactFormSection#e-commerce", "E-commerce")}</option>
+                  <option value="UI/UX Design">{tx("home/ContactFormSection#ui-ux-design", "UI/UX Design")}</option>
+                  <option value="Branding">{tx("home/ContactFormSection#branding", "Branding")}</option>
+                  <option value="Graphic Design">{tx("home/ContactFormSection#graphic-design", "Graphic Design")}</option>
+                  <option value="Video Editing">{tx("home/ContactFormSection#video-editing", "Video Editing")}</option>
+                  <option value="Motion Graphics">{tx("home/ContactFormSection#motion-graphics", "Motion Graphics")}</option>
                   <option value="SEO & Digital Growth">
-                    SEO & Digital Growth
+                    {tx("home/ContactFormSection#seo-and-digital-growth", "SEO & Digital Growth")}
                   </option>
                   <option value="Website Maintenance">
-                    Website Maintenance
+                    {tx("home/ContactFormSection#website-maintenance", "Website Maintenance")}
                   </option>
-                  <option value="Other">Other</option>
+                  <option value="Other">{tx("home/ContactFormSection#other", "Other")}</option>
                 </select>
               </div>
             </div>
@@ -500,7 +500,7 @@ export default function ContactFormSection() {
                 htmlFor="message"
                 className="mb-2 block text-caption font-medium text-muted"
               >
-                Project details
+                {tx("home/ContactFormSection#project-details", "Project details")}
               </label>
 
               <textarea
@@ -525,7 +525,7 @@ export default function ContactFormSection() {
               aria-hidden="true"
               className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
             >
-              <label htmlFor="website">Website</label>
+              <label htmlFor="website">{tx("home/ContactFormSection#website", "Website")}</label>
 
               <input
                 id="website"
@@ -550,7 +550,7 @@ export default function ContactFormSection() {
                     <ShieldCheck size={13} className="text-ink" />
 
                     <p className="text-caption font-medium text-muted">
-                      Verification
+                      {tx("home/ContactFormSection#verification", "Verification")}
                     </p>
                   </div>
 
@@ -568,7 +568,7 @@ export default function ContactFormSection() {
                       className="inline-flex items-center gap-1.5 text-caption font-medium !text-muted transition-colors hover:!text-brand"
                     >
                       <RefreshCw size={11} />
-                      Refresh
+                      {tx("home/ContactFormSection#refresh", "Refresh")}
                     </button>
                   </div>
                 </div>
@@ -622,11 +622,11 @@ export default function ContactFormSection() {
             {/* Footer */}
             <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
               <p className="text-caption text-muted">
-                IMX / Secure intake
+                {tx("home/ContactFormSection#imx-secure-intake", "IMX / Secure intake")}
               </p>
 
               <p className="text-caption text-muted">
-                Technology · Design · Creative
+                {tx("home/ContactFormSection#technology-design-creative", "Technology · Design · Creative")}
               </p>
             </div>
           </form>
@@ -641,12 +641,12 @@ export default function ContactFormSection() {
             <span className="h-px w-8 bg-line" />
 
             <p className="text-caption text-muted">
-              Start with an idea
+              {tx("home/ContactFormSection#start-with-an-idea", "Start with an idea")}
             </p>
           </div>
 
           <span className="text-caption text-muted">
-            CONTACT / 001
+            {tx("home/ContactFormSection#contact-001", "CONTACT / 001")}
           </span>
         </div>
       </div>

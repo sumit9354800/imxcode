@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type WorkCapability = {
   number: string;
   title: string;
@@ -5,7 +7,7 @@ export type WorkCapability = {
   items: string[];
 };
 
-export const workCapabilities: WorkCapability[] = [
+export const workCapabilities: WorkCapability[] = editable("work-capabilities:workCapabilities", [
   {
     number: "01",
     title: "Technology",
@@ -54,4 +56,4 @@ export const workCapabilities: WorkCapability[] = [
       "Website Maintenance",
     ],
   },
-];
+]);

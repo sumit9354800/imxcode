@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type WebsiteMaintenanceType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const websiteMaintenanceTypes: WebsiteMaintenanceType[] = [
+export const websiteMaintenanceTypes: WebsiteMaintenanceType[] = editable("services/website-maintenance/index:websiteMaintenanceTypes", [
   {
     number: "01",
     title: "Ongoing Website Support",
@@ -41,7 +43,7 @@ export const websiteMaintenanceTypes: WebsiteMaintenanceType[] = [
     description:
       "A broader maintenance partnership covering technical health, improvements and ongoing website requirements.",
   },
-];
+]);
 
 export type WebsiteMaintenanceCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type WebsiteMaintenanceCapability = {
   items: string[];
 };
 
-export const websiteMaintenanceCapabilities: WebsiteMaintenanceCapability[] = [
+export const websiteMaintenanceCapabilities: WebsiteMaintenanceCapability[] = editable("services/website-maintenance/index:websiteMaintenanceCapabilities", [
   {
     number: "01",
     title: "Technical Maintenance",
@@ -95,7 +97,7 @@ export const websiteMaintenanceCapabilities: WebsiteMaintenanceCapability[] = [
       "Feature Enhancements",
     ],
   },
-];
+]);
 
 export type WebsiteMaintenanceProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type WebsiteMaintenanceProcessStep = {
   description: string;
 };
 
-export const websiteMaintenanceProcess: WebsiteMaintenanceProcessStep[] = [
+export const websiteMaintenanceProcess: WebsiteMaintenanceProcessStep[] = editable("services/website-maintenance/index:websiteMaintenanceProcess", [
   {
     number: "01",
     title: "Assess",
@@ -128,7 +130,7 @@ export const websiteMaintenanceProcess: WebsiteMaintenanceProcessStep[] = [
     description:
       "We continue monitoring the website and provide ongoing support as new issues, requirements and opportunities appear.",
   },
-];
+]);
 
 export type WebsiteMaintenanceWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type WebsiteMaintenanceWorkProject = {
   image?: string;
 };
 
-export const websiteMaintenanceWorkProjects: WebsiteMaintenanceWorkProject[] = [];
+export const websiteMaintenanceWorkProjects: WebsiteMaintenanceWorkProject[] = editable("services/website-maintenance/index:websiteMaintenanceWorkProjects", []);

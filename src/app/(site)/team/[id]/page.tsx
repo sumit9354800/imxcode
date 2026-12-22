@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import SmartImage from "@/components/images/SmartImage";
-import { images, teamImageKey } from "@/lib/images";
+import { teamPhoto } from "@/lib/images";
 import { WideImage } from "@/components/images/ImageSections";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +14,9 @@ import {
 import { workProjects } from "@/data/work";
 import { getProjects } from "@/lib/db/queries";
 import { teamMembers } from "@/data/team";
+import { tx } from "@/lib/content/store";
+import { ensureContent } from "@/lib/content/server";
+
 
 type TeamProfilePageProps = {
   params: Promise<{
@@ -21,13 +24,15 @@ type TeamProfilePageProps = {
   }>;
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await ensureContent();
   return teamMembers.map((member) => ({
     id: member.id,
   }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  await ensureContent();
   const { id } = await params;
   const member = teamMembers.find((item) => item.id === id);
   if (!member) return { title: "Team member not found" };
@@ -42,6 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function TeamProfilePage({
   params,
 }: TeamProfilePageProps) {
+  await ensureContent();
   const { id } = await params;
 
   const member = teamMembers.find((item) => item.id === id);
@@ -49,6 +55,11 @@ export default async function TeamProfilePage({
   if (!member) {
     notFound();
   }
+
+  const socialNames = { linkedin: "LinkedIn", github: "GitHub", behance: "Behance", dribbble: "Dribbble", instagram: "Instagram", website: "Website" } as const;
+  const socialLinks = (Object.keys(socialNames) as (keyof typeof socialNames)[])
+    .map((key) => [socialNames[key], member.socials?.[key] ?? ""] as const)
+    .filter(([, href]) => /^https?:\/\//.test(href));
 
   // Profiles list portfolio projects, so show the cover set in the admin
   const projects = await getProjects();
@@ -77,7 +88,7 @@ export default async function TeamProfilePage({
               className="transition-transform duration-300 group-hover:-translate-x-1"
             />
 
-            Back to team
+            {tx("pages/team/[id]/page#back-to-team", "Back to team")}
           </Link>
 
           {/* Hero content */}
@@ -85,7 +96,7 @@ export default async function TeamProfilePage({
             {/* Profile image */}
             <div className="relative mx-auto w-full max-w-[420px] lg:mx-0">
               <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-bg">
-                <SmartImage slot={teamImageKey(member.id)} src={images[teamImageKey(member.id)] ? undefined : member.image} alt={`${member.name} — ${member.role}`} fill priority rounded={false} sizes="(max-width: 1024px) 90vw, 420px" />
+                <SmartImage {...teamPhoto(member)} alt={`${member.name} — ${member.role}`} fill priority rounded={false} sizes="(max-width: 1024px) 90vw, 420px" />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-scrim/40 via-transparent to-transparent" />
 
@@ -124,7 +135,7 @@ export default async function TeamProfilePage({
 
                   <div>
                     <p className="text-caption text-muted">
-                      Location
+                      {tx("pages/team/[id]/page#location", "Location")}
                     </p>
 
                     <p className="mt-1 text-sm text-ink">
@@ -141,7 +152,7 @@ export default async function TeamProfilePage({
 
                   <div>
                     <p className="text-caption text-muted">
-                      Experience
+                      {tx("pages/team/[id]/page#experience", "Experience")}
                     </p>
 
                     <p className="mt-1 text-sm text-ink">
@@ -150,6 +161,23 @@ export default async function TeamProfilePage({
                   </div>
                 </div>
               </div>
+
+              {socialLinks.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {socialLinks.map(([label, href]) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer me"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-xs font-medium text-ink transition-colors duration-300 hover:border-muted"
+                    >
+                      {label}
+                      <ArrowUpRight size={13} className="text-brand" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -169,13 +197,12 @@ export default async function TeamProfilePage({
                 <span className="h-px w-10 bg-line" />
 
                 <p className="text-caption font-semibold text-muted">
-                  About
+                  {tx("pages/team/[id]/page#about", "About")}
                 </p>
               </div>
 
               <p className="mt-6 max-w-xs text-sm leading-6 text-muted">
-                A closer look at {member.name.split(" ")[0]}'s role,
-                capabilities and contribution at IMX.
+                {tx("pages/team/[id]/page#a-closer-look-at", "A closer look at ")}{member.name.split(" ")[0]}{tx("pages/team/[id]/page#s-role-capabilities-and-contribution-at", "'s role, capabilities and contribution at IMX.")}
               </p>
             </div>
 
@@ -207,13 +234,13 @@ export default async function TeamProfilePage({
                 <span className="h-px w-10 bg-line" />
 
                 <p className="text-caption font-semibold text-muted">
-                  Expertise
+                  {tx("pages/team/[id]/page#expertise", "Expertise")}
                 </p>
               </div>
 
               <h2 className="type-title mt-7">
-                Skills &amp;
-                <span className="block text-muted">capabilities.</span>
+                {tx("pages/team/[id]/page#skills-and", "Skills &")}
+                <span className="block text-muted">{tx("pages/team/[id]/page#capabilities", "capabilities.")}</span>
               </h2>
             </div>
 
@@ -245,7 +272,7 @@ export default async function TeamProfilePage({
           <div className="flex flex-col gap-8 border-t border-line pt-7 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-caption font-semibold text-muted">
-                Tools &amp; Software
+                {tx("pages/team/[id]/page#tools-and-software", "Tools & Software")}
               </p>
             </div>
 
@@ -276,12 +303,12 @@ export default async function TeamProfilePage({
                   <span className="h-px w-10 bg-line" />
 
                   <p className="text-caption font-semibold text-muted">
-                    Selected Work
+                    {tx("pages/team/[id]/page#selected-work", "Selected Work")}
                   </p>
                 </div>
 
                 <h2 className="type-title mt-7">
-                  Projects by
+                  {tx("pages/team/[id]/page#projects-by", "Projects by")}
                   <span className="block text-muted">
                     {member.name.split(" ")[0]}.
                   </span>
@@ -289,18 +316,17 @@ export default async function TeamProfilePage({
               </div>
 
               <p className="max-w-sm text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                A selection of digital work contributed to by {member.name}.
+                {tx("pages/team/[id]/page#a-selection-of-digital-work-contributed", "A selection of digital work contributed to by ")}{member.name}.
               </p>
             </div>
 
             {/* Projects */}
-            <div className="mt-16 grid gap-6 lg:grid-cols-3">
+            <div data-swipe="cards" className="mt-16 grid gap-6 lg:grid-cols-3">
               {member.projects.map((project, index) => (
                 <a
                   key={project.title}
                   href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  {...(/^https?:/.test(project.href) && { target: "_blank", rel: "noreferrer" })}
                   className="group block"
                 >
                   {/* Image */}
@@ -333,7 +359,7 @@ export default async function TeamProfilePage({
                     </p>
 
                     <div className="mt-5 inline-flex items-center gap-2 text-caption font-semibold text-muted transition-colors duration-300 group-hover:text-ink">
-                      Visit project
+                      {tx("pages/team/[id]/page#visit-project", "Visit project")}
                       <ArrowUpRight
                         size={13}
                         className="text-brand"
@@ -356,19 +382,18 @@ export default async function TeamProfilePage({
             <div className="grid gap-10 lg:grid-cols-[1fr_0.7fr] lg:items-end">
               <div>
                 <p className="text-caption font-semibold text-muted">
-                  Work with IMX
+                  {tx("pages/team/[id]/page#work-with-imx", "Work with IMX")}
                 </p>
 
                 <h2 className="type-title mt-6 max-w-5xl">
-                  Have something
-                  <span className="block text-muted">worth building?</span>
+                  {tx("pages/team/[id]/page#have-something", "Have something")}
+                  <span className="block text-muted">{tx("pages/team/[id]/page#worth-building", "worth building?")}</span>
                 </h2>
               </div>
 
               <div>
                 <p className="max-w-md text-sm leading-7 text-muted sm:text-base">
-                  Let's bring the right people, skills and technology together
-                  for your next digital project.
+                  {tx("pages/team/[id]/page#let-s-bring-the-right-people-skills-and", "Let's bring the right people, skills and technology together for your next digital project.")}
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
@@ -376,7 +401,7 @@ export default async function TeamProfilePage({
                     href="/contact"
                     className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-bg transition-colors duration-300 hover:bg-brand"
                   >
-                    Start a project
+                    {tx("pages/team/[id]/page#start-a-project", "Start a project")}
 
                     <ArrowUpRight
                       size={16}
@@ -388,7 +413,7 @@ export default async function TeamProfilePage({
                     href="/team"
                     className="inline-flex items-center rounded-full border border-line px-6 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-muted hover:text-brand"
                   >
-                    Back to team
+                    {tx("pages/team/[id]/page#back-to-team-2", "Back to team")}
                   </Link>
                 </div>
               </div>

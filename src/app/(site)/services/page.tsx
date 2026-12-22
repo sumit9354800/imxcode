@@ -5,6 +5,7 @@ import type { ImageKey } from "@/lib/images";
 import ServicesHero from "@/components/services/ServicesHero";
 import ServicesDirectory from "@/components/services/ServicesDirectory";
 import ServicesFinalCta from "@/components/services/ServicesFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Web Development, Design & Digital Services",
@@ -12,7 +13,8 @@ export const metadata = pageMetadata({
   path: "/services",
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="bannerServices" title="Services" />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SmartImage from "@/components/images/SmartImage";
 import { getProjects } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default async function BrandingWork() {
   const projects = (await getProjects()).filter((project) => project.service === "Branding").slice(0, 3);
@@ -13,13 +14,13 @@ export default async function BrandingWork() {
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/branding/BrandingWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Brands designed to
+              {tx("services/branding/BrandingWork#brands-designed-to", "Brands designed to")}
               <span className="block text-muted">
-                stand apart.
+                {tx("services/branding/BrandingWork#stand-apart", "stand apart.")}
               </span>
             </h2>
           </div>
@@ -28,7 +29,7 @@ export default async function BrandingWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 border-b border-line pb-2 text-sm font-medium transition hover:border-muted hover:text-brand"
           >
-            View all work
+            {tx("services/branding/BrandingWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -109,26 +110,25 @@ export default async function BrandingWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex rounded-full border border-line bg-bg px-4 py-2 text-caption font-semibold text-muted">
-                  Coming Soon
+                  {tx("services/branding/BrandingWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our branding work
+                  {tx("services/branding/BrandingWork#our-branding-work", "Our branding work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/branding/BrandingWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of branding projects.
-                  Check back soon to explore the work.
+                  {tx("services/branding/BrandingWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of branding projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/branding/BrandingWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -143,8 +143,7 @@ export default async function BrandingWork() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            A strong identity should work beyond the logo — across interfaces,
-            campaigns, content and every meaningful brand touchpoint.
+            {tx("services/branding/BrandingWork#a-strong-identity-should-work-beyond-the", "A strong identity should work beyond the logo — across interfaces, campaigns, content and every meaningful brand touchpoint.")}
           </p>
 
           <span className="text-xs text-muted">

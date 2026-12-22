@@ -13,6 +13,7 @@ import {
   Workflow,
   Settings2,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 const typeIcons = [
   BarChart3,
@@ -42,21 +43,19 @@ export default function AdminPanelTypes() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Systems We Build
+                {tx("services/custom-admin-panels/AdminPanelTypes#systems-we-build", "Systems We Build")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              Different teams need different controls. We shape the admin
-              experience around the information, people and workflows that
-              matter to your business.
+              {tx("services/custom-admin-panels/AdminPanelTypes#different-teams-need-different-controls", "Different teams need different controls. We shape the admin experience around the information, people and workflows that matter to your business.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            Your operations,
+            {tx("services/custom-admin-panels/AdminPanelTypes#your-operations", "Your operations,")}
             <br />
-            <span className="text-muted">your control center.</span>
+            <span className="text-muted">{tx("services/custom-admin-panels/AdminPanelTypes#your-control-center", "your control center.")}</span>
           </h2>
         </div>
 
@@ -139,7 +138,7 @@ export default function AdminPanelTypes() {
               {/* Content */}
               <div className="mt-12">
                 <span className="text-caption font-medium text-muted">
-                  Admin System / {activeType.number}
+                  {tx("services/custom-admin-panels/AdminPanelTypes#admin-system", "Admin System / ")}{activeType.number}
                 </span>
 
                 <h3 className="type-headline mt-5 max-w-xl">
@@ -156,7 +155,7 @@ export default function AdminPanelTypes() {
                 <div className="flex items-center gap-2">
                   <div className="flex h-9 flex-1 items-center border border-line bg-bg px-3 rounded-full">
                     <span className="text-caption text-muted">
-                      Dashboard
+                      {tx("services/custom-admin-panels/AdminPanelTypes#dashboard", "Dashboard")}
                     </span>
                   </div>
 
@@ -164,7 +163,7 @@ export default function AdminPanelTypes() {
 
                   <div className="flex h-9 flex-1 items-center border border-line px-3 rounded-full">
                     <span className="text-caption text-muted">
-                      Data
+                      {tx("services/custom-admin-panels/AdminPanelTypes#data", "Data")}
                     </span>
                   </div>
 
@@ -172,7 +171,7 @@ export default function AdminPanelTypes() {
 
                   <div className="flex h-9 flex-1 items-center border border-line px-3 rounded-full">
                     <span className="text-caption text-muted">
-                      Actions
+                      {tx("services/custom-admin-panels/AdminPanelTypes#actions", "Actions")}
                     </span>
                   </div>
                 </div>
@@ -188,12 +187,12 @@ export default function AdminPanelTypes() {
                   />
 
                   <span className="text-caption text-muted">
-                    Custom Workflow
+                    {tx("services/custom-admin-panels/AdminPanelTypes#custom-workflow", "Custom Workflow")}
                   </span>
                 </div>
 
                 <span className="text-caption text-muted">
-                  IMX Systems
+                  {tx("services/custom-admin-panels/AdminPanelTypes#imx-systems", "IMX Systems")}
                 </span>
               </div>
             </div>
@@ -203,8 +202,7 @@ export default function AdminPanelTypes() {
         {/* Statement */}
         <div className="mt-14 flex justify-end">
           <p className="max-w-2xl border-l-2 border-line pl-5 text-lg font-medium leading-7 sm:text-xl sm:leading-8">
-            The best admin panel does not add complexity. It removes the
-            unnecessary steps between your team and the work that matters.
+            {tx("services/custom-admin-panels/AdminPanelTypes#the-best-admin-panel-does-not-add-comple", "The best admin panel does not add complexity. It removes the unnecessary steps between your team and the work that matters.")}
           </p>
         </div>
       </div>

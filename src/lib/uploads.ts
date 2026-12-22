@@ -70,7 +70,12 @@ export async function retireImage(url: string) {
   if (!url.startsWith("/uploads/")) return;
   const db = await getDb();
   if (!db) return;
-  const inUse = (await db.siteImages.findOne({ url })) || (await db.projects.findOne({ images: url }));
+  const inUse =
+    (await db.siteImages.findOne({ url })) ||
+    (await db.projects.findOne({ images: url })) ||
+    (await db.team.findOne({ image: url })) ||
+    (await db.posts.findOne({ image: url })) ||
+    (await db.testimonials.findOne({ image: url }));
   if (!inUse) await db.uploads.updateOne({ _id: url.slice("/uploads/".length) }, { $set: { retiredAt: new Date() } });
 }
 

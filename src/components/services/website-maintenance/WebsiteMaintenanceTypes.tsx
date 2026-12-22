@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { websiteMaintenanceTypes } from "@/data/services/website-maintenance";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteMaintenanceTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,21 +19,19 @@ export default function WebsiteMaintenanceTypes() {
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              What we maintain
+              {tx("services/website-maintenance/WebsiteMaintenanceTypes#what-we-maintain", "What we maintain")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Support that keeps
+              {tx("services/website-maintenance/WebsiteMaintenanceTypes#support-that-keeps", "Support that keeps")}
               <span className="block text-muted">
-                your website moving.
+                {tx("services/website-maintenance/WebsiteMaintenanceTypes#your-website-moving", "your website moving.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Websites need ongoing attention. We provide the technical support,
-            improvements and care required to keep your digital presence
-            reliable as your business grows.
+            {tx("services/website-maintenance/WebsiteMaintenanceTypes#websites-need-ongoing-attention-we-provi", "Websites need ongoing attention. We provide the technical support, improvements and care required to keep your digital presence reliable as your business grows.")}
           </p>
         </div>
 
@@ -85,7 +84,7 @@ export default function WebsiteMaintenanceTypes() {
           <div className="relative flex min-h-[360px] flex-col justify-between bg-surface p-7 sm:p-10 lg:min-h-[470px] lg:p-14">
             <div>
               <span className="text-xs font-medium text-muted">
-                Service {activeType.number}
+                {tx("services/website-maintenance/WebsiteMaintenanceTypes#service", "Service ")}{activeType.number}
               </span>
 
               <h3 className="type-headline mt-5 max-w-xl">
@@ -100,9 +99,9 @@ export default function WebsiteMaintenanceTypes() {
             {/* System visual */}
             <div className="mt-12">
               <div className="mb-3 flex items-center justify-between text-caption text-muted">
-                <span>Monitor</span>
-                <span>Maintain</span>
-                <span>Improve</span>
+                <span>{tx("services/website-maintenance/WebsiteMaintenanceTypes#monitor", "Monitor")}</span>
+                <span>{tx("services/website-maintenance/WebsiteMaintenanceTypes#maintain", "Maintain")}</span>
+                <span>{tx("services/website-maintenance/WebsiteMaintenanceTypes#improve", "Improve")}</span>
               </div>
 
               <div className="relative h-16 overflow-hidden rounded-field border border-line bg-bg">
@@ -122,11 +121,11 @@ export default function WebsiteMaintenanceTypes() {
 
             <div className="mt-7 flex items-center justify-between">
               <span className="text-xs text-muted">
-                Continuous care
+                {tx("services/website-maintenance/WebsiteMaintenanceTypes#continuous-care", "Continuous care")}
               </span>
 
               <span className="text-xs font-medium text-muted">
-                IMX Support
+                {tx("services/website-maintenance/WebsiteMaintenanceTypes#imx-support", "IMX Support")}
               </span>
             </div>
           </div>

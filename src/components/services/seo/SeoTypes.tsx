@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { seoTypes } from "@/data/services/seo";
+import { tx } from "@/lib/content/store";
 
 export default function SeoTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,21 +19,19 @@ export default function SeoTypes() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              SEO services
+              {tx("services/seo/SeoTypes#seo-services", "SEO services")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              Search visibility
+              {tx("services/seo/SeoTypes#search-visibility", "Search visibility")}
               <span className="block text-muted">
-                built around your business.
+                {tx("services/seo/SeoTypes#built-around-your-business", "built around your business.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            SEO is not one task. We work across technical foundations,
-            content, page structure and measurement depending on where your
-            website needs the most improvement.
+            {tx("services/seo/SeoTypes#seo-is-not-one-task-we-work-across-techn", "SEO is not one task. We work across technical foundations, content, page structure and measurement depending on where your website needs the most improvement.")}
           </p>
         </div>
 
@@ -88,7 +87,7 @@ export default function SeoTypes() {
 
             <div className="relative">
               <span className="text-xs font-medium text-muted">
-                Selected SEO area
+                {tx("services/seo/SeoTypes#selected-seo-area", "Selected SEO area")}
               </span>
 
               <div className="mt-8 flex items-start justify-between gap-6">
@@ -113,9 +112,9 @@ export default function SeoTypes() {
             {/* Search journey */}
             <div className="relative mt-12 border-t border-line pt-6">
               <div className="flex items-center justify-between text-caption font-medium text-muted">
-                <span>Discover</span>
-                <span>Understand</span>
-                <span>Reach</span>
+                <span>{tx("services/seo/SeoTypes#discover", "Discover")}</span>
+                <span>{tx("services/seo/SeoTypes#understand", "Understand")}</span>
+                <span>{tx("services/seo/SeoTypes#reach", "Reach")}</span>
               </div>
 
               <div className="mt-3 flex items-center gap-2">

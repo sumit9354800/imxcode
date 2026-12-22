@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 
 import { industrySolutions } from "@/data/industry-solutions";
+import { tx } from "@/lib/content/store";
 
 export default function IndustrySolutions() {
   return (
@@ -33,22 +34,21 @@ export default function IndustrySolutions() {
             <span className="h-px w-7 bg-line" />
 
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              Solutions Across Industries
+              {tx("industries/IndustrySolutions#solutions-across-industries", "Solutions Across Industries")}
             </span>
           </div>
 
           {/* Heading */}
           <div>
             <h2 className="type-title max-w-4xl">
-              One digital capability.
+              {tx("industries/IndustrySolutions#one-digital-capability", "One digital capability.")}
               <span className="block text-muted">
-                Many ways to apply it.
+                {tx("industries/IndustrySolutions#many-ways-to-apply-it", "Many ways to apply it.")}
               </span>
             </h2>
 
             <p className="mt-5 max-w-2xl text-sm leading-6 text-muted sm:text-sm">
-              Technology, design and creative expertise shaped around
-              different industries, business models and digital needs.
+              {tx("industries/IndustrySolutions#technology-design-and-creative-expertise", "Technology, design and creative expertise shaped around different industries, business models and digital needs.")}
             </p>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function IndustrySolutions() {
                   <span className="h-px w-4 bg-line" />
 
                   <span className="text-caption font-semibold text-muted">
-                    What we provide
+                    {tx("industries/IndustrySolutions#what-we-provide", "What we provide")}
                   </span>
                 </div>
 
@@ -117,7 +117,7 @@ export default function IndustrySolutions() {
               <div className="mt-5 border-t border-line pt-4">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="mr-1 text-caption font-semibold text-muted">
-                    Across
+                    {tx("industries/IndustrySolutions#across", "Across")}
                   </span>
 
                   {solution.industries.map((industry) => (
@@ -140,10 +140,10 @@ export default function IndustrySolutions() {
             <span className="mt-1 h-7 w-px bg-line" />
 
             <p className="max-w-2xl text-lg font-medium sm:text-xl">
-              Different industries. Different challenges.
+              {tx("industries/IndustrySolutions#different-industries-different-challenge", "Different industries. Different challenges.")}
               <span className="text-muted">
                 {" "}
-                One connected digital capability.
+                {tx("industries/IndustrySolutions#one-connected-digital-capability", "One connected digital capability.")}
               </span>
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function IndustrySolutions() {
             href="/services"
             className="group inline-flex w-fit shrink-0 items-center gap-3 border-b border-line pb-2 text-xs font-medium text-ink transition-colors hover:text-brand"
           >
-            Explore services
+            {tx("industries/IndustrySolutions#explore-services", "Explore services")}
 
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -163,10 +163,10 @@ export default function IndustrySolutions() {
 
         {/* Technical footer */}
         <div className="mt-8 flex items-center justify-between text-caption text-muted">
-          <span>IMX / INDUSTRY SYSTEM</span>
+          <span>{tx("industries/IndustrySolutions#imx-industry-system", "IMX / INDUSTRY SYSTEM")}</span>
 
           <span>
-            {String(industrySolutions.length).padStart(2, "0")} SOLUTIONS
+            {String(industrySolutions.length).padStart(2, "0")}{tx("industries/IndustrySolutions#solutions", " SOLUTIONS")}
           </span>
         </div>
       </div>

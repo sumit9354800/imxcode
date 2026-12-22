@@ -1,4 +1,6 @@
-export const blogHero = {
+import { editable } from "@/lib/content/store";
+
+export const blogHero = editable("blog-hero:blogHero", {
   eyebrow: "IMX Journal",
 
   title: "Ideas, insights & perspectives on digital.",
@@ -12,4 +14,4 @@ export const blogHero = {
     "Business",
     "Digital Growth",
   ],
-};
+});

@@ -1,4 +1,5 @@
 import { seoProcess } from "@/data/services/seo";
+import { tx } from "@/lib/content/store";
 
 export default function SeoProcess() {
   return (
@@ -8,21 +9,19 @@ export default function SeoProcess() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Our SEO process
+              {tx("services/seo/SeoProcess#our-seo-process", "Our SEO process")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              SEO is a process,
+              {tx("services/seo/SeoProcess#seo-is-a-process", "SEO is a process,")}
               <span className="block text-muted">
-                not a one-time task.
+                {tx("services/seo/SeoProcess#not-a-one-time-task", "not a one-time task.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            We build SEO around continuous improvement — starting with the
-            current state of your website and turning insights into measurable
-            actions.
+            {tx("services/seo/SeoProcess#we-build-seo-around-continuous-improveme", "We build SEO around continuous improvement — starting with the current state of your website and turning insights into measurable actions.")}
           </p>
         </div>
 
@@ -60,12 +59,11 @@ export default function SeoProcess() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            The goal is not simply more traffic. It is stronger visibility,
-            better-qualified visitors and sustainable organic growth.
+            {tx("services/seo/SeoProcess#the-goal-is-not-simply-more-traffic-it-i", "The goal is not simply more traffic. It is stronger visibility, better-qualified visitors and sustainable organic growth.")}
           </p>
 
           <span className="text-xs font-medium text-muted">
-            Audit → Optimize → Grow
+            {tx("services/seo/SeoProcess#audit-optimize-grow", "Audit → Optimize → Grow")}
           </span>
         </div>
       </div>

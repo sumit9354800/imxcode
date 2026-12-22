@@ -1,6 +1,7 @@
 import { Mark } from "@/components/app/Logo";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function TeamHero() {
   return (
@@ -28,12 +29,12 @@ export default function TeamHero() {
             <span className="h-px w-10 bg-line" />
 
             <p className="text-caption font-medium text-ink sm:text-xs">
-              The People Behind IMX
+              {tx("team/TeamHero#the-people-behind-imx", "The People Behind IMX")}
             </p>
           </div>
 
           <p className="hidden text-caption text-muted sm:block">
-            01 — Team
+            {tx("team/TeamHero#01-team", "01 — Team")}
           </p>
         </div>
 
@@ -42,15 +43,13 @@ export default function TeamHero() {
           {/* LEFT */}
           <div className="relative z-10">
             <p className="mb-7 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              A multidisciplinary team combining technology, design and
-              creativity to build digital experiences that move businesses
-              forward.
+              {tx("team/TeamHero#a-multidisciplinary-team-combining-techn", "A multidisciplinary team combining technology, design and creativity to build digital experiences that move businesses forward.")}
             </p>
 
             <h1 className="type-large-title max-w-6xl">
-              Meet the
-              <span className="block text-muted">people</span>
-              <span className="block">behind IMX.</span>
+              {tx("team/TeamHero#meet-the", "Meet the")}
+              <span className="block text-muted">{tx("team/TeamHero#people", "people")}</span>
+              <span className="block">{tx("team/TeamHero#behind-imx", "behind IMX.")}</span>
             </h1>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -58,7 +57,7 @@ export default function TeamHero() {
                 href="#our-team"
                 className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-bg transition-all duration-300 hover:bg-brand hover:text-on-brand"
               >
-                Meet the team
+                {tx("team/TeamHero#meet-the-team", "Meet the team")}
 
                 <ArrowDown
                   size={16}
@@ -70,7 +69,7 @@ export default function TeamHero() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg"
               >
-                Work with us
+                {tx("team/TeamHero#work-with-us", "Work with us")}
 
                 <ArrowUpRight
                   size={16}
@@ -118,7 +117,7 @@ export default function TeamHero() {
               <div className="text-center">
                 <span className="mx-auto mb-2 block h-1.5 w-1.5 rounded-full bg-muted" />
                 <span className="text-caption text-muted">
-                  Technology
+                  {tx("team/TeamHero#technology", "Technology")}
                 </span>
               </div>
             </div>
@@ -132,7 +131,7 @@ export default function TeamHero() {
                 />
 
                 <span className="text-caption text-muted">
-                  Design
+                  {tx("team/TeamHero#design", "Design")}
                 </span>
               </div>
             </div>
@@ -143,7 +142,7 @@ export default function TeamHero() {
                 <span className="mx-auto mb-2 block h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-muted">
-                  Creative
+                  {tx("team/TeamHero#creative", "Creative")}
                 </span>
               </div>
             </div>
@@ -154,7 +153,7 @@ export default function TeamHero() {
                 <span className="mx-auto mb-2 block h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-muted">
-                  Strategy
+                  {tx("team/TeamHero#strategy", "Strategy")}
                 </span>
               </div>
             </div>
@@ -176,21 +175,21 @@ export default function TeamHero() {
             <div>
               <p className="text-xl font-semibold">05</p>
               <p className="mt-1 text-caption text-muted">
-                Core members
+                {tx("team/TeamHero#core-members", "Core members")}
               </p>
             </div>
 
             <div>
               <p className="text-xl font-semibold">04</p>
               <p className="mt-1 text-caption text-muted">
-                Disciplines
+                {tx("team/TeamHero#disciplines", "Disciplines")}
               </p>
             </div>
 
             <div className="hidden sm:block">
               <p className="text-xl font-semibold">01</p>
               <p className="mt-1 text-caption text-muted">
-                Direction
+                {tx("team/TeamHero#direction", "Direction")}
               </p>
             </div>
           </div>
@@ -199,7 +198,7 @@ export default function TeamHero() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption text-muted">
-              Scroll to explore
+              {tx("team/TeamHero#scroll-to-explore", "Scroll to explore")}
             </span>
           </div>
         </div>

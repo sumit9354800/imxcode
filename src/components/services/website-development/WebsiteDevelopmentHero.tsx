@@ -12,6 +12,7 @@ import {
   Smartphone,
   Zap,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteDevelopmentHero() {
   return (
@@ -40,14 +41,14 @@ export default function WebsiteDevelopmentHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <span className="text-caption font-semibold text-muted">
-              Website Development
+              {tx("services/website-development/WebsiteDevelopmentHero#website-development", "Website Development")}
             </span>
           </div>
 
           <div className="hidden items-center gap-3 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted" />
             <span className="text-caption text-muted">
-              IMX Digital Studio / 01
+              {tx("services/website-development/WebsiteDevelopmentHero#imx-digital-studio-01", "IMX Digital Studio / 01")}
             </span>
           </div>
         </div>
@@ -63,29 +64,27 @@ export default function WebsiteDevelopmentHero() {
               </span>
 
               <span className="text-caption text-muted">
-                Digital Product Engineering
+                {tx("services/website-development/WebsiteDevelopmentHero#digital-product-engineering", "Digital Product Engineering")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              We build
+              {tx("services/website-development/WebsiteDevelopmentHero#we-build", "We build")}
               <br />
-              websites that
+              {tx("services/website-development/WebsiteDevelopmentHero#websites-that", "websites that")}
               <br />
               <span className="relative inline-block text-muted">
-                move you
+                {tx("services/website-development/WebsiteDevelopmentHero#move-you", "move you")}
                 <span
                   aria-hidden="true"
                   className="absolute -bottom-2 left-1 h-[3px] w-[42%] bg-ink sm:-bottom-3"
                 />
               </span>
-              <span className="text-ink"> forward.</span>
+              <span className="text-ink">{tx("services/website-development/WebsiteDevelopmentHero#forward", " forward.")}</span>
             </h1>
 
             <p className="mt-8 max-w-lg text-sm leading-7 text-muted sm:mt-9 sm:text-base sm:leading-8">
-              From a powerful first impression to a seamless user journey, we
-              design and develop high-performance websites built to strengthen
-              your brand and support real business growth.
+              {tx("services/website-development/WebsiteDevelopmentHero#from-a-powerful-first-impression-to-a-se", "From a powerful first impression to a seamless user journey, we design and develop high-performance websites built to strengthen your brand and support real business growth.")}
             </p>
 
             {/* CTA */}
@@ -94,7 +93,7 @@ export default function WebsiteDevelopmentHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center gap-4 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:px-6 rounded-full"
               >
-                Start a project
+                {tx("services/website-development/WebsiteDevelopmentHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={17}
                   strokeWidth={1.8}
@@ -106,7 +105,7 @@ export default function WebsiteDevelopmentHero() {
                 href="#website-capabilities"
                 className="group inline-flex min-h-12 items-center gap-2 px-3 text-sm text-muted transition-colors duration-300 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                Explore the service
+                {tx("services/website-development/WebsiteDevelopmentHero#explore-the-service", "Explore the service")}
                 <ArrowDown
                   size={15}
                   strokeWidth={1.5}
@@ -120,30 +119,30 @@ export default function WebsiteDevelopmentHero() {
               <div className="pr-3">
                 <div className="flex items-center gap-2 text-ink">
                   <Zap size={14} className="text-ink" />
-                  <span className="text-xs font-medium sm:text-sm">Fast</span>
+                  <span className="text-xs font-medium sm:text-sm">{tx("services/website-development/WebsiteDevelopmentHero#fast", "Fast")}</span>
                 </div>
                 <p className="mt-2 text-caption leading-4 text-muted sm:text-xs">
-                  Performance first
+                  {tx("services/website-development/WebsiteDevelopmentHero#performance-first", "Performance first")}
                 </p>
               </div>
 
               <div className="border-l border-line px-3 sm:px-5">
                 <div className="flex items-center gap-2 text-ink">
                   <Monitor size={14} className="text-ink" />
-                  <span className="text-xs font-medium sm:text-sm">Responsive</span>
+                  <span className="text-xs font-medium sm:text-sm">{tx("services/website-development/WebsiteDevelopmentHero#responsive", "Responsive")}</span>
                 </div>
                 <p className="mt-2 text-caption leading-4 text-muted sm:text-xs">
-                  Every screen
+                  {tx("services/website-development/WebsiteDevelopmentHero#every-screen", "Every screen")}
                 </p>
               </div>
 
               <div className="border-l border-line pl-3 sm:pl-5">
                 <div className="flex items-center gap-2 text-ink">
                   <Code2 size={14} className="text-ink" />
-                  <span className="text-xs font-medium sm:text-sm">Scalable</span>
+                  <span className="text-xs font-medium sm:text-sm">{tx("services/website-development/WebsiteDevelopmentHero#scalable", "Scalable")}</span>
                 </div>
                 <p className="mt-2 text-caption leading-4 text-muted sm:text-xs">
-                  Built for growth
+                  {tx("services/website-development/WebsiteDevelopmentHero#built-for-growth", "Built for growth")}
                 </p>
               </div>
             </div>
@@ -177,7 +176,7 @@ export default function WebsiteDevelopmentHero() {
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                   <span className="ml-auto text-caption text-muted">
-                    app.tsx
+                    {tx("services/website-development/WebsiteDevelopmentHero#app-tsx", "app.tsx")}
                   </span>
                 </div>
 
@@ -185,35 +184,35 @@ export default function WebsiteDevelopmentHero() {
                   <div className="flex gap-2">
                     <span className="text-muted">01</span>
                     <span>
-                      <span className="text-muted">const </span>
-                      <span className="text-ink">experience</span>
+                      <span className="text-muted">{tx("services/website-development/WebsiteDevelopmentHero#const", "const ")}</span>
+                      <span className="text-ink">{tx("services/website-development/WebsiteDevelopmentHero#experience", "experience")}</span>
                     </span>
                   </div>
 
                   <div className="flex gap-2">
                     <span className="text-muted">02</span>
                     <span className="pl-3 text-muted">
-                      = buildWebsite()
+                      {tx("services/website-development/WebsiteDevelopmentHero#buildwebsite", "= buildWebsite()")}
                     </span>
                   </div>
 
                   <div className="flex gap-2">
                     <span className="text-muted">03</span>
-                    <span className="text-muted">return</span>
+                    <span className="text-muted">{tx("services/website-development/WebsiteDevelopmentHero#return", "return")}</span>
                     <span className="text-muted"> {"{"} </span>
                   </div>
 
                   <div className="flex gap-2">
                     <span className="text-muted">04</span>
                     <span className="pl-3 text-muted">
-                      speed: <span className="text-muted">"fast"</span>
+                      {tx("services/website-development/WebsiteDevelopmentHero#speed", "speed: ")}<span className="text-muted">{tx("services/website-development/WebsiteDevelopmentHero#fast-2", "\"fast\"")}</span>
                     </span>
                   </div>
 
                   <div className="flex gap-2">
                     <span className="text-muted">05</span>
                     <span className="pl-3 text-muted">
-                      design: <span className="text-muted">"unique"</span>
+                      {tx("services/website-development/WebsiteDevelopmentHero#design", "design: ")}<span className="text-muted">{tx("services/website-development/WebsiteDevelopmentHero#unique", "\"unique\"")}</span>
                     </span>
                   </div>
 
@@ -235,12 +234,12 @@ export default function WebsiteDevelopmentHero() {
                   <div className="ml-3 flex h-3 w-[58%] items-center border border-line bg-surface px-2 sm:h-4 rounded-full">
                     <Globe2 size={8} className="mr-1.5 text-muted" />
                     <span className="truncate text-caption text-muted">
-                      yourbrand.com
+                      {tx("services/website-development/WebsiteDevelopmentHero#yourbrand-com", "yourbrand.com")}
                     </span>
                   </div>
 
                   <span className="ml-auto text-caption text-muted">
-                    HTTPS
+                    {tx("services/website-development/WebsiteDevelopmentHero#https", "HTTPS")}
                   </span>
                 </div>
 
@@ -253,7 +252,7 @@ export default function WebsiteDevelopmentHero() {
                         <span className="text-caption font-bold text-on-brand">W</span>
                       </div>
                       <span className="text-caption font-semibold text-ink">
-                        YOUR BRAND
+                        {tx("services/website-development/WebsiteDevelopmentHero#your-brand", "YOUR BRAND")}
                       </span>
                     </div>
 
@@ -273,7 +272,7 @@ export default function WebsiteDevelopmentHero() {
                     <div className="mt-3 flex gap-2 sm:mt-5">
                       <div className="flex h-5 w-14 items-center justify-center bg-brand sm:h-7 sm:w-20 rounded-field">
                         <span className="text-caption font-semibold text-on-brand">
-                          GET STARTED
+                          {tx("services/website-development/WebsiteDevelopmentHero#get-started", "GET STARTED")}
                         </span>
                       </div>
                       <div className="h-5 w-14 border border-line sm:h-7 sm:w-20 rounded-field" />
@@ -317,10 +316,10 @@ export default function WebsiteDevelopmentHero() {
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-caption font-medium text-ink">
-                      Live website
+                      {tx("services/website-development/WebsiteDevelopmentHero#live-website", "Live website")}
                     </p>
                     <p className="text-caption text-muted">
-                      System operational
+                      {tx("services/website-development/WebsiteDevelopmentHero#system-operational", "System operational")}
                     </p>
                   </div>
                 </div>
@@ -334,7 +333,7 @@ export default function WebsiteDevelopmentHero() {
                     99.9<span className="text-caption text-muted sm:text-xs">%</span>
                   </span>
                   <span className="text-caption text-muted">
-                    Uptime
+                    {tx("services/website-development/WebsiteDevelopmentHero#uptime", "Uptime")}
                   </span>
                 </div>
               </div>
@@ -348,7 +347,7 @@ export default function WebsiteDevelopmentHero() {
                   <div className="flex items-center gap-2">
                     <Layers3 size={12} className="shrink-0 text-ink" />
                     <span className="text-caption text-muted">
-                      System architecture
+                      {tx("services/website-development/WebsiteDevelopmentHero#system-architecture", "System architecture")}
                     </span>
                   </div>
 
@@ -428,12 +427,12 @@ export default function WebsiteDevelopmentHero() {
         {/* Bottom Bar */}
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption text-muted">
-            Strategy <span className="px-1.5 text-muted">·</span> UI/UX
-            <span className="px-1.5 text-muted">·</span> Development
+            {tx("services/website-development/WebsiteDevelopmentHero#strategy", "Strategy ")}<span className="px-1.5 text-muted">·</span>{tx("services/website-development/WebsiteDevelopmentHero#ui-ux", " UI/UX")}
+            <span className="px-1.5 text-muted">·</span>{tx("services/website-development/WebsiteDevelopmentHero#development", " Development")}
           </span>
 
           <span className="text-caption text-muted">
-            Built for speed. Designed for growth.
+            {tx("services/website-development/WebsiteDevelopmentHero#built-for-speed-designed-for-growth", "Built for speed. Designed for growth.")}
           </span>
         </div>
       </div>

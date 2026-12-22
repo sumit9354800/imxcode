@@ -6,6 +6,7 @@ import UiUxCapabilities from "@/components/services/ui-ux-design/UiUxCapabilitie
 import UiUxProcess from "@/components/services/ui-ux-design/UiUxProcess";
 import UiUxWork from "@/components/services/ui-ux-design/UiUxWork";
 import UiUxFinalCta from "@/components/services/ui-ux-design/UiUxFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "UI/UX Design Services",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/ui-ux-design",
 });
 
-export default function UiUxDesignPage() {
+export default async function UiUxDesignPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-ui-ux-design-banner" title="UI/UX Design" />

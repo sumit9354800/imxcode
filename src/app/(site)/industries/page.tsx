@@ -6,6 +6,7 @@ import IndustryDetailSections from "@/components/industries/IndustryDetailSectio
 import IndustrySolutions from "@/components/industries/IndustrySolutions";
 import IndustrySelectedWork from "@/components/industries/IndustrySelectedWork";
 import IndustriesFinalCta from "@/components/industries/IndustriesFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Websites for Education, E-commerce, Startups & More",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/industries",
 });
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="bannerIndustries" title="Industries" />

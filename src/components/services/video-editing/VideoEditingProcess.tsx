@@ -1,4 +1,5 @@
 import { videoEditingProcess } from "@/data/services/video-editing";
+import { tx } from "@/lib/content/store";
 
 export default function VideoEditingProcess() {
   return (
@@ -8,20 +9,19 @@ export default function VideoEditingProcess() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Our editing process
+              {tx("services/video-editing/VideoEditingProcess#our-editing-process", "Our editing process")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              From raw footage
+              {tx("services/video-editing/VideoEditingProcess#from-raw-footage", "From raw footage")}
               <span className="block text-muted">
-                to final cut.
+                {tx("services/video-editing/VideoEditingProcess#to-final-cut", "to final cut.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            A structured editing workflow keeps the story clear, the visuals
-            consistent and the final delivery ready for its intended audience.
+            {tx("services/video-editing/VideoEditingProcess#a-structured-editing-workflow-keeps-the", "A structured editing workflow keeps the story clear, the visuals consistent and the final delivery ready for its intended audience.")}
           </p>
         </div>
 
@@ -59,12 +59,11 @@ export default function VideoEditingProcess() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Good editing is invisible when it works — the audience simply
-            stays engaged with the story.
+            {tx("services/video-editing/VideoEditingProcess#good-editing-is-invisible-when-it-works", "Good editing is invisible when it works — the audience simply stays engaged with the story.")}
           </p>
 
           <span className="text-xs font-medium text-muted">
-            Select → Shape → Refine → Deliver
+            {tx("services/video-editing/VideoEditingProcess#select-shape-refine-deliver", "Select → Shape → Refine → Deliver")}
           </span>
         </div>
       </div>

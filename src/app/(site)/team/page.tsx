@@ -9,6 +9,7 @@ import TeamMemberSkillsSection from "@/components/team/TeamMemberSkillsSection";
 import HowWeWorkTogether from "@/components/team/HowWeWorkTogether";
 import TeamCultureSection from "@/components/team/TeamCultureSection";
 import TeamFinalCta from "@/components/team/TeamFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Our Team of Developers & Designers",
@@ -16,7 +17,8 @@ export const metadata = pageMetadata({
   path: "/team",
 });
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="bannerTeam" title="Team" />

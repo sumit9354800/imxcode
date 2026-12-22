@@ -5,6 +5,7 @@ import SmartImage from "@/components/images/SmartImage";
 import { useImageManifest } from "@/components/images/ImageManifestProvider";
 import { images, type ImageKey, type ImageSlot } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/content/store";
 
 /**
  * A section whose background is an image slot. Once the picture exists, a dark
@@ -42,7 +43,7 @@ export default function PhotoSection({
         process.env.NODE_ENV === "development" && (
           <p className="absolute right-4 top-4 z-30 flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1 text-caption text-muted">
             <Camera size={13} aria-hidden="true" />
-            Background: {config.src.replace("/images/", "")} {config.size}
+            {tx("images/PhotoSection#background", "Background: ")}{config.src.replace("/images/", "")} {config.size}
           </p>
         )
       )}

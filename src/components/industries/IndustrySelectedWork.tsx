@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { getProjects } from "@/lib/db/queries";
 import { industrySelectedWork } from "@/data/industry-selected-work";
+import { tx } from "@/lib/content/store";
 
 export default async function IndustrySelectedWork() {
   const projects = await getProjects();
@@ -48,20 +49,19 @@ export default async function IndustrySelectedWork() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted sm:text-xs">
-                Selected Work
+                {tx("industries/IndustrySelectedWork#selected-work", "Selected Work")}
               </span>
             </div>
 
             <h2 className="type-title mt-5 max-w-4xl">
-              Real projects.
+              {tx("industries/IndustrySelectedWork#real-projects", "Real projects.")}
               <span className="block text-muted">
-                Real digital experiences.
+                {tx("industries/IndustrySelectedWork#real-digital-experiences", "Real digital experiences.")}
               </span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-6 text-muted sm:text-sm">
-              A focused selection of digital experiences built across
-              different industries, audiences and business needs.
+              {tx("industries/IndustrySelectedWork#a-focused-selection-of-digital-experienc", "A focused selection of digital experiences built across different industries, audiences and business needs.")}
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export default async function IndustrySelectedWork() {
             href="/work"
             className="group inline-flex w-fit shrink-0 items-center gap-3 border-b border-line pb-2 text-xs font-medium transition-colors hover:border-muted hover:text-brand"
           >
-            View all work
+            {tx("industries/IndustrySelectedWork#view-all-work", "View all work")}
 
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -122,7 +122,7 @@ export default async function IndustrySelectedWork() {
                         </h3>
 
                         <p className="mt-1 text-caption text-muted">
-                          Explore project
+                          {tx("industries/IndustrySelectedWork#explore-project", "Explore project")}
                         </p>
                       </div>
 
@@ -162,20 +162,20 @@ export default async function IndustrySelectedWork() {
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="text-caption font-semibold text-muted">
-              Our approach
+              {tx("industries/IndustrySelectedWork#our-approach", "Our approach")}
             </span>
 
             <p className="mt-3 max-w-3xl text-xl font-medium sm:text-2xl">
-              Different industries.
+              {tx("industries/IndustrySelectedWork#different-industries", "Different industries.")}
               <span className="text-muted">
                 {" "}
-                Different digital needs.
+                {tx("industries/IndustrySelectedWork#different-digital-needs", "Different digital needs.")}
               </span>
             </p>
           </div>
 
           <div className="text-caption text-muted">
-            {String(selectedProjects.length).padStart(2, "0")} Projects
+            {String(selectedProjects.length).padStart(2, "0")}{tx("industries/IndustrySelectedWork#projects", " Projects")}
           </div>
         </div>
       </div>

@@ -109,6 +109,9 @@ const member = (id: string, name: string, fallback: string) =>
   slot("/team", `team/members/${id}`, "4/5", "1000x1250", `Portrait of ${name}`, 3, { fallback: `/team/${fallback}` });
 
 /** Keyed by the member's id in src/data/team.ts */
+/** A picture uploaded in the admin (wins over a slot's built-in picture) */
+export const isUploaded = (src?: string | null) => Boolean(src && /^(\/uploads\/|https:\/\/)/.test(src));
+
 export const teamImageKey = (id: string) => `team-${id}` as ImageKey;
 
 /* ------------------------------------------------------------------ */
@@ -298,4 +301,16 @@ export function projectGallerySlots(slug: string, title: string): ImageSlot[] {
   return galleryShots.map(([what, ratio, size], index) =>
     slot(`/work/${slug}`, `work/${galleryFolder[slug] ?? slug}/${index + 2}`, ratio, size, `${title}: ${what}`, 3),
   );
+}
+
+/** An article's cover: one uploaded in Admin › Blog, else its slot under Admin › Images */
+export function blogCover(post: { id: string; image?: string }): { src: string } | { slot: ImageKey } {
+  const slot = blogImageKey[post.id];
+  return isUploaded(post.image) || !slot ? { src: post.image ?? "" } : { slot };
+}
+
+/** A team photo: one uploaded in Admin › Team, else the member's slot, else the photo in the code */
+export function teamPhoto(member: { id: string; image: string }): { src: string } | { slot: ImageKey } {
+  const slot = teamImageKey(member.id);
+  return isUploaded(member.image) || !images[slot] ? { src: member.image } : { slot };
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SmartImage from "@/components/images/SmartImage";
 import { getProjects } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default async function MotionGraphicsWork() {
   const projects = (await getProjects()).filter((project) => project.service === "Video & Motion").slice(0, 3);
@@ -13,13 +14,13 @@ export default async function MotionGraphicsWork() {
         <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/motion-graphics/MotionGraphicsWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Ideas brought
+              {tx("services/motion-graphics/MotionGraphicsWork#ideas-brought", "Ideas brought")}
               <span className="block text-muted">
-                to life through motion.
+                {tx("services/motion-graphics/MotionGraphicsWork#to-life-through-motion", "to life through motion.")}
               </span>
             </h2>
           </div>
@@ -28,7 +29,7 @@ export default async function MotionGraphicsWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand"
           >
-            View all work
+            {tx("services/motion-graphics/MotionGraphicsWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -109,26 +110,25 @@ export default async function MotionGraphicsWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/motion-graphics/MotionGraphicsWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our motion graphics work
+                  {tx("services/motion-graphics/MotionGraphicsWork#our-motion-graphics-work", "Our motion graphics work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/motion-graphics/MotionGraphicsWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of motion graphics and
-                  animation projects. Check back soon to explore the work.
+                  {tx("services/motion-graphics/MotionGraphicsWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of motion graphics and animation projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/motion-graphics/MotionGraphicsWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -143,8 +143,7 @@ export default async function MotionGraphicsWork() {
         {/* Bottom */}
         <div className="mt-12 border-t border-line pt-6">
           <p className="max-w-2xl text-sm leading-6 text-muted">
-            We use motion to make brands, products and ideas easier to
-            understand — and harder to forget.
+            {tx("services/motion-graphics/MotionGraphicsWork#we-use-motion-to-make-brands-products-an", "We use motion to make brands, products and ideas easier to understand — and harder to forget.")}
           </p>
         </div>
       </div>

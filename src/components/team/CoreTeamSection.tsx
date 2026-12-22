@@ -1,9 +1,10 @@
 import SmartImage from "@/components/images/SmartImage";
-import { images, teamImageKey } from "@/lib/images";
+import { teamPhoto } from "@/lib/images";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { teamMembers } from "@/data/team";
+import { tx } from "@/lib/content/store";
 
 export default function CoreTeamSection() {
   return (
@@ -36,27 +37,26 @@ export default function CoreTeamSection() {
                 <span className="h-px w-8 bg-line" />
 
                 <p className="text-caption font-semibold text-muted">
-                  Core Team
+                  {tx("team/CoreTeamSection#core-team", "Core Team")}
                 </p>
               </div>
 
               <h2 className="type-title mt-5 max-w-4xl">
-                The people
+                {tx("team/CoreTeamSection#the-people", "The people")}
                 <span className="block text-muted">
-                  behind the work.
+                  {tx("team/CoreTeamSection#behind-the-work", "behind the work.")}
                 </span>
               </h2>
             </div>
 
             <div className="lg:pb-1">
               <p className="text-xs leading-5 text-muted sm:text-sm sm:leading-6">
-                Developers, designers and creatives working together to turn
-                ambitious ideas into meaningful digital experiences.
+                {tx("team/CoreTeamSection#developers-designers-and-creatives-worki", "Developers, designers and creatives working together to turn ambitious ideas into meaningful digital experiences.")}
               </p>
 
               <div className="mt-4 flex items-center gap-3 text-caption text-muted">
                 <span className="h-px w-6 bg-line" />
-                {String(teamMembers.length).padStart(2, "0")} People
+                {String(teamMembers.length).padStart(2, "0")}{tx("team/CoreTeamSection#people", " People")}
               </div>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function CoreTeamSection() {
               {/* Image */}
               <div className="relative overflow-hidden rounded-field bg-surface ring-1 ring-line">
                 <div className="relative aspect-[4/5]">
-                  <SmartImage slot={teamImageKey(member.id)} src={images[teamImageKey(member.id)] ? undefined : member.image} alt={`${member.name} — ${member.role}`} fill zoom reveal={false} rounded={false} sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw" />
+                  <SmartImage {...teamPhoto(member)} alt={`${member.name} — ${member.role}`} fill zoom reveal={false} rounded={false} sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw" />
 
                   {/* Image overlay */}
                   <div className="absolute inset-0 bg-scrim/0 transition-colors duration-500 group-hover:bg-scrim/20" />
@@ -131,11 +131,11 @@ export default function CoreTeamSection() {
         {/* Footer */}
         <div className="mt-9 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-caption text-muted">
-            One team. Multiple disciplines. One direction.
+            {tx("team/CoreTeamSection#one-team-multiple-disciplines-one-direct", "One team. Multiple disciplines. One direction.")}
           </p>
 
           <span className="text-caption text-muted">
-            IMX Digital Studio
+            {tx("team/CoreTeamSection#imx-digital-studio", "IMX Digital Studio")}
           </span>
         </div>
       </div>

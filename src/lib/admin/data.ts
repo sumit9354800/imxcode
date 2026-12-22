@@ -101,3 +101,40 @@ export async function listPackages() {
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: TIME_ZONE });
 export const formatDate = (date: Date) => dateFormat.format(date);
+
+/* ----------------------- Team, Blog, Testimonials ----------------------- */
+
+export async function listMembers() {
+  const db = await adminRead();
+  const [members, projects] = await Promise.all([
+    db.team.find().sort({ sortOrder: 1 }).toArray(),
+    db.projects.find({ teamIds: { $exists: true, $ne: [] } }, { projection: { teamIds: 1 } }).toArray(),
+  ]);
+  return members.map((member) => ({
+    ...member,
+    projectCount: projects.filter((project) => project.teamIds?.includes(member._id)).length + member.extraProjects.length,
+  }));
+}
+
+/** Every project, for "Built by" and a member's portfolio */
+export async function listProjectChoices() {
+  const db = await adminRead();
+  const rows = await db.projects.find({}, { projection: { title: 1, status: 1, teamIds: 1, images: 1 } }).sort({ sortOrder: 1, _id: 1 }).toArray();
+  return rows.map((row) => ({ id: row._id, title: row.title, draft: row.status !== "published", teamIds: row.teamIds ?? [] }));
+}
+
+export async function listMemberChoices() {
+  const db = await adminRead();
+  const rows = await db.team.find({}, { projection: { name: 1, role: 1, published: 1 } }).sort({ sortOrder: 1 }).toArray();
+  return rows.map((row) => ({ id: row._id, name: row.name, role: row.role, hidden: !row.published }));
+}
+
+export async function listPosts() {
+  const db = await adminRead();
+  return db.posts.find().sort({ date: -1, _id: 1 }).toArray();
+}
+
+export async function listTestimonials() {
+  const db = await adminRead();
+  return db.testimonials.find().sort({ sortOrder: 1 }).toArray();
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { landingPageWorkProjects } from "@/data/services/landing-page-design";
+import { tx } from "@/lib/content/store";
 
 export default function LandingPageWork() {
   const projects = landingPageWorkProjects.slice(0, 3);
@@ -12,13 +13,13 @@ export default function LandingPageWork() {
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/landing-page-design/LandingPageWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Experiences built to
+              {tx("services/landing-page-design/LandingPageWork#experiences-built-to", "Experiences built to")}
               <span className="block text-muted">
-                make an impression.
+                {tx("services/landing-page-design/LandingPageWork#make-an-impression", "make an impression.")}
               </span>
             </h2>
           </div>
@@ -27,7 +28,7 @@ export default function LandingPageWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 border-b border-line pb-2 text-sm font-medium transition hover:border-muted hover:text-brand"
           >
-            View all work
+            {tx("services/landing-page-design/LandingPageWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -112,26 +113,25 @@ export default function LandingPageWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex rounded-full border border-line bg-bg px-4 py-2 text-caption font-semibold text-muted">
-                  Coming Soon
+                  {tx("services/landing-page-design/LandingPageWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our landing page work
+                  {tx("services/landing-page-design/LandingPageWork#our-landing-page-work", "Our landing page work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/landing-page-design/LandingPageWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of landing page
-                  projects. Check back soon to explore the work.
+                  {tx("services/landing-page-design/LandingPageWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of landing page projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/landing-page-design/LandingPageWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -146,8 +146,7 @@ export default function LandingPageWork() {
         {/* Bottom line */}
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Every project starts with a different objective. The common thread
-            is making the experience easier to understand and act on.
+            {tx("services/landing-page-design/LandingPageWork#every-project-starts-with-a-different-ob", "Every project starts with a different objective. The common thread is making the experience easier to understand and act on.")}
           </p>
 
           <span className="text-xs text-muted">

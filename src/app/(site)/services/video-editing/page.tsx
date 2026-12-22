@@ -6,6 +6,7 @@ import VideoEditingCapabilities from "@/components/services/video-editing/VideoE
 import VideoEditingProcess from "@/components/services/video-editing/VideoEditingProcess";
 import VideoEditingWork from "@/components/services/video-editing/VideoEditingWork";
 import VideoEditingFinalCta from "@/components/services/video-editing/VideoEditingFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Video Editing Services",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/video-editing",
 });
 
-export default function VideoEditingPage() {
+export default async function VideoEditingPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-video-editing-banner" title="Video Editing" />

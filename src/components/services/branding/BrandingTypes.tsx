@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { brandingTypes } from "@/data/services/branding";
+import { tx } from "@/lib/content/store";
 
 export default function BrandingTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,21 +19,19 @@ export default function BrandingTypes() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              What we create
+              {tx("services/branding/BrandingTypes#what-we-create", "What we create")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              A brand should
+              {tx("services/branding/BrandingTypes#a-brand-should", "A brand should")}
               <span className="block text-muted">
-                look like itself.
+                {tx("services/branding/BrandingTypes#look-like-itself", "look like itself.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Whether you are launching something new or evolving an existing
-            identity, we build brand systems around the personality, audience
-            and direction of the business.
+            {tx("services/branding/BrandingTypes#whether-you-are-launching-something-new", "Whether you are launching something new or evolving an existing identity, we build brand systems around the personality, audience and direction of the business.")}
           </p>
         </div>
 
@@ -88,7 +87,7 @@ export default function BrandingTypes() {
 
             <div className="relative">
               <span className="text-xs font-medium text-muted">
-                Selected direction
+                {tx("services/branding/BrandingTypes#selected-direction", "Selected direction")}
               </span>
 
               <div className="mt-8 flex items-start justify-between gap-6">
@@ -113,9 +112,9 @@ export default function BrandingTypes() {
             {/* Identity preview */}
             <div className="relative mt-12 border-t border-line pt-6">
               <div className="flex items-center justify-between text-caption font-medium text-muted">
-                <span>Strategy</span>
-                <span>Identity</span>
-                <span>Application</span>
+                <span>{tx("services/branding/BrandingTypes#strategy", "Strategy")}</span>
+                <span>{tx("services/branding/BrandingTypes#identity", "Identity")}</span>
+                <span>{tx("services/branding/BrandingTypes#application", "Application")}</span>
               </div>
 
               <div className="mt-3 flex items-center gap-2">

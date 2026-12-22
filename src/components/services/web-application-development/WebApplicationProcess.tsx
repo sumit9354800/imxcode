@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { webApplicationProcess } from "@/data/services/web-application-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebApplicationProcess() {
   return (
@@ -13,18 +14,17 @@ export default function WebApplicationProcess() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                How We Build
+                {tx("services/web-application-development/WebApplicationProcess#how-we-build", "How We Build")}
               </span>
             </div>
 
             <p className="mt-5 max-w-sm text-sm leading-6 text-muted">
-              Complex software becomes easier to build when the right
-              decisions are made before the code gets complicated.
+              {tx("services/web-application-development/WebApplicationProcess#complex-software-becomes-easier-to-build", "Complex software becomes easier to build when the right decisions are made before the code gets complicated.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-4xl">
-            From business problem to working product.
+            {tx("services/web-application-development/WebApplicationProcess#from-business-problem-to-working-product", "From business problem to working product.")}
           </h2>
         </div>
 
@@ -79,13 +79,11 @@ export default function WebApplicationProcess() {
         {/* Bottom statement */}
         <div className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-[1fr_auto] sm:items-center">
           <p className="max-w-2xl text-sm leading-6 text-muted">
-            We keep the process collaborative from the first conversation
-            to the final release, so technical decisions stay connected
-            to the business problem they are solving.
+            {tx("services/web-application-development/WebApplicationProcess#we-keep-the-process-collaborative-from-t", "We keep the process collaborative from the first conversation to the final release, so technical decisions stay connected to the business problem they are solving.")}
           </p>
 
           <span className="text-caption font-medium text-muted">
-            Understand · Architect · Develop · Launch
+            {tx("services/web-application-development/WebApplicationProcess#understand-architect-develop-launch", "Understand · Architect · Develop · Launch")}
           </span>
         </div>
 

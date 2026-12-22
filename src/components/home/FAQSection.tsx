@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { faqItems } from "@/data/faq";
 import { Plus, Minus, ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -47,13 +48,12 @@ export default function FAQSection() {
                 </span>
 
                 <p className="text-caption font-medium text-muted">
-                  FAQ / Information
+                  {tx("home/FAQSection#faq-information", "FAQ / Information")}
                 </p>
               </div>
 
               <p className="mt-3 max-w-[220px] text-caption leading-5 text-muted">
-                Clear answers to the questions that usually come before a
-                project begins.
+                {tx("home/FAQSection#clear-answers-to-the-questions-that-usua", "Clear answers to the questions that usually come before a project begins.")}
               </p>
             </div>
           </div>
@@ -64,27 +64,26 @@ export default function FAQSection() {
               <h2
                 className="type-title max-w-5xl"
               >
-                Questions,
+                {tx("home/FAQSection#questions", "Questions,")}
                 <span className="block text-muted">
-                  answered clearly.
+                  {tx("home/FAQSection#answered-clearly", "answered clearly.")}
                 </span>
               </h2>
 
               <span className="hidden shrink-0 pb-1 text-caption text-muted lg:block">
-                IMX / FAQ / 001
+                {tx("home/FAQSection#imx-faq-001", "IMX / FAQ / 001")}
               </span>
             </div>
 
             <div className="mt-6 flex items-center justify-between gap-5">
               <p className="max-w-xl text-sm leading-6 text-muted sm:text-sm">
-                A few things you may want to know before starting a project
-                with IMX.
+                {tx("home/FAQSection#a-few-things-you-may-want-to-know-before", "A few things you may want to know before starting a project with IMX.")}
               </p>
 
               <div className="hidden items-center gap-2 sm:flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 <span className="text-caption text-muted">
-                  {String(faqItems.length).padStart(2, "0")} answers
+                  {String(faqItems.length).padStart(2, "0")}{tx("home/FAQSection#answers", " answers")}
                 </span>
               </div>
             </div>
@@ -279,7 +278,7 @@ export default function FAQSection() {
 
                 {/* Labels */}
                 <span className="absolute left-8 top-10 text-caption text-muted">
-                  Knowledge
+                  {tx("home/FAQSection#knowledge", "Knowledge")}
                 </span>
 
                 <span className="absolute bottom-10 right-8 text-caption text-muted">
@@ -308,7 +307,7 @@ export default function FAQSection() {
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-muted">
-                  Active question
+                  {tx("home/FAQSection#active-question", "Active question")}
                 </span>
               </div>
 
@@ -324,7 +323,7 @@ export default function FAQSection() {
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption text-muted">
-                Information / Clear
+                {tx("home/FAQSection#information-clear", "Information / Clear")}
               </span>
             </div>
           </div>
@@ -337,7 +336,7 @@ export default function FAQSection() {
         <div className="mt-8 rounded-card border border-line bg-surface p-4 lg:hidden">
           <div className="flex items-center justify-between">
             <span className="text-caption text-muted">
-              Active / {String(activeIndex + 1).padStart(2, "0")}
+              {tx("home/FAQSection#active", "Active / ")}{String(activeIndex + 1).padStart(2, "0")}
             </span>
 
             <ArrowUpRight size={14} className="text-ink" />
@@ -357,12 +356,12 @@ export default function FAQSection() {
             <span className="h-px w-8 bg-line" />
 
             <p className="text-caption text-muted">
-              Information made simple
+              {tx("home/FAQSection#information-made-simple", "Information made simple")}
             </p>
           </div>
 
           <span className="text-caption text-muted">
-            FAQ / {String(faqItems.length).padStart(2, "0")}
+            {tx("home/FAQSection#faq", "FAQ / ")}{String(faqItems.length).padStart(2, "0")}
           </span>
         </div>
       </div>

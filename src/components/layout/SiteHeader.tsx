@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Logo } from "@/components/app/Logo";
 import { navigation, serviceGroups } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/content/store";
 
 /** Desktop header. Phones use TopBar and BottomNav instead. */
 export default function SiteHeader() {
@@ -89,15 +90,15 @@ export default function SiteHeader() {
                     </div>
                     <div className="mt-5 flex items-center justify-between gap-6 border-t border-line px-3 pt-5">
                       <div>
-                        <p className="text-sm font-semibold text-ink">Need something custom?</p>
-                        <p className="mt-0.5 text-xs text-muted">Tell us what you are building.</p>
+                        <p className="text-sm font-semibold text-ink">{tx("layout/SiteHeader#need-something-custom", "Need something custom?")}</p>
+                        <p className="mt-0.5 text-xs text-muted">{tx("layout/SiteHeader#tell-us-what-you-are-building", "Tell us what you are building.")}</p>
                       </div>
                       <Link
                         href="/contact"
                         onClick={() => setServicesOpen(false)}
                         className="text-sm font-semibold text-brand"
                       >
-                        Start a project ↗
+                        {tx("layout/SiteHeader#start-a-project", "Start a project ↗")}
                       </Link>
                     </div>
                   </div>
@@ -120,7 +121,7 @@ export default function SiteHeader() {
           href="/contact"
           className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-on-brand transition hover:opacity-90 active:scale-95"
         >
-          Start a project
+          {tx("layout/SiteHeader#start-a-project-2", "Start a project")}
           <span aria-hidden="true">↗</span>
         </Link>
       </div>

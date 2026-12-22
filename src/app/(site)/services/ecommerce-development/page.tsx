@@ -6,6 +6,7 @@ import EcommerceCapabilities from "@/components/services/ecommerce-development/E
 import EcommerceProcess from "@/components/services/ecommerce-development/EcommerceProcess";
 import EcommerceWork from "@/components/services/ecommerce-development/EcommerceWork";
 import EcommerceFinalCta from "@/components/services/ecommerce-development/EcommerceFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "E-commerce Website Development",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/ecommerce-development",
 });
 
-export default function EcommerceDevelopmentPage() {
+export default async function EcommerceDevelopmentPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-ecommerce-development-banner" title="E-commerce" />

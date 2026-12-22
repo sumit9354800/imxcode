@@ -6,6 +6,7 @@ import {
   type UiUxCapability,
 } from "@/data/services/ui-ux-design";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function UiUxCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,20 +24,19 @@ export default function UiUxCapabilities() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Design Capabilities
+                {tx("services/ui-ux-design/UiUxCapabilities#design-capabilities", "Design Capabilities")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              We bring strategy, interface design and interaction together so
-              the final experience looks distinctive and works naturally.
+              {tx("services/ui-ux-design/UiUxCapabilities#we-bring-strategy-interface-design-and-i", "We bring strategy, interface design and interaction together so the final experience looks distinctive and works naturally.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            Strategy behind the screen.
+            {tx("services/ui-ux-design/UiUxCapabilities#strategy-behind-the-screen", "Strategy behind the screen.")}
             <br />
-            <span className="text-muted">Purpose in every detail.</span>
+            <span className="text-muted">{tx("services/ui-ux-design/UiUxCapabilities#purpose-in-every-detail", "Purpose in every detail.")}</span>
           </h2>
         </div>
 
@@ -106,7 +106,7 @@ export default function UiUxCapabilities() {
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-caption font-medium text-muted">
-                    Design Layer / {activeCapability.number}
+                    {tx("services/ui-ux-design/UiUxCapabilities#design-layer", "Design Layer / ")}{activeCapability.number}
                   </span>
 
                   <span aria-hidden="true" className="text-5xl font-semibold text-line sm:text-7xl">
@@ -127,11 +127,11 @@ export default function UiUxCapabilities() {
               <div className="mt-12">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-caption text-muted">
-                    Included
+                    {tx("services/ui-ux-design/UiUxCapabilities#included", "Included")}
                   </span>
 
                   <span className="text-caption text-muted">
-                    {activeCapability.items.length} Areas
+                    {activeCapability.items.length}{tx("services/ui-ux-design/UiUxCapabilities#areas", " Areas")}
                   </span>
                 </div>
 
@@ -159,7 +159,7 @@ export default function UiUxCapabilities() {
 
               <div className="mt-7 border-t border-line pt-5">
                 <span className="text-caption text-muted">
-                  IMX / Design System
+                  {tx("services/ui-ux-design/UiUxCapabilities#imx-design-system", "IMX / Design System")}
                 </span>
               </div>
             </div>
@@ -169,12 +169,11 @@ export default function UiUxCapabilities() {
         {/* Closing statement */}
         <div className="mt-14 grid gap-6 border-t border-line pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
           <p className="max-w-2xl text-xl font-medium leading-8 text-ink sm:text-2xl">
-            We design the system behind the interface, not just the pixels on
-            the screen.
+            {tx("services/ui-ux-design/UiUxCapabilities#we-design-the-system-behind-the-interfac", "We design the system behind the interface, not just the pixels on the screen.")}
           </p>
 
           <span className="text-caption text-muted">
-            UX · UI · Interaction · Systems
+            {tx("services/ui-ux-design/UiUxCapabilities#ux-ui-interaction-systems", "UX · UI · Interaction · Systems")}
           </span>
         </div>
       </div>

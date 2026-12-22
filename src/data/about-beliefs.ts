@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type AboutBeliefItem = {
   number: string;
   title: string;
   description: string;
 };
 
-export const aboutBeliefs = {
+export const aboutBeliefs = editable("about-beliefs:aboutBeliefs", {
   eyebrow: "Our Beliefs",
   title: "How we think shapes what we build.",
   description:
@@ -41,4 +43,4 @@ export const aboutBeliefs = {
         "Digital products should evolve with the people, businesses and ideas behind them.",
     },
   ],
-};
+});

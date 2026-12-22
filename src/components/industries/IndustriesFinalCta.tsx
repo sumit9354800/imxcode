@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { industriesCta } from "@/data/industries-cta";
+import { tx } from "@/lib/content/store";
 
 export default function IndustriesFinalCta() {
   return (
@@ -13,7 +14,7 @@ export default function IndustriesFinalCta() {
       >
         {/* Large background word */}
         <div className="absolute -bottom-8 -left-4 select-none whitespace-nowrap text-4xl font-black text-line sm:-bottom-12">
-          INDUSTRY
+          {tx("industries/IndustriesFinalCta#industry", "INDUSTRY")}
         </div>
 
         {/* Ambient glow */}
@@ -49,7 +50,7 @@ export default function IndustriesFinalCta() {
           </div>
 
           <span className="hidden text-caption font-medium text-muted sm:block">
-            IMX / Industries / 10
+            {tx("industries/IndustriesFinalCta#imx-industries-10", "IMX / Industries / 10")}
           </span>
         </div>
 
@@ -103,32 +104,32 @@ export default function IndustriesFinalCta() {
         <div className="border-t border-line pt-6">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-caption font-semibold text-muted">
-              <span>Education</span>
+              <span>{tx("industries/IndustriesFinalCta#education", "Education")}</span>
               <span className="text-muted">/</span>
-              <span>Commerce</span>
+              <span>{tx("industries/IndustriesFinalCta#commerce", "Commerce")}</span>
               <span className="text-muted">/</span>
-              <span>Business</span>
+              <span>{tx("industries/IndustriesFinalCta#business", "Business")}</span>
               <span className="text-muted">/</span>
-              <span>Healthcare</span>
+              <span>{tx("industries/IndustriesFinalCta#healthcare", "Healthcare")}</span>
             </div>
 
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-caption font-semibold text-muted">
-              <span>Technology</span>
+              <span>{tx("industries/IndustriesFinalCta#technology", "Technology")}</span>
               <span className="text-muted">/</span>
-              <span>Design</span>
+              <span>{tx("industries/IndustriesFinalCta#design", "Design")}</span>
               <span className="text-muted">/</span>
-              <span>Creative</span>
+              <span>{tx("industries/IndustriesFinalCta#creative", "Creative")}</span>
             </div>
           </div>
         </div>
 
         {/* Bottom technical marker */}
         <div className="mt-7 flex items-center justify-between text-caption text-muted">
-          <span>IMX Digital Studio</span>
+          <span>{tx("industries/IndustriesFinalCta#imx-digital-studio", "IMX Digital Studio")}</span>
 
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-            Digital experiences
+            {tx("industries/IndustriesFinalCta#digital-experiences", "Digital experiences")}
           </span>
         </div>
       </div>

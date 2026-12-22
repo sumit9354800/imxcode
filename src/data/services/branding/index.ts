@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type BrandingType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const brandingTypes: BrandingType[] = [
+export const brandingTypes: BrandingType[] = editable("services/branding/index:brandingTypes", [
   {
     number: "01",
     title: "Brand Identity",
@@ -41,7 +43,7 @@ export const brandingTypes: BrandingType[] = [
     description:
       "Flexible visual directions created for launches, campaigns and specific marketing initiatives.",
   },
-];
+]);
 
 export type BrandingCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type BrandingCapability = {
   items: string[];
 };
 
-export const brandingCapabilities: BrandingCapability[] = [
+export const brandingCapabilities: BrandingCapability[] = editable("services/branding/index:brandingCapabilities", [
   {
     number: "01",
     title: "Brand Strategy",
@@ -95,7 +97,7 @@ export const brandingCapabilities: BrandingCapability[] = [
       "Brand Documentation",
     ],
   },
-];
+]);
 
 export type BrandingProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type BrandingProcessStep = {
   description: string;
 };
 
-export const brandingProcess: BrandingProcessStep[] = [
+export const brandingProcess: BrandingProcessStep[] = editable("services/branding/index:brandingProcess", [
   {
     number: "01",
     title: "Discover",
@@ -128,7 +130,7 @@ export const brandingProcess: BrandingProcessStep[] = [
     description:
       "We organize the final identity and guidelines so the brand can be used consistently across every relevant touchpoint.",
   },
-];
+]);
 
 export type BrandingWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type BrandingWorkProject = {
   image?: string;
 };
 
-export const brandingWorkProjects: BrandingWorkProject[] = [];
+export const brandingWorkProjects: BrandingWorkProject[] = editable("services/branding/index:brandingWorkProjects", []);

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { websiteMaintenanceCapabilities } from "@/data/services/website-maintenance";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteMaintenanceCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -15,21 +16,19 @@ export default function WebsiteMaintenanceCapabilities() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Maintenance capabilities
+              {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#maintenance-capabilities", "Maintenance capabilities")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Keep every part
+              {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#keep-every-part", "Keep every part")}
               <span className="block text-muted">
-                working together.
+                {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#working-together", "working together.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Reliable maintenance goes beyond fixing problems. We look after
-            the technical health, security, performance and ongoing evolution
-            of your website.
+            {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#reliable-maintenance-goes-beyond-fixing", "Reliable maintenance goes beyond fixing problems. We look after the technical health, security, performance and ongoing evolution of your website.")}
           </p>
         </div>
 
@@ -80,7 +79,7 @@ export default function WebsiteMaintenanceCapabilities() {
             <div>
               <div className="flex items-center gap-3 text-xs text-muted">
                 <span className="h-px w-7 bg-line" />
-                Capability {activeCapability.number}
+                {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#capability", "Capability ")}{activeCapability.number}
               </div>
 
               <h3 className="type-headline mt-5">
@@ -94,7 +93,7 @@ export default function WebsiteMaintenanceCapabilities() {
 
             <div className="lg:border-l lg:border-line lg:pl-12">
               <p className="text-xs font-medium text-muted">
-                Included
+                {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#included", "Included")}
               </p>
 
               <div className="mt-5">
@@ -120,13 +119,11 @@ export default function WebsiteMaintenanceCapabilities() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            The best maintenance is proactive — solving issues early and
-            continuously improving the website instead of waiting for problems
-            to become critical.
+            {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#the-best-maintenance-is-proactive-solvin", "The best maintenance is proactive — solving issues early and continuously improving the website instead of waiting for problems to become critical.")}
           </p>
 
           <span className="text-xs text-muted">
-            Protect × Maintain × Improve
+            {tx("services/website-maintenance/WebsiteMaintenanceCapabilities#protect-maintain-improve", "Protect × Maintain × Improve")}
           </span>
         </div>
       </div>

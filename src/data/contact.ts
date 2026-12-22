@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type ContactProjectType = {
   id: string;
   label: string;
@@ -13,7 +15,7 @@ export type ContactCTA = {
   secondaryHref: string;
 };
 
-export const contactProjectTypes: ContactProjectType[] = [
+export const contactProjectTypes: ContactProjectType[] = editable("contact:contactProjectTypes", [
   {
     id: "website",
     label: "Website",
@@ -38,21 +40,21 @@ export const contactProjectTypes: ContactProjectType[] = [
     id: "other",
     label: "Something else",
   },
-];
+]);
 
-export const contactDetails = {
+export const contactDetails = editable("contact:contactDetails", {
   email: "contact@imxcode.in",
   phone: "+91 7678289882",
   whatsapp: "+91 7678289882",
   whatsappUrl: "https://wa.me/917678289882",
-};
+});
 
-export const contactActions = {
+export const contactActions = editable("contact:contactActions", {
   phone: "7678289882",
   whatsapp: "917678289882",
-};
+});
 
-export const contactCTA: ContactCTA = {
+export const contactCTA: ContactCTA = editable("contact:contactCTA", {
   eyebrow: "Have a project in mind?",
   title: "Let's build something great.",
   description:
@@ -61,4 +63,4 @@ export const contactCTA: ContactCTA = {
   primaryHref: "/contact",
   secondaryLabel: "Explore our work",
   secondaryHref: "/work",
-};
+});

@@ -17,6 +17,7 @@ import {
   Sparkles,
   Check,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 // Deterministic waveform: same values on the server and client.
 // Never use Math.random() during component rendering.
@@ -450,13 +451,13 @@ export default function VideoEditingHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-9 bg-line" />
             <span className="text-caption font-semibold text-muted sm:text-xs">
-              Video Editing Studio
+              {tx("services/video-editing/VideoEditingHero#video-editing-studio", "Video Editing Studio")}
             </span>
           </div>
 
           <div className="hidden items-center gap-2 text-caption text-muted sm:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
-            Story · Rhythm · Motion
+            {tx("services/video-editing/VideoEditingHero#story-rhythm-motion", "Story · Rhythm · Motion")}
           </div>
         </div>
 
@@ -467,23 +468,20 @@ export default function VideoEditingHero() {
             <div className="mb-6 inline-flex items-center gap-2 border border-line bg-bg px-3 py-2 rounded-full">
               <Clapperboard size={13} className="text-ink" />
               <span className="text-caption text-muted">
-                From raw footage to final cut
+                {tx("services/video-editing/VideoEditingHero#from-raw-footage-to-final-cut", "From raw footage to final cut")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              Every frame
-              <span className="block">has a story.</span>
+              {tx("services/video-editing/VideoEditingHero#every-frame", "Every frame")}
+              <span className="block">{tx("services/video-editing/VideoEditingHero#has-a-story", "has a story.")}</span>
               <span className="mt-2 block text-muted">
-                Make it count.
+                {tx("services/video-editing/VideoEditingHero#make-it-count", "Make it count.")}
               </span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-              We transform raw footage into compelling visual stories through
-              thoughtful editing, cinematic pacing, precise sound and polished
-              color. Every cut has a purpose. Every second moves your story
-              forward.
+              {tx("services/video-editing/VideoEditingHero#we-transform-raw-footage-into-compelling", "We transform raw footage into compelling visual stories through thoughtful editing, cinematic pacing, precise sound and polished color. Every cut has a purpose. Every second moves your story forward.")}
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -491,7 +489,7 @@ export default function VideoEditingHero() {
                 href="#video-editing-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
               >
-                Explore video services
+                {tx("services/video-editing/VideoEditingHero#explore-video-services", "Explore video services")}
                 <ArrowDown
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-y-1"
@@ -502,7 +500,7 @@ export default function VideoEditingHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
               >
-                Start a project
+                {tx("services/video-editing/VideoEditingHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -564,13 +562,13 @@ export default function VideoEditingHero() {
                 </div>
 
                 <span className="text-caption text-muted">
-                  IMX / Edit Suite 01
+                  {tx("services/video-editing/VideoEditingHero#imx-edit-suite-01", "IMX / Edit Suite 01")}
                 </span>
 
                 <div className="flex items-center gap-1.5 text-muted">
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   <span className="text-caption">
-                    Timeline
+                    {tx("services/video-editing/VideoEditingHero#timeline", "Timeline")}
                   </span>
                 </div>
               </div>
@@ -582,7 +580,7 @@ export default function VideoEditingHero() {
                     <div className="flex items-center gap-2">
                       <Film size={12} className="text-ink" />
                       <span className="text-caption text-muted">
-                        Preview monitor
+                        {tx("services/video-editing/VideoEditingHero#preview-monitor", "Preview monitor")}
                       </span>
                     </div>
 
@@ -602,20 +600,20 @@ export default function VideoEditingHero() {
 
                     <div className="absolute left-3 top-3 flex items-center gap-2">
                       <span className="bg-surface px-2 py-1 text-caption text-ink backdrop-blur rounded-full">
-                        Scene 01
+                        {tx("services/video-editing/VideoEditingHero#scene-01", "Scene 01")}
                       </span>
                       <span className="bg-surface px-2 py-1 text-caption text-ink rounded-full">
-                        Color graded
+                        {tx("services/video-editing/VideoEditingHero#color-graded", "Color graded")}
                       </span>
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                       <div>
                         <p className="text-caption text-muted">
-                          Visual storytelling
+                          {tx("services/video-editing/VideoEditingHero#visual-storytelling", "Visual storytelling")}
                         </p>
                         <p className="mt-1 text-xs font-medium text-ink sm:text-sm">
-                          Find the feeling.
+                          {tx("services/video-editing/VideoEditingHero#find-the-feeling", "Find the feeling.")}
                         </p>
                       </div>
 
@@ -634,7 +632,7 @@ export default function VideoEditingHero() {
                       className="text-ink"
                     />
                     <span className="text-caption text-muted">
-                      Color grade
+                      {tx("services/video-editing/VideoEditingHero#color-grade", "Color grade")}
                     </span>
                   </div>
 
@@ -664,7 +662,7 @@ export default function VideoEditingHero() {
                     <div className="flex items-center gap-2">
                       <Sparkles size={11} className="text-ink" />
                       <span className="text-caption text-muted">
-                        Look preset
+                        {tx("services/video-editing/VideoEditingHero#look-preset", "Look preset")}
                       </span>
                     </div>
 
@@ -691,7 +689,7 @@ export default function VideoEditingHero() {
                   <div className="flex items-center gap-2">
                     <Scissors size={12} className="text-ink" />
                     <span className="text-caption text-muted">
-                      Editing timeline
+                      {tx("services/video-editing/VideoEditingHero#editing-timeline", "Editing timeline")}
                     </span>
                   </div>
 
@@ -750,12 +748,12 @@ export default function VideoEditingHero() {
                     <Pause size={12} />
                     <Volume2 size={12} />
                     <AudioLines size={12} />
-                    <span className="text-caption">24 FPS</span>
+                    <span className="text-caption">{tx("services/video-editing/VideoEditingHero#24-fps", "24 FPS")}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span className="text-caption text-muted">
-                      Sequence ready
+                      {tx("services/video-editing/VideoEditingHero#sequence-ready", "Sequence ready")}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                   </div>
@@ -770,12 +768,12 @@ export default function VideoEditingHero() {
                   </span>
 
                   <span className="text-caption text-muted">
-                    IMX Post Production
+                    {tx("services/video-editing/VideoEditingHero#imx-post-production", "IMX Post Production")}
                   </span>
                 </div>
 
                 <span className="text-caption text-muted">
-                  Edit / Refine / Deliver
+                  {tx("services/video-editing/VideoEditingHero#edit-refine-deliver", "Edit / Refine / Deliver")}
                 </span>
               </div>
             </div>
@@ -789,10 +787,10 @@ export default function VideoEditingHero() {
 
                 <div>
                   <p className="text-caption font-medium text-ink">
-                    Frame by frame
+                    {tx("services/video-editing/VideoEditingHero#frame-by-frame", "Frame by frame")}
                   </p>
                   <p className="mt-1 text-caption text-muted">
-                    Precision in every cut
+                    {tx("services/video-editing/VideoEditingHero#precision-in-every-cut", "Precision in every cut")}
                   </p>
                 </div>
               </div>
@@ -807,10 +805,10 @@ export default function VideoEditingHero() {
 
                 <div>
                   <p className="text-caption font-medium text-ink">
-                    Final cut
+                    {tx("services/video-editing/VideoEditingHero#final-cut", "Final cut")}
                   </p>
                   <p className="mt-1 text-caption text-muted">
-                    Ready to make an impact
+                    {tx("services/video-editing/VideoEditingHero#ready-to-make-an-impact", "Ready to make an impact")}
                   </p>
                 </div>
               </div>
@@ -821,14 +819,14 @@ export default function VideoEditingHero() {
         {/* Bottom metadata */}
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption text-muted">
-            Video Editing · Color Grading · Sound Design · Motion
+            {tx("services/video-editing/VideoEditingHero#video-editing-color-grading-sound-design", "Video Editing · Color Grading · Sound Design · Motion")}
           </span>
 
           <Link
             href="#video-editing-types"
             className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand"
           >
-            Discover the possibilities
+            {tx("services/video-editing/VideoEditingHero#discover-the-possibilities", "Discover the possibilities")}
             <ArrowDown
               size={13}
               className="transition-transform group-hover:translate-y-1"

@@ -1,9 +1,10 @@
 import SmartImage from "@/components/images/SmartImage";
-import { blogImageKey } from "@/lib/images";
+import { blogCover } from "@/lib/images";
 import Link from "next/link";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 
 import { getRelatedPosts } from "@/data/blog-related";
+import { tx } from "@/lib/content/store";
 
 type BlogRelatedProps = {
   currentSlug: string;
@@ -19,11 +20,11 @@ export default function BlogRelated({
       <div className="mx-auto max-w-7xl">
         <div className="mb-10">
           <p className="mb-4 text-xs font-semibold text-muted">
-            Keep Exploring
+            {tx("blog/BlogRelated#keep-exploring", "Keep Exploring")}
           </p>
 
           <h2 className="type-title text-ink">
-            More from the journal.
+            {tx("blog/BlogRelated#more-from-the-journal", "More from the journal.")}
           </h2>
         </div>
 
@@ -34,7 +35,7 @@ export default function BlogRelated({
               className="group flex flex-col overflow-hidden border border-line bg-bg rounded-card"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-bg">
-                  <SmartImage slot={blogImageKey[post.id]} alt={post.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, 33vw" />
+                  <SmartImage {...blogCover(post)} alt={post.title} fill zoom reveal={false} rounded={false} sizes="(max-width: 767px) 100vw, 33vw" />
                   <span className="absolute left-5 top-5 bg-surface px-3 py-1.5 text-caption font-semibold text-ink rounded-full">
                   {post.category}
                 </span>
@@ -62,7 +63,7 @@ export default function BlogRelated({
                   href={`/blog/${post.slug}`}
                   className="mt-7 flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-brand"
                 >
-                  Read article
+                  {tx("blog/BlogRelated#read-article", "Read article")}
                   <ArrowUpRight size={16} />
                 </Link>
               </div>

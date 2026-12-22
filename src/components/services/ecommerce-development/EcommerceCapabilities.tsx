@@ -6,6 +6,7 @@ import {
   type EcommerceCapability,
 } from "@/data/services/ecommerce-development";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function EcommerceCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,20 +24,19 @@ export default function EcommerceCapabilities() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                What We Build
+                {tx("services/ecommerce-development/EcommerceCapabilities#what-we-build", "What We Build")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              Every layer of your store has a role — from the first product
-              impression to the systems that complete the order.
+              {tx("services/ecommerce-development/EcommerceCapabilities#every-layer-of-your-store-has-a-role-fro", "Every layer of your store has a role — from the first product impression to the systems that complete the order.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            More than a storefront.
+            {tx("services/ecommerce-development/EcommerceCapabilities#more-than-a-storefront", "More than a storefront.")}
             <br />
-            <span className="text-muted">A complete commerce system.</span>
+            <span className="text-muted">{tx("services/ecommerce-development/EcommerceCapabilities#a-complete-commerce-system", "A complete commerce system.")}</span>
           </h2>
         </div>
 
@@ -103,7 +103,7 @@ export default function EcommerceCapabilities() {
             <div className="relative flex min-h-[460px] flex-col justify-between p-7 sm:p-10 lg:p-12">
               <div>
                 <span className="text-caption font-medium text-muted">
-                  Capability / {activeCapability.number}
+                  {tx("services/ecommerce-development/EcommerceCapabilities#capability", "Capability / ")}{activeCapability.number}
                 </span>
 
                 <h3 className="type-headline mt-6 max-w-xl">
@@ -117,7 +117,7 @@ export default function EcommerceCapabilities() {
 
               <div className="mt-12">
                 <div className="mb-4 text-caption font-medium text-muted">
-                  Included
+                  {tx("services/ecommerce-development/EcommerceCapabilities#included", "Included")}
                 </div>
 
                 <div className="grid gap-px border border-line bg-surface sm:grid-cols-3 rounded-card overflow-hidden">
@@ -140,11 +140,11 @@ export default function EcommerceCapabilities() {
 
               <div className="mt-8 flex items-center justify-between border-t border-line pt-5">
                 <span className="text-caption text-muted">
-                  Commerce Infrastructure
+                  {tx("services/ecommerce-development/EcommerceCapabilities#commerce-infrastructure", "Commerce Infrastructure")}
                 </span>
 
                 <span className="text-caption text-muted">
-                  IMX
+                  {tx("services/ecommerce-development/EcommerceCapabilities#imx", "IMX")}
                 </span>
               </div>
             </div>
@@ -154,12 +154,11 @@ export default function EcommerceCapabilities() {
         {/* Closing line */}
         <div className="mt-14 grid gap-6 border-t border-line pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
           <p className="max-w-2xl text-xl font-medium leading-8 text-ink sm:text-2xl">
-            A strong store is not just easy to shop. It is built to support the
-            business behind every transaction.
+            {tx("services/ecommerce-development/EcommerceCapabilities#a-strong-store-is-not-just-easy-to-shop", "A strong store is not just easy to shop. It is built to support the business behind every transaction.")}
           </p>
 
           <span className="text-caption text-muted">
-            Product · Platform · Performance
+            {tx("services/ecommerce-development/EcommerceCapabilities#product-platform-performance", "Product · Platform · Performance")}
           </span>
         </div>
       </div>

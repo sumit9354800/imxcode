@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { websiteMaintenanceWorkProjects } from "@/data/services/website-maintenance";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteMaintenanceWork() {
   const projects = websiteMaintenanceWorkProjects.slice(0, 3);
@@ -12,13 +13,13 @@ export default function WebsiteMaintenanceWork() {
         <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/website-maintenance/WebsiteMaintenanceWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Digital experiences
+              {tx("services/website-maintenance/WebsiteMaintenanceWork#digital-experiences", "Digital experiences")}
               <span className="block text-muted">
-                built to last.
+                {tx("services/website-maintenance/WebsiteMaintenanceWork#built-to-last", "built to last.")}
               </span>
             </h2>
           </div>
@@ -27,7 +28,7 @@ export default function WebsiteMaintenanceWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand"
           >
-            View all work
+            {tx("services/website-maintenance/WebsiteMaintenanceWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -105,22 +106,20 @@ export default function WebsiteMaintenanceWork() {
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-2xl">
                 <span className="text-xs font-medium text-muted">
-                  Coming soon
+                  {tx("services/website-maintenance/WebsiteMaintenanceWork#coming-soon", "Coming soon")}
                 </span>
 
                 <h3 className="type-headline mt-4">
-                  Our website maintenance work is on the way.
+                  {tx("services/website-maintenance/WebsiteMaintenanceWork#our-website-maintenance-work-is-on-the-w", "Our website maintenance work is on the way.")}
                 </h3>
 
                 <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-                  We&apos;re preparing selected maintenance and ongoing support
-                  projects to showcase how we keep digital experiences healthy,
-                  reliable and evolving.
+                  {tx("services/website-maintenance/WebsiteMaintenanceWork#we-re-preparing-selected-maintenance-and", "We're preparing selected maintenance and ongoing support projects to showcase how we keep digital experiences healthy, reliable and evolving.")}
                 </p>
               </div>
 
               <span className="shrink-0 text-xs font-medium text-muted">
-                Work in progress
+                {tx("services/website-maintenance/WebsiteMaintenanceWork#work-in-progress", "Work in progress")}
               </span>
             </div>
           </div>
@@ -129,8 +128,7 @@ export default function WebsiteMaintenanceWork() {
         {/* Bottom */}
         <div className="mt-12 border-t border-line pt-6">
           <p className="max-w-2xl text-sm leading-6 text-muted">
-            We build and support digital experiences with the long-term health
-            of the website in mind.
+            {tx("services/website-maintenance/WebsiteMaintenanceWork#we-build-and-support-digital-experiences", "We build and support digital experiences with the long-term health of the website in mind.")}
           </p>
         </div>
       </div>

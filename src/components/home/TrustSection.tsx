@@ -1,5 +1,7 @@
 "use client";
 
+
+import { tx } from "@/lib/content/store";
 const trustItems = [
   "Education",
   "Business",
@@ -45,12 +47,12 @@ export default function TrustSection() {
                 </span>
 
                 <p className="text-caption font-medium text-muted">
-                  Selected Work
+                  {tx("home/TrustSection#selected-work", "Selected Work")}
                 </p>
               </div>
 
               <p className="mt-3 max-w-[210px] text-caption leading-5 text-muted">
-                Digital experiences built for teams shaping what comes next.
+                {tx("home/TrustSection#digital-experiences-built-for-teams-shap", "Digital experiences built for teams shaping what comes next.")}
               </p>
             </div>
           </div>
@@ -61,25 +63,24 @@ export default function TrustSection() {
               <h2
                 className="type-title max-w-5xl"
               >
-                Trusted by teams
+                {tx("home/TrustSection#trusted-by-teams", "Trusted by teams")}
                 <span className="block text-muted">
-                  building what comes next.
+                  {tx("home/TrustSection#building-what-comes-next", "building what comes next.")}
                 </span>
               </h2>
 
               <span className="hidden shrink-0 pb-1 text-caption text-muted lg:block">
-                IMX / TRUST / 001
+                {tx("home/TrustSection#imx-trust-001", "IMX / TRUST / 001")}
               </span>
             </div>
 
             <div className="mt-6 flex items-end justify-between gap-6">
               <p className="max-w-xl text-sm leading-6 text-muted sm:text-sm sm:leading-6">
-                We work with businesses and organizations to create digital
-                products, experiences and identities designed to last.
+                {tx("home/TrustSection#we-work-with-businesses-and-organization", "We work with businesses and organizations to create digital products, experiences and identities designed to last.")}
               </p>
 
               <span className="hidden text-caption text-muted sm:block">
-                04 SECTORS
+                {tx("home/TrustSection#04-sectors", "04 SECTORS")}
               </span>
             </div>
           </div>
@@ -173,11 +174,11 @@ export default function TrustSection() {
                   <div className="relative mt-auto pt-4 sm:pt-6">
                     <div className="flex items-center justify-between">
                       <span className="text-caption text-muted">
-                        Sector / {String(index + 1).padStart(2, "0")}
+                        {tx("home/TrustSection#sector", "Sector / ")}{String(index + 1).padStart(2, "0")}
                       </span>
 
                       <span className="text-caption text-muted">
-                        IMX
+                        {tx("home/TrustSection#imx", "IMX")}
                       </span>
                     </div>
 
@@ -214,7 +215,7 @@ export default function TrustSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption text-muted">
-              Built across industries
+              {tx("home/TrustSection#built-across-industries", "Built across industries")}
             </span>
           </div>
 

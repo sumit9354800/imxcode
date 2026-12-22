@@ -6,6 +6,7 @@ import WebsiteDevelopmentCapabilities from "@/components/services/website-develo
 import WebsiteDevelopmentProcess from "@/components/services/website-development/WebsiteDevelopmentProcess";
 import WebsiteDevelopmentWork from "@/components/services/website-development/WebsiteDevelopmentWork";
 import WebsiteDevelopmentFinalCta from "@/components/services/website-development/WebsiteDevelopmentFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Website Development Services in India",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/website-development",
 });
 
-export default function WebsiteDevelopmentPage() {
+export default async function WebsiteDevelopmentPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-website-development-banner" title="Website Development" />

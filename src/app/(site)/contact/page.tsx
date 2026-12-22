@@ -3,6 +3,7 @@ import { PageBanner } from "@/components/images/ImageSections";
 import StudioAndMap from "@/components/contact/StudioAndMap";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactFormSection from "@/components/home/ContactFormSection";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Contact Us & Start a Project",
@@ -10,7 +11,8 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="bannerContact" title="Contact" />

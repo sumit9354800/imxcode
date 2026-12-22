@@ -10,6 +10,7 @@ import {
 import { useEffect, useState } from "react";
 
 import { pricingHero } from "@/data/pricing-hero";
+import { tx } from "@/lib/content/store";
 
 export default function PricingHero() {
   const [rotation, setRotation] = useState({
@@ -93,7 +94,7 @@ export default function PricingHero() {
           </div>
 
           <span className="hidden text-xs text-muted sm:block">
-            IMX / Pricing System
+            {tx("pricing/PricingHero#imx-pricing-system", "IMX / Pricing System")}
           </span>
         </div>
 
@@ -116,7 +117,7 @@ export default function PricingHero() {
               </div>
 
               <span className="text-caption text-muted">
-                Flexible architecture
+                {tx("pricing/PricingHero#flexible-architecture", "Flexible architecture")}
               </span>
             </div>
 
@@ -246,11 +247,11 @@ export default function PricingHero() {
                   <div className="relative z-10 flex items-center justify-between border-b border-line px-7 py-5 sm:px-9">
                     <div>
                       <span className="text-caption text-muted">
-                        IMX / SYSTEM
+                        {tx("pricing/PricingHero#imx-system", "IMX / SYSTEM")}
                       </span>
 
                       <p className="mt-1 text-xs font-medium text-ink">
-                        Project Scope
+                        {tx("pricing/PricingHero#project-scope", "Project Scope")}
                       </p>
                     </div>
 
@@ -258,7 +259,7 @@ export default function PricingHero() {
                       <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                       <span className="text-caption text-muted">
-                        Active
+                        {tx("pricing/PricingHero#active", "Active")}
                       </span>
                     </div>
                   </div>
@@ -268,11 +269,11 @@ export default function PricingHero() {
                     <div className="mb-5 flex items-end justify-between">
                       <div>
                         <span className="text-caption text-muted">
-                          Architecture
+                          {tx("pricing/PricingHero#architecture", "Architecture")}
                         </span>
 
                         <p className="type-headline mt-1">
-                          Scope-based
+                          {tx("pricing/PricingHero#scope-based", "Scope-based")}
                         </p>
                       </div>
 
@@ -289,8 +290,8 @@ export default function PricingHero() {
                     </div>
 
                     <div className="mt-2 flex justify-between text-caption text-muted">
-                      <span>Requirements</span>
-                      <span>Solution</span>
+                      <span>{tx("pricing/PricingHero#requirements", "Requirements")}</span>
+                      <span>{tx("pricing/PricingHero#solution", "Solution")}</span>
                     </div>
                   </div>
 
@@ -324,15 +325,15 @@ export default function PricingHero() {
                   {/* Bottom */}
                   <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-line px-7 py-4 sm:px-9">
                     <span className="text-caption text-muted">
-                      Transparent
+                      {tx("pricing/PricingHero#transparent", "Transparent")}
                     </span>
 
                     <span className="text-caption text-muted">
-                      Flexible
+                      {tx("pricing/PricingHero#flexible", "Flexible")}
                     </span>
 
                     <span className="text-caption text-muted">
-                      Purposeful
+                      {tx("pricing/PricingHero#purposeful", "Purposeful")}
                     </span>
                   </div>
                 </div>
@@ -349,13 +350,13 @@ export default function PricingHero() {
                 >
                   <div className="flex h-full flex-col items-center justify-between py-5">
                     <span className="text-caption text-muted [writing-mode:vertical-rl]">
-                      PRICING
+                      {tx("pricing/PricingHero#pricing", "PRICING")}
                     </span>
 
                     <span className="h-12 w-px bg-line" />
 
                     <span className="text-caption text-muted [writing-mode:vertical-rl]">
-                      IMX
+                      {tx("pricing/PricingHero#imx", "IMX")}
                     </span>
                   </div>
                 </div>
@@ -374,7 +375,7 @@ export default function PricingHero() {
                     <Sparkles className="h-3 w-3 text-ink" />
 
                     <span className="text-caption text-muted">
-                      Built around requirements
+                      {tx("pricing/PricingHero#built-around-requirements", "Built around requirements")}
                     </span>
                   </div>
                 </div>
@@ -387,28 +388,28 @@ export default function PricingHero() {
 
             <div className="absolute left-[3%] top-[17%] hidden border border-line bg-bg px-3 py-2 backdrop-blur-md sm:block rounded-full">
               <span className="text-caption text-muted">
-                Requirement
+                {tx("pricing/PricingHero#requirement", "Requirement")}
               </span>
 
               <div className="mt-1 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-ink">
-                  Defined
+                  {tx("pricing/PricingHero#defined", "Defined")}
                 </span>
               </div>
             </div>
 
             <div className="absolute bottom-[15%] right-[1%] hidden border border-line bg-bg px-3 py-2 backdrop-blur-md sm:block rounded-full">
               <span className="text-caption text-muted">
-                Solution
+                {tx("pricing/PricingHero#solution-2", "Solution")}
               </span>
 
               <div className="mt-1 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption text-ink">
-                  Tailored
+                  {tx("pricing/PricingHero#tailored", "Tailored")}
                 </span>
               </div>
             </div>
@@ -431,14 +432,14 @@ export default function PricingHero() {
 
         <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption text-muted">
-            Technology · Design · Creative
+            {tx("pricing/PricingHero#technology-design-creative", "Technology · Design · Creative")}
           </span>
 
           <div className="flex items-center gap-4">
             <span className="h-px w-8 bg-line" />
 
             <span className="text-caption text-muted">
-              Transparent · Flexible · Purposeful
+              {tx("pricing/PricingHero#transparent-flexible-purposeful", "Transparent · Flexible · Purposeful")}
             </span>
           </div>
         </div>

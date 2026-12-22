@@ -1,3 +1,5 @@
+import { fromDatabase } from "../lib/content/store";
+
 export type BlogArticle = {
   slug: string;
   title: string;
@@ -11,7 +13,7 @@ export type BlogArticle = {
   }[];
 };
 
-export const blogArticles: BlogArticle[] = [
+export const blogArticles: BlogArticle[] = fromDatabase("blogArticles", [
   {
     slug: "what-makes-a-modern-business-website-work",
     title: "What Makes a Modern Business Website Actually Work?",
@@ -255,4 +257,4 @@ export const blogArticles: BlogArticle[] = [
     },
   ],
 },
-];
+]);

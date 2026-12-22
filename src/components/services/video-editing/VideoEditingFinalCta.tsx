@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function VideoEditingFinalCta() {
   return (
@@ -7,16 +8,15 @@ export default function VideoEditingFinalCta() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <span className="text-xs font-medium text-ink">
-            Bring your footage to life
+            {tx("services/video-editing/VideoEditingFinalCta#bring-your-footage-to-life", "Bring your footage to life")}
           </span>
 
           <h2 className="type-title mt-4 max-w-3xl">
-            Have a story worth telling?
+            {tx("services/video-editing/VideoEditingFinalCta#have-a-story-worth-telling", "Have a story worth telling?")}
           </h2>
 
           <p className="mt-5 max-w-2xl text-sm leading-7 text-ink sm:text-base">
-            Share your footage, idea or campaign with us and let&apos;s turn it
-            into a video people want to watch.
+            {tx("services/video-editing/VideoEditingFinalCta#share-your-footage-idea-or-campaign-with", "Share your footage, idea or campaign with us and let's turn it into a video people want to watch.")}
           </p>
         </div>
 
@@ -24,7 +24,7 @@ export default function VideoEditingFinalCta() {
           href="/contact"
           className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
         >
-          Start a project
+          {tx("services/video-editing/VideoEditingFinalCta#start-a-project", "Start a project")}
           <ArrowUpRight
             size={17}
             className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

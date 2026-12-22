@@ -4,13 +4,14 @@ import { ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 
 import type { PricingSet } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default function PricingPlans({ pricingData }: { pricingData?: PricingSet }) {
   if (!pricingData?.plans.length) {
     return (
       <div className="border border-line bg-surface p-10 text-center md:p-16 rounded-card">
         <p className="text-sm font-medium text-muted">
-          Pricing for this category is coming next.
+          {tx("pricing/PricingPlans#pricing-for-this-category-is-coming-next", "Pricing for this category is coming next.")}
         </p>
       </div>
     );
@@ -48,7 +49,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
             {plan.popular && (
               <div className="absolute right-5 top-5">
                 <span className="bg-bg px-3 py-1.5 text-caption font-bold text-ink rounded-full">
-                  Most Popular
+                  {tx("pricing/PricingPlans#most-popular", "Most Popular")}
                 </span>
               </div>
             )}
@@ -74,7 +75,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                       plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
-                    onwards
+                    {tx("pricing/PricingPlans#onwards", "onwards")}
                   </span>
                 </div>
 
@@ -86,7 +87,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                       : "border-line bg-bg text-muted"
                   }`}
                 >
-                  Delivery: {plan.delivery}
+                  {tx("pricing/PricingPlans#delivery", "Delivery: ")}{plan.delivery}
                 </div>
 
                 <p
@@ -112,7 +113,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                     plan.popular ? "text-muted" : "text-muted"
                   }`}
                 >
-                  What&apos;s included
+                  {tx("pricing/PricingPlans#what-s-included", "What's included")}
                 </p>
 
                 <ul data-more className="space-y-3">
@@ -143,7 +144,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                 </ul>
                 {plan.features.length > 6 && (
                   <button type="button" data-more-toggle className="mt-4 text-sm font-medium text-brand underline underline-offset-4 lg:hidden">
-                    + {plan.features.length - 6} more included
+                    + {plan.features.length - 6}{tx("pricing/PricingPlans#more-included", " more included")}
                   </button>
                 )}
               </div>
@@ -159,7 +160,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
                     plan.popular ? "text-muted" : "text-muted"
                   }`}
                 >
-                  Suitable for
+                  {tx("pricing/PricingPlans#suitable-for", "Suitable for")}
                 </p>
 
                 <div className="flex flex-wrap gap-2">
@@ -199,9 +200,7 @@ export default function PricingPlans({ pricingData }: { pricingData?: PricingSet
       {/* Pricing Note */}
       <div className="mt-8 border-l-2 border-line pl-5">
         <p className="text-sm leading-6 text-muted">
-          Prices are starting prices. Final pricing depends on project scope,
-          functionality, integrations, content, custom requirements and overall
-          complexity.
+          {tx("pricing/PricingPlans#prices-are-starting-prices-final-pricing", "Prices are starting prices. Final pricing depends on project scope, functionality, integrations, content, custom requirements and overall complexity.")}
         </p>
       </div>
     </div>

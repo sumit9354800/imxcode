@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type AboutProofItem = {
   value: string;
   label: string;
   description: string;
 };
 
-export const aboutProof = {
+export const aboutProof = editable("about-proof:aboutProof", {
   eyebrow: "Numbers / Proof",
   title: "Our experience in numbers.",
   description:
@@ -39,4 +41,4 @@ export const aboutProof = {
 
   statement:
     "We measure our work by the problems we solve, the experiences we create and the value we help businesses move toward.",
-};
+});

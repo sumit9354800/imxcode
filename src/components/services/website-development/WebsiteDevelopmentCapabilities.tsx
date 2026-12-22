@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { websiteCapabilities } from "@/data/services/website-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteDevelopmentCapabilities() {
   return (
@@ -52,13 +53,13 @@ export default function WebsiteDevelopmentCapabilities() {
               </span>
 
               <span className="text-caption font-semibold text-muted">
-                What Goes Into It
+                {tx("services/website-development/WebsiteDevelopmentCapabilities#what-goes-into-it", "What Goes Into It")}
               </span>
             </div>
 
             <div className="mt-5 hidden items-center gap-3 lg:flex">
               <span className="text-caption text-muted">
-                Web / Architecture
+                {tx("services/website-development/WebsiteDevelopmentCapabilities#web-architecture", "Web / Architecture")}
               </span>
 
               <span className="h-px w-8 bg-line" />
@@ -73,16 +74,15 @@ export default function WebsiteDevelopmentCapabilities() {
 
           <div>
             <h2 className="type-title max-w-[900px]">
-              More than a
+              {tx("services/website-development/WebsiteDevelopmentCapabilities#more-than-a", "More than a")}
               <br />
-              good-looking
+              {tx("services/website-development/WebsiteDevelopmentCapabilities#good-looking", "good-looking")}
               <br />
-              <span className="text-muted">website.</span>
+              <span className="text-muted">{tx("services/website-development/WebsiteDevelopmentCapabilities#website", "website.")}</span>
             </h2>
 
             <p className="mt-5 max-w-[650px] text-sm leading-6 text-muted sm:text-sm sm:leading-7">
-              Every website is built on a foundation of structure, engineering,
-              performance and the right digital tools.
+              {tx("services/website-development/WebsiteDevelopmentCapabilities#every-website-is-built-on-a-foundation-o", "Every website is built on a foundation of structure, engineering, performance and the right digital tools.")}
             </p>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function WebsiteDevelopmentCapabilities() {
                 </span>
 
                 <span className="text-caption text-muted">
-                  Capability {String(index + 1).padStart(2, "0")}
+                  {tx("services/website-development/WebsiteDevelopmentCapabilities#capability", "Capability ")}{String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
@@ -177,7 +177,7 @@ export default function WebsiteDevelopmentCapabilities() {
                   <span className="h-px w-8 bg-line transition-all duration-500 group-hover:w-14 group-hover:bg-ink" />
 
                   <span className="text-caption text-muted">
-                    Digital Layer
+                    {tx("services/website-development/WebsiteDevelopmentCapabilities#digital-layer", "Digital Layer")}
                   </span>
                 </div>
 
@@ -194,19 +194,19 @@ export default function WebsiteDevelopmentCapabilities() {
         <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <span className="text-caption font-semibold text-muted">
-              System
+              {tx("services/website-development/WebsiteDevelopmentCapabilities#system", "System")}
             </span>
 
             <span className="h-px w-7 bg-line" />
 
             <span className="text-caption text-muted">
-              Design · Engineering · Performance
+              {tx("services/website-development/WebsiteDevelopmentCapabilities#design-engineering-performance", "Design · Engineering · Performance")}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="text-caption text-muted">
-              Built for real-world use
+              {tx("services/website-development/WebsiteDevelopmentCapabilities#built-for-real-world-use", "Built for real-world use")}
             </span>
 
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />

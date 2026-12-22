@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, Mail, Phone, MessageCircle } from "lucide-react";
 import { contactProjectTypes } from "@/data/contact";
 import { useSettings } from "@/components/app/SettingsProvider";
 import { whatsappLink } from "@/lib/utils";
+import { tx } from "@/lib/content/store";
 
 function trackLead(formName: string) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -165,23 +166,22 @@ export default function ContactForm() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Start a Project
+                {tx("contact/ContactForm#start-a-project", "Start a Project")}
               </span>
             </div>
 
             <h2 className="type-title mt-6 max-w-lg">
-              Tell us what you&apos;re building.
+              {tx("contact/ContactForm#tell-us-what-you-re-building", "Tell us what you're building.")}
             </h2>
 
             <p className="mt-5 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              Give us a little context about your project. You don&apos;t need
-              everything figured out yet — we can shape the direction together.
+              {tx("contact/ContactForm#give-us-a-little-context-about-your-proj", "Give us a little context about your project. You don't need everything figured out yet — we can shape the direction together.")}
             </p>
 
             {/* Contact Details */}
             <div className="mt-8 border-t border-line pt-6">
               <p className="text-caption font-semibold text-muted">
-                Prefer to reach us directly?
+                {tx("contact/ContactForm#prefer-to-reach-us-directly", "Prefer to reach us directly?")}
               </p>
 
               <div className="mt-5 space-y-4">
@@ -237,7 +237,7 @@ export default function ContactForm() {
                 <Check size={15} strokeWidth={2} className="text-ink" />
 
                 <span className="text-xs text-muted">
-                  No fixed package required
+                  {tx("contact/ContactForm#no-fixed-package-required", "No fixed package required")}
                 </span>
               </div>
 
@@ -245,7 +245,7 @@ export default function ContactForm() {
                 <Check size={15} strokeWidth={2} className="text-ink" />
 
                 <span className="text-xs text-muted">
-                  Built around your requirements
+                  {tx("contact/ContactForm#built-around-your-requirements", "Built around your requirements")}
                 </span>
               </div>
 
@@ -253,7 +253,7 @@ export default function ContactForm() {
                 <Check size={15} strokeWidth={2} className="text-ink" />
 
                 <span className="text-xs text-muted">
-                  Clear next steps after enquiry
+                  {tx("contact/ContactForm#clear-next-steps-after-enquiry", "Clear next steps after enquiry")}
                 </span>
               </div>
             </div>
@@ -270,7 +270,7 @@ export default function ContactForm() {
               aria-hidden="true"
               className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
             >
-              <label htmlFor="website">Website</label>
+              <label htmlFor="website">{tx("contact/ContactForm#website", "Website")}</label>
 
               <input
                 id="website"
@@ -287,7 +287,7 @@ export default function ContactForm() {
             <div className="grid gap-8 sm:grid-cols-2">
               <label className="block">
                 <span className="text-caption font-semibold text-muted">
-                  Your name
+                  {tx("contact/ContactForm#your-name", "Your name")}
                 </span>
 
                 <input
@@ -302,7 +302,7 @@ export default function ContactForm() {
 
               <label className="block">
                 <span className="text-caption font-semibold text-muted">
-                  Email
+                  {tx("contact/ContactForm#email", "Email")}
                 </span>
 
                 <input
@@ -320,7 +320,7 @@ export default function ContactForm() {
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               <label className="block">
                 <span className="text-caption font-semibold text-muted">
-                  Company
+                  {tx("contact/ContactForm#company", "Company")}
                 </span>
 
                 <input
@@ -334,7 +334,7 @@ export default function ContactForm() {
 
               <label className="block">
                 <span className="text-caption font-semibold text-muted">
-                  Phone
+                  {tx("contact/ContactForm#phone", "Phone")}
                 </span>
 
                 <input
@@ -351,7 +351,7 @@ export default function ContactForm() {
             {/* Project Type */}
             <div className="mt-10">
               <span className="text-caption font-semibold text-muted">
-                What do you need?
+                {tx("contact/ContactForm#what-do-you-need", "What do you need?")}
               </span>
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -379,7 +379,7 @@ export default function ContactForm() {
             {/* Message */}
             <label className="mt-10 block">
               <span className="text-caption font-semibold text-muted">
-                Tell us about the project
+                {tx("contact/ContactForm#tell-us-about-the-project", "Tell us about the project")}
               </span>
 
               <textarea
@@ -396,7 +396,7 @@ export default function ContactForm() {
               <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
                 <div className="shrink-0">
                   <span className="text-caption font-semibold text-muted">
-                    Enter code
+                    {tx("contact/ContactForm#enter-code", "Enter code")}
                   </span>
 
                   <div className="mt-3 flex h-12 items-center border border-line bg-surface px-5 rounded-card">
@@ -408,7 +408,7 @@ export default function ContactForm() {
 
                 <label className="block flex-1">
                   <span className="text-caption font-semibold text-muted">
-                    Verification code
+                    {tx("contact/ContactForm#verification-code", "Verification code")}
                   </span>
 
                   <input
@@ -432,7 +432,7 @@ export default function ContactForm() {
                 onClick={refreshCode}
                 className="mt-3 text-caption font-medium text-muted transition-colors hover:text-brand"
               >
-                Generate another code
+                {tx("contact/ContactForm#generate-another-code", "Generate another code")}
               </button>
             </div>
 
@@ -449,8 +449,7 @@ export default function ContactForm() {
                 <Check size={16} className="shrink-0 text-ink" />
 
                 <p className="text-xs text-ink">
-                  Your enquiry has been sent successfully. We&apos;ll get back
-                  to you soon.
+                  {tx("contact/ContactForm#your-enquiry-has-been-sent-successfully", "Your enquiry has been sent successfully. We'll get back to you soon.")}
                 </p>
               </div>
             )}
@@ -458,7 +457,7 @@ export default function ContactForm() {
             {/* Submit */}
             <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-sm text-caption leading-5 text-muted">
-                We&apos;ll use your details only to respond to your enquiry.
+                {tx("contact/ContactForm#we-ll-use-your-details-only-to-respond-t", "We'll use your details only to respond to your enquiry.")}
               </p>
 
               <button

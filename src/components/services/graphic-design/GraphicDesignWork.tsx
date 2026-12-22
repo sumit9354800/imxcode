@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SmartImage from "@/components/images/SmartImage";
 import { getProjects } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default async function GraphicDesignWork() {
   const projects = (await getProjects()).filter((project) => project.service === "Graphic Design").slice(0, 3);
@@ -13,13 +14,13 @@ export default async function GraphicDesignWork() {
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/graphic-design/GraphicDesignWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Visual work with
+              {tx("services/graphic-design/GraphicDesignWork#visual-work-with", "Visual work with")}
               <span className="block text-muted">
-                something to say.
+                {tx("services/graphic-design/GraphicDesignWork#something-to-say", "something to say.")}
               </span>
             </h2>
           </div>
@@ -28,7 +29,7 @@ export default async function GraphicDesignWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 border-b border-line pb-2 text-sm font-medium transition hover:border-muted hover:text-brand"
           >
-            View all work
+            {tx("services/graphic-design/GraphicDesignWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -109,26 +110,25 @@ export default async function GraphicDesignWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex rounded-full border border-line bg-bg px-4 py-2 text-caption font-semibold text-muted">
-                  Coming Soon
+                  {tx("services/graphic-design/GraphicDesignWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our graphic design work
+                  {tx("services/graphic-design/GraphicDesignWork#our-graphic-design-work", "Our graphic design work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/graphic-design/GraphicDesignWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of graphic design
-                  projects. Check back soon to explore the work.
+                  {tx("services/graphic-design/GraphicDesignWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of graphic design projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/graphic-design/GraphicDesignWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -143,8 +143,7 @@ export default async function GraphicDesignWork() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            From a single campaign asset to a complete visual system, every
-            piece should strengthen the message behind the work.
+            {tx("services/graphic-design/GraphicDesignWork#from-a-single-campaign-asset-to-a-comple", "From a single campaign asset to a complete visual system, every piece should strengthen the message behind the work.")}
           </p>
 
           <span className="text-xs text-muted">

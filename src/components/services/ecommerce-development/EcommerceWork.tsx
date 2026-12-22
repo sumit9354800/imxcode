@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ecommerceWorkProjects } from "@/data/services/ecommerce-development";
+import { tx } from "@/lib/content/store";
 
 export default function EcommerceWork() {
   const projects = ecommerceWorkProjects.slice(0, 3);
@@ -16,22 +17,21 @@ export default function EcommerceWork() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Selected Work
+                {tx("services/ecommerce-development/EcommerceWork#selected-work", "Selected Work")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              A selection of digital experiences showing how we approach
-              product, interface and technology.
+              {tx("services/ecommerce-development/EcommerceWork#a-selection-of-digital-experiences-showi", "A selection of digital experiences showing how we approach product, interface and technology.")}
             </p>
           </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="type-title max-w-4xl">
-              Work that turns
+              {tx("services/ecommerce-development/EcommerceWork#work-that-turns", "Work that turns")}
               <br />
               <span className="text-muted">
-                attention into action.
+                {tx("services/ecommerce-development/EcommerceWork#attention-into-action", "attention into action.")}
               </span>
             </h2>
 
@@ -39,7 +39,7 @@ export default function EcommerceWork() {
               href="/work"
               className="group hidden shrink-0 items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink sm:flex"
             >
-              View all work
+              {tx("services/ecommerce-development/EcommerceWork#view-all-work", "View all work")}
               <ArrowUpRight
                 size={15}
                 strokeWidth={1.5}
@@ -148,27 +148,25 @@ export default function EcommerceWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/ecommerce-development/EcommerceWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our e-commerce work
+                  {tx("services/ecommerce-development/EcommerceWork#our-e-commerce-work", "Our e-commerce work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/ecommerce-development/EcommerceWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of e-commerce
-                  experiences and commerce projects. Check back soon to
-                  explore the work.
+                  {tx("services/ecommerce-development/EcommerceWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of e-commerce experiences and commerce projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand rounded-full"
                 >
-                  Explore our work
+                  {tx("services/ecommerce-development/EcommerceWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -186,7 +184,7 @@ export default function EcommerceWork() {
             href="/work"
             className="group inline-flex items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink"
           >
-            View all work
+            {tx("services/ecommerce-development/EcommerceWork#view-all-work-2", "View all work")}
 
             <ArrowUpRight
               size={15}
@@ -199,8 +197,7 @@ export default function EcommerceWork() {
         {/* Bottom statement */}
         <div className="mt-14 border-t border-line pt-6">
           <p className="max-w-3xl text-xl font-medium leading-8 text-ink sm:text-2xl">
-            Good commerce design makes the next action feel natural — from
-            discovering a product to completing the purchase.
+            {tx("services/ecommerce-development/EcommerceWork#good-commerce-design-makes-the-next-acti", "Good commerce design makes the next action feel natural — from discovering a product to completing the purchase.")}
           </p>
         </div>
       </div>

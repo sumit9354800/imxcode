@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function UiUxFinalCta() {
   return (
@@ -22,23 +23,21 @@ export default function UiUxFinalCta() {
           <span className="h-px w-8 bg-line" />
 
           <span className="text-caption font-semibold">
-            Start Designing
+            {tx("services/ui-ux-design/UiUxFinalCta#start-designing", "Start Designing")}
           </span>
         </div>
 
         {/* Main */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-20">
           <h2 className="type-title max-w-5xl">
-            Have an experience
+            {tx("services/ui-ux-design/UiUxFinalCta#have-an-experience", "Have an experience")}
             <br />
-            worth improving?
+            {tx("services/ui-ux-design/UiUxFinalCta#worth-improving", "worth improving?")}
           </h2>
 
           <div>
             <p className="max-w-md text-sm leading-6 text-ink sm:text-base sm:leading-7">
-              Tell us what you are building, who it is for and where the
-              experience feels difficult today. We&apos;ll help turn it into a
-              clearer, more purposeful product.
+              {tx("services/ui-ux-design/UiUxFinalCta#tell-us-what-you-are-building-who-it-is", "Tell us what you are building, who it is for and where the experience feels difficult today. We'll help turn it into a clearer, more purposeful product.")}
             </p>
 
             <div className="mt-7">
@@ -46,7 +45,7 @@ export default function UiUxFinalCta() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 bg-ink px-5 py-3.5 text-sm font-medium text-bg transition-all duration-300 hover:-translate-y-1 rounded-full"
               >
-                Start a project
+                {tx("services/ui-ux-design/UiUxFinalCta#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={17}
                   strokeWidth={1.8}
@@ -60,11 +59,11 @@ export default function UiUxFinalCta() {
         {/* Bottom */}
         <div className="mt-16 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption font-medium text-muted">
-            UX · UI · Interaction · Design Systems
+            {tx("services/ui-ux-design/UiUxFinalCta#ux-ui-interaction-design-systems", "UX · UI · Interaction · Design Systems")}
           </span>
 
           <span className="text-caption font-medium text-muted">
-            IMX / UI/UX Design
+            {tx("services/ui-ux-design/UiUxFinalCta#imx-ui-ux-design", "IMX / UI/UX Design")}
           </span>
         </div>
       </div>

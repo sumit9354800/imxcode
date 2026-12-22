@@ -1,3 +1,5 @@
+import { fromDatabase } from "../lib/content/store";
+
 export type TeamProject = {
   title: string;
   category: string;
@@ -23,9 +25,11 @@ export type TeamMember = {
   skills: TeamSkill[];
   tools: string[];
   projects: TeamProject[];
+  /** Set in Admin › Team */
+  socials?: Partial<Record<"linkedin" | "github" | "behance" | "instagram" | "dribbble" | "website", string>>;
 };
 
-export const teamMembers: TeamMember[] = [
+export const teamMembers: TeamMember[] = fromDatabase("team", [
   {
     id: "sumit-shrivastava",
     name: "Sumit Shrivastava",
@@ -497,4 +501,4 @@ export const teamMembers: TeamMember[] = [
     tools: ["Git", "GitHub", "VS Code", "Figma", "Vercel"],
     projects: [],
   },
-];
+]);

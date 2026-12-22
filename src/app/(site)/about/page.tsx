@@ -8,6 +8,7 @@ import AboutBeliefs from "@/components/about/AboutBeliefs";
 import AboutWhyImx from "@/components/about/AboutWhyImx";
 import AboutProof from "@/components/about/AboutProof";
 import AboutFinalCta from "@/components/about/AboutFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "About Our Digital Studio",
@@ -15,7 +16,8 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="bannerAbout" title="About" />

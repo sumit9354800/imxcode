@@ -1,5 +1,6 @@
 import { adminPanelProcess } from "@/data/services/custom-admin-panels";
 import { ArrowRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function AdminPanelProcess() {
   return (
@@ -12,20 +13,19 @@ export default function AdminPanelProcess() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                How We Build
+                {tx("services/custom-admin-panels/AdminPanelProcess#how-we-build", "How We Build")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              We start with the way your team works today, then turn those
-              workflows into a simpler and more useful digital system.
+              {tx("services/custom-admin-panels/AdminPanelProcess#we-start-with-the-way-your-team-works-to", "We start with the way your team works today, then turn those workflows into a simpler and more useful digital system.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            From messy workflows
+            {tx("services/custom-admin-panels/AdminPanelProcess#from-messy-workflows", "From messy workflows")}
             <br />
-            to <span className="text-muted">clear systems.</span>
+            {tx("services/custom-admin-panels/AdminPanelProcess#to", "to ")}<span className="text-muted">{tx("services/custom-admin-panels/AdminPanelProcess#clear-systems", "clear systems.")}</span>
           </h2>
         </div>
 
@@ -81,12 +81,11 @@ export default function AdminPanelProcess() {
           <div className="grid lg:grid-cols-[0.75fr_1.25fr]">
             <div className="border-b border-line px-7 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
               <span className="text-caption text-muted">
-                Workflow Logic
+                {tx("services/custom-admin-panels/AdminPanelProcess#workflow-logic", "Workflow Logic")}
               </span>
 
               <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-                Every admin system connects people, information and actions
-                into one predictable flow.
+                {tx("services/custom-admin-panels/AdminPanelProcess#every-admin-system-connects-people-infor", "Every admin system connects people, information and actions into one predictable flow.")}
               </p>
             </div>
 
@@ -130,12 +129,11 @@ export default function AdminPanelProcess() {
         {/* Closing */}
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-6 text-muted sm:text-base">
-            We build around real operational behaviour, so the final system
-            feels like an improvement to the way your team already works.
+            {tx("services/custom-admin-panels/AdminPanelProcess#we-build-around-real-operational-behavio", "We build around real operational behaviour, so the final system feels like an improvement to the way your team already works.")}
           </p>
 
           <span className="text-caption font-medium text-muted">
-            Understand · Structure · Build · Refine
+            {tx("services/custom-admin-panels/AdminPanelProcess#understand-structure-build-refine", "Understand · Structure · Build · Refine")}
           </span>
         </div>
       </div>

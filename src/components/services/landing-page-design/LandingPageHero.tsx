@@ -11,6 +11,7 @@ import {
   Check,
   Sparkles,
 } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function LandingPageHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -295,7 +296,7 @@ export default function LandingPageHero() {
             </span>
 
             <span className="text-caption font-semibold text-ink sm:text-xs">
-              Landing Page Design
+              {tx("services/landing-page-design/LandingPageHero#landing-page-design", "Landing Page Design")}
             </span>
 
             <Sparkles size={13} className="text-ink" />
@@ -303,18 +304,16 @@ export default function LandingPageHero() {
 
           {/* Heading */}
           <h1 className="type-large-title max-w-3xl">
-            Make every
-            <span className="block">click count.</span>
+            {tx("services/landing-page-design/LandingPageHero#make-every", "Make every")}
+            <span className="block">{tx("services/landing-page-design/LandingPageHero#click-count", "click count.")}</span>
             <span className="mt-2 block text-muted">
-              Turn visits into action.
+              {tx("services/landing-page-design/LandingPageHero#turn-visits-into-action", "Turn visits into action.")}
             </span>
           </h1>
 
           {/* Description */}
           <p className="mt-7 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            We create strategic landing pages that make your offer clear,
-            earn customer trust, and turn more of your traffic into meaningful
-            action.
+            {tx("services/landing-page-design/LandingPageHero#we-create-strategic-landing-pages-that-m", "We create strategic landing pages that make your offer clear, earn customer trust, and turn more of your traffic into meaningful action.")}
           </p>
 
           {/* CTAs */}
@@ -323,7 +322,7 @@ export default function LandingPageHero() {
               href="#landing-page-types"
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-300 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
-              Explore our work
+              {tx("services/landing-page-design/LandingPageHero#explore-our-work", "Explore our work")}
               <ArrowDown
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-y-1"
@@ -334,7 +333,7 @@ export default function LandingPageHero() {
               href="/contact"
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-bg px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              Let's build your page
+              {tx("services/landing-page-design/LandingPageHero#let-s-build-your-page", "Let's build your page")}
               <ArrowUpRight
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -346,21 +345,21 @@ export default function LandingPageHero() {
           <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted">
             <span className="inline-flex items-center gap-2">
               <Check size={14} className="text-ink" />
-              Strategy-led design
+              {tx("services/landing-page-design/LandingPageHero#strategy-led-design", "Strategy-led design")}
             </span>
 
             <span className="hidden h-4 w-px bg-line sm:block" />
 
             <span className="inline-flex items-center gap-2">
               <Check size={14} className="text-ink" />
-              Responsive experiences
+              {tx("services/landing-page-design/LandingPageHero#responsive-experiences", "Responsive experiences")}
             </span>
 
             <span className="hidden h-4 w-px bg-line sm:block" />
 
             <span className="inline-flex items-center gap-2">
               <Check size={14} className="text-ink" />
-              Conversion-focused
+              {tx("services/landing-page-design/LandingPageHero#conversion-focused", "Conversion-focused")}
             </span>
           </div>
 
@@ -424,12 +423,12 @@ export default function LandingPageHero() {
               <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                 <span className="text-caption font-medium text-ink">
-                  Conversion system
+                  {tx("services/landing-page-design/LandingPageHero#conversion-system", "Conversion system")}
                 </span>
               </div>
 
               <span className="text-caption text-muted">
-                LP / 001
+                {tx("services/landing-page-design/LandingPageHero#lp-001", "LP / 001")}
               </span>
             </div>
 
@@ -437,7 +436,7 @@ export default function LandingPageHero() {
             <div className="absolute right-3 top-[19%] w-[125px] rounded-field border border-line bg-surface p-3 shadow-soft backdrop-blur-md sm:right-6 sm:w-[150px] sm:p-4 motion-safe:animate-[floatCard_5s_ease-in-out_infinite]">
               <div className="flex items-center justify-between">
                 <span className="text-caption text-muted">
-                  Engagement
+                  {tx("services/landing-page-design/LandingPageHero#engagement", "Engagement")}
                 </span>
                 <TrendingUp size={13} className="text-ink" />
               </div>
@@ -455,7 +454,7 @@ export default function LandingPageHero() {
               </div>
 
               <p className="mt-2 text-caption text-muted">
-                Designed to engage
+                {tx("services/landing-page-design/LandingPageHero#designed-to-engage", "Designed to engage")}
               </p>
             </div>
 
@@ -468,10 +467,10 @@ export default function LandingPageHero() {
 
                 <div>
                   <p className="text-caption font-semibold text-ink sm:text-xs">
-                    Clear next step
+                    {tx("services/landing-page-design/LandingPageHero#clear-next-step", "Clear next step")}
                   </p>
                   <p className="mt-0.5 text-caption text-muted">
-                    Friction-free journey
+                    {tx("services/landing-page-design/LandingPageHero#friction-free-journey", "Friction-free journey")}
                   </p>
                 </div>
               </div>
@@ -484,7 +483,7 @@ export default function LandingPageHero() {
                 className="text-ink"
               />
               <span className="text-caption text-ink">
-                One clear action
+                {tx("services/landing-page-design/LandingPageHero#one-clear-action", "One clear action")}
               </span>
             </div>
 
@@ -492,10 +491,10 @@ export default function LandingPageHero() {
             <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between border-t border-line bg-surface px-4 py-4 backdrop-blur-md sm:px-6 sm:py-5">
               <div>
                 <p className="text-caption text-muted">
-                  The journey
+                  {tx("services/landing-page-design/LandingPageHero#the-journey", "The journey")}
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-ink sm:text-base">
-                  Attention <span className="text-muted">→</span> Action
+                  {tx("services/landing-page-design/LandingPageHero#attention", "Attention ")}<span className="text-muted">→</span>{tx("services/landing-page-design/LandingPageHero#action", " Action")}
                 </p>
               </div>
 

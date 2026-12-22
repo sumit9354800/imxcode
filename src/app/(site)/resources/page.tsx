@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
 import Hero3D from "@/components/resources/Hero3D";
+import { tx } from "@/lib/content/store";
+import { ensureContent } from "@/lib/content/server";
+
 
 export const metadata: Metadata = {
   title: "Web Development Resources, SEO & Website Guides | IMX",
@@ -83,7 +86,7 @@ function AdvertisementSpace({ label }: { label: string }) {
     >
       <div className="text-center">
         <p className="text-caption font-medium text-muted">
-          Advertisement
+          {tx("pages/resources/page#advertisement", "Advertisement")}
         </p>
         <p className="mt-2 text-xs text-muted">{label}</p>
       </div>
@@ -91,7 +94,8 @@ function AdvertisementSpace({ label }: { label: string }) {
   );
 }
 
-export default function ResourcesPage() {
+export default async function ResourcesPage() {
+  await ensureContent();
   return (
     <main className="overflow-hidden bg-bg text-ink">
       <PageBanner slot="bannerResources" title="Resources" />
@@ -104,17 +108,16 @@ export default function ResourcesPage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs text-ink">
               <span className="h-2 w-2 rounded-full bg-muted" />
-              IMX Digital Resources
+              {tx("pages/resources/page#imx-digital-resources", "IMX Digital Resources")}
             </div>
 
             <h1 className="type-large-title mt-7 max-w-2xl">
-              Build a better
-              <span className="block text-muted">website, smarter.</span>
+              {tx("pages/resources/page#build-a-better", "Build a better")}
+              <span className="block text-muted">{tx("pages/resources/page#website-smarter", "website, smarter.")}</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-ink sm:text-lg sm:leading-8">
-              Practical guides to website development, SEO, performance and
-              security, written to help you make better decisions online.
+              {tx("pages/resources/page#practical-guides-to-website-development", "Practical guides to website development, SEO, performance and security, written to help you make better decisions online.")}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -122,7 +125,7 @@ export default function ResourcesPage() {
                 href="#explore"
                 className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand"
               >
-                Explore resources
+                {tx("pages/resources/page#explore-resources", "Explore resources")}
                 <ArrowDown size={16} />
               </a>
 
@@ -130,7 +133,7 @@ export default function ResourcesPage() {
                 href="/blog"
                 className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand"
               >
-                Visit our blog
+                {tx("pages/resources/page#visit-our-blog", "Visit our blog")}
                 <ArrowUpRight size={16} />
               </Link>
             </div>
@@ -168,11 +171,10 @@ export default function ResourcesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <h2 className="type-title">
-              Pick a topic and start reading.
+              {tx("pages/resources/page#pick-a-topic-and-start-reading", "Pick a topic and start reading.")}
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-ink sm:text-base">
-              Each topic links to a guide or to the service that helps you act
-              on it.
+              {tx("pages/resources/page#each-topic-links-to-a-guide-or-to-the-se", "Each topic links to a guide or to the service that helps you act on it.")}
             </p>
           </div>
 
@@ -250,26 +252,24 @@ export default function ResourcesPage() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <h2 className="type-title">
-              A practical website improvement checklist.
+              {tx("pages/resources/page#a-practical-website-improvement-checklis", "A practical website improvement checklist.")}
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-ink sm:text-base">
-              A useful website needs more than an attractive design. It should
-              load reliably, work across screen sizes, communicate clearly and
-              protect its visitors.
+              {tx("pages/resources/page#a-useful-website-needs-more-than-an-attr", "A useful website needs more than an attractive design. It should load reliably, work across screen sizes, communicate clearly and protect its visitors.")}
             </p>
 
             <Link
               href="/blog"
               className="mt-7 inline-flex items-center gap-2 text-sm font-semibold hover:text-brand"
             >
-              Read more on the blog
+              {tx("pages/resources/page#read-more-on-the-blog", "Read more on the blog")}
               <ArrowUpRight size={16} />
             </Link>
           </div>
 
           <div className="rounded-card border border-line bg-bg p-6 sm:p-9">
-            <h3 className="type-headline">Five things to review</h3>
+            <h3 className="type-headline">{tx("pages/resources/page#five-things-to-review", "Five things to review")}</h3>
 
             <ol className="mt-6 divide-y divide-line">
               {checklist.map((item, index) => (
@@ -310,9 +310,9 @@ export default function ResourcesPage() {
       <section className="bg-surface px-6 py-12 text-ink sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs text-ink">IMX Digital Studio</p>
+            <p className="text-xs text-ink">{tx("pages/resources/page#imx-digital-studio", "IMX Digital Studio")}</p>
             <h2 className="type-title mt-2">
-              Better digital experiences start with better decisions.
+              {tx("pages/resources/page#better-digital-experiences-start-with-be", "Better digital experiences start with better decisions.")}
             </h2>
           </div>
 
@@ -320,7 +320,7 @@ export default function ResourcesPage() {
             href="/blog"
             className="inline-flex w-fit items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-bg transition-colors hover:bg-ink"
           >
-            Explore the blog
+            {tx("pages/resources/page#explore-the-blog", "Explore the blog")}
             <ArrowUpRight size={16} />
           </Link>
         </div>

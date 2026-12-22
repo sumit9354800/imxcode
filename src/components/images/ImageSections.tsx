@@ -5,6 +5,7 @@ import SmartImage from "@/components/images/SmartImage";
 import BannerFrame from "@/components/images/BannerFrame";
 import { serviceImageBriefs, type ImageKey, type ServiceSlug } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/content/store";
 
 const shell = "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16";
 
@@ -224,7 +225,7 @@ export function InstagramGrid({ url }: { url: string }) {
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold text-ink transition hover:border-muted active:scale-95"
           >
-            Follow
+            {tx("images/ImageSections#follow", "Follow")}
           </a>
         </div>
         <div className="grid grid-cols-4 gap-2 lg:gap-5">

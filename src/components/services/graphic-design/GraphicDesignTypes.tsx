@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { graphicDesignTypes } from "@/data/services/graphic-design";
+import { tx } from "@/lib/content/store";
 
 export default function GraphicDesignTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,21 +19,19 @@ export default function GraphicDesignTypes() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              What we design
+              {tx("services/graphic-design/GraphicDesignTypes#what-we-design", "What we design")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              The right visual
+              {tx("services/graphic-design/GraphicDesignTypes#the-right-visual", "The right visual")}
               <span className="block text-muted">
-                for the right message.
+                {tx("services/graphic-design/GraphicDesignTypes#for-the-right-message", "for the right message.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            From campaign graphics to presentations and digital content, we
-            create visual assets around the message, audience and platform
-            they need to work within.
+            {tx("services/graphic-design/GraphicDesignTypes#from-campaign-graphics-to-presentations", "From campaign graphics to presentations and digital content, we create visual assets around the message, audience and platform they need to work within.")}
           </p>
         </div>
 
@@ -88,7 +87,7 @@ export default function GraphicDesignTypes() {
 
             <div className="relative">
               <span className="text-xs font-medium text-muted">
-                Selected category
+                {tx("services/graphic-design/GraphicDesignTypes#selected-category", "Selected category")}
               </span>
 
               <div className="mt-8 flex items-start justify-between gap-6">
@@ -113,9 +112,9 @@ export default function GraphicDesignTypes() {
             {/* Visual composition indicator */}
             <div className="relative mt-12 border-t border-line pt-6">
               <div className="flex items-center justify-between text-caption font-medium text-muted">
-                <span>Message</span>
-                <span>Composition</span>
-                <span>Impact</span>
+                <span>{tx("services/graphic-design/GraphicDesignTypes#message", "Message")}</span>
+                <span>{tx("services/graphic-design/GraphicDesignTypes#composition", "Composition")}</span>
+                <span>{tx("services/graphic-design/GraphicDesignTypes#impact", "Impact")}</span>
               </div>
 
               <div className="mt-3 flex items-center gap-2">

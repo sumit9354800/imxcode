@@ -5,6 +5,7 @@ import PhotoSection from "@/components/images/PhotoSection";
 import Link from "next/link";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import { contactCTA } from "@/data/contact";
+import { tx } from "@/lib/content/store";
 
 export default function ContactCTASection() {
   return (
@@ -41,7 +42,7 @@ export default function ContactCTASection() {
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX / CONTACT / 001
+            {tx("home/ContactCTASection#imx-contact-001", "IMX / CONTACT / 001")}
           </span>
         </div>
 
@@ -201,19 +202,19 @@ export default function ContactCTASection() {
 
                 {/* Technical labels */}
                 <span className="absolute left-8 top-9 text-caption text-muted">
-                  Project
+                  {tx("home/ContactCTASection#project", "Project")}
                 </span>
 
                 <span className="absolute right-8 top-9 text-caption text-muted">
-                  Ready
+                  {tx("home/ContactCTASection#ready", "Ready")}
                 </span>
 
                 <span className="absolute bottom-9 left-8 text-caption text-muted">
-                  IMX / 001
+                  {tx("home/ContactCTASection#imx-001", "IMX / 001")}
                 </span>
 
                 <span className="absolute bottom-9 right-8 text-caption text-muted">
-                  Launch
+                  {tx("home/ContactCTASection#launch", "Launch")}
                 </span>
 
                 {/* Crosshair */}
@@ -237,7 +238,7 @@ export default function ContactCTASection() {
               className="absolute left-[2%] top-[9%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md"
             >
               <span className="text-caption text-muted">
-                Strategy / Defined
+                {tx("home/ContactCTASection#strategy-defined", "Strategy / Defined")}
               </span>
             </div>
 
@@ -245,7 +246,7 @@ export default function ContactCTASection() {
               className="absolute bottom-[8%] right-[1%] rounded-full border border-line bg-bg px-3 py-2 backdrop-blur-md"
             >
               <span className="text-caption text-muted">
-                Build / Ready
+                {tx("home/ContactCTASection#build-ready", "Build / Ready")}
               </span>
             </div>
           </div>
@@ -262,12 +263,12 @@ export default function ContactCTASection() {
             <span className="h-px w-8 bg-line" />
 
             <p className="text-caption text-muted">
-              IMX Digital Studio
+              {tx("home/ContactCTASection#imx-digital-studio", "IMX Digital Studio")}
             </p>
           </div>
 
           <p className="text-caption text-muted">
-            Technology · Design · Creative · Growth
+            {tx("home/ContactCTASection#technology-design-creative-growth", "Technology · Design · Creative · Growth")}
           </p>
         </div>
       </div>

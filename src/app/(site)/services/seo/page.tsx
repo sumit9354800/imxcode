@@ -6,6 +6,7 @@ import SeoCapabilities from "@/components/services/seo/SeoCapabilities";
 import SeoProcess from "@/components/services/seo/SeoProcess";
 import SeoWork from "@/components/services/seo/SeoWork";
 import SeoFinalCta from "@/components/services/seo/SeoFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "SEO Services for Business Websites",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/seo",
 });
 
-export default function SeoPage() {
+export default async function SeoPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-seo-banner" title="SEO" />

@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteMaintenanceHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -342,12 +343,12 @@ export default function WebsiteMaintenanceHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <span className="text-caption font-semibold text-muted">
-              Website Maintenance
+              {tx("services/website-maintenance/WebsiteMaintenanceHero#website-maintenance", "Website Maintenance")}
             </span>
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX / Care Systems
+            {tx("services/website-maintenance/WebsiteMaintenanceHero#imx-care-systems", "IMX / Care Systems")}
           </span>
         </div>
 
@@ -362,22 +363,20 @@ export default function WebsiteMaintenanceHero() {
               </span>
 
               <span className="text-caption text-muted">
-                Proactive website care
+                {tx("services/website-maintenance/WebsiteMaintenanceHero#proactive-website-care", "Proactive website care")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              Your website.
+              {tx("services/website-maintenance/WebsiteMaintenanceHero#your-website", "Your website.")}
               <br />
-              Always
+              {tx("services/website-maintenance/WebsiteMaintenanceHero#always", "Always")}
               <br />
-              <span className="text-muted">at its best.</span>
+              <span className="text-muted">{tx("services/website-maintenance/WebsiteMaintenanceHero#at-its-best", "at its best.")}</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8 lg:text-base">
-              Keep your digital presence secure, fast and dependable with
-              ongoing updates, performance checks and technical support
-              designed to keep your business moving.
+              {tx("services/website-maintenance/WebsiteMaintenanceHero#keep-your-digital-presence-secure-fast-a", "Keep your digital presence secure, fast and dependable with ongoing updates, performance checks and technical support designed to keep your business moving.")}
             </p>
 
             {/* CTAs */}
@@ -386,7 +385,7 @@ export default function WebsiteMaintenanceHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center gap-3 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:px-6 rounded-full"
               >
-                Get website support
+                {tx("services/website-maintenance/WebsiteMaintenanceHero#get-website-support", "Get website support")}
                 <ArrowUpRight
                   size={17}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -397,7 +396,7 @@ export default function WebsiteMaintenanceHero() {
                 href="#website-maintenance-types"
                 className="group inline-flex min-h-12 items-center gap-2 px-3 py-3 text-sm text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                Explore maintenance
+                {tx("services/website-maintenance/WebsiteMaintenanceHero#explore-maintenance", "Explore maintenance")}
                 <ArrowDown
                   size={15}
                   className="transition-transform duration-300 group-hover:translate-y-1"
@@ -414,10 +413,10 @@ export default function WebsiteMaintenanceHero() {
                   className="text-ink"
                 />
                 <p className="mt-3 text-xs font-medium text-ink sm:text-sm">
-                  Security
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#security", "Security")}
                 </p>
                 <p className="mt-1 text-caption leading-4 text-muted sm:text-xs">
-                  Regular checks
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#regular-checks", "Regular checks")}
                 </p>
               </div>
 
@@ -428,10 +427,10 @@ export default function WebsiteMaintenanceHero() {
                   className="text-ink"
                 />
                 <p className="mt-3 text-xs font-medium text-ink sm:text-sm">
-                  Performance
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#performance", "Performance")}
                 </p>
                 <p className="mt-1 text-caption leading-4 text-muted sm:text-xs">
-                  Ongoing tuning
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#ongoing-tuning", "Ongoing tuning")}
                 </p>
               </div>
 
@@ -442,10 +441,10 @@ export default function WebsiteMaintenanceHero() {
                   className="text-ink"
                 />
                 <p className="mt-3 text-xs font-medium text-ink sm:text-sm">
-                  Reliability
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#reliability", "Reliability")}
                 </p>
                 <p className="mt-1 text-caption leading-4 text-muted sm:text-xs">
-                  Timely updates
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#timely-updates", "Timely updates")}
                 </p>
               </div>
             </div>
@@ -473,10 +472,10 @@ export default function WebsiteMaintenanceHero() {
 
                   <div className="min-w-0">
                     <p className="text-caption font-medium text-ink">
-                      Security status
+                      {tx("services/website-maintenance/WebsiteMaintenanceHero#security-status", "Security status")}
                     </p>
                     <p className="mt-0.5 text-caption text-muted">
-                      Protection overview
+                      {tx("services/website-maintenance/WebsiteMaintenanceHero#protection-overview", "Protection overview")}
                     </p>
                   </div>
                 </div>
@@ -486,7 +485,7 @@ export default function WebsiteMaintenanceHero() {
                     <Check size={10} className="text-ink" />
                   </span>
                   <span className="text-caption text-muted">
-                    Security checks
+                    {tx("services/website-maintenance/WebsiteMaintenanceHero#security-checks", "Security checks")}
                   </span>
                 </div>
 
@@ -495,7 +494,7 @@ export default function WebsiteMaintenanceHero() {
                     <Check size={10} className="text-ink" />
                   </span>
                   <span className="text-caption text-muted">
-                    Updates tracking
+                    {tx("services/website-maintenance/WebsiteMaintenanceHero#updates-tracking", "Updates tracking")}
                   </span>
                 </div>
               </div>
@@ -509,17 +508,17 @@ export default function WebsiteMaintenanceHero() {
                   </span>
 
                   <span className="text-caption text-muted">
-                    System monitor
+                    {tx("services/website-maintenance/WebsiteMaintenanceHero#system-monitor", "System monitor")}
                   </span>
                 </div>
 
                 <div className="mt-4 flex items-end justify-between">
                   <div>
                     <p className="text-caption text-muted">
-                      Current status
+                      {tx("services/website-maintenance/WebsiteMaintenanceHero#current-status", "Current status")}
                     </p>
                     <p className="mt-1 text-sm font-medium text-ink sm:text-lg">
-                      Operational
+                      {tx("services/website-maintenance/WebsiteMaintenanceHero#operational", "Operational")}
                     </p>
                   </div>
 
@@ -544,10 +543,10 @@ export default function WebsiteMaintenanceHero() {
 
                 <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
                   <span className="text-caption text-muted">
-                    Performance overview
+                    {tx("services/website-maintenance/WebsiteMaintenanceHero#performance-overview", "Performance overview")}
                   </span>
                   <span className="text-caption text-muted">
-                    Monitoring
+                    {tx("services/website-maintenance/WebsiteMaintenanceHero#monitoring", "Monitoring")}
                   </span>
                 </div>
               </div>
@@ -564,7 +563,7 @@ export default function WebsiteMaintenanceHero() {
                       className="shrink-0 text-ink"
                     />
                     <span className="text-caption text-muted">
-                      Maintenance workflow
+                      {tx("services/website-maintenance/WebsiteMaintenanceHero#maintenance-workflow", "Maintenance workflow")}
                     </span>
                   </div>
 
@@ -614,7 +613,7 @@ export default function WebsiteMaintenanceHero() {
                   <div className="flex items-center gap-1">
                     <Globe2 size={9} className="text-ink" />
                     <span className="text-caption text-muted">
-                      Website
+                      {tx("services/website-maintenance/WebsiteMaintenanceHero#website", "Website")}
                     </span>
                   </div>
 
@@ -644,14 +643,14 @@ export default function WebsiteMaintenanceHero() {
               <div className="absolute left-[6%] top-[42%] z-20 flex items-center gap-2 border border-line bg-bg px-2.5 py-2 backdrop-blur-md sm:px-3 rounded-full">
                 <Activity size={12} className="text-ink" />
                 <span className="text-caption text-muted">
-                  Active checks
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#active-checks", "Active checks")}
                 </span>
               </div>
 
               <div className="absolute bottom-[32%] right-[1%] z-20 flex items-center gap-2 border border-line bg-bg px-2.5 py-2 backdrop-blur-md sm:px-3 rounded-full">
                 <Zap size={12} className="text-ink" />
                 <span className="text-caption text-muted">
-                  Performance
+                  {tx("services/website-maintenance/WebsiteMaintenanceHero#performance-2", "Performance")}
                 </span>
               </div>
 
@@ -669,15 +668,15 @@ export default function WebsiteMaintenanceHero() {
         {/* Bottom Bar */}
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption text-muted">
-            Security <span className="px-1.5 text-muted">·</span> Updates
-            <span className="px-1.5 text-muted">·</span> Optimization
+            {tx("services/website-maintenance/WebsiteMaintenanceHero#security-2", "Security ")}<span className="px-1.5 text-muted">·</span>{tx("services/website-maintenance/WebsiteMaintenanceHero#updates", " Updates")}
+            <span className="px-1.5 text-muted">·</span>{tx("services/website-maintenance/WebsiteMaintenanceHero#optimization", " Optimization")}
           </span>
 
           <Link
             href="#website-maintenance-types"
             className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-brand"
           >
-            Explore maintenance
+            {tx("services/website-maintenance/WebsiteMaintenanceHero#explore-maintenance-2", "Explore maintenance")}
             <ArrowDown
               size={13}
               className="transition-transform duration-300 group-hover:translate-y-1"

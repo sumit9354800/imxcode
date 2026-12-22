@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { webApplicationTypes } from "@/data/services/web-application-development";
+import { tx } from "@/lib/content/store";
 
 export default function WebApplicationTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,13 +24,13 @@ export default function WebApplicationTypes() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                What We Build
+                {tx("services/web-application-development/WebApplicationTypes#what-we-build", "What We Build")}
               </span>
             </div>
           </div>
 
           <h2 className="type-title max-w-4xl">
-            Digital systems designed around how your business works.
+            {tx("services/web-application-development/WebApplicationTypes#digital-systems-designed-around-how-your", "Digital systems designed around how your business works.")}
           </h2>
         </div>
 
@@ -120,7 +121,7 @@ export default function WebApplicationTypes() {
               {/* Number */}
               <div className="flex items-center justify-between">
                 <span className="text-caption font-semibold text-muted">
-                  Application / {activeApplication.number}
+                  {tx("services/web-application-development/WebApplicationTypes#application", "Application / ")}{activeApplication.number}
                 </span>
 
                 <span className="h-px w-16 bg-line" />
@@ -140,11 +141,11 @@ export default function WebApplicationTypes() {
               {/* Bottom marker */}
               <div className="flex items-center justify-between border-t border-line pt-5">
                 <span className="text-caption text-muted">
-                  Custom-built
+                  {tx("services/web-application-development/WebApplicationTypes#custom-built", "Custom-built")}
                 </span>
 
                 <span className="text-caption text-muted">
-                  Built for real workflows
+                  {tx("services/web-application-development/WebApplicationTypes#built-for-real-workflows", "Built for real workflows")}
                 </span>
               </div>
 
@@ -155,12 +156,11 @@ export default function WebApplicationTypes() {
         {/* Bottom statement */}
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-xs leading-5 text-muted sm:text-sm">
-            From internal systems to customer-facing platforms, we build
-            applications around the way people actually work.
+            {tx("services/web-application-development/WebApplicationTypes#from-internal-systems-to-customer-facing", "From internal systems to customer-facing platforms, we build applications around the way people actually work.")}
           </p>
 
           <span className="text-caption font-medium text-muted">
-            IMX / Web Applications
+            {tx("services/web-application-development/WebApplicationTypes#imx-web-applications", "IMX / Web Applications")}
           </span>
         </div>
 

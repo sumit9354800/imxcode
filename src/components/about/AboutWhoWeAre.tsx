@@ -2,6 +2,7 @@
 
 import { ArrowDownRight, Code2, Palette, Sparkles } from "lucide-react";
 import { aboutWhoWeAre } from "@/data/about-who-we-are";
+import { tx } from "@/lib/content/store";
 
 const capabilityIcons = [Code2, Palette, Sparkles];
 
@@ -49,7 +50,7 @@ export default function AboutWhoWeAre() {
           </div>
 
           <span className="text-caption text-muted">
-            IMX / 02
+            {tx("about/AboutWhoWeAre#imx-02", "IMX / 02")}
           </span>
         </div>
 
@@ -69,20 +70,20 @@ export default function AboutWhoWeAre() {
               </div>
 
               <span className="text-caption text-muted">
-                Who we are
+                {tx("about/AboutWhoWeAre#who-we-are", "Who we are")}
               </span>
             </div>
 
             <div className="border-l border-line pl-5">
               <p className="max-w-xs text-caption font-medium leading-6 text-muted">
-                Technology
+                {tx("about/AboutWhoWeAre#technology", "Technology")}
                 <br />
-                Design
+                {tx("about/AboutWhoWeAre#design", "Design")}
                 <br />
-                Creative
+                {tx("about/AboutWhoWeAre#creative", "Creative")}
                 <br />
                 <span className="text-muted">
-                  One connected team.
+                  {tx("about/AboutWhoWeAre#one-connected-team", "One connected team.")}
                 </span>
               </p>
             </div>
@@ -99,7 +100,7 @@ export default function AboutWhoWeAre() {
               </span>
 
               <span className="text-caption text-muted">
-                What defines us
+                {tx("about/AboutWhoWeAre#what-defines-us", "What defines us")}
               </span>
             </div>
           </div>
@@ -111,16 +112,16 @@ export default function AboutWhoWeAre() {
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption text-muted">
-                Digital capability system
+                {tx("about/AboutWhoWeAre#digital-capability-system", "Digital capability system")}
               </span>
             </div>
 
             <h2 className="type-title max-w-5xl">
-              We bring different
+              {tx("about/AboutWhoWeAre#we-bring-different", "We bring different")}
               <span className="block">
-                disciplines into one{" "}
+                {tx("about/AboutWhoWeAre#disciplines-into-one", "disciplines into one")}{" "}
                 <span className="relative inline-block text-muted">
-                  digital team.
+                  {tx("about/AboutWhoWeAre#digital-team", "digital team.")}
                   <span className="absolute -bottom-1 left-0 h-px w-1/2 bg-line" />
                 </span>
               </span>
@@ -215,7 +216,7 @@ export default function AboutWhoWeAre() {
                   <div className="absolute bottom-0 left-0 right-0 border-t border-line px-5 py-3.5 sm:px-6">
                     <div className="flex items-center justify-between">
                       <span className="text-caption font-semibold text-muted">
-                        IMX Capability
+                        {tx("about/AboutWhoWeAre#imx-capability", "IMX Capability")}
                       </span>
 
                       <div className="flex items-center gap-2">
@@ -255,7 +256,7 @@ export default function AboutWhoWeAre() {
               <span className="mt-1 h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption font-semibold text-muted">
-                Our perspective
+                {tx("about/AboutWhoWeAre#our-perspective", "Our perspective")}
               </span>
             </div>
 
@@ -270,7 +271,7 @@ export default function AboutWhoWeAre() {
                 <span className="h-px w-10 bg-line" />
 
                 <span className="text-caption text-muted">
-                  Technology × Design × Creative
+                  {tx("about/AboutWhoWeAre#technology-design-creative", "Technology × Design × Creative")}
                 </span>
               </div>
             </div>
@@ -283,11 +284,11 @@ export default function AboutWhoWeAre() {
 
         <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
           <span className="text-caption text-muted">
-            IMX Digital Studio
+            {tx("about/AboutWhoWeAre#imx-digital-studio", "IMX Digital Studio")}
           </span>
 
           <span className="text-caption text-muted">
-            About / 02
+            {tx("about/AboutWhoWeAre#about-02", "About / 02")}
           </span>
         </div>
       </div>

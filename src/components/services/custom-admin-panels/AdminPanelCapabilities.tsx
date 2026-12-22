@@ -6,6 +6,7 @@ import {
   type AdminPanelCapability,
 } from "@/data/services/custom-admin-panels";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function AdminPanelCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,21 +24,19 @@ export default function AdminPanelCapabilities() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Capabilities
+                {tx("services/custom-admin-panels/AdminPanelCapabilities#capabilities", "Capabilities")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              From the dashboard interface to permissions and connected data,
-              every layer is designed to make your internal operations easier
-              to manage.
+              {tx("services/custom-admin-panels/AdminPanelCapabilities#from-the-dashboard-interface-to-permissi", "From the dashboard interface to permissions and connected data, every layer is designed to make your internal operations easier to manage.")}
             </p>
           </div>
 
           <h2 className="type-title max-w-5xl">
-            Everything your team needs
+            {tx("services/custom-admin-panels/AdminPanelCapabilities#everything-your-team-needs", "Everything your team needs")}
             <br />
-            <span className="text-muted">behind the scenes.</span>
+            <span className="text-muted">{tx("services/custom-admin-panels/AdminPanelCapabilities#behind-the-scenes", "behind the scenes.")}</span>
           </h2>
         </div>
 
@@ -107,7 +106,7 @@ export default function AdminPanelCapabilities() {
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-caption font-medium text-muted">
-                    System Layer / {activeCapability.number}
+                    {tx("services/custom-admin-panels/AdminPanelCapabilities#system-layer", "System Layer / ")}{activeCapability.number}
                   </span>
 
                   <span aria-hidden="true" className="text-5xl font-semibold text-line sm:text-7xl">
@@ -128,11 +127,11 @@ export default function AdminPanelCapabilities() {
               <div className="mt-12">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-caption text-muted">
-                    Included
+                    {tx("services/custom-admin-panels/AdminPanelCapabilities#included", "Included")}
                   </span>
 
                   <span className="text-caption text-muted">
-                    {activeCapability.items.length} Areas
+                    {activeCapability.items.length}{tx("services/custom-admin-panels/AdminPanelCapabilities#areas", " Areas")}
                   </span>
                 </div>
 
@@ -160,7 +159,7 @@ export default function AdminPanelCapabilities() {
 
               <div className="mt-7 border-t border-line pt-5">
                 <span className="text-caption text-muted">
-                  IMX / Custom Systems
+                  {tx("services/custom-admin-panels/AdminPanelCapabilities#imx-custom-systems", "IMX / Custom Systems")}
                 </span>
               </div>
             </div>
@@ -170,12 +169,11 @@ export default function AdminPanelCapabilities() {
         {/* Bottom statement */}
         <div className="mt-14 grid gap-6 border-t border-line pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
           <p className="max-w-2xl text-xl font-medium leading-8 text-ink sm:text-2xl">
-            The goal is simple: give your team a control center that feels
-            obvious to use and powerful enough to grow with the business.
+            {tx("services/custom-admin-panels/AdminPanelCapabilities#the-goal-is-simple-give-your-team-a-cont", "The goal is simple: give your team a control center that feels obvious to use and powerful enough to grow with the business.")}
           </p>
 
           <span className="text-caption text-muted">
-            Control · Data · Workflow
+            {tx("services/custom-admin-panels/AdminPanelCapabilities#control-data-workflow", "Control · Data · Workflow")}
           </span>
         </div>
       </div>

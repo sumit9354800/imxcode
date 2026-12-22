@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type SeoType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const seoTypes: SeoType[] = [
+export const seoTypes: SeoType[] = editable("services/seo/index:seoTypes", [
   {
     number: "01",
     title: "Technical SEO",
@@ -41,7 +43,7 @@ export const seoTypes: SeoType[] = [
     description:
       "Detailed reviews of your existing search presence to identify technical, content and structural opportunities for improvement.",
   },
-];
+]);
 
 export type SeoCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type SeoCapability = {
   items: string[];
 };
 
-export const seoCapabilities: SeoCapability[] = [
+export const seoCapabilities: SeoCapability[] = editable("services/seo/index:seoCapabilities", [
   {
     number: "01",
     title: "Technical Foundation",
@@ -95,7 +97,7 @@ export const seoCapabilities: SeoCapability[] = [
       "Growth Opportunities",
     ],
   },
-];
+]);
 
 export type SeoProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type SeoProcessStep = {
   description: string;
 };
 
-export const seoProcess: SeoProcessStep[] = [
+export const seoProcess: SeoProcessStep[] = editable("services/seo/index:seoProcess", [
   {
     number: "01",
     title: "Audit",
@@ -128,7 +130,7 @@ export const seoProcess: SeoProcessStep[] = [
     description:
       "We monitor meaningful search signals, identify new opportunities and continuously refine the SEO strategy.",
   },
-];
+]);
 
 export type SeoWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type SeoWorkProject = {
   image?: string;
 };
 
-export const seoWorkProjects: SeoWorkProject[] = [];
+export const seoWorkProjects: SeoWorkProject[] = editable("services/seo/index:seoWorkProjects", []);

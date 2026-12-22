@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type WebsiteType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const websiteTypes: WebsiteType[] = [
+export const websiteTypes: WebsiteType[] = editable("services/website-development/index:websiteTypes", [
   {
     number: "01",
     title: "Business Websites",
@@ -41,7 +43,7 @@ export const websiteTypes: WebsiteType[] = [
     description:
       "Purpose-built websites for businesses that need something beyond a standard template or theme.",
   },
-];
+]);
 
 export type WebsiteCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type WebsiteCapability = {
   items: string[];
 };
 
-export const websiteCapabilities: WebsiteCapability[] = [
+export const websiteCapabilities: WebsiteCapability[] = editable("services/website-development/index:websiteCapabilities", [
   {
     number: "01",
     title: "Structure & UX",
@@ -95,7 +97,7 @@ export const websiteCapabilities: WebsiteCapability[] = [
       "Analytics & Tracking",
     ],
   },
-];
+]);
 
 
 export type WebsiteProcessStep = {
@@ -104,7 +106,7 @@ export type WebsiteProcessStep = {
   description: string;
 };
 
-export const websiteProcess: WebsiteProcessStep[] = [
+export const websiteProcess: WebsiteProcessStep[] = editable("services/website-development/index:websiteProcess", [
   {
     number: "01",
     title: "Understand",
@@ -129,4 +131,4 @@ export const websiteProcess: WebsiteProcessStep[] = [
     description:
       "We test across devices, refine the experience and prepare the website for a confident launch.",
   },
-];
+]);

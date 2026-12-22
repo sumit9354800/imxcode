@@ -6,6 +6,7 @@ import MotionGraphicsCapabilities from "@/components/services/motion-graphics/Mo
 import MotionGraphicsProcess from "@/components/services/motion-graphics/MotionGraphicsProcess";
 import MotionGraphicsWork from "@/components/services/motion-graphics/MotionGraphicsWork";
 import MotionGraphicsFinalCta from "@/components/services/motion-graphics/MotionGraphicsFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Motion Graphics & Animation Services",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/motion-graphics",
 });
 
-export default function MotionGraphicsPage() {
+export default async function MotionGraphicsPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-motion-graphics-banner" title="Motion Graphics" />

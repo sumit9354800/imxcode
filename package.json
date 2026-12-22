@@ -5,19 +5,20 @@
   "scripts": {
     "predev": "node scripts/images/manifest.mjs",
     "dev": "next dev --turbopack",
-    "prebuild": "node scripts/images/manifest.mjs",
+    "prebuild": "node scripts/images/manifest.mjs && node scripts/content/manifest.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "upload:images": "node scripts/cloudinary/cloudinary.mjs",
     "images:readme": "tsx scripts/images/readme.ts",
+    "images:make": "tsx scripts/images/make.ts",
+    "images:place": "tsx scripts/images/place.ts",
     "admin:password": "node scripts/admin-password.mjs",
     "db:setup": "tsx scripts/db/setup.ts",
     "db:import": "tsx scripts/db/import-local.ts",
     "db:images": "tsx scripts/db/images.ts",
-    "images:make": "tsx scripts/images/make.ts",
-    "images:place": "tsx scripts/images/place.ts"
+    "content:manifest": "node scripts/content/manifest.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

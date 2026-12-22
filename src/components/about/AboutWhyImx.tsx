@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { aboutWhyImx } from "@/data/about-why-imx";
+import { tx } from "@/lib/content/store";
 
 export default function AboutWhyImx() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -59,7 +60,7 @@ export default function AboutWhyImx() {
           </div>
 
           <span className="text-caption text-muted">
-            IMX / 06
+            {tx("about/AboutWhyImx#imx-06", "IMX / 06")}
           </span>
         </div>
 
@@ -74,13 +75,13 @@ export default function AboutWhyImx() {
               <span className="h-px w-10 bg-line" />
 
               <span className="text-caption text-muted">
-                The IMX difference
+                {tx("about/AboutWhyImx#the-imx-difference", "The IMX difference")}
               </span>
             </div>
 
             <h2 className="type-title mt-8">
-              Why
-              <span className="block text-muted">IMX?</span>
+              {tx("about/AboutWhyImx#why", "Why")}
+              <span className="block text-muted">{tx("about/AboutWhyImx#imx", "IMX?")}</span>
             </h2>
 
             <p className="mt-7 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
@@ -92,14 +93,14 @@ export default function AboutWhyImx() {
           <div className="lg:pb-2">
             <div className="max-w-3xl">
               <span className="text-caption text-muted">
-                Built differently
+                {tx("about/AboutWhyImx#built-differently", "Built differently")}
               </span>
 
               <p className="mt-5 text-4xl font-medium">
-                Different disciplines.
+                {tx("about/AboutWhyImx#different-disciplines", "Different disciplines.")}
                 <br />
                 <span className="text-muted">
-                  One connected direction.
+                  {tx("about/AboutWhyImx#one-connected-direction", "One connected direction.")}
                 </span>
               </p>
             </div>
@@ -123,11 +124,11 @@ export default function AboutWhyImx() {
               <div className="flex items-center justify-between border-b border-line px-5 py-4">
                 <div>
                   <p className="text-caption text-muted">
-                    IMX Principles
+                    {tx("about/AboutWhyImx#imx-principles", "IMX Principles")}
                   </p>
 
                   <p className="mt-1 text-xs text-muted">
-                    Select a principle
+                    {tx("about/AboutWhyImx#select-a-principle", "Select a principle")}
                   </p>
                 </div>
 
@@ -208,7 +209,7 @@ export default function AboutWhyImx() {
               <div className="border-t border-line px-5 py-4">
                 <div className="flex items-center justify-between">
                   <span className="text-caption text-muted">
-                    Progress
+                    {tx("about/AboutWhyImx#progress", "Progress")}
                   </span>
 
                   <span className="text-caption text-muted">
@@ -269,7 +270,7 @@ export default function AboutWhyImx() {
                   <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                   <span className="text-caption text-muted">
-                    Active principle
+                    {tx("about/AboutWhyImx#active-principle", "Active principle")}
                   </span>
                 </div>
 
@@ -316,7 +317,7 @@ export default function AboutWhyImx() {
                   <Check size={12} className="text-ink" />
 
                   <span className="text-caption text-muted">
-                    IMX principle
+                    {tx("about/AboutWhyImx#imx-principle", "IMX principle")}
                   </span>
                 </div>
 
@@ -350,14 +351,14 @@ export default function AboutWhyImx() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="text-caption text-muted">
-                Our direction
+                {tx("about/AboutWhyImx#our-direction", "Our direction")}
               </span>
 
               <p className="mt-4 max-w-4xl text-4xl font-medium">
-                Different disciplines.
+                {tx("about/AboutWhyImx#different-disciplines-2", "Different disciplines.")}
                 <span className="text-muted">
                   {" "}
-                  One direction.
+                  {tx("about/AboutWhyImx#one-direction", "One direction.")}
                 </span>
               </p>
             </div>
@@ -366,7 +367,7 @@ export default function AboutWhyImx() {
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption font-semibold text-muted">
-                IMX / 06
+                {tx("about/AboutWhyImx#imx-06-2", "IMX / 06")}
               </span>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { workImpactItems } from "@/data/work-impact";
+import { tx } from "@/lib/content/store";
 
 export default function WorkImpactSection() {
   return (
@@ -18,7 +19,7 @@ export default function WorkImpactSection() {
         {/* Huge background word */}
 
         <div className="absolute -bottom-8 left-[-2%] select-none text-4xl font-semibold text-line">
-          IMPACT
+          {tx("work/WorkImpactSection#impact", "IMPACT")}
         </div>
 
         {/* Olive glow */}
@@ -47,13 +48,13 @@ export default function WorkImpactSection() {
 
             <div>
               <p className="text-caption font-semibold text-muted">
-                Work in numbers
+                {tx("work/WorkImpactSection#work-in-numbers", "Work in numbers")}
               </p>
 
               <p className="mt-5 max-w-xs text-sm leading-6 text-muted">
-                The work is visual.
+                {tx("work/WorkImpactSection#the-work-is-visual", "The work is visual.")}
                 <br />
-                The impact goes deeper.
+                {tx("work/WorkImpactSection#the-impact-goes-deeper", "The impact goes deeper.")}
               </p>
             </div>
           </div>
@@ -62,9 +63,9 @@ export default function WorkImpactSection() {
 
           <div>
             <h2 className="type-title max-w-5xl">
-              Built to perform.
+              {tx("work/WorkImpactSection#built-to-perform", "Built to perform.")}
               <span className="block text-muted">
-                Designed to matter.
+                {tx("work/WorkImpactSection#designed-to-matter", "Designed to matter.")}
               </span>
             </h2>
           </div>
@@ -146,14 +147,14 @@ export default function WorkImpactSection() {
         <div className="mt-12 flex flex-col gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-caption font-semibold text-muted">
-              Beyond the interface
+              {tx("work/WorkImpactSection#beyond-the-interface", "Beyond the interface")}
             </p>
 
             <p className="mt-4 max-w-3xl text-2xl font-medium sm:text-3xl lg:text-4xl">
-              Every pixel has a purpose.
+              {tx("work/WorkImpactSection#every-pixel-has-a-purpose", "Every pixel has a purpose.")}
               <span className="text-muted">
                 {" "}
-                Every system has a reason.
+                {tx("work/WorkImpactSection#every-system-has-a-reason", "Every system has a reason.")}
               </span>
             </p>
           </div>
@@ -164,7 +165,7 @@ export default function WorkImpactSection() {
             href="/contact"
             className="group flex w-fit items-center gap-4 border-b border-line pb-2 text-xs font-medium transition-colors duration-300 hover:border-muted hover:text-brand"
           >
-            Work with IMX
+            {tx("work/WorkImpactSection#work-with-imx", "Work with IMX")}
 
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-bg transition-all duration-300 group-hover:bg-ink">
               <ArrowUpRight
@@ -182,11 +183,11 @@ export default function WorkImpactSection() {
 
         <div className="mt-10 flex items-center justify-between border-t border-line pt-4">
           <span className="text-caption text-muted">
-            IMX / Performance System
+            {tx("work/WorkImpactSection#imx-performance-system", "IMX / Performance System")}
           </span>
 
           <span className="text-caption text-muted">
-            Data · Design · Impact
+            {tx("work/WorkImpactSection#data-design-impact", "Data · Design · Impact")}
           </span>
         </div>
       </div>

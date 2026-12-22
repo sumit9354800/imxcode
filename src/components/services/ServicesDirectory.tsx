@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { serviceGroups } from "@/data/navigation";
+import { tx } from "@/lib/content/store";
 
 export default function ServicesDirectory() {
   return (
@@ -42,19 +43,19 @@ export default function ServicesDirectory() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Our Services
+                {tx("services/ServicesDirectory#our-services", "Our Services")}
               </span>
             </div>
 
             <div className="mt-6 flex items-center gap-3">
               <span className="text-caption font-semibold text-muted">
-                IMX / Capabilities
+                {tx("services/ServicesDirectory#imx-capabilities", "IMX / Capabilities")}
               </span>
 
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                {String(serviceGroups.length).padStart(2, "0")} Categories
+                {String(serviceGroups.length).padStart(2, "0")}{tx("services/ServicesDirectory#categories", " Categories")}
               </span>
             </div>
           </div>
@@ -62,16 +63,14 @@ export default function ServicesDirectory() {
           {/* Main heading */}
           <div>
             <h2 className="type-title max-w-5xl">
-              Everything you need to
+              {tx("services/ServicesDirectory#everything-you-need-to", "Everything you need to")}
               <span className="block text-muted">
-                build, launch and grow.
+                {tx("services/ServicesDirectory#build-launch-and-grow", "build, launch and grow.")}
               </span>
             </h2>
 
             <p className="mt-5 max-w-2xl text-xs leading-6 text-muted sm:text-sm sm:leading-6">
-              Explore our core capabilities across technology, design,
-              branding, creative production and digital growth — brought
-              together under one studio.
+              {tx("services/ServicesDirectory#explore-our-core-capabilities-across-tec", "Explore our core capabilities across technology, design, branding, creative production and digital growth — brought together under one studio.")}
             </p>
           </div>
         </div>
@@ -104,7 +103,7 @@ export default function ServicesDirectory() {
                       <span className="h-px w-7 bg-line" />
 
                       <span className="text-caption font-medium text-muted">
-                        Capability
+                        {tx("services/ServicesDirectory#capability", "Capability")}
                       </span>
                     </div>
 
@@ -116,7 +115,7 @@ export default function ServicesDirectory() {
                   {/* Service count */}
                   <div className="mt-1 text-right lg:mt-7 lg:text-left">
                     <span className="text-caption font-medium text-muted">
-                      {String(group.items.length).padStart(2, "0")} Services
+                      {String(group.items.length).padStart(2, "0")}{tx("services/ServicesDirectory#services", " Services")}
                     </span>
                   </div>
                 </div>
@@ -188,14 +187,13 @@ export default function ServicesDirectory() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <p className="max-w-xl text-caption leading-5 text-muted sm:text-xs">
-              One studio, multiple disciplines — connected around the same
-              business goal.
+              {tx("services/ServicesDirectory#one-studio-multiple-disciplines-connecte", "One studio, multiple disciplines — connected around the same business goal.")}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="text-caption font-semibold text-muted">
-              IMX Digital Studio
+              {tx("services/ServicesDirectory#imx-digital-studio", "IMX Digital Studio")}
             </span>
 
             <span className="h-px w-7 bg-line" />
@@ -207,7 +205,7 @@ export default function ServicesDirectory() {
                   0
                 )
               ).padStart(2, "0")}{" "}
-              Capabilities
+              {tx("services/ServicesDirectory#capabilities", "Capabilities")}
             </span>
           </div>
         </div>

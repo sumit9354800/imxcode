@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type WhyImxItem = {
   number: string;
   title: string;
   description: string;
 };
 
-export const aboutWhyImx = {
+export const aboutWhyImx = editable("about-why-imx:aboutWhyImx", {
   eyebrow: "Why IMX",
   title: "Built differently. Delivered thoughtfully.",
   description:
@@ -41,4 +43,4 @@ export const aboutWhyImx = {
         "We build with future improvements, maintenance and growth in mind.",
     },
   ],
-};
+});

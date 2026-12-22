@@ -8,6 +8,7 @@ import { footerGroups } from "@/data/footer";
 import type { SiteSettings } from "@/data/settings";
 import { Logo } from "@/components/app/Logo";
 import { whatsappLink } from "@/lib/utils";
+import { tx } from "@/lib/content/store";
 
 // Replace this with the actual deployed India Travel Safari landing page URL.
 const landingPageUrl = "/resources";
@@ -43,15 +44,14 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
             </Link>
 
             <p className="mt-7 max-w-md text-sm leading-7 text-muted sm:text-base">
-              A digital studio combining technology, design and creative
-              expertise to build meaningful digital experiences.
+              {tx("layout/SiteFooter#a-digital-studio-combining-technology-de", "A digital studio combining technology, design and creative expertise to build meaningful digital experiences.")}
             </p>
 
             <Link
               href="/contact"
               className="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-brand transition-colors opacity-100"
             >
-              Start a project
+              {tx("layout/SiteFooter#start-a-project", "Start a project")}
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
@@ -112,7 +112,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
             {/* Featured landing page */}
             <div>
               <p className="mb-3 text-caption font-semibold text-muted">
-                Featured Project
+                {tx("layout/SiteFooter#featured-project", "Featured Project")}
               </p>
 
               <a
@@ -121,7 +121,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-ink sm:text-sm"
               >
-               Resources
+               {tx("layout/SiteFooter#resources", "Resources")}
                 <FaArrowUpRightFromSquare
                   size={10}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -134,7 +134,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
         {/* Bottom */}
         <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-caption text-muted">
-            © {new Date().getFullYear()} IMX Digital Studio
+            © {new Date().getFullYear()}{tx("layout/SiteFooter#imx-digital-studio", " IMX Digital Studio")}
           </p>
 
           <div className="flex items-center gap-5">
@@ -142,14 +142,14 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               href="/privacy-policy"
               className="text-caption text-muted transition-colors hover:text-ink"
             >
-              Privacy
+              {tx("layout/SiteFooter#privacy", "Privacy")}
             </Link>
 
             <Link
               href="/terms"
               className="text-caption text-muted transition-colors hover:text-ink"
             >
-              Terms
+              {tx("layout/SiteFooter#terms", "Terms")}
             </Link>
           </div>
         </div>

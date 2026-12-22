@@ -2,6 +2,7 @@ import SmartImage from "@/components/images/SmartImage";
 import type { ImageKey } from "@/lib/images";
 import Link from "next/link";
 import { creativeItems } from "@/data/creative";
+import { tx } from "@/lib/content/store";
 
 export default function CreativeShowcaseSection() {
   return (
@@ -20,20 +21,18 @@ export default function CreativeShowcaseSection() {
               />
 
               <p className="text-caption font-medium text-ink sm:text-xs">
-                Creative work
+                {tx("home/CreativeShowcaseSection#creative-work", "Creative work")}
               </p>
             </div>
 
             <h2 className="type-title mt-6 max-w-3xl text-ink">
-              Where ideas become
-              <span className="block text-muted">visual.</span>
+              {tx("home/CreativeShowcaseSection#where-ideas-become", "Where ideas become")}
+              <span className="block text-muted">{tx("home/CreativeShowcaseSection#visual", "visual.")}</span>
             </h2>
           </div>
 
           <p className="max-w-xl text-sm leading-6 text-ink sm:text-base sm:leading-7">
-            We shape interfaces, identities and visual content into a
-            consistent digital presence that people can recognize and
-            remember.
+            {tx("home/CreativeShowcaseSection#we-shape-interfaces-identities-and-visua", "We shape interfaces, identities and visual content into a consistent digital presence that people can recognize and remember.")}
           </p>
         </div>
 
@@ -100,7 +99,7 @@ export default function CreativeShowcaseSection() {
             href="/services"
             className="group inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 text-xs font-medium text-ink transition-colors duration-300 hover:border-muted hover:bg-brand"
           >
-            Explore creative services
+            {tx("home/CreativeShowcaseSection#explore-creative-services", "Explore creative services")}
 
             <span
               aria-hidden="true"

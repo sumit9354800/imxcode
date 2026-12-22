@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { teamCta } from "@/data/team-cta";
+import { tx } from "@/lib/content/store";
 
 export default function TeamFinalCta() {
   return (
@@ -33,7 +34,7 @@ export default function TeamFinalCta() {
           </div>
 
           <span className="hidden text-caption text-muted sm:block">
-            IMX Digital Studio
+            {tx("team/TeamFinalCta#imx-digital-studio", "IMX Digital Studio")}
           </span>
         </div>
 
@@ -41,8 +42,8 @@ export default function TeamFinalCta() {
         <div className="grid gap-12 pt-14 lg:grid-cols-[1fr_0.45fr] lg:items-end lg:pt-20">
           <div>
             <h2 className="type-title max-w-6xl">
-              Have an idea
-              <span className="block text-muted">worth building?</span>
+              {tx("team/TeamFinalCta#have-an-idea", "Have an idea")}
+              <span className="block text-muted">{tx("team/TeamFinalCta#worth-building", "worth building?")}</span>
             </h2>
           </div>
 
@@ -84,14 +85,14 @@ export default function TeamFinalCta() {
         <div className="mt-20 border-t border-line pt-6 sm:mt-28">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-caption text-muted">
-              Technology · Design · Creative · Strategy
+              {tx("team/TeamFinalCta#technology-design-creative-strategy", "Technology · Design · Creative · Strategy")}
             </p>
 
             <div className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
               <span className="text-caption font-semibold text-muted">
-                Let&apos;s make something meaningful
+                {tx("team/TeamFinalCta#let-s-make-something-meaningful", "Let's make something meaningful")}
               </span>
             </div>
           </div>

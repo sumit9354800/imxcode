@@ -1,3 +1,5 @@
+import { editable } from "@/lib/content/store";
+
 export type FooterLink = {
   label: string;
   href: string;
@@ -8,7 +10,7 @@ export type FooterGroup = {
   links: FooterLink[];
 };
 
-export const footerGroups: FooterGroup[] = [
+export const footerGroups: FooterGroup[] = editable("footer:footerGroups", [
   {
     title: "Explore",
     links: [
@@ -84,4 +86,4 @@ export const footerGroups: FooterGroup[] = [
       },
     ],
   },
-];
+]);

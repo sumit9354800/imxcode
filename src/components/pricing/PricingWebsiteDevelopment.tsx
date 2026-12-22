@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { pricingWebsiteDevelopment } from "@/data/pricing-website-development";
+import { tx } from "@/lib/content/store";
 
 export default function PricingWebsiteDevelopment() {
   const { eyebrow, title, description, plans } = pricingWebsiteDevelopment;
@@ -38,7 +39,7 @@ export default function PricingWebsiteDevelopment() {
               {plan.popular && (
                 <div className="absolute right-5 top-5">
                   <span className="bg-bg px-3 py-1.5 text-caption font-bold text-ink rounded-full">
-                    Most Popular
+                    {tx("pricing/PricingWebsiteDevelopment#most-popular", "Most Popular")}
                   </span>
                 </div>
               )}
@@ -63,7 +64,7 @@ export default function PricingWebsiteDevelopment() {
                         plan.popular ? "text-muted" : "text-muted"
                       }`}
                     >
-                      onwards
+                      {tx("pricing/PricingWebsiteDevelopment#onwards", "onwards")}
                     </span>
                   </div>
 
@@ -90,7 +91,7 @@ export default function PricingWebsiteDevelopment() {
                       plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
-                    What's included
+                    {tx("pricing/PricingWebsiteDevelopment#what-s-included", "What's included")}
                   </p>
 
                   <ul data-more className="space-y-3.5">
@@ -121,7 +122,7 @@ export default function PricingWebsiteDevelopment() {
                   </ul>
                   {plan.features.length > 6 && (
                     <button type="button" data-more-toggle className="mt-4 text-sm font-medium text-brand underline underline-offset-4 lg:hidden">
-                      + {plan.features.length - 6} more included
+                      + {plan.features.length - 6}{tx("pricing/PricingWebsiteDevelopment#more-included", " more included")}
                     </button>
                   )}
                 </div>
@@ -137,7 +138,7 @@ export default function PricingWebsiteDevelopment() {
                       plan.popular ? "text-muted" : "text-muted"
                     }`}
                   >
-                    Suitable for
+                    {tx("pricing/PricingWebsiteDevelopment#suitable-for", "Suitable for")}
                   </p>
 
                   <div className="flex flex-wrap gap-2">
@@ -175,32 +176,32 @@ export default function PricingWebsiteDevelopment() {
         </div>
         <div className="mt-12 grid border border-line bg-surface md:grid-cols-4 rounded-card overflow-hidden">
           <div className="border-b border-line p-6 md:border-b-0 md:border-r">
-            <p className="text-sm font-semibold text-ink">Free Hosting</p>
+            <p className="text-sm font-semibold text-ink">{tx("pricing/PricingWebsiteDevelopment#free-hosting", "Free Hosting")}</p>
             <p className="mt-2 text-xs leading-5 text-muted">
-              Hosting included with your website plan.
+              {tx("pricing/PricingWebsiteDevelopment#hosting-included-with-your-website-plan", "Hosting included with your website plan.")}
             </p>
           </div>
 
           <div className="border-b border-line p-6 md:border-b-0 md:border-r">
-            <p className="text-sm font-semibold text-ink">Free SSL</p>
+            <p className="text-sm font-semibold text-ink">{tx("pricing/PricingWebsiteDevelopment#free-ssl", "Free SSL")}</p>
             <p className="mt-2 text-xs leading-5 text-muted">
-              Secure HTTPS connection included.
+              {tx("pricing/PricingWebsiteDevelopment#secure-https-connection-included", "Secure HTTPS connection included.")}
             </p>
           </div>
 
           <div className="border-b border-line p-6 md:border-b-0 md:border-r">
-            <p className="text-sm font-semibold text-ink">Launch Support</p>
+            <p className="text-sm font-semibold text-ink">{tx("pricing/PricingWebsiteDevelopment#launch-support", "Launch Support")}</p>
             <p className="mt-2 text-xs leading-5 text-muted">
-              We help you get the website live.
+              {tx("pricing/PricingWebsiteDevelopment#we-help-you-get-the-website-live", "We help you get the website live.")}
             </p>
           </div>
 
           <div className="p-6">
             <p className="text-sm font-semibold text-ink">
-              Post-Launch Support
+              {tx("pricing/PricingWebsiteDevelopment#post-launch-support", "Post-Launch Support")}
             </p>
             <p className="mt-2 text-xs leading-5 text-muted">
-              Support period depends on your selected plan.
+              {tx("pricing/PricingWebsiteDevelopment#support-period-depends-on-your-selected", "Support period depends on your selected plan.")}
             </p>
           </div>
         </div>
@@ -208,9 +209,7 @@ export default function PricingWebsiteDevelopment() {
         {/* Bottom Note */}
         <div className="mt-8 border-l-2 border-line pl-5">
           <p className="text-sm leading-6 text-muted">
-            Prices are starting prices. Final pricing may vary depending on
-            pages, functionality, integrations, content, custom design and
-            overall project requirements.
+            {tx("pricing/PricingWebsiteDevelopment#prices-are-starting-prices-final-pricing", "Prices are starting prices. Final pricing may vary depending on pages, functionality, integrations, content, custom design and overall project requirements.")}
           </p>
         </div>
       </div>

@@ -10,6 +10,7 @@ import WorkProcessSection from "@/components/work/WorkProcessSection";
 import WorkCapabilitiesSection from "@/components/work/WorkCapabilitiesSection";
 import WorkImpactSection from "@/components/work/WorkImpactSection";
 import WorkFinalCta from "@/components/work/WorkFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const clients = [...new Set((await getProjects()).map((project) => project.client).filter(Boolean))] as string[];
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WorkPage() {
+  await ensureContent();
   const projects = await getProjects();
 
   return (

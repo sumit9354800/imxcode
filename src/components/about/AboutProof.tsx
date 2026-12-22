@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { aboutProof } from "@/data/about-proof";
+import { tx } from "@/lib/content/store";
 
 export default function AboutProof() {
   return (
@@ -48,7 +49,7 @@ export default function AboutProof() {
 
             <div className="hidden items-center gap-3 lg:flex">
               <span className="text-caption text-muted">
-                Proof / 09
+                {tx("about/AboutProof#proof-09", "Proof / 09")}
               </span>
 
               <span className="h-px w-8 bg-line" />
@@ -143,7 +144,7 @@ export default function AboutProof() {
                   <span className="h-1 w-1 rounded-full bg-muted" />
 
                   <span className="text-caption text-muted">
-                    Verified metric
+                    {tx("about/AboutProof#verified-metric", "Verified metric")}
                   </span>
                 </div>
               </article>
@@ -164,7 +165,7 @@ export default function AboutProof() {
                 <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
                 <span className="text-caption font-semibold text-muted">
-                  Our track record
+                  {tx("about/AboutProof#our-track-record", "Our track record")}
                 </span>
               </div>
 
@@ -179,7 +180,7 @@ export default function AboutProof() {
               href="/work"
               className="group inline-flex w-fit items-center gap-3 border-b border-line pb-2 text-xs font-medium text-ink transition-colors duration-300 hover:text-brand"
             >
-              See our work
+              {tx("about/AboutProof#see-our-work", "See our work")}
 
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -195,11 +196,11 @@ export default function AboutProof() {
 
         <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
           <span className="text-caption text-muted">
-            IMX Digital Studio
+            {tx("about/AboutProof#imx-digital-studio", "IMX Digital Studio")}
           </span>
 
           <span className="text-caption text-muted">
-            About / 09
+            {tx("about/AboutProof#about-09", "About / 09")}
           </span>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { motionGraphicsProcess } from "@/data/services/motion-graphics";
+import { tx } from "@/lib/content/store";
 
 export default function MotionGraphicsProcess() {
   return (
@@ -8,21 +9,19 @@ export default function MotionGraphicsProcess() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Our motion process
+              {tx("services/motion-graphics/MotionGraphicsProcess#our-motion-process", "Our motion process")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              From first frame
+              {tx("services/motion-graphics/MotionGraphicsProcess#from-first-frame", "From first frame")}
               <span className="block text-muted">
-                to final movement.
+                {tx("services/motion-graphics/MotionGraphicsProcess#to-final-movement", "to final movement.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Great motion starts with a clear idea. We build each animation
-            through a focused process that keeps the concept, movement and
-            final output connected.
+            {tx("services/motion-graphics/MotionGraphicsProcess#great-motion-starts-with-a-clear-idea-we", "Great motion starts with a clear idea. We build each animation through a focused process that keeps the concept, movement and final output connected.")}
           </p>
         </div>
 
@@ -60,12 +59,11 @@ export default function MotionGraphicsProcess() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Every transition, timing decision and movement is refined to make
-            the final experience feel intentional.
+            {tx("services/motion-graphics/MotionGraphicsProcess#every-transition-timing-decision-and-mov", "Every transition, timing decision and movement is refined to make the final experience feel intentional.")}
           </p>
 
           <span className="text-xs font-medium text-muted">
-            Concept → Animate → Refine → Deliver
+            {tx("services/motion-graphics/MotionGraphicsProcess#concept-animate-refine-deliver", "Concept → Animate → Refine → Deliver")}
           </span>
         </div>
       </div>

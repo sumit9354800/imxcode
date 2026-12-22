@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   landingPageCapabilities,
 } from "@/data/services/landing-page-design";
+import { tx } from "@/lib/content/store";
 
 export default function LandingPageCapabilities() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -17,21 +18,19 @@ export default function LandingPageCapabilities() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Built for conversion
+              {tx("services/landing-page-design/LandingPageCapabilities#built-for-conversion", "Built for conversion")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Every part of the page
+              {tx("services/landing-page-design/LandingPageCapabilities#every-part-of-the-page", "Every part of the page")}
               <span className="block text-muted">
-                has a purpose.
+                {tx("services/landing-page-design/LandingPageCapabilities#has-a-purpose", "has a purpose.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            From the first headline to the final call-to-action, we design the
-            experience around clarity, trust, speed and the action you want
-            visitors to take.
+            {tx("services/landing-page-design/LandingPageCapabilities#from-the-first-headline-to-the-final-cal", "From the first headline to the final call-to-action, we design the experience around clarity, trust, speed and the action you want visitors to take.")}
           </p>
         </div>
 
@@ -80,7 +79,7 @@ export default function LandingPageCapabilities() {
             <div>
               <div className="flex items-center gap-3 text-xs text-muted">
                 <span className="h-px w-7 bg-line" />
-                Capability {activeCapability.number}
+                {tx("services/landing-page-design/LandingPageCapabilities#capability", "Capability ")}{activeCapability.number}
               </div>
 
               <h3 className="type-headline mt-5">
@@ -94,7 +93,7 @@ export default function LandingPageCapabilities() {
 
             <div className="lg:border-l lg:border-line lg:pl-12">
               <p className="text-xs font-medium text-muted">
-                Included
+                {tx("services/landing-page-design/LandingPageCapabilities#included", "Included")}
               </p>
 
               <div className="mt-5">
@@ -120,12 +119,11 @@ export default function LandingPageCapabilities() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            The goal isn't to add more sections. It's to make every section
-            earn its place in the journey.
+            {tx("services/landing-page-design/LandingPageCapabilities#the-goal-isn-t-to-add-more-sections-it-s", "The goal isn't to add more sections. It's to make every section earn its place in the journey.")}
           </p>
 
           <span className="text-xs text-muted">
-            Strategy × Design × Performance
+            {tx("services/landing-page-design/LandingPageCapabilities#strategy-design-performance", "Strategy × Design × Performance")}
           </span>
         </div>
       </div>

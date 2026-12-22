@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tx } from "@/lib/content/store";
 
 export default function WorkHero() {
   return (
@@ -45,12 +46,12 @@ export default function WorkHero() {
             <span className="h-px w-10 bg-line" />
 
             <p className="text-caption font-medium text-muted sm:text-xs">
-              Selected Work
+              {tx("work/WorkHero#selected-work", "Selected Work")}
             </p>
           </div>
 
           <p className="hidden text-caption text-muted sm:block">
-            IMX / 2026
+            {tx("work/WorkHero#imx-2026", "IMX / 2026")}
           </p>
         </div>
 
@@ -62,19 +63,17 @@ export default function WorkHero() {
           {/* LEFT */}
           <div className="relative z-10">
             <h1 className="type-large-title max-w-6xl">
-              Work that
+              {tx("work/WorkHero#work-that", "Work that")}
               <span className="block text-muted">
-                moves
+                {tx("work/WorkHero#moves", "moves")}
               </span>
               <span className="block">
-                businesses.
+                {tx("work/WorkHero#businesses", "businesses.")}
               </span>
             </h1>
 
             <p className="mt-10 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              We build digital experiences across technology, design, branding
-              and creative production — turning ideas into work that people
-              remember.
+              {tx("work/WorkHero#we-build-digital-experiences-across-tech", "We build digital experiences across technology, design, branding and creative production — turning ideas into work that people remember.")}
             </p>
 
             {/* Buttons */}
@@ -83,7 +82,7 @@ export default function WorkHero() {
                 href="#featured-work"
                 className="group inline-flex h-12 items-center gap-3 rounded-full bg-brand px-6 text-sm font-medium !text-on-brand transition-all duration-300 hover:bg-ink hover:!text-bg"
               >
-                Explore our work
+                {tx("work/WorkHero#explore-our-work", "Explore our work")}
 
                 <span
                   aria-hidden="true"
@@ -97,7 +96,7 @@ export default function WorkHero() {
                 href="/contact"
                 className="inline-flex h-12 items-center rounded-full border border-line px-6 text-sm font-medium !text-ink transition-all duration-300 hover:border-muted hover:bg-brand"
               >
-                Start a project
+                {tx("work/WorkHero#start-a-project", "Start a project")}
               </Link>
             </div>
           </div>
@@ -165,13 +164,13 @@ export default function WorkHero() {
             {/* Floating labels */}
             <div className="absolute left-[4%] top-[20%] rounded-full border border-line bg-bg px-4 py-2 backdrop-blur-md">
               <span className="text-caption text-muted">
-                Digital
+                {tx("work/WorkHero#digital", "Digital")}
               </span>
             </div>
 
             <div className="absolute bottom-[17%] right-[2%] rounded-full border border-line bg-bg px-4 py-2 backdrop-blur-md">
               <span className="text-caption text-muted">
-                Creative
+                {tx("work/WorkHero#creative", "Creative")}
               </span>
             </div>
           </div>
@@ -184,31 +183,31 @@ export default function WorkHero() {
         <div className="grid gap-5 border-t border-line pt-5 sm:grid-cols-3">
           <div>
             <p className="text-caption font-medium text-muted">
-              Focus
+              {tx("work/WorkHero#focus", "Focus")}
             </p>
 
             <p className="mt-2 text-sm text-ink">
-              Technology · Design · Creative
+              {tx("work/WorkHero#technology-design-creative", "Technology · Design · Creative")}
             </p>
           </div>
 
           <div>
             <p className="text-caption font-medium text-muted">
-              Capabilities
+              {tx("work/WorkHero#capabilities", "Capabilities")}
             </p>
 
             <p className="mt-2 text-sm text-ink">
-              Digital Products & Experiences
+              {tx("work/WorkHero#digital-products-and-experiences", "Digital Products & Experiences")}
             </p>
           </div>
 
           <div className="sm:text-right">
             <p className="text-caption font-medium text-muted">
-              Studio
+              {tx("work/WorkHero#studio", "Studio")}
             </p>
 
             <p className="mt-2 text-sm text-ink">
-              IMX Digital Studio
+              {tx("work/WorkHero#imx-digital-studio", "IMX Digital Studio")}
             </p>
           </div>
         </div>

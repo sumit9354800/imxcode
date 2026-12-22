@@ -1,4 +1,5 @@
 import { websiteMaintenanceProcess } from "@/data/services/website-maintenance";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteMaintenanceProcess() {
   return (
@@ -8,21 +9,19 @@ export default function WebsiteMaintenanceProcess() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Our maintenance process
+              {tx("services/website-maintenance/WebsiteMaintenanceProcess#our-maintenance-process", "Our maintenance process")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              Keep it healthy.
+              {tx("services/website-maintenance/WebsiteMaintenanceProcess#keep-it-healthy", "Keep it healthy.")}
               <span className="block text-muted">
-                Keep it improving.
+                {tx("services/website-maintenance/WebsiteMaintenanceProcess#keep-it-improving", "Keep it improving.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            We treat maintenance as an ongoing partnership — understanding
-            what needs attention today while preparing the website for what
-            comes next.
+            {tx("services/website-maintenance/WebsiteMaintenanceProcess#we-treat-maintenance-as-an-ongoing-partn", "We treat maintenance as an ongoing partnership — understanding what needs attention today while preparing the website for what comes next.")}
           </p>
         </div>
 
@@ -60,12 +59,11 @@ export default function WebsiteMaintenanceProcess() {
         {/* Bottom statement */}
         <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted">
-            Your website should not only work today. It should stay reliable
-            as your business, content and technology change.
+            {tx("services/website-maintenance/WebsiteMaintenanceProcess#your-website-should-not-only-work-today", "Your website should not only work today. It should stay reliable as your business, content and technology change.")}
           </p>
 
           <span className="text-xs font-medium text-muted">
-            Assess → Maintain → Improve → Support
+            {tx("services/website-maintenance/WebsiteMaintenanceProcess#assess-maintain-improve-support", "Assess → Maintain → Improve → Support")}
           </span>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { getPricing } from "@/lib/db/queries";
 import PricingHero from "@/components/pricing/PricingHero";
 import PricingProcess from "@/components/pricing/PricingProcess";
 import PricingCategoryTabs from "@/components/pricing/PricingCategoryTabs";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Website, App & Design Pricing in India",
@@ -15,6 +16,7 @@ export const metadata = pageMetadata({
 const startQuestion = faqItems[faqItems.length - 1];
 
 export default async function PricingPage() {
+  await ensureContent();
   const pricing = await getPricing();
 
   return (

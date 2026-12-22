@@ -139,6 +139,8 @@ export async function saveProject(id: number | null, _: FormState, form: FormDat
 
   const slug = slugify(parsed.data.slug || parsed.data.title);
   if (!slug) return { message: "Check the highlighted fields.", errors: { slug: "Use letters or numbers" } };
+  // "Built by": team members' page addresses
+  const teamIds = [...new Set(form.getAll("teamIds").map(String))].filter((item) => /^[a-z0-9-]{1,80}$/.test(item)).slice(0, 50);
 
   try {
     const taken = await db.projects.findOne({ slug, ...(id && { _id: { $ne: id } }) });
@@ -149,13 +151,14 @@ export async function saveProject(id: number | null, _: FormState, form: FormDat
       const before = await db.projects.findOne({ _id: id });
       if (!before) return { message: "This project was deleted. Go back to the list." };
       const previousSlugs = [...new Set([...before.previousSlugs, before.slug])].filter((item) => item !== slug);
-      await db.projects.updateOne({ _id: id }, { $set: { ...parsed.data, slug, previousSlugs } });
+      await db.projects.updateOne({ _id: id }, { $set: { ...parsed.data, slug, previousSlugs, teamIds } });
     } else {
       const last = await db.projects.find().sort({ sortOrder: -1 }).limit(1).next();
       await db.projects.insertOne({
         _id: await nextId(db, "projects"),
         ...parsed.data,
         slug,
+        teamIds,
         previousSlugs: [],
         sortOrder: (last?.sortOrder ?? 0) + 1,
         createdAt: new Date(),

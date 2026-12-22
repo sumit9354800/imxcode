@@ -1,12 +1,16 @@
+import { fromDatabase } from "../lib/content/store";
+
 export type Testimonial = {
   number: string;
   quote: string;
   name: string;
   role: string;
   company: string;
+  /** Photo uploaded in Admin › Testimonials */
+  image?: string;
 };
 
-export const testimonials: Testimonial[] = [
+export const testimonials: Testimonial[] = fromDatabase("testimonials", [
   {
     number: "01",
     quote:
@@ -47,4 +51,4 @@ export const testimonials: Testimonial[] = [
     role: "Client Representative",
     company: "FOSTIIMA Business School",
   },
-];
+]);

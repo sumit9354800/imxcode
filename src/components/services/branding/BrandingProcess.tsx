@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { brandingProcess } from "@/data/services/branding";
+import { tx } from "@/lib/content/store";
 
 export default function BrandingProcess() {
   return (
@@ -9,20 +10,19 @@ export default function BrandingProcess() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              Our process
+              {tx("services/branding/BrandingProcess#our-process", "Our process")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              From an idea
+              {tx("services/branding/BrandingProcess#from-an-idea", "From an idea")}
               <span className="block text-muted">
-                to an identity.
+                {tx("services/branding/BrandingProcess#to-an-identity", "to an identity.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            We build brands through a focused process that connects business
-            strategy, creative direction and practical brand application.
+            {tx("services/branding/BrandingProcess#we-build-brands-through-a-focused-proces", "We build brands through a focused process that connects business strategy, creative direction and practical brand application.")}
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export default function BrandingProcess() {
                 </span>
 
                 <span className="text-xs text-muted lg:hidden">
-                  Stage {index + 1}
+                  {tx("services/branding/BrandingProcess#stage", "Stage ")}{index + 1}
                 </span>
               </div>
 
@@ -69,11 +69,11 @@ export default function BrandingProcess() {
         {/* Bottom statement */}
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-xs text-muted">
-            04 stages
+            {tx("services/branding/BrandingProcess#04-stages", "04 stages")}
           </span>
 
           <span className="text-sm font-medium text-muted">
-            Built with intention.
+            {tx("services/branding/BrandingProcess#built-with-intention", "Built with intention.")}
           </span>
         </div>
       </div>

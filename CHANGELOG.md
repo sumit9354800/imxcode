@@ -1,5 +1,11 @@
 # Changelog
 
+## Admin › Pages: change the site's words
+- Every heading, paragraph, button label and list (FAQ, steps, cards) can be changed in Admin › Pages, page by page, with search across the whole site.
+- The words in the code stay as the default. Saved changes live in MongoDB (`content` collection) and show on the live site at once.
+- How it works: text in components goes through `tx(key, text)`, lists in `src/data` through `editable(key, value)` (`src/lib/content/store.ts`). `npm run content:manifest` (also run before each build) lists them in `src/content/`.
+- Adding new text to a component: write it as `{tx("section/File#some-key", "The text")}` and it appears in the admin after the next build.
+
 ## Phones: shorter pages, clearer sections
 - Hero sections under a page banner start right away; their artwork is hidden below 1024px and its canvas animation does not run.
 - Option lists that switch a panel (`data-tabs`) become one sideways row of chips, so the panel sits right under them.

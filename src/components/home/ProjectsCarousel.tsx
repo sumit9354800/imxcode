@@ -9,6 +9,7 @@ import {
   type ProjectType,
 } from "@/data/work";
 import { inTab, workTabs, type WorkTab } from "@/data/work-services";
+import { tx } from "@/lib/content/store";
 
 const PROJECTS_PER_SLIDE = 8;
 
@@ -131,7 +132,7 @@ function ProjectCarousel({
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-caption font-medium text-ink transition-all duration-300 hover:bg-brand hover:text-on-brand"
                         >
-                          Live <ArrowUpRight size={10} />
+                          {tx("home/ProjectsCarousel#live", "Live ")}<ArrowUpRight size={10} />
                         </a>
                         )}
                         {project.githubUrl && project.githubUrl !== "#" && (
@@ -142,7 +143,7 @@ function ProjectCarousel({
                             className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-caption font-medium text-muted transition-all duration-300 hover:border-muted hover:text-ink"
                           >
                             <Github size={10} aria-hidden="true" />
-                            <span>GitHub</span>
+                            <span>{tx("home/ProjectsCarousel#github", "GitHub")}</span>
                           </a>
                         )}
                       </div>
@@ -198,7 +199,7 @@ function ProjectGroup({
           </p>
         </div>
         <span className="w-fit shrink-0 rounded-full border border-line px-3 py-2 text-caption text-muted">
-          {String(projects.length).padStart(2, "0")} PROJECT
+          {String(projects.length).padStart(2, "0")}{tx("home/ProjectsCarousel#project", " PROJECT")}
           {projects.length === 1 ? "" : "S"}
         </span>
       </div>
@@ -212,10 +213,10 @@ function ProjectGroup({
             {title}
           </p>
           <h4 className="type-headline mt-2 text-ink">
-            Projects coming soon.
+            {tx("home/ProjectsCarousel#projects-coming-soon", "Projects coming soon.")}
           </h4>
           <p className="mt-2 max-w-sm text-xs leading-6 text-muted">
-            We&apos;re preparing selected work for this collection.
+            {tx("home/ProjectsCarousel#we-re-preparing-selected-work-for-this-c", "We're preparing selected work for this collection.")}
           </p>
         </div>
       )}
@@ -272,12 +273,11 @@ export default function ProjectsCarousel({
                   <span className="relative h-1.5 w-1.5 rounded-full bg-muted" />
                 </span>
                 <p className="text-caption font-medium text-muted">
-                  Selected work
+                  {tx("home/ProjectsCarousel#selected-work", "Selected work")}
                 </p>
               </div>
               <p className="mt-3 max-w-[210px] text-caption leading-5 text-muted">
-                Explore our work across technology, design, branding and visual
-                experiences.
+                {tx("home/ProjectsCarousel#explore-our-work-across-technology-desig", "Explore our work across technology, design, branding and visual experiences.")}
               </p>
             </div>
           </div>
@@ -285,17 +285,16 @@ export default function ProjectsCarousel({
           <div>
             <div className="flex items-end justify-between gap-6">
               <h2 className="type-title max-w-5xl">
-                Work that
-                <span className="block text-muted">speaks for itself.</span>
+                {tx("home/ProjectsCarousel#work-that", "Work that")}
+                <span className="block text-muted">{tx("home/ProjectsCarousel#speaks-for-itself", "speaks for itself.")}</span>
               </h2>
               <span className="hidden shrink-0 pb-1 text-caption text-muted lg:block">
-                IMX / WORK / 001
+                {tx("home/ProjectsCarousel#imx-work-001", "IMX / WORK / 001")}
               </span>
             </div>
             <div className="mt-6">
               <p className="max-w-xl text-sm leading-6 text-muted sm:text-sm">
-                Explore client work and independent projects across different
-                creative and digital disciplines.
+                {tx("home/ProjectsCarousel#explore-client-work-and-independent-proj", "Explore client work and independent projects across different creative and digital disciplines.")}
               </p>
             </div>
           </div>
@@ -358,7 +357,7 @@ export default function ProjectsCarousel({
             </p>
           </div>
           <span className="text-caption text-muted">
-            {String(projects.length).padStart(2, "0")} TOTAL PROJECTS
+            {String(projects.length).padStart(2, "0")}{tx("home/ProjectsCarousel#total-projects", " TOTAL PROJECTS")}
           </span>
         </div>
 
@@ -391,14 +390,13 @@ export default function ProjectsCarousel({
               {activeService}
             </p>
             <h3 className="type-headline mt-3">
-              Projects coming soon.
+              {tx("home/ProjectsCarousel#projects-coming-soon-2", "Projects coming soon.")}
             </h3>
             <p className="mt-2 max-w-sm px-5 text-sm leading-6 text-muted">
-              We&apos;re preparing selected {activeService === "All" ? "" : `${activeService.toLowerCase()} `}work
-              for this collection.
+              {tx("home/ProjectsCarousel#we-re-preparing-selected", "We're preparing selected ")}{activeService === "All" ? "" : `${activeService.toLowerCase()} `}{tx("home/ProjectsCarousel#work-for-this-collection", "work for this collection.")}
             </p>
             <span className="mt-5 text-caption text-muted">
-              IMX / WORK / SOON
+              {tx("home/ProjectsCarousel#imx-work-soon", "IMX / WORK / SOON")}
             </span>
           </div>
         )}
@@ -408,11 +406,11 @@ export default function ProjectsCarousel({
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <p className="text-caption text-muted">
-              Client work & independent projects
+              {tx("home/ProjectsCarousel#client-work-and-independent-projects", "Client work & independent projects")}
             </p>
           </div>
           <span className="text-caption text-muted">
-            {String(projects.length).padStart(2, "0")} PROJECTS
+            {String(projects.length).padStart(2, "0")}{tx("home/ProjectsCarousel#projects", " PROJECTS")}
           </span>
         </div>
       </div>

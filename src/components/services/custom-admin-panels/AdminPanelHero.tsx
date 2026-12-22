@@ -15,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { tx } from "@/lib/content/store";
 
 const metrics = [
   { label: "Revenue", value: "$48.2k", change: "+24.8%" },
@@ -309,7 +310,7 @@ export default function AdminPanelHero() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-line" />
             <span className="text-caption font-medium text-muted sm:text-xs">
-              Custom Admin Panels
+              {tx("services/custom-admin-panels/AdminPanelHero#custom-admin-panels", "Custom Admin Panels")}
             </span>
           </div>
 
@@ -319,7 +320,7 @@ export default function AdminPanelHero() {
               <span className="relative h-2 w-2 rounded-full bg-muted" />
             </span>
             <span className="text-caption text-muted">
-              Business control systems
+              {tx("services/custom-admin-panels/AdminPanelHero#business-control-systems", "Business control systems")}
             </span>
           </div>
         </div>
@@ -331,22 +332,20 @@ export default function AdminPanelHero() {
             <div className="mb-6 inline-flex items-center gap-2.5 border border-line bg-bg px-3.5 py-2 rounded-full">
               <LayoutDashboard size={14} className="text-ink" />
               <span className="text-caption text-muted">
-                Your business, one command center
+                {tx("services/custom-admin-panels/AdminPanelHero#your-business-one-command-center", "Your business, one command center")}
               </span>
             </div>
 
             <h1 className="type-large-title max-w-3xl">
-              Put your entire
+              {tx("services/custom-admin-panels/AdminPanelHero#put-your-entire", "Put your entire")}
               <br />
-              operation
+              {tx("services/custom-admin-panels/AdminPanelHero#operation", "operation")}
               <br />
-              <span className="text-muted">in control.</span>
+              <span className="text-muted">{tx("services/custom-admin-panels/AdminPanelHero#in-control", "in control.")}</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8">
-              We build custom admin panels that turn complex business
-              operations into clear, manageable workflows — giving your team
-              one place to control the systems behind your digital product.
+              {tx("services/custom-admin-panels/AdminPanelHero#we-build-custom-admin-panels-that-turn-c", "We build custom admin panels that turn complex business operations into clear, manageable workflows — giving your team one place to control the systems behind your digital product.")}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
@@ -354,7 +353,7 @@ export default function AdminPanelHero() {
                 href="#admin-panel-types"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 py-3 text-sm font-medium text-on-brand transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-on-brand rounded-full"
               >
-                Explore systems
+                {tx("services/custom-admin-panels/AdminPanelHero#explore-systems", "Explore systems")}
                 <ArrowDown
                   size={17}
                   className="transition-transform duration-300 group-hover:translate-y-1"
@@ -365,7 +364,7 @@ export default function AdminPanelHero() {
                 href="/contact"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 border border-line px-6 py-3 text-sm font-medium text-ink transition duration-300 hover:border-muted hover:bg-bg rounded-full"
               >
-                Start a project
+                {tx("services/custom-admin-panels/AdminPanelHero#start-a-project", "Start a project")}
                 <ArrowUpRight
                   size={17}
                   className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -426,13 +425,13 @@ export default function AdminPanelHero() {
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={12} className="text-ink" />
                   <span className="text-caption text-muted">
-                    IMX / Control Center
+                    {tx("services/custom-admin-panels/AdminPanelHero#imx-control-center", "IMX / Control Center")}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
                   <span className="hidden text-caption text-muted sm:block">
-                    Secure
+                    {tx("services/custom-admin-panels/AdminPanelHero#secure", "Secure")}
                   </span>
                   <span className="h-2 w-2 rounded-full bg-muted" />
                 </div>
@@ -473,19 +472,19 @@ export default function AdminPanelHero() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-caption text-muted">
-                        Dashboard overview
+                        {tx("services/custom-admin-panels/AdminPanelHero#dashboard-overview", "Dashboard overview")}
                       </p>
                       <h2 className="type-title mt-2 text-ink">
-                        Good morning, Admin
+                        {tx("services/custom-admin-panels/AdminPanelHero#good-morning-admin", "Good morning, Admin")}
                       </h2>
                       <p className="mt-1 text-caption text-muted">
-                        Here&apos;s what&apos;s happening today.
+                        {tx("services/custom-admin-panels/AdminPanelHero#here-s-what-s-happening-today", "Here's what's happening today.")}
                       </p>
                     </div>
 
                     <div className="flex h-7 shrink-0 items-center gap-1.5 border border-line px-2 sm:gap-2 sm:px-3 rounded-full">
                       <span className="text-caption text-muted">
-                        This month
+                        {tx("services/custom-admin-panels/AdminPanelHero#this-month", "This month")}
                       </span>
                       <ChevronDown size={10} className="text-muted" />
                     </div>
@@ -524,17 +523,17 @@ export default function AdminPanelHero() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-caption text-muted">
-                          Performance analytics
+                          {tx("services/custom-admin-panels/AdminPanelHero#performance-analytics", "Performance analytics")}
                         </p>
                         <p className="mt-1 text-xs font-medium text-ink sm:text-sm">
-                          Business growth
+                          {tx("services/custom-admin-panels/AdminPanelHero#business-growth", "Business growth")}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-1.5 text-muted">
                         <Activity size={13} />
                         <span className="text-caption">
-                          Trending up
+                          {tx("services/custom-admin-panels/AdminPanelHero#trending-up", "Trending up")}
                         </span>
                       </div>
                     </div>
@@ -601,10 +600,10 @@ export default function AdminPanelHero() {
                     </div>
 
                     <div className="mt-2 flex justify-between text-caption text-muted">
-                      <span>WEEK 01</span>
-                      <span>WEEK 02</span>
-                      <span>WEEK 03</span>
-                      <span>WEEK 04</span>
+                      <span>{tx("services/custom-admin-panels/AdminPanelHero#week-01", "WEEK 01")}</span>
+                      <span>{tx("services/custom-admin-panels/AdminPanelHero#week-02", "WEEK 02")}</span>
+                      <span>{tx("services/custom-admin-panels/AdminPanelHero#week-03", "WEEK 03")}</span>
+                      <span>{tx("services/custom-admin-panels/AdminPanelHero#week-04", "WEEK 04")}</span>
                     </div>
                   </div>
 
@@ -613,7 +612,7 @@ export default function AdminPanelHero() {
                     <div className="border border-line p-2.5 sm:p-3">
                       <div className="flex items-center justify-between gap-1">
                         <p className="text-caption text-muted">
-                          Activity volume
+                          {tx("services/custom-admin-panels/AdminPanelHero#activity-volume", "Activity volume")}
                         </p>
                         <BarChart3
                           size={12}
@@ -635,7 +634,7 @@ export default function AdminPanelHero() {
                     <div className="border border-line p-2.5 sm:p-3">
                       <div className="flex items-center justify-between">
                         <p className="text-caption text-muted">
-                          System health
+                          {tx("services/custom-admin-panels/AdminPanelHero#system-health", "System health")}
                         </p>
                         <ShieldCheck
                           size={12}
@@ -649,7 +648,7 @@ export default function AdminPanelHero() {
                           <span className="relative h-2 w-2 rounded-full bg-muted" />
                         </span>
                         <span className="text-caption font-medium text-ink">
-                          All systems operational
+                          {tx("services/custom-admin-panels/AdminPanelHero#all-systems-operational", "All systems operational")}
                         </span>
                       </div>
 
@@ -657,7 +656,7 @@ export default function AdminPanelHero() {
                         <div className="h-full w-[94%] bg-ink" />
                       </div>
                       <p className="mt-1.5 text-caption text-muted">
-                        System status overview
+                        {tx("services/custom-admin-panels/AdminPanelHero#system-status-overview", "System status overview")}
                       </p>
                     </div>
                   </div>
@@ -673,10 +672,10 @@ export default function AdminPanelHero() {
                 </div>
                 <div>
                   <p className="text-caption text-muted">
-                    Workflow engine
+                    {tx("services/custom-admin-panels/AdminPanelHero#workflow-engine", "Workflow engine")}
                   </p>
                   <p className="mt-1 text-xs font-medium">
-                    Everything connected
+                    {tx("services/custom-admin-panels/AdminPanelHero#everything-connected", "Everything connected")}
                   </p>
                 </div>
                 <ArrowUpRight size={14} className="text-ink" />
@@ -688,23 +687,23 @@ export default function AdminPanelHero() {
               <div className="flex items-center gap-2">
                 <Zap size={15} />
                 <span className="text-caption font-semibold">
-                  Centralized control
+                  {tx("services/custom-admin-panels/AdminPanelHero#centralized-control", "Centralized control")}
                 </span>
               </div>
               <p className="mt-1.5 text-xs font-medium">
-                Built around your team
+                {tx("services/custom-admin-panels/AdminPanelHero#built-around-your-team", "Built around your team")}
               </p>
             </div>
 
             {/* Visual caption */}
             <div className="mt-5 flex items-center justify-between gap-3 px-1">
               <p className="text-caption text-muted">
-                One interface. Every workflow.
+                {tx("services/custom-admin-panels/AdminPanelHero#one-interface-every-workflow", "One interface. Every workflow.")}
               </p>
               <div className="flex items-center gap-2">
                 <span className="h-px w-5 bg-line" />
                 <span className="text-caption text-muted">
-                  Control / 001
+                  {tx("services/custom-admin-panels/AdminPanelHero#control-001", "Control / 001")}
                 </span>
               </div>
             </div>
@@ -714,14 +713,14 @@ export default function AdminPanelHero() {
         {/* Footer metadata */}
         <div className="mt-4 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
           <span className="text-caption text-muted">
-            Dashboards · Workflows · Analytics · Control
+            {tx("services/custom-admin-panels/AdminPanelHero#dashboards-workflows-analytics-control", "Dashboards · Workflows · Analytics · Control")}
           </span>
 
           <Link
             href="/contact"
             className="group inline-flex w-fit items-center gap-2 text-xs text-muted transition hover:text-brand"
           >
-            Build your control center
+            {tx("services/custom-admin-panels/AdminPanelHero#build-your-control-center", "Build your control center")}
             <ArrowUpRight
               size={14}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

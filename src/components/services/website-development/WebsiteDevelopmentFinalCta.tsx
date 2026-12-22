@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { tx } from "@/lib/content/store";
 
 export default function WebsiteDevelopmentFinalCta() {
   return (
@@ -20,27 +21,26 @@ export default function WebsiteDevelopmentFinalCta() {
           <span className="h-px w-8 bg-line" />
 
           <span className="text-caption font-semibold">
-            Start Your Project
+            {tx("services/website-development/WebsiteDevelopmentFinalCta#start-your-project", "Start Your Project")}
           </span>
         </div>
 
         {/* Main */}
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-20">
           <h2 className="type-title max-w-4xl">
-            Your next website should do more than look good.
+            {tx("services/website-development/WebsiteDevelopmentFinalCta#your-next-website-should-do-more-than-lo", "Your next website should do more than look good.")}
           </h2>
 
           <div>
             <p className="max-w-md text-sm leading-6 text-ink sm:text-base sm:leading-7">
-              Let&apos;s build a digital experience that makes your business
-              clearer, stronger and ready for what comes next.
+              {tx("services/website-development/WebsiteDevelopmentFinalCta#let-s-build-a-digital-experience-that-ma", "Let's build a digital experience that makes your business clearer, stronger and ready for what comes next.")}
             </p>
 
             <Link
               href="/contact"
               className="group mt-7 inline-flex items-center gap-3 bg-ink px-5 py-3.5 text-sm font-medium text-bg transition-transform duration-300 hover:-translate-y-1 rounded-full"
             >
-              Start a conversation
+              {tx("services/website-development/WebsiteDevelopmentFinalCta#start-a-conversation", "Start a conversation")}
 
               <ArrowUpRight
                 size={17}
@@ -54,11 +54,11 @@ export default function WebsiteDevelopmentFinalCta() {
         {/* Bottom */}
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-caption font-medium text-muted">
-            Strategy · Design · Development
+            {tx("services/website-development/WebsiteDevelopmentFinalCta#strategy-design-development", "Strategy · Design · Development")}
           </span>
 
           <span className="text-caption font-medium text-muted">
-            IMX / Website Development
+            {tx("services/website-development/WebsiteDevelopmentFinalCta#imx-website-development", "IMX / Website Development")}
           </span>
         </div>
       </div>

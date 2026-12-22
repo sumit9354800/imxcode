@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SmartImage from "@/components/images/SmartImage";
 import { getProjects } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default async function UiUxWork() {
   const projects = (await getProjects()).filter((project) => project.service === "UI/UX Design").slice(0, 3);
@@ -16,22 +17,21 @@ export default async function UiUxWork() {
               <span className="h-px w-8 bg-line" />
 
               <span className="text-caption font-semibold text-muted">
-                Selected Work
+                {tx("services/ui-ux-design/UiUxWork#selected-work", "Selected Work")}
               </span>
             </div>
 
             <p className="mt-7 max-w-sm text-sm leading-6 text-muted">
-              A selection of digital experiences where structure, interface
-              and visual direction come together.
+              {tx("services/ui-ux-design/UiUxWork#a-selection-of-digital-experiences-where", "A selection of digital experiences where structure, interface and visual direction come together.")}
             </p>
           </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="type-title max-w-4xl">
-              Interfaces with
+              {tx("services/ui-ux-design/UiUxWork#interfaces-with", "Interfaces with")}
               <br />
               <span className="text-muted">
-                something to say.
+                {tx("services/ui-ux-design/UiUxWork#something-to-say", "something to say.")}
               </span>
             </h2>
 
@@ -39,7 +39,7 @@ export default async function UiUxWork() {
               href="/work"
               className="group hidden shrink-0 items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink sm:flex"
             >
-              View all work
+              {tx("services/ui-ux-design/UiUxWork#view-all-work", "View all work")}
               <ArrowUpRight
                 size={15}
                 strokeWidth={1.5}
@@ -138,27 +138,25 @@ export default async function UiUxWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/ui-ux-design/UiUxWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our UI/UX work
+                  {tx("services/ui-ux-design/UiUxWork#our-ui-ux-work", "Our UI/UX work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/ui-ux-design/UiUxWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of UI/UX design
-                  projects and digital experiences. Check back soon to explore
-                  the work.
+                  {tx("services/ui-ux-design/UiUxWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of UI/UX design projects and digital experiences. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand rounded-full"
                 >
-                  Explore our work
+                  {tx("services/ui-ux-design/UiUxWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -176,7 +174,7 @@ export default async function UiUxWork() {
             href="/work"
             className="group inline-flex items-center gap-2 text-caption font-semibold text-muted transition-colors hover:text-ink"
           >
-            View all work
+            {tx("services/ui-ux-design/UiUxWork#view-all-work-2", "View all work")}
 
             <ArrowUpRight
               size={15}
@@ -189,8 +187,7 @@ export default async function UiUxWork() {
         {/* Closing statement */}
         <div className="mt-14 border-t border-line pt-6">
           <p className="max-w-3xl text-xl font-medium leading-8 text-ink sm:text-2xl">
-            The strongest interfaces do more than look good. They give people
-            confidence about what to do next.
+            {tx("services/ui-ux-design/UiUxWork#the-strongest-interfaces-do-more-than-lo", "The strongest interfaces do more than look good. They give people confidence about what to do next.")}
           </p>
         </div>
       </div>

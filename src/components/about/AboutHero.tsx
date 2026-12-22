@@ -12,6 +12,7 @@ import Link from "next/link";
 import { aboutHero } from "@/data/about-hero";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { tx } from "@/lib/content/store";
 
 export default function AboutHero() {
   const [mouse, setMouse] = useState({
@@ -95,7 +96,7 @@ export default function AboutHero() {
             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
 
             <span className="text-caption text-muted">
-              Technology · Design · Creative
+              {tx("about/AboutHero#technology-design-creative", "Technology · Design · Creative")}
             </span>
           </div>
 
@@ -123,21 +124,21 @@ export default function AboutHero() {
               </div>
 
               <span className="text-caption text-muted">
-                Who we are
+                {tx("about/AboutHero#who-we-are", "Who we are")}
               </span>
 
             </div>
 
             <h1 className="type-large-title max-w-5xl">
 
-              A digital 
+              {tx("about/AboutHero#a-digital", "A digital")} 
 
               <span className="block text-muted">
-               team built
+               {tx("about/AboutHero#team-built", "team built")}
               </span>
 
               <span className="block">
-               around ideas.
+               {tx("about/AboutHero#around-ideas", "around ideas.")}
               </span>
 
             </h1>
@@ -396,7 +397,7 @@ export default function AboutHero() {
                     </div>
 
                     <p className="mt-4 whitespace-nowrap text-caption text-muted">
-                      Digital Core
+                      {tx("about/AboutHero#digital-core", "Digital Core")}
                     </p>
 
                   </div>
@@ -477,14 +478,14 @@ export default function AboutHero() {
                   <span className="h-px w-7 bg-line" />
 
                   <p className="text-caption text-muted">
-                    Digital Systems
+                    {tx("about/AboutHero#digital-systems", "Digital Systems")}
                   </p>
                 </div>
               </div>
 
               <div className="absolute -bottom-1 left-[7%] hidden sm:block">
                 <p className="text-caption text-muted">
-                  01 / IMX
+                  {tx("about/AboutHero#01-imx", "01 / IMX")}
                 </p>
               </div>
 
@@ -500,7 +501,7 @@ export default function AboutHero() {
                 />
 
                 <span className="text-caption text-muted">
-                  System Active
+                  {tx("about/AboutHero#system-active", "System Active")}
                 </span>
 
               </div>
@@ -516,7 +517,7 @@ export default function AboutHero() {
               <span className="h-14 w-px bg-gradient-to-b from-transparent via-line to-transparent" />
 
               <span className="text-caption text-muted [writing-mode:vertical-rl]">
-                Technology · Design · Creative
+                {tx("about/AboutHero#technology-design-creative-2", "Technology · Design · Creative")}
               </span>
 
               <span className="h-14 w-px bg-gradient-to-b from-transparent via-line to-transparent" />
@@ -541,13 +542,13 @@ export default function AboutHero() {
             />
 
             <span className="text-caption text-muted">
-              Discover IMX
+              {tx("about/AboutHero#discover-imx", "Discover IMX")}
             </span>
 
           </div>
 
           <span className="text-caption text-muted">
-            Built for digital
+            {tx("about/AboutHero#built-for-digital", "Built for digital")}
           </span>
 
         </div>

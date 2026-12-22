@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   landingPageTypes,
 } from "@/data/services/landing-page-design";
+import { tx } from "@/lib/content/store";
 
 export default function LandingPageTypes() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -21,21 +22,19 @@ export default function LandingPageTypes() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <span className="text-xs font-medium text-muted">
-              What we design
+              {tx("services/landing-page-design/LandingPageTypes#what-we-design", "What we design")}
             </span>
 
             <h2 className="type-title mt-4 max-w-xl">
-              One page.
+              {tx("services/landing-page-design/LandingPageTypes#one-page", "One page.")}
               <span className="block text-muted">
-                One clear objective.
+                {tx("services/landing-page-design/LandingPageTypes#one-clear-objective", "One clear objective.")}
               </span>
             </h2>
           </div>
 
           <p className="max-w-xl text-base leading-7 text-muted lg:ml-auto">
-            Different campaigns need different landing experiences. We shape
-            the structure, message and interaction around what the page needs
-            to achieve.
+            {tx("services/landing-page-design/LandingPageTypes#different-campaigns-need-different-landi", "Different campaigns need different landing experiences. We shape the structure, message and interaction around what the page needs to achieve.")}
           </p>
         </div>
 
@@ -91,7 +90,7 @@ export default function LandingPageTypes() {
 
             <div className="relative">
               <span className="text-xs font-medium text-muted">
-                Selected experience
+                {tx("services/landing-page-design/LandingPageTypes#selected-experience", "Selected experience")}
               </span>
 
               <div className="mt-8 flex items-start justify-between gap-6">
@@ -116,9 +115,9 @@ export default function LandingPageTypes() {
             {/* Bottom visual */}
             <div className="relative mt-12 border-t border-line pt-6">
               <div className="flex items-center justify-between text-caption font-medium text-muted">
-                <span>Message</span>
-                <span>Trust</span>
-                <span>Action</span>
+                <span>{tx("services/landing-page-design/LandingPageTypes#message", "Message")}</span>
+                <span>{tx("services/landing-page-design/LandingPageTypes#trust", "Trust")}</span>
+                <span>{tx("services/landing-page-design/LandingPageTypes#action", "Action")}</span>
               </div>
 
               <div className="mt-3 flex items-center gap-2">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SmartImage from "@/components/images/SmartImage";
 import { getProjects } from "@/lib/db/queries";
+import { tx } from "@/lib/content/store";
 
 export default async function VideoEditingWork() {
   const projects = (await getProjects()).filter((project) => project.service === "Video & Motion").slice(0, 3);
@@ -13,13 +14,13 @@ export default async function VideoEditingWork() {
         <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-medium text-muted">
-              Selected work
+              {tx("services/video-editing/VideoEditingWork#selected-work", "Selected work")}
             </span>
 
             <h2 className="type-title mt-4 max-w-2xl">
-              Visual stories made
+              {tx("services/video-editing/VideoEditingWork#visual-stories-made", "Visual stories made")}
               <span className="block text-muted">
-                to be remembered.
+                {tx("services/video-editing/VideoEditingWork#to-be-remembered", "to be remembered.")}
               </span>
             </h2>
           </div>
@@ -28,7 +29,7 @@ export default async function VideoEditingWork() {
             href="/work"
             className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-brand"
           >
-            View all work
+            {tx("services/video-editing/VideoEditingWork#view-all-work", "View all work")}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -109,27 +110,25 @@ export default async function VideoEditingWork() {
 
               <div className="relative z-10 max-w-xl">
                 <span className="inline-flex border border-line bg-surface px-4 py-2 text-caption font-semibold text-muted rounded-full">
-                  Coming Soon
+                  {tx("services/video-editing/VideoEditingWork#coming-soon", "Coming Soon")}
                 </span>
 
                 <h3 className="type-headline mt-6 text-ink">
-                  Our video editing work
+                  {tx("services/video-editing/VideoEditingWork#our-video-editing-work", "Our video editing work")}
                   <span className="block text-muted">
-                    is on the way.
+                    {tx("services/video-editing/VideoEditingWork#is-on-the-way", "is on the way.")}
                   </span>
                 </h3>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                  We’re currently preparing a selection of video editing and
-                  visual storytelling projects. Check back soon to explore the
-                  work.
+                  {tx("services/video-editing/VideoEditingWork#we-re-currently-preparing-a-selection-of", "We’re currently preparing a selection of video editing and visual storytelling projects. Check back soon to explore the work.")}
                 </p>
 
                 <Link
                   href="/work"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-medium text-on-brand transition hover:bg-brand"
                 >
-                  Explore our work
+                  {tx("services/video-editing/VideoEditingWork#explore-our-work", "Explore our work")}
 
                   <ArrowUpRight
                     size={16}
@@ -144,8 +143,7 @@ export default async function VideoEditingWork() {
         {/* Bottom */}
         <div className="mt-12 border-t border-line pt-6">
           <p className="max-w-2xl text-sm leading-6 text-muted">
-            From concept to final export, every frame should support the story
-            and strengthen the message.
+            {tx("services/video-editing/VideoEditingWork#from-concept-to-final-export-every-frame", "From concept to final export, every frame should support the story and strengthen the message.")}
           </p>
         </div>
       </div>

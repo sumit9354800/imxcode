@@ -6,6 +6,7 @@ import LandingPageCapabilities from "@/components/services/landing-page-design/L
 import LandingPageProcess from "@/components/services/landing-page-design/LandingPageProcess";
 import LandingPageWork from "@/components/services/landing-page-design/LandingPageWork";
 import LandingPageFinalCta from "@/components/services/landing-page-design/LandingPageFinalCta";
+import { ensureContent } from "@/lib/content/server";
 
 export const metadata = pageMetadata({
   title: "Landing Page Design & Development",
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   path: "/services/landing-page-design",
 });
 
-export default function LandingPageDesignPage() {
+export default async function LandingPageDesignPage() {
+  await ensureContent();
   return (
     <main>
       <PageBanner slot="service-landing-page-design-banner" title="Landing Page Design" />

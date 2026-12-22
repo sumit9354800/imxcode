@@ -1,10 +1,12 @@
+import { editable } from "@/lib/content/store";
+
 export type MotionGraphicsType = {
   number: string;
   title: string;
   description: string;
 };
 
-export const motionGraphicsTypes: MotionGraphicsType[] = [
+export const motionGraphicsTypes: MotionGraphicsType[] = editable("services/motion-graphics/index:motionGraphicsTypes", [
   {
     number: "01",
     title: "Animated Brand Content",
@@ -41,7 +43,7 @@ export const motionGraphicsTypes: MotionGraphicsType[] = [
     description:
       "Custom motion systems created for launches, campaigns and marketing communication across multiple formats.",
   },
-];
+]);
 
 export type MotionGraphicsCapability = {
   number: string;
@@ -50,7 +52,7 @@ export type MotionGraphicsCapability = {
   items: string[];
 };
 
-export const motionGraphicsCapabilities: MotionGraphicsCapability[] = [
+export const motionGraphicsCapabilities: MotionGraphicsCapability[] = editable("services/motion-graphics/index:motionGraphicsCapabilities", [
   {
     number: "01",
     title: "Motion Direction",
@@ -95,7 +97,7 @@ export const motionGraphicsCapabilities: MotionGraphicsCapability[] = [
       "Campaign Assets",
     ],
   },
-];
+]);
 
 export type MotionGraphicsProcessStep = {
   number: string;
@@ -103,7 +105,7 @@ export type MotionGraphicsProcessStep = {
   description: string;
 };
 
-export const motionGraphicsProcess: MotionGraphicsProcessStep[] = [
+export const motionGraphicsProcess: MotionGraphicsProcessStep[] = editable("services/motion-graphics/index:motionGraphicsProcess", [
   {
     number: "01",
     title: "Understand",
@@ -128,7 +130,7 @@ export const motionGraphicsProcess: MotionGraphicsProcessStep[] = [
     description:
       "We polish the animation, review the final result and prepare optimized outputs for the intended platforms.",
   },
-];
+]);
 
 export type MotionGraphicsWorkProject = {
   id: string;
@@ -141,4 +143,4 @@ export type MotionGraphicsWorkProject = {
   image?: string;
 };
 
-export const motionGraphicsWorkProjects: MotionGraphicsWorkProject[] = [];
+export const motionGraphicsWorkProjects: MotionGraphicsWorkProject[] = editable("services/motion-graphics/index:motionGraphicsWorkProjects", []);

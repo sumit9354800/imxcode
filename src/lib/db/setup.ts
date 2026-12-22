@@ -1,3 +1,4 @@
+import { seedPeople } from "./people";
 import { pricingAppDevelopment } from "../../data/pricing-app-development";
 import { pricingEcommerce } from "../../data/pricing-ecommerce";
 import { pricingUiUxGraphic } from "../../data/pricing-ui-ux-graphic";
@@ -26,6 +27,8 @@ async function addMissing<T extends { _id: number | string }>(
     await collection.updateOne({ _id } as never, { $setOnInsert: rest } as never, { upsert: true });
   }
 }
+
+export { seedPeople };
 
 export async function createIndexes(db: Database) {
   await db.projects.createIndex({ slug: 1 }, { unique: true });
@@ -63,6 +66,7 @@ export async function setupDatabase(db: Database): Promise<boolean> {
   if (done) return false;
   if (await db.meta.findOne({ _id: "setup" })) {
     await sortIntoNewServices(db);
+    await seedPeople(db);
     done = true;
     return false;
   }
@@ -120,6 +124,7 @@ export async function setupDatabase(db: Database): Promise<boolean> {
   await addMissing(db.settings, [{ _id: "site", ...defaultSettings }]);
 
   await raiseCounters(db);
+  await seedPeople(db);
   await db.meta.updateOne({ _id: "setup" }, { $set: { at: now } }, { upsert: true });
   await db.meta.updateOne({ _id: "services" }, { $set: { at: now } }, { upsert: true });
   done = true;
