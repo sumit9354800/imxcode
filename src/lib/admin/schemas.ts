@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { EFFECT_IDS, readableOnWhite } from "@/lib/seasonal";
 import { pricingCategories } from "@/data/pricing-categories";
 import { workServices } from "@/data/work-services";
 import { ENQUIRY_STATUSES, ORDER_STATUSES } from "@/lib/db/schema";
@@ -173,3 +174,59 @@ export const testimonialSchema = z.object({
   company: text(80),
   published: checkbox,
 });
+
+/* -------------------------- Festivals and offers -------------------------- */
+
+const siteLink = z
+  .string()
+  .trim()
+  .max(300)
+  .default("")
+  .refine((value) => !value || /^(\/|https?:\/\/|#)/.test(value), "Use a page like /contact or a full link starting with https://");
+
+/** A date and time typed in India time, from a datetime-local box */
+const indiaTime = (message: string) => z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, message);
+
+export const festivalSchema = z
+  .object({
+    name: required(60, "Give it a name, for example Diwali"),
+    slug: z.string().trim().max(60).default(""),
+    effect: z.enum(EFFECT_IDS, "Choose an animation"),
+    intensity: z.enum(["low", "medium", "high"]).default("medium"),
+    lights: checkbox,
+    accent: z.string().trim().default(""),
+    playFor: z.coerce.number().int().min(0).max(600).default(0),
+    greeting: text(160),
+    greetingLink: siteLink,
+    where: z.enum(["all", "home"]).default("all"),
+    start: indiaTime("Choose when it starts"),
+    end: indiaTime("Choose when it ends"),
+    yearly: checkbox,
+    enabled: checkbox,
+  })
+  .refine((data) => !data.accent || readableOnWhite(data.accent), { path: ["accent"], message: "This colour is too light for white text on buttons. Pick a darker one." })
+  .refine((data) => data.end > data.start, { path: ["end"], message: "The end has to be after the start" });
+
+export const offerSchema = z
+  .object({
+    image: onePicture,
+    title: required(90, "Give the offer a title, for example Diwali website offer"),
+    text: text(300),
+    badge: text(24),
+    code: z
+      .string()
+      .trim()
+      .max(24)
+      .default("")
+      .transform((value) => value.toUpperCase())
+      .refine((value) => !value || /^[A-Z0-9_-]+$/.test(value), "Use letters, numbers, - or _ only"),
+    buttonLabel: text(30),
+    buttonLink: siteLink,
+    place: z.enum(["bar", "popup", "both"]).default("both"),
+    where: z.enum(["all", "home"]).default("all"),
+    countdown: checkbox,
+    start: indiaTime("Choose when it starts"),
+    end: indiaTime("Choose when it ends"),
+    enabled: checkbox,
+  })
+  .refine((data) => data.end > data.start, { path: ["end"], message: "The end has to be after the start" });

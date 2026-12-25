@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, MessageSquareQuote, Newspaper, Receipt, Settings, Tag, Users } from "lucide-react";
+import { Briefcase, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, MessageSquareQuote, Newspaper, PartyPopper, Percent, Receipt, Settings, Tag, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -20,6 +20,8 @@ const links = [
   { label: "Team", href: "/admin/team", icon: Users },
   { label: "Blog", href: "/admin/blog", icon: Newspaper },
   { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
+  { label: "Festivals", href: "/admin/festivals", icon: PartyPopper },
+  { label: "Offers", href: "/admin/offers", icon: Percent },
   { label: "Packages", href: "/admin/packages", icon: Tag },
   { label: "Images", href: "/admin/images", icon: ImageIcon },
   { label: "Orders", href: "/admin/orders", icon: Receipt },
@@ -42,7 +44,7 @@ export default function AdminChrome({ newEnquiries }: { newEnquiries: number }) 
     const link = byLabel(label);
     return { ...link, active: isActive(link.href), badge };
   };
-  const inMore = isActive("/admin/team") || isActive("/admin/blog") || isActive("/admin/testimonials") || isActive("/admin/pages") || isActive("/admin/images") || isActive("/admin/packages") || isActive("/admin/settings");
+  const inMore = isActive("/admin/team") || isActive("/admin/blog") || isActive("/admin/testimonials") || isActive("/admin/festivals") || isActive("/admin/offers") || isActive("/admin/pages") || isActive("/admin/images") || isActive("/admin/packages") || isActive("/admin/settings");
 
   return (
     <>
@@ -102,7 +104,7 @@ export default function AdminChrome({ newEnquiries }: { newEnquiries: number }) 
       />
       <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="More">
         <div className="overflow-hidden rounded-card bg-surface p-1.5">
-          {[byLabel("Team"), byLabel("Blog"), byLabel("Testimonials"), byLabel("Pages"), byLabel("Images"), byLabel("Packages"), byLabel("Settings")].map(({ label, href, icon: Icon }) => (
+          {[byLabel("Team"), byLabel("Blog"), byLabel("Testimonials"), byLabel("Festivals"), byLabel("Offers"), byLabel("Pages"), byLabel("Images"), byLabel("Packages"), byLabel("Settings")].map(({ label, href, icon: Icon }) => (
             <Link key={href} href={href} onClick={() => setMoreOpen(false)} className={cn(row, "min-h-[52px] text-base text-ink")}>
               <Icon size={20} strokeWidth={1.7} aria-hidden="true" /> {label}
             </Link>

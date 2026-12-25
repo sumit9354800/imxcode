@@ -950,3 +950,15 @@ select {
   [data-swipe="tiles"] > * { flex-basis: 30% !important; }
   [data-swipe="bento"] > * { flex-basis: 46% !important; }
 }
+
+/* Festival string lights (Admin › Festivals) */
+.seasonal-bulb {
+  animation: seasonal-twinkle 1.8s ease-in-out infinite;
+}
+@keyframes seasonal-twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 2px 10px 2px currentColor; }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-bulb { animation: none; }
+}

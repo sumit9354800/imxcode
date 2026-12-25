@@ -92,6 +92,8 @@ export type EnquiryDoc = Contact & {
   _id: number;
   service: string;
   message: string;
+  /** Offer code the visitor came with, from an offer button */
+  offer?: string;
   status: EnquiryStatus;
   createdAt: Date;
 };
@@ -141,6 +143,22 @@ export type PostDoc = {
   updatedAt: Date;
 };
 
+/** Admin › Festivals. _id is a short name, also used for ?festival= previews */
+export type FestivalDoc = Omit<import("../seasonal").Festival, "id" | "startAt" | "endAt"> & {
+  _id: string;
+  startAt: Date;
+  endAt: Date;
+  updatedAt: Date;
+};
+
+/** Admin › Offers */
+export type OfferDoc = Omit<import("../seasonal").Offer, "id" | "startAt" | "endAt"> & {
+  _id: number;
+  startAt: Date;
+  endAt: Date;
+  updatedAt: Date;
+};
+
 /** Admin › Testimonials */
 export type TestimonialDoc = {
   _id: number;
@@ -166,7 +184,8 @@ export type UploadDoc = { _id: string; data: Binary; createdAt: Date; /** Set wh
 export type RateLimitDoc = { key: string; at: Date };
 
 export type CounterDoc = { _id: string; seq: number };
-export type MetaDoc = { _id: string; at: Date };
+/** Flags such as "setup done". `_id: "seasonal"` also keeps the festival switches */
+export type MetaDoc = { _id: string; at: Date; paused?: boolean; visitorToggle?: boolean };
 
 /** A document the way pages use it: `id` in place of `_id` */
 export type WithId<T extends { _id: unknown }> = Omit<T, "_id"> & { id: T["_id"] };

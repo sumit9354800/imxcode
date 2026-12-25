@@ -17,9 +17,10 @@ const enquirySchema = z.object({
   message: z.string("Please fill all required fields.").trim().min(1, "Please fill all required fields.").max(5000, "Message is too long."),
   verificationCode: z.string("Please fill all required fields.").min(1, "Please fill all required fields."),
   website: z.string().optional(),
+  offer: z.string().trim().max(24).regex(/^[A-Za-z0-9_-]*$/).optional().default(""),
 });
 
-type Enquiry = { name: string; email: string; company: string; phone: string; service: string; message: string };
+type Enquiry = { name: string; email: string; company: string; phone: string; service: string; message: string; offer?: string };
 
 export async function POST(request: Request) {
   try {
@@ -46,7 +47,17 @@ export async function POST(request: Request) {
 
     const { name, email, company, phone, message } = parsed.data;
     // Support both existing Home form and Contact page
-    const enquiry: Enquiry = { name, email, company, phone, message, service: parsed.data.service || parsed.data.projectType };
+    const offer = parsed.data.offer.toUpperCase();
+    // The offer code goes in the message too, so it shows in the email and in Admin › Enquiries
+    const enquiry: Enquiry = {
+      name,
+      email,
+      company,
+      phone,
+      message: offer ? `${message}\n\nOffer code: ${offer}` : message,
+      service: parsed.data.service || parsed.data.projectType,
+      ...(offer && { offer }),
+    };
 
     // Save first, so a mail problem never loses an enquiry. Either one is enough.
     const [saved, emailed] = await Promise.all([saveEnquiry(enquiry), emailEnquiry(enquiry)]);

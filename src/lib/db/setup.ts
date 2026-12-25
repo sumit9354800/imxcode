@@ -1,4 +1,5 @@
 import { seedPeople } from "./people";
+import { seedSeasonal } from "./seasonal";
 import { pricingAppDevelopment } from "../../data/pricing-app-development";
 import { pricingEcommerce } from "../../data/pricing-ecommerce";
 import { pricingUiUxGraphic } from "../../data/pricing-ui-ux-graphic";
@@ -67,6 +68,7 @@ export async function setupDatabase(db: Database): Promise<boolean> {
   if (await db.meta.findOne({ _id: "setup" })) {
     await sortIntoNewServices(db);
     await seedPeople(db);
+    await seedSeasonal(db);
     done = true;
     return false;
   }
@@ -125,6 +127,7 @@ export async function setupDatabase(db: Database): Promise<boolean> {
 
   await raiseCounters(db);
   await seedPeople(db);
+  await seedSeasonal(db);
   await db.meta.updateOne({ _id: "setup" }, { $set: { at: now } }, { upsert: true });
   await db.meta.updateOne({ _id: "services" }, { $set: { at: now } }, { upsert: true });
   done = true;

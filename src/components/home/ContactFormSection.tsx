@@ -44,8 +44,13 @@ export default function ContactFormSection() {
 
   const [error, setError] = useState("");
 
+  // An offer button links to /contact?offer=CODE
+  const [offer, setOffer] = useState("");
+
   useEffect(() => {
     setCode(generateCode());
+    const fromLink = new URLSearchParams(window.location.search).get("offer") ?? "";
+    if (/^[A-Za-z0-9_-]{1,24}$/.test(fromLink)) setOffer(fromLink.toUpperCase());
   }, []);
 
   function refreshCode() {
@@ -88,7 +93,7 @@ export default function ContactFormSection() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, offer }),
       });
 
       const data = await response.json();
@@ -493,6 +498,17 @@ export default function ContactFormSection() {
                 </select>
               </div>
             </div>
+
+            {offer && (
+              <div className="mt-5 flex items-center justify-between gap-3 rounded-card border border-dashed border-brand bg-brand-soft px-4 py-3 text-sm">
+                <span>
+                  Offer applied: <b className="font-mono">{offer}</b>
+                </span>
+                <button type="button" onClick={() => setOffer("")} className="min-h-9 cursor-pointer font-semibold text-brand">
+                  Remove
+                </button>
+              </div>
+            )}
 
             {/* Message */}
             <div className="mt-5">

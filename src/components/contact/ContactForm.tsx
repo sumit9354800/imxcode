@@ -27,6 +27,12 @@ export default function ContactForm() {
   const [verificationCode, setVerificationCode] = useState("");
   const [userCode, setUserCode] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  // An offer button links here as /contact?offer=CODE
+  const [offer, setOffer] = useState("");
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("offer") ?? "";
+    if (/^[A-Za-z0-9_-]{1,24}$/.test(code)) setOffer(code.toUpperCase());
+  }, []);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -116,6 +122,9 @@ export default function ContactForm() {
 
           // Existing API honeypot field
           website: honeypot,
+
+          // Code from an offer button (/contact?offer=CODE)
+          offer,
         }),
       });
 
@@ -375,6 +384,17 @@ export default function ContactForm() {
                 })}
               </div>
             </div>
+
+            {offer && (
+              <div className="mt-10 flex items-center justify-between gap-3 rounded-card border border-dashed border-brand bg-brand-soft px-4 py-3 text-sm">
+                <span>
+                  Offer applied: <b className="font-mono">{offer}</b>
+                </span>
+                <button type="button" onClick={() => setOffer("")} className="min-h-9 cursor-pointer font-semibold text-brand">
+                  Remove
+                </button>
+              </div>
+            )}
 
             {/* Message */}
             <label className="mt-10 block">
