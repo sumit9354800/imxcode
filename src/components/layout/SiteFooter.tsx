@@ -110,7 +110,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
             ))}
 
             {/* Featured landing page */}
-            <div>
+            {/* <div>
               <p className="mb-3 text-caption font-semibold text-muted">
                 {tx("layout/SiteFooter#featured-project", "Featured Project")}
               </p>
@@ -127,7 +127,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </a>
-            </div>
+            </div> */}
           </div>
         </div>
 
